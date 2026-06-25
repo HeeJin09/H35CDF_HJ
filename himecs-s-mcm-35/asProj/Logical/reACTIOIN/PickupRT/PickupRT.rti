@@ -1,0 +1,9241 @@
+PROGRAM _CYCLIC
+(* GRAPHIC_INFORMATION_27DEE8E8_593B_45A1_8A15_7A695968B886_BEGIN *)
+1CFCFBD-EditorFbdChart5.004.031
+CFBDDoc1
+
+CBaseDoc0
+
+CPageFormat100NO1668
+CProject6
+
+CCfgEditObject1-1
+CTRrefdatatypes4
+CDataType0INT16
+CDataType0DINT18
+CDataType0UDINT22
+CDataType0BOOL15
+CTRrefblocktypes16
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiPar-1
+CTRinputtype2
+CClass2NOYES0NOINTNO
+
+CCfgEditObject1DpNr1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Simul2
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Data3
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiDin-1
+CTRinputtype6
+CClass2NOYES0NOINTNO
+
+CCfgEditObject1Channel1
+CClass2NOYES1NOUDINTNO
+
+CCfgEditObject1Mode2
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1Filter3
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1ForceOn4
+CClass2NOYES4NODINTNO
+
+CCfgEditObject1ForceVal5
+CClass2NOYES5NOBOOLNO
+
+CCfgEditObject1Simul6
+CTRoutputtype3
+CClass2NONO0NODINTNO
+
+CCfgEditObject1OutTsEdgePos7
+CClass2NONO1NODINTNO
+
+CCfgEditObject1OutTsEdgeNeg8
+CClass2NONO2NODINTNO
+
+CCfgEditObject1Out9
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiComp-1
+CTRinputtype3
+CClass2NOYES0NOUDINTNO
+
+CCfgEditObject1Mode1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In12
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1In23
+CTRoutputtype2
+CClass2NONO0NODINTNO
+
+CCfgEditObject1StatusTsEdgePos4
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Status5
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiDelay-1
+CTRinputtype1
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In1
+CTRoutputtype5
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out2
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Out13
+CClass2NONO2NODINTNO
+
+CCfgEditObject1Out24
+CClass2NONO3NODINTNO
+
+CCfgEditObject1Out35
+CClass2NONO4NODINTNO
+
+CCfgEditObject1Out46
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiLatch-1
+CTRinputtype2
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Latch2
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out3
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiCount-1
+CTRinputtype4
+CClass2NOYES0NOUDINTNO
+
+CCfgEditObject1Mode1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Up_Clk2
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1Down_Dir3
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1Clear4
+CTRoutputtype2
+CClass2NONO0NODINTNO
+
+CCfgEditObject1OvlTsEdgePos5
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Out6
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiSub-1
+CTRinputtype2
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In11
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In22
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out3
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiRes-1
+CTRinputtype2
+CClass2NOYES0NOINTNO
+
+CCfgEditObject1DpNr1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Data2
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Simul3
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiAdd-1
+CTRinputtype2
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In11
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In22
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out3
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiShift-1
+CTRinputtype3
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Shl2
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1Shr3
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out4
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiByte2Bit-1
+CTRinputtype1
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In1
+CTRoutputtype8
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out12
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Out23
+CClass2NONO2NODINTNO
+
+CCfgEditObject1Out34
+CClass2NONO3NODINTNO
+
+CCfgEditObject1Out45
+CClass2NONO4NODINTNO
+
+CCfgEditObject1Out56
+CClass2NONO5NODINTNO
+
+CCfgEditObject1Out67
+CClass2NONO6NODINTNO
+
+CCfgEditObject1Out78
+CClass2NONO7NODINTNO
+
+CCfgEditObject1Out89
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiMux-1
+CTRinputtype5
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1Mux1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In12
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1In23
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1In34
+CClass2NOYES4NODINTNO
+
+CCfgEditObject1In45
+CTRoutputtype1
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Out6
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiOr-1
+CTRinputtype4
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In11
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In22
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1In33
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1In44
+CTRoutputtype3
+CClass2NONO0NODINTNO
+
+CCfgEditObject1OutTsEdge5
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Out6
+CClass2NONO2NODINTNO
+
+CCfgEditObject1OutN7
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiXor-1
+CTRinputtype4
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1In11
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1In22
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1In33
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1In44
+CTRoutputtype3
+CClass2NONO0NODINTNO
+
+CCfgEditObject1OutTsEdge5
+CClass2NONO1NODINTNO
+
+CCfgEditObject1Out6
+CClass2NONO2NODINTNO
+
+CCfgEditObject1OutN7
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiTP-1
+CTRinputtype2
+CClass2NOYES0NODINTNO
+
+CCfgEditObject1IN1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1PT2
+CTRoutputtype2
+CClass2NONO0NODINTNO
+
+CCfgEditObject1Q3
+CClass2NONO1NODINTNO
+
+CCfgEditObject1ET4
+CTRparamtype0
+CFirmwareBlockType0
+
+CBlockType4NONONO10YES
+
+CCfgEditObject1rtiDout-1
+CTRinputtype5
+CClass2NOYES0NOINTNO
+
+CCfgEditObject1Channel1
+CClass2NOYES1NODINTNO
+
+CCfgEditObject1Enable2
+CClass2NOYES2NODINTNO
+
+CCfgEditObject1In3
+CClass2NOYES3NODINTNO
+
+CCfgEditObject1ForceOn4
+CClass2NOYES4NODINTNO
+
+CCfgEditObject1ForceVal5
+CTRoutputtype1
+CClass2NONO0NOBOOLNO
+
+CCfgEditObject1Simul6
+CTRparamtype0
+CPageFormat100NO1668
+CExtend_IEC_Info00
+CFBDDiagramChart01
+
+CFunctionChart41NO
+
+CCfgEditObject1-1
+CPageFormat100NO166125
+CTRblocks3
+8
+CFBDNetworkBlockType1
+CPageFormat100NO166105
+CFBDNetworkBlock1NO
+
+CFreeCompoundBlock1NO
+
+CUserBlock0
+
+COrganisationBlock0
+
+CBlock700011NO
+
+CCfgEditObject11
+CTRoutputs0
+CTRinputs0
+CTRparams0
+CFunctionChart42NO
+
+CCfgEditObject1-1
+CPageFormat100NO166105
+CTRblocks159
+7
+CTextBlock0
+
+CBlock7111122NO
+
+CCfgEditObject1+++ Discrete period measurement with circular queue +++
+110
+CTRoutputs0
+CTRinputs0
+CTRparams0
+10Count_Buffer1.Out
+CVariableBlock0
+
+CBlock72126511NO
+
+CCfgEditObject12Count_Buffer1.Out15
+CTRoutputs1
+0
+CConnector4YESNO-1NO
+
+CCfgEditObject10
+CValue1
+CValueItem11NO
+CTRconnections1
+CTempSimpleAddress02451
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject11
+CValue1
+CValueItem11NO
+CTRconnections0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0Filter
+
+CBlock7127322NO
+
+CCfgEditObject1rtiPar1rtiPar20
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03401
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1116NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem1SimFilter18NO
+CTRconnections0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0Par_Buffer1Size
+
+CBlock74228323NO
+
+CCfgEditObject1rtiPar4rtiPar25
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03451
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1216NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem1SimPar_Buffer1Size18NO
+CTRconnections0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0Par_Buffer2Size
+
+CBlock75459324NO
+
+CCfgEditObject1rtiPar5rtiPar30
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress014101
+CTempSimpleAddress03501
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1316NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem1SimPar_Buffer2Size18NO
+CTRconnections0
+CTRparams0
+10Count_Buffer2.Out
+CVariableBlock0
+
+CBlock73462515NO
+
+CCfgEditObject13Count_Buffer2.Out35
+CTRoutputs1
+0
+CConnector4YESNO-1NO
+
+CCfgEditObject10
+CValue1
+CValueItem11NO
+CTRconnections1
+CTempSimpleAddress02501
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject11
+CValue1
+CValueItem11NO
+CTRconnections0
+CTRparams0
+0rtiDinrtiDin
+CFirmwareBlock0Input_0
+
+CBlock7166546NO
+
+CCfgEditObject1rtiDin1rtiDin40
+CTRoutputs3
+7
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgePosOutTsEdgePos7
+CValue1
+CValueItem118NO
+CTRconnections0
+8
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgeNegOutTsEdgeNeg8
+CValue1
+CValueItem118NO
+CTRconnections4
+CTempSimpleAddress02751
+CTempSimpleAddress02651
+CTempSimpleAddress01601
+CTempSimpleAddress01551
+9
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut9
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs6
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ChannelChannel1
+CValue1
+CValueItem1116NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode2
+CValue1
+CValueItem1022NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1FilterFilter3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03201
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceOnForceOn4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceValForceVal5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul6
+CValue1
+CValueItem1SimDout_015NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0Comp_Buffer1
+
+CBlock712924537NO
+
+CCfgEditObject1rtiComp12rtiComp45
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress02701
+CTempSimpleAddress04651
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_GE22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress00151
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03251
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0Comp_Buffer2
+
+CBlock7331157538NO
+
+CCfgEditObject1rtiComp33rtiComp50
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress04701
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_GE22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress00351
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03301
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_0
+
+CBlock71142349NO
+
+CCfgEditObject1rtiDelay1rtiDelay55
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress02601
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress08401
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0DLatch_0
+
+CBlock712163210NO
+
+CCfgEditObject1rtiLatch1rtiLatch60
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress01801
+CTempSimpleAddress01751
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress08401
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03551
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0Count_Buffer1
+
+CBlock7121215311NO
+
+CCfgEditObject1rtiCount1rtiCount65
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections8
+CTempSimpleAddress021201
+CTempSimpleAddress021151
+CTempSimpleAddress021101
+CTempSimpleAddress021051
+CTempSimpleAddress021001
+CTempSimpleAddress02951
+CTempSimpleAddress02901
+CTempSimpleAddress02851
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COUNT.MODE_UPDWN_NOSTOP22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress08401
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress05451
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0Count_Buffer2
+
+CBlock7323565312NO
+
+CCfgEditObject1rtiCount3rtiCount70
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections16
+CTempSimpleAddress024051
+CTempSimpleAddress024001
+CTempSimpleAddress023951
+CTempSimpleAddress023901
+CTempSimpleAddress023851
+CTempSimpleAddress023801
+CTempSimpleAddress023751
+CTempSimpleAddress023701
+CTempSimpleAddress023651
+CTempSimpleAddress023601
+CTempSimpleAddress023551
+CTempSimpleAddress023501
+CTempSimpleAddress023451
+CTempSimpleAddress023401
+CTempSimpleAddress023351
+CTempSimpleAddress023301
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress05451
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress05501
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0DLatch_1
+
+CBlock722693213NO
+
+CCfgEditObject1rtiLatch2rtiLatch75
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress02801
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03601
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress08401
+CTRparams0
+0rtiSubrtiSub
+CFirmwareBlock0Sub_0
+
+CBlock713163214NO
+
+CCfgEditObject1rtiSub1rtiSub80
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress012001
+CTempSimpleAddress021301
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03601
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03751
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_0
+
+CBlock7135235315NO
+
+CCfgEditObject1rtiComp1rtiComp85
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011351
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1118NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_1
+
+CBlock7235275316NO
+
+CCfgEditObject1rtiComp2rtiComp90
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011401
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1218NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_2
+
+CBlock7335315317NO
+
+CCfgEditObject1rtiComp3rtiComp95
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011451
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1318NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_3
+
+CBlock7435355318NO
+
+CCfgEditObject1rtiComp4rtiComp100
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011501
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1418NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_4
+
+CBlock7535395319NO
+
+CCfgEditObject1rtiComp5rtiComp105
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011551
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1518NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_5
+
+CBlock71435435320NO
+
+CCfgEditObject1rtiComp14rtiComp110
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011601
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1618NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_6
+
+CBlock71535475321NO
+
+CCfgEditObject1rtiComp15rtiComp115
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011651
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1718NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_7
+
+CBlock71635515322NO
+
+CCfgEditObject1rtiComp16rtiComp120
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress011701
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1818NO
+CTRconnections0
+CTRparams0
+7
+CTextBlock0
+
+CBlock75391232NO
+
+CCfgEditObject1+++ Check valid value +++
+1. Out of Sub_0 will be 0 every time before getting valid value because subtraction logic.5125
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0Comp_1
+
+CBlock7133955323NO
+
+CCfgEditObject1rtiComp13rtiComp130
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress021851
+CTempSimpleAddress011751
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_GT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03801
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1018NO
+CTRconnections0
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_0
+
+CBlock7243233424NO
+
+CCfgEditObject1rtiDelay2rtiDelay135
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022101
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress04851
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_1
+
+CBlock7343273425NO
+
+CCfgEditObject1rtiDelay3rtiDelay140
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022151
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress04901
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_2
+
+CBlock7443313426NO
+
+CCfgEditObject1rtiDelay4rtiDelay145
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022201
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress04951
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_3
+
+CBlock7543353427NO
+
+CCfgEditObject1rtiDelay5rtiDelay150
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022251
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041001
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_4
+
+CBlock7643393428NO
+
+CCfgEditObject1rtiDelay6rtiDelay155
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022301
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041051
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_5
+
+CBlock71043433429NO
+
+CCfgEditObject1rtiDelay10rtiDelay160
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022351
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041101
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_6
+
+CBlock7943473430NO
+
+CCfgEditObject1rtiDelay9rtiDelay165
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022401
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041151
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_7
+
+CBlock7843513431NO
+
+CCfgEditObject1rtiDelay8rtiDelay170
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022451
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041201
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_1
+
+CBlock774753432NO
+
+CCfgEditObject1rtiDelay7rtiDelay175
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress023101
+CTempSimpleAddress022001
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041301
+CTRparams0
+7
+CTextBlock0
+
+CBlock74501082NO
+
+CCfgEditObject1+++ Engine Run signal +++4180
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0Count_Run
+
+CBlock7250125333NO
+
+CCfgEditObject1rtiCount2rtiCount185
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022051
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress041301
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+7
+CTextBlock0
+
+CBlock78501682NO
+
+CCfgEditObject1+++ Check valid RPM +++8190
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0Par_ValidRPM
+
+CBlock7650183234NO
+
+CCfgEditObject1rtiPar6rtiPar195
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022551
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1616NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0Latch_1
+
+CBlock785353235NO
+
+CCfgEditObject1rtiLatch8rtiLatch200
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections15
+CTempSimpleAddress025301
+CTempSimpleAddress025251
+CTempSimpleAddress025201
+CTempSimpleAddress025151
+CTempSimpleAddress012601
+CTempSimpleAddress032551
+CTempSimpleAddress022501
+CTempSimpleAddress012451
+CTempSimpleAddress012401
+CTempSimpleAddress012351
+CTempSimpleAddress012301
+CTempSimpleAddress012251
+CTempSimpleAddress012201
+CTempSimpleAddress012151
+CTempSimpleAddress012101
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03801
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031751
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0Run
+
+CBlock7356123236NO
+
+CCfgEditObject1rtiRes3rtiRes205
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem1SimRun18NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1316NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress061851
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_0
+
+CBlock7356233237NO
+
+CCfgEditObject1rtiLatch3rtiLatch210
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022651
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031351
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_1
+
+CBlock7456273238NO
+
+CCfgEditObject1rtiLatch4rtiLatch215
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022701
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031401
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_2
+
+CBlock7556313239NO
+
+CCfgEditObject1rtiLatch5rtiLatch220
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022751
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031451
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_3
+
+CBlock7656353240NO
+
+CCfgEditObject1rtiLatch6rtiLatch225
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022801
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031501
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_4
+
+CBlock7756393241NO
+
+CCfgEditObject1rtiLatch7rtiLatch230
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022851
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031551
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_5
+
+CBlock71156433242NO
+
+CCfgEditObject1rtiLatch11rtiLatch235
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022901
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031601
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_6
+
+CBlock71056473243NO
+
+CCfgEditObject1rtiLatch10rtiLatch240
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress022951
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031651
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_7
+
+CBlock7956513244NO
+
+CCfgEditObject1rtiLatch9rtiLatch245
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress023001
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031701
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0Period
+
+CBlock715853245NO
+
+CCfgEditObject1rtiRes1rtiRes250
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem1SimPeriod18NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1116NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0Comp_ValidRPM
+
+CBlock73559185346NO
+
+CCfgEditObject1rtiComp35rtiComp255
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress023051
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_LT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031951
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_ValidPeriod
+
+CBlock73162103447NO
+
+CCfgEditObject1rtiDelay31rtiDelay260
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress013101
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_0
+
+CBlock7665233248NO
+
+CCfgEditObject1rtiAdd6rtiAdd265
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012701
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem1018NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032101
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_1
+
+CBlock7165273249NO
+
+CCfgEditObject1rtiAdd1rtiAdd270
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012751
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032651
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032151
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_2
+
+CBlock7265313250NO
+
+CCfgEditObject1rtiAdd2rtiAdd275
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012801
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032701
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032201
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_3
+
+CBlock7465353251NO
+
+CCfgEditObject1rtiAdd4rtiAdd280
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012851
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032751
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032251
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_4
+
+CBlock7565393252NO
+
+CCfgEditObject1rtiAdd5rtiAdd285
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012901
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032801
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032301
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_5
+
+CBlock7965433253NO
+
+CCfgEditObject1rtiAdd9rtiAdd290
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress012951
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032851
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032351
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_6
+
+CBlock7865473254NO
+
+CCfgEditObject1rtiAdd8rtiAdd295
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress013001
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032901
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032401
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_7
+
+CBlock7765513255NO
+
+CCfgEditObject1rtiAdd7rtiAdd300
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections16
+CTempSimpleAddress016701
+CTempSimpleAddress016651
+CTempSimpleAddress016601
+CTempSimpleAddress016551
+CTempSimpleAddress016501
+CTempSimpleAddress016451
+CTempSimpleAddress016401
+CTempSimpleAddress016351
+CTempSimpleAddress016301
+CTempSimpleAddress016251
+CTempSimpleAddress016201
+CTempSimpleAddress016151
+CTempSimpleAddress016101
+CTempSimpleAddress016051
+CTempSimpleAddress016001
+CTempSimpleAddress015951
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032951
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032451
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0ValidRPM
+
+CBlock7466183256NO
+
+CCfgEditObject1rtiRes4rtiRes305
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem1SimValidRPM18NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1416NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress052551
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0OldPeriod
+
+CBlock72869103257NO
+
+CCfgEditObject1rtiLatch28rtiLatch310
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections6
+CTempSimpleAddress014301
+CTempSimpleAddress014251
+CTempSimpleAddress014201
+CTempSimpleAddress014151
+CTempSimpleAddress013251
+CTempSimpleAddress013201
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032601
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress031751
+CTRparams0
+7
+CTextBlock0
+
+CBlock76780393NO
+
+CCfgEditObject1+++ Check error range +++
+1. Set limit range from previous period
+2. Check error range with current period
+3. First range will set 75%~125% from previous period (75% = previous period - (previous period/4, 125% =  previous period + (previous period/4,)
+4. Secondt range will set 50%~150% from previous period (50% = previous period - (previous period/2, 150% =  previous period + (previous period/2,)6315
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiShiftrtiShift
+CFirmwareBlock0PeriodDiv4
+
+CBlock727963358NO
+
+CCfgEditObject1rtiShift2rtiShift320
+CTRoutputs1
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut4
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress024201
+CTempSimpleAddress024151
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShlShl2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShrShr3
+CValue1
+CValueItem1218NO
+CTRconnections0
+CTRparams0
+0rtiShiftrtiShift
+CFirmwareBlock0PeriodDiv2
+
+CBlock7379153359NO
+
+CCfgEditObject1rtiShift3rtiShift325
+CTRoutputs1
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut4
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress024301
+CTempSimpleAddress024251
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShlShl2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShrShr3
+CValue1
+CValueItem1118NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_10
+
+CBlock71785225360NO
+
+CCfgEditObject1rtiComp17rtiComp330
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014351
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1118NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_11
+
+CBlock71885265361NO
+
+CCfgEditObject1rtiComp18rtiComp335
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014401
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1218NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_12
+
+CBlock71985305362NO
+
+CCfgEditObject1rtiComp19rtiComp340
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014451
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1318NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_13
+
+CBlock72085345363NO
+
+CCfgEditObject1rtiComp20rtiComp345
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014501
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1418NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_14
+
+CBlock72185385364NO
+
+CCfgEditObject1rtiComp21rtiComp350
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014551
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1518NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_15
+
+CBlock72285425365NO
+
+CCfgEditObject1rtiComp22rtiComp355
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014601
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1618NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_16
+
+CBlock72385465366NO
+
+CCfgEditObject1rtiComp23rtiComp360
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014651
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1718NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_17
+
+CBlock72485505367NO
+
+CCfgEditObject1rtiComp24rtiComp365
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014701
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1818NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_18
+
+CBlock72585545368NO
+
+CCfgEditObject1rtiComp25rtiComp370
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014751
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1918NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_19
+
+CBlock72685585369NO
+
+CCfgEditObject1rtiComp26rtiComp375
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014801
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11018NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_20
+
+CBlock72785625370NO
+
+CCfgEditObject1rtiComp27rtiComp380
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014851
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11118NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_21
+
+CBlock72885665371NO
+
+CCfgEditObject1rtiComp28rtiComp385
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014901
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11218NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_22
+
+CBlock72985705372NO
+
+CCfgEditObject1rtiComp29rtiComp390
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress014951
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11318NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_23
+
+CBlock73085745373NO
+
+CCfgEditObject1rtiComp30rtiComp395
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015001
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11418NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_24
+
+CBlock73185785374NO
+
+CCfgEditObject1rtiComp31rtiComp400
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015051
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11518NO
+CTRconnections0
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0MComp_25
+
+CBlock73285825375NO
+
+CCfgEditObject1rtiComp32rtiComp405
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015101
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_EQ22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem11618NO
+CTRconnections0
+CTRparams0
+0rtiByte2BitrtiByte2Bit
+CFirmwareBlock0MByte2Bit_SelectBuffer2Size
+
+CBlock7185874576NO
+
+CCfgEditObject1rtiByte2Bit1rtiByte2Bit410
+CTRoutputs8
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out12
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015351
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out34
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015401
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out45
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015451
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out5Out56
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015501
+7
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out6Out67
+CValue1
+CValueItem118NO
+CTRconnections0
+8
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out7Out78
+CValue1
+CValueItem118NO
+CTRconnections0
+9
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out8Out89
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03301
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0SetURL
+
+CBlock7278643277NO
+
+CCfgEditObject1rtiAdd27rtiAdd415
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035151
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043201
+CTRparams0
+0rtiSubrtiSub
+CFirmwareBlock0SetLRL
+
+CBlock728683278NO
+
+CCfgEditObject1rtiSub2rtiSub420
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035201
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043201
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0SetUURL
+
+CBlock72686133279NO
+
+CCfgEditObject1rtiAdd26rtiAdd425
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035251
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043251
+CTRparams0
+0rtiSubrtiSub
+CFirmwareBlock0SetLLRL
+
+CBlock7386173280NO
+
+CCfgEditObject1rtiSub3rtiSub430
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035301
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043251
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_10
+
+CBlock71893223481NO
+
+CCfgEditObject1rtiDelay18rtiDelay435
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress025951
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043301
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_11
+
+CBlock71793263482NO
+
+CCfgEditObject1rtiDelay17rtiDelay440
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026001
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043351
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_12
+
+CBlock71693303483NO
+
+CCfgEditObject1rtiDelay16rtiDelay445
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026051
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043401
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_13
+
+CBlock71593343484NO
+
+CCfgEditObject1rtiDelay15rtiDelay450
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026101
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043451
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_14
+
+CBlock71493383485NO
+
+CCfgEditObject1rtiDelay14rtiDelay455
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026151
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043501
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_15
+
+CBlock71393423486NO
+
+CCfgEditObject1rtiDelay13rtiDelay460
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026201
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043551
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_16
+
+CBlock71293463487NO
+
+CCfgEditObject1rtiDelay12rtiDelay465
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026251
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043601
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_17
+
+CBlock71193503488NO
+
+CCfgEditObject1rtiDelay11rtiDelay470
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026301
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043651
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_18
+
+CBlock72693543489NO
+
+CCfgEditObject1rtiDelay26rtiDelay475
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026351
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043701
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_19
+
+CBlock72593583490NO
+
+CCfgEditObject1rtiDelay25rtiDelay480
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026401
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043751
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_20
+
+CBlock72493623491NO
+
+CCfgEditObject1rtiDelay24rtiDelay485
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026451
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043801
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_21
+
+CBlock72393663492NO
+
+CCfgEditObject1rtiDelay23rtiDelay490
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026501
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043851
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_22
+
+CBlock72293703493NO
+
+CCfgEditObject1rtiDelay22rtiDelay495
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026551
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043901
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_23
+
+CBlock72193743494NO
+
+CCfgEditObject1rtiDelay21rtiDelay500
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026601
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress043951
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_24
+
+CBlock72093783495NO
+
+CCfgEditObject1rtiDelay20rtiDelay505
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026651
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress044001
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0MDelay_25
+
+CBlock71993823496NO
+
+CCfgEditObject1rtiDelay19rtiDelay510
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026701
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress044051
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0SetRangeURL
+
+CBlock7389435397NO
+
+CCfgEditObject1rtiComp38rtiComp515
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015551
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_GT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034151
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0SetRangeLRL
+
+CBlock7369475398NO
+
+CCfgEditObject1rtiComp36rtiComp520
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015601
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_LT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034201
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0SetRangeUURL
+
+CBlock73994125399NO
+
+CCfgEditObject1rtiComp39rtiComp525
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015651
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_GT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034251
+CTRparams0
+0rtiComprtiComp
+CFirmwareBlock0SetRangeLLRL
+
+CBlock737941653100NO
+
+CCfgEditObject1rtiComp37rtiComp530
+CTRoutputs2
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusTsEdgePosStatusTsEdgePos4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress015701
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1StatusStatus5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1IORTI_COMP.MODE_LT22NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress032001
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034301
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0MMux_SelectBuffer2Size_1
+
+CBlock73978834101NO
+
+CCfgEditObject1rtiMux3rtiMux535
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress016951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem1018NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1018NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0MMux_SelectBuffer2Size_2
+
+CBlock74979234102NO
+
+CCfgEditObject1rtiMux4rtiMux540
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress044101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem1018NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0MMux_SelectBuffer2Size_3
+
+CBlock75979634103NO
+
+CCfgEditObject1rtiMux5rtiMux545
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress054101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem1018NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1218NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0MMux_SelectBuffer2Size_4
+
+CBlock769710034104NO
+
+CCfgEditObject1rtiMux6rtiMux550
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress046951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress064101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem1018NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1318NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_URL
+
+CBlock727101334105NO
+
+CCfgEditObject1rtiDelay27rtiDelay555
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress025751
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress045151
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_LRL
+
+CBlock728101734106NO
+
+CCfgEditObject1rtiDelay28rtiDelay560
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress025801
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress045201
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_UURL
+
+CBlock7291011234107NO
+
+CCfgEditObject1rtiDelay29rtiDelay565
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress025851
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress045251
+CTRparams0
+0rtiDelayrtiDelay
+CFirmwareBlock0Delay_LLRL
+
+CBlock7301011634108NO
+
+CCfgEditObject1rtiDelay30rtiDelay570
+CTRoutputs5
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out1Out13
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress025901
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out2Out24
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out3Out35
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1Out4Out46
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress045301
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0CountURL
+
+CBlock74106353109NO
+
+CCfgEditObject1rtiCount4rtiCount575
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026751
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035551
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0CountLRL
+
+CBlock75106753110NO
+
+CCfgEditObject1rtiCount5rtiCount580
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026801
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035601
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0CountUURL
+
+CBlock761061253111NO
+
+CCfgEditObject1rtiCount6rtiCount585
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026851
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035651
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiCountrtiCount
+CFirmwareBlock0CountLLRL
+
+CBlock771061653112NO
+
+CCfgEditObject1rtiCount7rtiCount590
+CTRoutputs2
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OvlTsEdgePosOvlTsEdgePos5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress026901
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode1
+CValue1
+CValueItem1022NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1Up_ClkUp_Clk2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035701
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1Down_DirDown_Dir3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ClearClear4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_10
+
+CBlock7191062232113NO
+
+CCfgEditObject1rtiLatch19rtiLatch595
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027001
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034351
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_11
+
+CBlock7181062632114NO
+
+CCfgEditObject1rtiLatch18rtiLatch600
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027051
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034401
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_12
+
+CBlock7171063032115NO
+
+CCfgEditObject1rtiLatch17rtiLatch605
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027101
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034451
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_13
+
+CBlock7161063432116NO
+
+CCfgEditObject1rtiLatch16rtiLatch610
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027151
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034501
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_14
+
+CBlock7151063832117NO
+
+CCfgEditObject1rtiLatch15rtiLatch615
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027201
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034551
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_15
+
+CBlock7141064232118NO
+
+CCfgEditObject1rtiLatch14rtiLatch620
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027251
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034601
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_16
+
+CBlock7131064632119NO
+
+CCfgEditObject1rtiLatch13rtiLatch625
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027301
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034651
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_17
+
+CBlock7121065032120NO
+
+CCfgEditObject1rtiLatch12rtiLatch630
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027351
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034701
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_18
+
+CBlock7271065432121NO
+
+CCfgEditObject1rtiLatch27rtiLatch635
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027401
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034751
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_19
+
+CBlock7261065832122NO
+
+CCfgEditObject1rtiLatch26rtiLatch640
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027451
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034801
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_20
+
+CBlock7251066232123NO
+
+CCfgEditObject1rtiLatch25rtiLatch645
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027501
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034851
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_21
+
+CBlock7241066632124NO
+
+CCfgEditObject1rtiLatch24rtiLatch650
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027551
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034901
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_22
+
+CBlock7231067032125NO
+
+CCfgEditObject1rtiLatch23rtiLatch655
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027601
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress034951
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_23
+
+CBlock7221067432126NO
+
+CCfgEditObject1rtiLatch22rtiLatch660
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027651
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035001
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_24
+
+CBlock7211067832127NO
+
+CCfgEditObject1rtiLatch21rtiLatch665
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027701
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035051
+CTRparams0
+0rtiLatchrtiLatch
+CFirmwareBlock0MLatch_25
+
+CBlock7201068232128NO
+
+CCfgEditObject1rtiLatch20rtiLatch670
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress027751
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress033001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1LatchLatch2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035101
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0URL
+
+CBlock75112332129NO
+
+CCfgEditObject1rtiRes5rtiRes675
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1516NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065751
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0LRL
+
+CBlock76112732130NO
+
+CCfgEditObject1rtiRes6rtiRes680
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1616NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065801
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0UURL
+
+CBlock771121232131NO
+
+CCfgEditObject1rtiRes7rtiRes685
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1716NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065851
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0LLRL
+
+CBlock781121632132NO
+
+CCfgEditObject1rtiRes8rtiRes690
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1816NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065901
+CTRparams0
+0rtiOrrtiOr
+CFirmwareBlock0Or_SelectBuffer2Size
+
+CBlock711148743133NO
+
+CCfgEditObject1rtiOr1rtiOr695
+CTRoutputs3
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgeOutTsEdge5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress017851
+CTempSimpleAddress017801
+7
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutNOutN7
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065351
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065401
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In33
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065451
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In44
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress065501
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_10
+
+CBlock7171152232134NO
+
+CCfgEditObject1rtiAdd17rtiAdd700
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017051
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem1018NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress035951
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_11
+
+CBlock7161152632135NO
+
+CCfgEditObject1rtiAdd16rtiAdd705
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress027801
+CTempSimpleAddress017101
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037001
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036001
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_12
+
+CBlock7151153032136NO
+
+CCfgEditObject1rtiAdd15rtiAdd710
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017151
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037051
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036051
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_13
+
+CBlock7141153432137NO
+
+CCfgEditObject1rtiAdd14rtiAdd715
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress037801
+CTempSimpleAddress017201
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037101
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036101
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_14
+
+CBlock7131153832138NO
+
+CCfgEditObject1rtiAdd13rtiAdd720
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017251
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037151
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036151
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_15
+
+CBlock7121154232139NO
+
+CCfgEditObject1rtiAdd12rtiAdd725
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017301
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037201
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036201
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_16
+
+CBlock7111154632140NO
+
+CCfgEditObject1rtiAdd11rtiAdd730
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017351
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037251
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036251
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_17
+
+CBlock7101155032141NO
+
+CCfgEditObject1rtiAdd10rtiAdd735
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress047801
+CTempSimpleAddress017401
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037301
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036301
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_18
+
+CBlock7251155432142NO
+
+CCfgEditObject1rtiAdd25rtiAdd740
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017451
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037351
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036351
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_19
+
+CBlock7241155832143NO
+
+CCfgEditObject1rtiAdd24rtiAdd745
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017501
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037401
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036401
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_20
+
+CBlock7231156232144NO
+
+CCfgEditObject1rtiAdd23rtiAdd750
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017551
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037451
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036451
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_21
+
+CBlock7221156632145NO
+
+CCfgEditObject1rtiAdd22rtiAdd755
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017601
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037501
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036501
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_22
+
+CBlock7211157032146NO
+
+CCfgEditObject1rtiAdd21rtiAdd760
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017651
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037551
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036551
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_23
+
+CBlock7201157432147NO
+
+CCfgEditObject1rtiAdd20rtiAdd765
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017701
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037601
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036601
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_24
+
+CBlock7191157832148NO
+
+CCfgEditObject1rtiAdd19rtiAdd770
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017751
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037651
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036651
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0MAdd_25
+
+CBlock7181158232149NO
+
+CCfgEditObject1rtiAdd18rtiAdd775
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress057801
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037701
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress036701
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0Mux_SelectPeriodTotal
+
+CBlock711228534150NO
+
+CCfgEditObject1rtiMux1rtiMux780
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress017951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress066951
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037051
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037151
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037351
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037751
+CTRparams0
+0rtiMuxrtiMux
+CFirmwareBlock0Mux_SelectDivisor
+
+CBlock721228934151NO
+
+CCfgEditObject1rtiMux2rtiMux785
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress037951
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1MuxMux1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress066951
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In12
+CValue1
+CValueItem1418NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In23
+CValue1
+CValueItem1518NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In34
+CValue1
+CValueItem1618NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In45
+CValue1
+CValueItem1718NO
+CTRconnections0
+CTRparams0
+7
+CTextBlock0
+
+CBlock771238182NO
+
+CCfgEditObject1+++++ Four type of buffer +++++
+1. Buffer size: 16, 32, 64, 1287790
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiShiftrtiShift
+CFirmwareBlock0Shr_PeriodDivision
+
+CBlock711268533152NO
+
+CCfgEditObject1rtiShift1rtiShift795
+CTRoutputs1
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut4
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress028001
+CTRinputs3
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress067801
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShlShl2
+CValue1
+CValueItem118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1ShrShr3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress067851
+CTRparams0
+0rtiResrtiRes
+CFirmwareBlock0AveragePeriod
+
+CBlock721318432153NO
+
+CCfgEditObject1rtiRes2rtiRes800
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul3
+CValue1
+CValueItem1SimAveragePeriod18NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1216NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress047951
+CTRparams0
+CTRmargblocks1
+501
+CMarginBlock0
+
+CBlock700011NO
+
+CCfgEditObject11
+CTRoutputs0
+CTRinputs0
+CTRparams0
+8
+CFBDNetworkBlockType1
+CPageFormat100NO16612
+CFBDNetworkBlock1NO
+
+CFreeCompoundBlock1NO
+
+CUserBlock0
+
+COrganisationBlock0
+
+CBlock700111NO
+
+CCfgEditObject12
+CTRoutputs0
+CTRinputs0
+CTRparams0
+CFunctionChart42NO
+
+CCfgEditObject1-1
+CPageFormat100NO16612
+CTRblocks9
+7
+CTextBlock0
+
+CBlock7200184NO
+
+CCfgEditObject1+++ Pulse generator for test +++
+1. StartTP (PAR03) ; Bool
+2. Duty cycle 50% with PT (PAR04)
+3. TP0 is PT and TP1 is double PT (ex. TP0 is 100 and TP1 is 200)
+4. Xor function makes a pulse bit with duty cycle210
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0StartTP
+
+CBlock7425321NO
+
+CCfgEditObject1rtiPar4rtiPar15
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress02252
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1416NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem1SimStartTP18NO
+CTRconnections0
+CTRparams0
+10TP_1.Q
+CVariableBlock0
+
+CBlock7134412NO
+
+CCfgEditObject11TP_1.Q20
+CTRoutputs1
+0
+CConnector4YESNO-1NO
+
+CCfgEditObject10
+CValue1
+CValueItem11NO
+CTRconnections1
+CTempSimpleAddress01252
+CTRinputs1
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject11
+CValue1
+CValueItem11NO
+CTRconnections0
+CTRparams0
+0rtiXorrtiXor
+CFirmwareBlock0Xor_0
+
+CBlock7185433NO
+
+CCfgEditObject1rtiXor1rtiXor25
+CTRoutputs3
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgeOutTsEdge5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut6
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress01352
+7
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutNOutN7
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs4
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress00202
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03152
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1In3In33
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1In4In44
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+0rtiParrtiPar
+CFirmwareBlock0PeriodTP
+
+CBlock7388324NO
+
+CCfgEditObject1rtiPar3rtiPar30
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1DataData3
+CValue1
+CValueItem118NO
+CTRconnections3
+CTempSimpleAddress01402
+CTempSimpleAddress02402
+CTempSimpleAddress02352
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1DpNrDpNr1
+CValue1
+CValueItem1516NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul2
+CValue1
+CValueItem1SimPeriodTP18NO
+CTRconnections0
+CTRparams0
+0rtiTPrtiTP
+CFirmwareBlock0TP_0
+
+CBlock72164325NO
+
+CCfgEditObject1rtiTP2rtiTP35
+CTRoutputs2
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1QQ3
+CValue1
+CValueItem118NO
+CTRconnections2
+CTempSimpleAddress03502
+CTempSimpleAddress01452
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ETET4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ININ1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress06252
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1PTPT2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03302
+CTRparams0
+0rtiAddrtiAdd
+CFirmwareBlock0Add_0
+
+CBlock71168326NO
+
+CCfgEditObject1rtiAdd1rtiAdd40
+CTRoutputs1
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress02452
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1In1In11
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03302
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1In2In22
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03302
+CTRparams0
+0rtiTPrtiTP
+CFirmwareBlock0TP_1
+
+CBlock71228327NO
+
+CCfgEditObject1rtiTP1rtiTP45
+CTRoutputs2
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1QQ3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ETET4
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRinputs2
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ININ1
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03352
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1PTPT2
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03402
+CTRparams0
+0rtiDoutrtiDout
+CFirmwareBlock0Dout_0
+
+CBlock72274448NO
+
+CCfgEditObject1rtiDout2rtiDout50
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul6
+CValue1
+CValueItem1SimDout_015NO
+CTRconnections0
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ChannelChannel1
+CValue1
+CValueItem1416NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1EnableEnable2
+CValue1
+CValueItem1118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03352
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceOnForceOn4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceValForceVal5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+CTRmargblocks1
+501
+CMarginBlock0
+
+CBlock700011NO
+
+CCfgEditObject11
+CTRoutputs0
+CTRinputs0
+CTRparams0
+8
+CFBDNetworkBlockType1
+CPageFormat100NO1668
+CFBDNetworkBlock1NO
+
+CFreeCompoundBlock1NO
+
+CUserBlock0
+
+COrganisationBlock0
+
+CBlock700211NO
+
+CCfgEditObject13
+CTRoutputs0
+CTRinputs0
+CTRparams0
+CFunctionChart42NO
+
+CCfgEditObject1-1
+CPageFormat100NO1668
+CTRblocks3
+7
+CTextBlock0
+
+CBlock710082NO
+
+CCfgEditObject1+++ Direct IO test +++110
+CTRoutputs0
+CTRinputs0
+CTRparams0
+0rtiDinrtiDin
+CFirmwareBlock0Input_1
+
+CBlock7223541NO
+
+CCfgEditObject1rtiDin2rtiDin15
+CTRoutputs3
+7
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgePosOutTsEdgePos7
+CValue1
+CValueItem118NO
+CTRconnections0
+8
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutTsEdgeNegOutTsEdgeNeg8
+CValue1
+CValueItem118NO
+CTRconnections0
+9
+CConnector4YESNO-1NO
+
+CCfgEditObject1OutOut9
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress03203
+CTRinputs6
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ChannelChannel1
+CValue1
+CValueItem1216NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1ModeMode2
+CValue1
+CValueItem1022NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1FilterFilter3
+CValue1
+CValueItem118NO
+CTRconnections0
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceOnForceOn4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceValForceVal5
+CValue1
+CValueItem118NO
+CTRconnections0
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul6
+CValue1
+CValueItem115NO
+CTRconnections0
+CTRparams0
+0rtiDoutrtiDout
+CFirmwareBlock0Dout_1
+
+CBlock71103442NO
+
+CCfgEditObject1rtiDout1rtiDout20
+CTRoutputs1
+6
+CConnector4YESNO-1NO
+
+CCfgEditObject1SimulSimul6
+CValue1
+CValueItem1SimDout_115NO
+CTRconnections0
+CTRinputs5
+1
+CConnector4YESNO-1NO
+
+CCfgEditObject1ChannelChannel1
+CValue1
+CValueItem1316NO
+CTRconnections0
+2
+CConnector4YESNO-1NO
+
+CCfgEditObject1EnableEnable2
+CValue1
+CValueItem1118NO
+CTRconnections0
+3
+CConnector4YESNO-1NO
+
+CCfgEditObject1InIn3
+CValue1
+CValueItem118NO
+CTRconnections1
+CTempSimpleAddress09153
+4
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceOnForceOn4
+CValue1
+CValueItem118NO
+CTRconnections0
+5
+CConnector4YESNO-1NO
+
+CCfgEditObject1ForceValForceVal5
+CValue1
+CValueItem118NO
+CTRconnections0
+CTRparams0
+CTRmargblocks1
+501
+CMarginBlock0
+
+CBlock700011NO
+
+CCfgEditObject11
+CTRoutputs0
+CTRinputs0
+CTRparams0
+CTRmargblocks0NO
+(* GRAPHIC_INFORMATION_27DEE8E8_593B_45A1_8A15_7A695968B886_END *)
+VAR
+END_VAR
+
+
+{NetworkNumber := 1}
+{ExecutionOrder := 1}
+{ExecutionOrder := 2}
+LD 1
+ST Filter.DpNr
+LD SimFilter
+ST Filter.Simul
+CAL Filter
+{ExecutionOrder := 3}
+LD 2
+ST Par_Buffer1Size.DpNr
+LD SimPar_Buffer1Size
+ST Par_Buffer1Size.Simul
+CAL Par_Buffer1Size
+{ExecutionOrder := 4}
+LD 3
+ST Par_Buffer2Size.DpNr
+LD SimPar_Buffer2Size
+ST Par_Buffer2Size.Simul
+CAL Par_Buffer2Size
+{ExecutionOrder := 5}
+{ExecutionOrder := 6}
+LD 1
+ST Input_0.Channel
+LD 0
+ST Input_0.Mode
+LD Filter.Data
+ST Input_0.Filter
+LD SimDout_0
+ST Input_0.Simul
+CAL Input_0
+{ExecutionOrder := 7}
+LD IORTI_COMP.MODE_GE
+ST Comp_Buffer1.Mode
+LD Count_Buffer1.Out
+ST Comp_Buffer1.In1
+LD Par_Buffer1Size.Data
+ST Comp_Buffer1.In2
+CAL Comp_Buffer1
+{ExecutionOrder := 8}
+LD IORTI_COMP.MODE_GE
+ST Comp_Buffer2.Mode
+LD Count_Buffer2.Out
+ST Comp_Buffer2.In1
+LD Par_Buffer2Size.Data
+ST Comp_Buffer2.In2
+CAL Comp_Buffer2
+{ExecutionOrder := 9}
+LD Input_0.OutTsEdgeNeg
+ST Delay_0.In
+CAL Delay_0
+{ExecutionOrder := 10}
+LD Input_0.OutTsEdgeNeg
+ST DLatch_0.In
+LD Delay_0.Out1
+ST DLatch_0.Latch
+CAL DLatch_0
+{ExecutionOrder := 11}
+LD IORTI_COUNT.MODE_UPDWN_NOSTOP
+ST Count_Buffer1.Mode
+LD Input_0.OutTsEdgeNeg
+ST Count_Buffer1.Up_Clk
+LD Comp_Buffer1.Status
+ST Count_Buffer1.Clear
+CAL Count_Buffer1
+{ExecutionOrder := 12}
+LD 0
+ST Count_Buffer2.Mode
+LD Comp_Buffer1.Status
+ST Count_Buffer2.Up_Clk
+LD Comp_Buffer2.Status
+ST Count_Buffer2.Clear
+CAL Count_Buffer2
+{ExecutionOrder := 13}
+LD DLatch_0.Out
+ST DLatch_1.In
+LD Input_0.OutTsEdgeNeg
+ST DLatch_1.Latch
+CAL DLatch_1
+{ExecutionOrder := 14}
+LD DLatch_0.Out
+ST Sub_0.In1
+LD DLatch_1.Out
+ST Sub_0.In2
+CAL Sub_0
+{ExecutionOrder := 15}
+LD IORTI_COMP.MODE_EQ
+ST MComp_0.Mode
+LD Count_Buffer1.Out
+ST MComp_0.In1
+LD 1
+ST MComp_0.In2
+CAL MComp_0
+{ExecutionOrder := 16}
+LD IORTI_COMP.MODE_EQ
+ST MComp_1.Mode
+LD Count_Buffer1.Out
+ST MComp_1.In1
+LD 2
+ST MComp_1.In2
+CAL MComp_1
+{ExecutionOrder := 17}
+LD IORTI_COMP.MODE_EQ
+ST MComp_2.Mode
+LD Count_Buffer1.Out
+ST MComp_2.In1
+LD 3
+ST MComp_2.In2
+CAL MComp_2
+{ExecutionOrder := 18}
+LD IORTI_COMP.MODE_EQ
+ST MComp_3.Mode
+LD Count_Buffer1.Out
+ST MComp_3.In1
+LD 4
+ST MComp_3.In2
+CAL MComp_3
+{ExecutionOrder := 19}
+LD IORTI_COMP.MODE_EQ
+ST MComp_4.Mode
+LD Count_Buffer1.Out
+ST MComp_4.In1
+LD 5
+ST MComp_4.In2
+CAL MComp_4
+{ExecutionOrder := 20}
+LD IORTI_COMP.MODE_EQ
+ST MComp_5.Mode
+LD Count_Buffer1.Out
+ST MComp_5.In1
+LD 6
+ST MComp_5.In2
+CAL MComp_5
+{ExecutionOrder := 21}
+LD IORTI_COMP.MODE_EQ
+ST MComp_6.Mode
+LD Count_Buffer1.Out
+ST MComp_6.In1
+LD 7
+ST MComp_6.In2
+CAL MComp_6
+{ExecutionOrder := 22}
+LD IORTI_COMP.MODE_EQ
+ST MComp_7.Mode
+LD Count_Buffer1.Out
+ST MComp_7.In1
+LD 8
+ST MComp_7.In2
+CAL MComp_7
+{ExecutionOrder := 23}
+LD IORTI_COMP.MODE_GT
+ST Comp_1.Mode
+LD Sub_0.Out
+ST Comp_1.In1
+LD 0
+ST Comp_1.In2
+CAL Comp_1
+{ExecutionOrder := 24}
+LD MComp_0.StatusTsEdgePos
+ST MDelay_0.In
+CAL MDelay_0
+{ExecutionOrder := 25}
+LD MComp_1.StatusTsEdgePos
+ST MDelay_1.In
+CAL MDelay_1
+{ExecutionOrder := 26}
+LD MComp_2.StatusTsEdgePos
+ST MDelay_2.In
+CAL MDelay_2
+{ExecutionOrder := 27}
+LD MComp_3.StatusTsEdgePos
+ST MDelay_3.In
+CAL MDelay_3
+{ExecutionOrder := 28}
+LD MComp_4.StatusTsEdgePos
+ST MDelay_4.In
+CAL MDelay_4
+{ExecutionOrder := 29}
+LD MComp_5.StatusTsEdgePos
+ST MDelay_5.In
+CAL MDelay_5
+{ExecutionOrder := 30}
+LD MComp_6.StatusTsEdgePos
+ST MDelay_6.In
+CAL MDelay_6
+{ExecutionOrder := 31}
+LD MComp_7.StatusTsEdgePos
+ST MDelay_7.In
+CAL MDelay_7
+{ExecutionOrder := 32}
+LD Comp_1.StatusTsEdgePos
+ST Delay_1.In
+CAL Delay_1
+{ExecutionOrder := 33}
+LD 0
+ST Count_Run.Mode
+LD Comp_1.StatusTsEdgePos
+ST Count_Run.Up_Clk
+CAL Count_Run
+{ExecutionOrder := 34}
+LD 6
+ST Par_ValidRPM.DpNr
+CAL Par_ValidRPM
+{ExecutionOrder := 35}
+LD Sub_0.Out
+ST Latch_1.In
+LD Delay_1.Out1
+ST Latch_1.Latch
+CAL Latch_1
+{ExecutionOrder := 36}
+LD 3
+ST Run.DpNr
+LD Count_Run.Out
+ST Run.Data
+CAL Run
+LD Run.Simul
+ST SimRun
+{ExecutionOrder := 37}
+LD Latch_1.Out
+ST MLatch_0.In
+LD MDelay_0.Out1
+ST MLatch_0.Latch
+CAL MLatch_0
+{ExecutionOrder := 38}
+LD Latch_1.Out
+ST MLatch_1.In
+LD MDelay_1.Out1
+ST MLatch_1.Latch
+CAL MLatch_1
+{ExecutionOrder := 39}
+LD Latch_1.Out
+ST MLatch_2.In
+LD MDelay_2.Out1
+ST MLatch_2.Latch
+CAL MLatch_2
+{ExecutionOrder := 40}
+LD Latch_1.Out
+ST MLatch_3.In
+LD MDelay_3.Out1
+ST MLatch_3.Latch
+CAL MLatch_3
+{ExecutionOrder := 41}
+LD Latch_1.Out
+ST MLatch_4.In
+LD MDelay_4.Out1
+ST MLatch_4.Latch
+CAL MLatch_4
+{ExecutionOrder := 42}
+LD Latch_1.Out
+ST MLatch_5.In
+LD MDelay_5.Out1
+ST MLatch_5.Latch
+CAL MLatch_5
+{ExecutionOrder := 43}
+LD Latch_1.Out
+ST MLatch_6.In
+LD MDelay_6.Out1
+ST MLatch_6.Latch
+CAL MLatch_6
+{ExecutionOrder := 44}
+LD Latch_1.Out
+ST MLatch_7.In
+LD MDelay_7.Out1
+ST MLatch_7.Latch
+CAL MLatch_7
+{ExecutionOrder := 45}
+LD 1
+ST Period.DpNr
+LD Latch_1.Out
+ST Period.Data
+CAL Period
+LD Period.Simul
+ST SimPeriod
+{ExecutionOrder := 46}
+LD IORTI_COMP.MODE_LT
+ST Comp_ValidRPM.Mode
+LD Par_ValidRPM.Data
+ST Comp_ValidRPM.In1
+LD Latch_1.Out
+ST Comp_ValidRPM.In2
+CAL Comp_ValidRPM
+{ExecutionOrder := 47}
+LD Latch_1.Out
+ST Delay_ValidPeriod.In
+CAL Delay_ValidPeriod
+{ExecutionOrder := 48}
+LD 0
+ST MAdd_0.In1
+LD MLatch_0.Out
+ST MAdd_0.In2
+CAL MAdd_0
+{ExecutionOrder := 49}
+LD MAdd_0.Out
+ST MAdd_1.In1
+LD MLatch_1.Out
+ST MAdd_1.In2
+CAL MAdd_1
+{ExecutionOrder := 50}
+LD MAdd_1.Out
+ST MAdd_2.In1
+LD MLatch_2.Out
+ST MAdd_2.In2
+CAL MAdd_2
+{ExecutionOrder := 51}
+LD MAdd_2.Out
+ST MAdd_3.In1
+LD MLatch_3.Out
+ST MAdd_3.In2
+CAL MAdd_3
+{ExecutionOrder := 52}
+LD MAdd_3.Out
+ST MAdd_4.In1
+LD MLatch_4.Out
+ST MAdd_4.In2
+CAL MAdd_4
+{ExecutionOrder := 53}
+LD MAdd_4.Out
+ST MAdd_5.In1
+LD MLatch_5.Out
+ST MAdd_5.In2
+CAL MAdd_5
+{ExecutionOrder := 54}
+LD MAdd_5.Out
+ST MAdd_6.In1
+LD MLatch_6.Out
+ST MAdd_6.In2
+CAL MAdd_6
+{ExecutionOrder := 55}
+LD MAdd_6.Out
+ST MAdd_7.In1
+LD MLatch_7.Out
+ST MAdd_7.In2
+CAL MAdd_7
+{ExecutionOrder := 56}
+LD 4
+ST ValidRPM.DpNr
+LD Comp_ValidRPM.Status
+ST ValidRPM.Data
+CAL ValidRPM
+LD ValidRPM.Simul
+ST SimValidRPM
+{ExecutionOrder := 57}
+LD Delay_ValidPeriod.Out1
+ST OldPeriod.In
+LD Delay_1.Out1
+ST OldPeriod.Latch
+CAL OldPeriod
+{ExecutionOrder := 58}
+LD OldPeriod.Out
+ST PeriodDiv4.In
+LD 2
+ST PeriodDiv4.Shr
+CAL PeriodDiv4
+{ExecutionOrder := 59}
+LD OldPeriod.Out
+ST PeriodDiv2.In
+LD 1
+ST PeriodDiv2.Shr
+CAL PeriodDiv2
+{ExecutionOrder := 60}
+LD IORTI_COMP.MODE_EQ
+ST MComp_10.Mode
+LD Count_Buffer2.Out
+ST MComp_10.In1
+LD 1
+ST MComp_10.In2
+CAL MComp_10
+{ExecutionOrder := 61}
+LD IORTI_COMP.MODE_EQ
+ST MComp_11.Mode
+LD Count_Buffer2.Out
+ST MComp_11.In1
+LD 2
+ST MComp_11.In2
+CAL MComp_11
+{ExecutionOrder := 62}
+LD IORTI_COMP.MODE_EQ
+ST MComp_12.Mode
+LD Count_Buffer2.Out
+ST MComp_12.In1
+LD 3
+ST MComp_12.In2
+CAL MComp_12
+{ExecutionOrder := 63}
+LD IORTI_COMP.MODE_EQ
+ST MComp_13.Mode
+LD Count_Buffer2.Out
+ST MComp_13.In1
+LD 4
+ST MComp_13.In2
+CAL MComp_13
+{ExecutionOrder := 64}
+LD IORTI_COMP.MODE_EQ
+ST MComp_14.Mode
+LD Count_Buffer2.Out
+ST MComp_14.In1
+LD 5
+ST MComp_14.In2
+CAL MComp_14
+{ExecutionOrder := 65}
+LD IORTI_COMP.MODE_EQ
+ST MComp_15.Mode
+LD Count_Buffer2.Out
+ST MComp_15.In1
+LD 6
+ST MComp_15.In2
+CAL MComp_15
+{ExecutionOrder := 66}
+LD IORTI_COMP.MODE_EQ
+ST MComp_16.Mode
+LD Count_Buffer2.Out
+ST MComp_16.In1
+LD 7
+ST MComp_16.In2
+CAL MComp_16
+{ExecutionOrder := 67}
+LD IORTI_COMP.MODE_EQ
+ST MComp_17.Mode
+LD Count_Buffer2.Out
+ST MComp_17.In1
+LD 8
+ST MComp_17.In2
+CAL MComp_17
+{ExecutionOrder := 68}
+LD IORTI_COMP.MODE_EQ
+ST MComp_18.Mode
+LD Count_Buffer2.Out
+ST MComp_18.In1
+LD 9
+ST MComp_18.In2
+CAL MComp_18
+{ExecutionOrder := 69}
+LD IORTI_COMP.MODE_EQ
+ST MComp_19.Mode
+LD Count_Buffer2.Out
+ST MComp_19.In1
+LD 10
+ST MComp_19.In2
+CAL MComp_19
+{ExecutionOrder := 70}
+LD IORTI_COMP.MODE_EQ
+ST MComp_20.Mode
+LD Count_Buffer2.Out
+ST MComp_20.In1
+LD 11
+ST MComp_20.In2
+CAL MComp_20
+{ExecutionOrder := 71}
+LD IORTI_COMP.MODE_EQ
+ST MComp_21.Mode
+LD Count_Buffer2.Out
+ST MComp_21.In1
+LD 12
+ST MComp_21.In2
+CAL MComp_21
+{ExecutionOrder := 72}
+LD IORTI_COMP.MODE_EQ
+ST MComp_22.Mode
+LD Count_Buffer2.Out
+ST MComp_22.In1
+LD 13
+ST MComp_22.In2
+CAL MComp_22
+{ExecutionOrder := 73}
+LD IORTI_COMP.MODE_EQ
+ST MComp_23.Mode
+LD Count_Buffer2.Out
+ST MComp_23.In1
+LD 14
+ST MComp_23.In2
+CAL MComp_23
+{ExecutionOrder := 74}
+LD IORTI_COMP.MODE_EQ
+ST MComp_24.Mode
+LD Count_Buffer2.Out
+ST MComp_24.In1
+LD 15
+ST MComp_24.In2
+CAL MComp_24
+{ExecutionOrder := 75}
+LD IORTI_COMP.MODE_EQ
+ST MComp_25.Mode
+LD Count_Buffer2.Out
+ST MComp_25.In1
+LD 16
+ST MComp_25.In2
+CAL MComp_25
+{ExecutionOrder := 76}
+LD Par_Buffer2Size.Data
+ST MByte2Bit_SelectBuffer2Size.In
+CAL MByte2Bit_SelectBuffer2Size
+{ExecutionOrder := 77}
+LD OldPeriod.Out
+ST SetURL.In1
+LD PeriodDiv4.Out
+ST SetURL.In2
+CAL SetURL
+{ExecutionOrder := 78}
+LD OldPeriod.Out
+ST SetLRL.In1
+LD PeriodDiv4.Out
+ST SetLRL.In2
+CAL SetLRL
+{ExecutionOrder := 79}
+LD OldPeriod.Out
+ST SetUURL.In1
+LD PeriodDiv2.Out
+ST SetUURL.In2
+CAL SetUURL
+{ExecutionOrder := 80}
+LD OldPeriod.Out
+ST SetLLRL.In1
+LD PeriodDiv2.Out
+ST SetLLRL.In2
+CAL SetLLRL
+{ExecutionOrder := 81}
+LD MComp_10.StatusTsEdgePos
+ST MDelay_10.In
+CAL MDelay_10
+{ExecutionOrder := 82}
+LD MComp_11.StatusTsEdgePos
+ST MDelay_11.In
+CAL MDelay_11
+{ExecutionOrder := 83}
+LD MComp_12.StatusTsEdgePos
+ST MDelay_12.In
+CAL MDelay_12
+{ExecutionOrder := 84}
+LD MComp_13.StatusTsEdgePos
+ST MDelay_13.In
+CAL MDelay_13
+{ExecutionOrder := 85}
+LD MComp_14.StatusTsEdgePos
+ST MDelay_14.In
+CAL MDelay_14
+{ExecutionOrder := 86}
+LD MComp_15.StatusTsEdgePos
+ST MDelay_15.In
+CAL MDelay_15
+{ExecutionOrder := 87}
+LD MComp_16.StatusTsEdgePos
+ST MDelay_16.In
+CAL MDelay_16
+{ExecutionOrder := 88}
+LD MComp_17.StatusTsEdgePos
+ST MDelay_17.In
+CAL MDelay_17
+{ExecutionOrder := 89}
+LD MComp_18.StatusTsEdgePos
+ST MDelay_18.In
+CAL MDelay_18
+{ExecutionOrder := 90}
+LD MComp_19.StatusTsEdgePos
+ST MDelay_19.In
+CAL MDelay_19
+{ExecutionOrder := 91}
+LD MComp_20.StatusTsEdgePos
+ST MDelay_20.In
+CAL MDelay_20
+{ExecutionOrder := 92}
+LD MComp_21.StatusTsEdgePos
+ST MDelay_21.In
+CAL MDelay_21
+{ExecutionOrder := 93}
+LD MComp_22.StatusTsEdgePos
+ST MDelay_22.In
+CAL MDelay_22
+{ExecutionOrder := 94}
+LD MComp_23.StatusTsEdgePos
+ST MDelay_23.In
+CAL MDelay_23
+{ExecutionOrder := 95}
+LD MComp_24.StatusTsEdgePos
+ST MDelay_24.In
+CAL MDelay_24
+{ExecutionOrder := 96}
+LD MComp_25.StatusTsEdgePos
+ST MDelay_25.In
+CAL MDelay_25
+{ExecutionOrder := 97}
+LD IORTI_COMP.MODE_GT
+ST SetRangeURL.Mode
+LD Latch_1.Out
+ST SetRangeURL.In1
+LD SetURL.Out
+ST SetRangeURL.In2
+CAL SetRangeURL
+{ExecutionOrder := 98}
+LD IORTI_COMP.MODE_LT
+ST SetRangeLRL.Mode
+LD Latch_1.Out
+ST SetRangeLRL.In1
+LD SetLRL.Out
+ST SetRangeLRL.In2
+CAL SetRangeLRL
+{ExecutionOrder := 99}
+LD IORTI_COMP.MODE_GT
+ST SetRangeUURL.Mode
+LD Latch_1.Out
+ST SetRangeUURL.In1
+LD SetUURL.Out
+ST SetRangeUURL.In2
+CAL SetRangeUURL
+{ExecutionOrder := 100}
+LD IORTI_COMP.MODE_LT
+ST SetRangeLLRL.Mode
+LD Latch_1.Out
+ST SetRangeLLRL.In1
+LD SetLLRL.Out
+ST SetRangeLLRL.In2
+CAL SetRangeLLRL
+{ExecutionOrder := 101}
+LD MByte2Bit_SelectBuffer2Size.Out2
+ST MMux_SelectBuffer2Size_1.Mux
+LD 0
+ST MMux_SelectBuffer2Size_1.In1
+LD 0
+ST MMux_SelectBuffer2Size_1.In2
+CAL MMux_SelectBuffer2Size_1
+{ExecutionOrder := 102}
+LD MByte2Bit_SelectBuffer2Size.Out3
+ST MMux_SelectBuffer2Size_2.Mux
+LD 0
+ST MMux_SelectBuffer2Size_2.In1
+LD 1
+ST MMux_SelectBuffer2Size_2.In2
+CAL MMux_SelectBuffer2Size_2
+{ExecutionOrder := 103}
+LD MByte2Bit_SelectBuffer2Size.Out4
+ST MMux_SelectBuffer2Size_3.Mux
+LD 0
+ST MMux_SelectBuffer2Size_3.In1
+LD 2
+ST MMux_SelectBuffer2Size_3.In2
+CAL MMux_SelectBuffer2Size_3
+{ExecutionOrder := 104}
+LD MByte2Bit_SelectBuffer2Size.Out5
+ST MMux_SelectBuffer2Size_4.Mux
+LD 0
+ST MMux_SelectBuffer2Size_4.In1
+LD 3
+ST MMux_SelectBuffer2Size_4.In2
+CAL MMux_SelectBuffer2Size_4
+{ExecutionOrder := 105}
+LD SetRangeURL.StatusTsEdgePos
+ST Delay_URL.In
+CAL Delay_URL
+{ExecutionOrder := 106}
+LD SetRangeLRL.StatusTsEdgePos
+ST Delay_LRL.In
+CAL Delay_LRL
+{ExecutionOrder := 107}
+LD SetRangeUURL.StatusTsEdgePos
+ST Delay_UURL.In
+CAL Delay_UURL
+{ExecutionOrder := 108}
+LD SetRangeLLRL.StatusTsEdgePos
+ST Delay_LLRL.In
+CAL Delay_LLRL
+{ExecutionOrder := 109}
+LD 0
+ST CountURL.Mode
+LD Delay_URL.Out1
+ST CountURL.Up_Clk
+CAL CountURL
+{ExecutionOrder := 110}
+LD 0
+ST CountLRL.Mode
+LD Delay_LRL.Out1
+ST CountLRL.Up_Clk
+CAL CountLRL
+{ExecutionOrder := 111}
+LD 0
+ST CountUURL.Mode
+LD Delay_UURL.Out1
+ST CountUURL.Up_Clk
+CAL CountUURL
+{ExecutionOrder := 112}
+LD 0
+ST CountLLRL.Mode
+LD Delay_LLRL.Out1
+ST CountLLRL.Up_Clk
+CAL CountLLRL
+{ExecutionOrder := 113}
+LD MAdd_7.Out
+ST MLatch_10.In
+LD MDelay_10.Out1
+ST MLatch_10.Latch
+CAL MLatch_10
+{ExecutionOrder := 114}
+LD MAdd_7.Out
+ST MLatch_11.In
+LD MDelay_11.Out1
+ST MLatch_11.Latch
+CAL MLatch_11
+{ExecutionOrder := 115}
+LD MAdd_7.Out
+ST MLatch_12.In
+LD MDelay_12.Out1
+ST MLatch_12.Latch
+CAL MLatch_12
+{ExecutionOrder := 116}
+LD MAdd_7.Out
+ST MLatch_13.In
+LD MDelay_13.Out1
+ST MLatch_13.Latch
+CAL MLatch_13
+{ExecutionOrder := 117}
+LD MAdd_7.Out
+ST MLatch_14.In
+LD MDelay_14.Out1
+ST MLatch_14.Latch
+CAL MLatch_14
+{ExecutionOrder := 118}
+LD MAdd_7.Out
+ST MLatch_15.In
+LD MDelay_15.Out1
+ST MLatch_15.Latch
+CAL MLatch_15
+{ExecutionOrder := 119}
+LD MAdd_7.Out
+ST MLatch_16.In
+LD MDelay_16.Out1
+ST MLatch_16.Latch
+CAL MLatch_16
+{ExecutionOrder := 120}
+LD MAdd_7.Out
+ST MLatch_17.In
+LD MDelay_17.Out1
+ST MLatch_17.Latch
+CAL MLatch_17
+{ExecutionOrder := 121}
+LD MAdd_7.Out
+ST MLatch_18.In
+LD MDelay_18.Out1
+ST MLatch_18.Latch
+CAL MLatch_18
+{ExecutionOrder := 122}
+LD MAdd_7.Out
+ST MLatch_19.In
+LD MDelay_19.Out1
+ST MLatch_19.Latch
+CAL MLatch_19
+{ExecutionOrder := 123}
+LD MAdd_7.Out
+ST MLatch_20.In
+LD MDelay_20.Out1
+ST MLatch_20.Latch
+CAL MLatch_20
+{ExecutionOrder := 124}
+LD MAdd_7.Out
+ST MLatch_21.In
+LD MDelay_21.Out1
+ST MLatch_21.Latch
+CAL MLatch_21
+{ExecutionOrder := 125}
+LD MAdd_7.Out
+ST MLatch_22.In
+LD MDelay_22.Out1
+ST MLatch_22.Latch
+CAL MLatch_22
+{ExecutionOrder := 126}
+LD MAdd_7.Out
+ST MLatch_23.In
+LD MDelay_23.Out1
+ST MLatch_23.Latch
+CAL MLatch_23
+{ExecutionOrder := 127}
+LD MAdd_7.Out
+ST MLatch_24.In
+LD MDelay_24.Out1
+ST MLatch_24.Latch
+CAL MLatch_24
+{ExecutionOrder := 128}
+LD MAdd_7.Out
+ST MLatch_25.In
+LD MDelay_25.Out1
+ST MLatch_25.Latch
+CAL MLatch_25
+{ExecutionOrder := 129}
+LD 5
+ST URL.DpNr
+LD CountURL.Out
+ST URL.Data
+CAL URL
+{ExecutionOrder := 130}
+LD 6
+ST LRL.DpNr
+LD CountLRL.Out
+ST LRL.Data
+CAL LRL
+{ExecutionOrder := 131}
+LD 7
+ST UURL.DpNr
+LD CountUURL.Out
+ST UURL.Data
+CAL UURL
+{ExecutionOrder := 132}
+LD 8
+ST LLRL.DpNr
+LD CountLLRL.Out
+ST LLRL.Data
+CAL LLRL
+{ExecutionOrder := 133}
+LD MMux_SelectBuffer2Size_1.Out
+ST Or_SelectBuffer2Size.In1
+LD MMux_SelectBuffer2Size_2.Out
+ST Or_SelectBuffer2Size.In2
+LD MMux_SelectBuffer2Size_3.Out
+ST Or_SelectBuffer2Size.In3
+LD MMux_SelectBuffer2Size_4.Out
+ST Or_SelectBuffer2Size.In4
+CAL Or_SelectBuffer2Size
+{ExecutionOrder := 134}
+LD 0
+ST MAdd_10.In1
+LD MLatch_10.Out
+ST MAdd_10.In2
+CAL MAdd_10
+{ExecutionOrder := 135}
+LD MAdd_10.Out
+ST MAdd_11.In1
+LD MLatch_11.Out
+ST MAdd_11.In2
+CAL MAdd_11
+{ExecutionOrder := 136}
+LD MAdd_11.Out
+ST MAdd_12.In1
+LD MLatch_12.Out
+ST MAdd_12.In2
+CAL MAdd_12
+{ExecutionOrder := 137}
+LD MAdd_12.Out
+ST MAdd_13.In1
+LD MLatch_13.Out
+ST MAdd_13.In2
+CAL MAdd_13
+{ExecutionOrder := 138}
+LD MAdd_13.Out
+ST MAdd_14.In1
+LD MLatch_14.Out
+ST MAdd_14.In2
+CAL MAdd_14
+{ExecutionOrder := 139}
+LD MAdd_14.Out
+ST MAdd_15.In1
+LD MLatch_15.Out
+ST MAdd_15.In2
+CAL MAdd_15
+{ExecutionOrder := 140}
+LD MAdd_15.Out
+ST MAdd_16.In1
+LD MLatch_16.Out
+ST MAdd_16.In2
+CAL MAdd_16
+{ExecutionOrder := 141}
+LD MAdd_16.Out
+ST MAdd_17.In1
+LD MLatch_17.Out
+ST MAdd_17.In2
+CAL MAdd_17
+{ExecutionOrder := 142}
+LD MAdd_17.Out
+ST MAdd_18.In1
+LD MLatch_18.Out
+ST MAdd_18.In2
+CAL MAdd_18
+{ExecutionOrder := 143}
+LD MAdd_18.Out
+ST MAdd_19.In1
+LD MLatch_19.Out
+ST MAdd_19.In2
+CAL MAdd_19
+{ExecutionOrder := 144}
+LD MAdd_19.Out
+ST MAdd_20.In1
+LD MLatch_20.Out
+ST MAdd_20.In2
+CAL MAdd_20
+{ExecutionOrder := 145}
+LD MAdd_20.Out
+ST MAdd_21.In1
+LD MLatch_21.Out
+ST MAdd_21.In2
+CAL MAdd_21
+{ExecutionOrder := 146}
+LD MAdd_21.Out
+ST MAdd_22.In1
+LD MLatch_22.Out
+ST MAdd_22.In2
+CAL MAdd_22
+{ExecutionOrder := 147}
+LD MAdd_22.Out
+ST MAdd_23.In1
+LD MLatch_23.Out
+ST MAdd_23.In2
+CAL MAdd_23
+{ExecutionOrder := 148}
+LD MAdd_23.Out
+ST MAdd_24.In1
+LD MLatch_24.Out
+ST MAdd_24.In2
+CAL MAdd_24
+{ExecutionOrder := 149}
+LD MAdd_24.Out
+ST MAdd_25.In1
+LD MLatch_25.Out
+ST MAdd_25.In2
+CAL MAdd_25
+{ExecutionOrder := 150}
+LD Or_SelectBuffer2Size.Out
+ST Mux_SelectPeriodTotal.Mux
+LD MAdd_11.Out
+ST Mux_SelectPeriodTotal.In1
+LD MAdd_13.Out
+ST Mux_SelectPeriodTotal.In2
+LD MAdd_17.Out
+ST Mux_SelectPeriodTotal.In3
+LD MAdd_25.Out
+ST Mux_SelectPeriodTotal.In4
+CAL Mux_SelectPeriodTotal
+{ExecutionOrder := 151}
+LD Or_SelectBuffer2Size.Out
+ST Mux_SelectDivisor.Mux
+LD 4
+ST Mux_SelectDivisor.In1
+LD 5
+ST Mux_SelectDivisor.In2
+LD 6
+ST Mux_SelectDivisor.In3
+LD 7
+ST Mux_SelectDivisor.In4
+CAL Mux_SelectDivisor
+{ExecutionOrder := 152}
+LD Mux_SelectPeriodTotal.Out
+ST Shr_PeriodDivision.In
+LD Mux_SelectDivisor.Out
+ST Shr_PeriodDivision.Shr
+CAL Shr_PeriodDivision
+{ExecutionOrder := 153}
+LD 2
+ST AveragePeriod.DpNr
+LD Shr_PeriodDivision.Out
+ST AveragePeriod.Data
+CAL AveragePeriod
+LD AveragePeriod.Simul
+ST SimAveragePeriod
+
+{NetworkNumber := 2}
+{ExecutionOrder := 1}
+LD 4
+ST StartTP.DpNr
+LD SimStartTP
+ST StartTP.Simul
+CAL StartTP
+{ExecutionOrder := 2}
+{ExecutionOrder := 3}
+LD TP_1.Q
+ST Xor_0.In1
+LD StartTP.Data
+ST Xor_0.In2
+CAL Xor_0
+{ExecutionOrder := 4}
+LD 5
+ST PeriodTP.DpNr
+LD SimPeriodTP
+ST PeriodTP.Simul
+CAL PeriodTP
+{ExecutionOrder := 5}
+LD Xor_0.Out
+ST TP_0.IN
+LD PeriodTP.Data
+ST TP_0.PT
+CAL TP_0
+{ExecutionOrder := 6}
+LD PeriodTP.Data
+ST Add_0.In1
+LD PeriodTP.Data
+ST Add_0.In2
+CAL Add_0
+{ExecutionOrder := 7}
+LD TP_0.Q
+ST TP_1.IN
+LD Add_0.Out
+ST TP_1.PT
+CAL TP_1
+{ExecutionOrder := 8}
+LD 4
+ST Dout_0.Channel
+LD 1
+ST Dout_0.Enable
+LD TP_0.Q
+ST Dout_0.In
+CAL Dout_0
+LD Dout_0.Simul
+ST SimDout_0
+
+{NetworkNumber := 3}
+{ExecutionOrder := 1}
+LD 2
+ST Input_1.Channel
+LD 0
+ST Input_1.Mode
+CAL Input_1
+{ExecutionOrder := 2}
+LD 3
+ST Dout_1.Channel
+LD 1
+ST Dout_1.Enable
+LD Input_1.Out
+ST Dout_1.In
+CAL Dout_1
+LD Dout_1.Simul
+ST SimDout_1
+
+
+END_PROGRAM
+
+
+(* REACTION_INFORMATION_0EE94921-86E2-4CF9-B2B9-F7C7BF0AEFC0_BEGIN *)
+<DATATYPES>
+Filter : rtiPar;
+Par_Buffer1Size : rtiPar;
+Par_Buffer2Size : rtiPar;
+Input_0 : rtiDin;
+Comp_Buffer1 : rtiComp;
+Comp_Buffer2 : rtiComp;
+Delay_0 : rtiDelay;
+DLatch_0 : rtiLatch;
+Count_Buffer1 : rtiCount;
+Count_Buffer2 : rtiCount;
+DLatch_1 : rtiLatch;
+Sub_0 : rtiSub;
+MComp_0 : rtiComp;
+MComp_1 : rtiComp;
+MComp_2 : rtiComp;
+MComp_3 : rtiComp;
+MComp_4 : rtiComp;
+MComp_5 : rtiComp;
+MComp_6 : rtiComp;
+MComp_7 : rtiComp;
+Comp_1 : rtiComp;
+MDelay_0 : rtiDelay;
+MDelay_1 : rtiDelay;
+MDelay_2 : rtiDelay;
+MDelay_3 : rtiDelay;
+MDelay_4 : rtiDelay;
+MDelay_5 : rtiDelay;
+MDelay_6 : rtiDelay;
+MDelay_7 : rtiDelay;
+Delay_1 : rtiDelay;
+Count_Run : rtiCount;
+Par_ValidRPM : rtiPar;
+Latch_1 : rtiLatch;
+Run : rtiRes;
+MLatch_0 : rtiLatch;
+MLatch_1 : rtiLatch;
+MLatch_2 : rtiLatch;
+MLatch_3 : rtiLatch;
+MLatch_4 : rtiLatch;
+MLatch_5 : rtiLatch;
+MLatch_6 : rtiLatch;
+MLatch_7 : rtiLatch;
+Period : rtiRes;
+Comp_ValidRPM : rtiComp;
+Delay_ValidPeriod : rtiDelay;
+MAdd_0 : rtiAdd;
+MAdd_1 : rtiAdd;
+MAdd_2 : rtiAdd;
+MAdd_3 : rtiAdd;
+MAdd_4 : rtiAdd;
+MAdd_5 : rtiAdd;
+MAdd_6 : rtiAdd;
+MAdd_7 : rtiAdd;
+ValidRPM : rtiRes;
+OldPeriod : rtiLatch;
+PeriodDiv4 : rtiShift;
+PeriodDiv2 : rtiShift;
+MComp_10 : rtiComp;
+MComp_11 : rtiComp;
+MComp_12 : rtiComp;
+MComp_13 : rtiComp;
+MComp_14 : rtiComp;
+MComp_15 : rtiComp;
+MComp_16 : rtiComp;
+MComp_17 : rtiComp;
+MComp_18 : rtiComp;
+MComp_19 : rtiComp;
+MComp_20 : rtiComp;
+MComp_21 : rtiComp;
+MComp_22 : rtiComp;
+MComp_23 : rtiComp;
+MComp_24 : rtiComp;
+MComp_25 : rtiComp;
+MByte2Bit_SelectBuffer2Size : rtiByte2Bit;
+SetURL : rtiAdd;
+SetLRL : rtiSub;
+SetUURL : rtiAdd;
+SetLLRL : rtiSub;
+MDelay_10 : rtiDelay;
+MDelay_11 : rtiDelay;
+MDelay_12 : rtiDelay;
+MDelay_13 : rtiDelay;
+MDelay_14 : rtiDelay;
+MDelay_15 : rtiDelay;
+MDelay_16 : rtiDelay;
+MDelay_17 : rtiDelay;
+MDelay_18 : rtiDelay;
+MDelay_19 : rtiDelay;
+MDelay_20 : rtiDelay;
+MDelay_21 : rtiDelay;
+MDelay_22 : rtiDelay;
+MDelay_23 : rtiDelay;
+MDelay_24 : rtiDelay;
+MDelay_25 : rtiDelay;
+SetRangeURL : rtiComp;
+SetRangeLRL : rtiComp;
+SetRangeUURL : rtiComp;
+SetRangeLLRL : rtiComp;
+MMux_SelectBuffer2Size_1 : rtiMux;
+MMux_SelectBuffer2Size_2 : rtiMux;
+MMux_SelectBuffer2Size_3 : rtiMux;
+MMux_SelectBuffer2Size_4 : rtiMux;
+Delay_URL : rtiDelay;
+Delay_LRL : rtiDelay;
+Delay_UURL : rtiDelay;
+Delay_LLRL : rtiDelay;
+CountURL : rtiCount;
+CountLRL : rtiCount;
+CountUURL : rtiCount;
+CountLLRL : rtiCount;
+MLatch_10 : rtiLatch;
+MLatch_11 : rtiLatch;
+MLatch_12 : rtiLatch;
+MLatch_13 : rtiLatch;
+MLatch_14 : rtiLatch;
+MLatch_15 : rtiLatch;
+MLatch_16 : rtiLatch;
+MLatch_17 : rtiLatch;
+MLatch_18 : rtiLatch;
+MLatch_19 : rtiLatch;
+MLatch_20 : rtiLatch;
+MLatch_21 : rtiLatch;
+MLatch_22 : rtiLatch;
+MLatch_23 : rtiLatch;
+MLatch_24 : rtiLatch;
+MLatch_25 : rtiLatch;
+URL : rtiRes;
+LRL : rtiRes;
+UURL : rtiRes;
+LLRL : rtiRes;
+Or_SelectBuffer2Size : rtiOr;
+MAdd_10 : rtiAdd;
+MAdd_11 : rtiAdd;
+MAdd_12 : rtiAdd;
+MAdd_13 : rtiAdd;
+MAdd_14 : rtiAdd;
+MAdd_15 : rtiAdd;
+MAdd_16 : rtiAdd;
+MAdd_17 : rtiAdd;
+MAdd_18 : rtiAdd;
+MAdd_19 : rtiAdd;
+MAdd_20 : rtiAdd;
+MAdd_21 : rtiAdd;
+MAdd_22 : rtiAdd;
+MAdd_23 : rtiAdd;
+MAdd_24 : rtiAdd;
+MAdd_25 : rtiAdd;
+Mux_SelectPeriodTotal : rtiMux;
+Mux_SelectDivisor : rtiMux;
+Shr_PeriodDivision : rtiShift;
+AveragePeriod : rtiRes;
+StartTP : rtiPar;
+Xor_0 : rtiXor;
+PeriodTP : rtiPar;
+TP_0 : rtiTP;
+Add_0 : rtiAdd;
+TP_1 : rtiTP;
+Dout_0 : rtiDout;
+Input_1 : rtiDin;
+Dout_1 : rtiDout;
+<END_DATATYPES>
+
+
+<CONNECTIONS>
+Count_Buffer1.Out->Comp_Buffer1.In1
+1->Filter.DpNr
+SimFilter->Filter.Simul
+EXE->Filter
+Filter.Data->Input_0.Filter
+2->Par_Buffer1Size.DpNr
+SimPar_Buffer1Size->Par_Buffer1Size.Simul
+EXE->Par_Buffer1Size
+Par_Buffer1Size.Data->Comp_Buffer1.In2
+3->Par_Buffer2Size.DpNr
+SimPar_Buffer2Size->Par_Buffer2Size.Simul
+EXE->Par_Buffer2Size
+Par_Buffer2Size.Data->MByte2Bit_SelectBuffer2Size.In
+REFERENCE->Comp_Buffer2.In2
+Count_Buffer2.Out->Comp_Buffer2.In1
+1->Input_0.Channel
+0->Input_0.Mode
+SimDout_0->Input_0.Simul
+EXE->Input_0
+Input_0.OutTsEdgeNeg->DLatch_1.Latch
+REFERENCE->Count_Buffer1.Up_Clk
+REFERENCE->DLatch_0.In
+REFERENCE->Delay_0.In
+IORTI_COMP.MODE_GE->Comp_Buffer1.Mode
+EXE->Comp_Buffer1
+Comp_Buffer1.Status->Count_Buffer2.Up_Clk
+REFERENCE->Count_Buffer1.Clear
+IORTI_COMP.MODE_GE->Comp_Buffer2.Mode
+EXE->Comp_Buffer2
+Comp_Buffer2.Status->Count_Buffer2.Clear
+EXE->Delay_0
+Delay_0.Out1->DLatch_0.Latch
+EXE->DLatch_0
+DLatch_0.Out->Sub_0.In1
+REFERENCE->DLatch_1.In
+IORTI_COUNT.MODE_UPDWN_NOSTOP->Count_Buffer1.Mode
+EXE->Count_Buffer1
+Count_Buffer1.Out->MComp_7.In1
+REFERENCE->MComp_6.In1
+REFERENCE->MComp_5.In1
+REFERENCE->MComp_4.In1
+REFERENCE->MComp_3.In1
+REFERENCE->MComp_2.In1
+REFERENCE->MComp_1.In1
+REFERENCE->MComp_0.In1
+0->Count_Buffer2.Mode
+EXE->Count_Buffer2
+Count_Buffer2.Out->MComp_25.In1
+REFERENCE->MComp_24.In1
+REFERENCE->MComp_23.In1
+REFERENCE->MComp_22.In1
+REFERENCE->MComp_21.In1
+REFERENCE->MComp_20.In1
+REFERENCE->MComp_19.In1
+REFERENCE->MComp_18.In1
+REFERENCE->MComp_17.In1
+REFERENCE->MComp_16.In1
+REFERENCE->MComp_15.In1
+REFERENCE->MComp_14.In1
+REFERENCE->MComp_13.In1
+REFERENCE->MComp_12.In1
+REFERENCE->MComp_11.In1
+REFERENCE->MComp_10.In1
+EXE->DLatch_1
+DLatch_1.Out->Sub_0.In2
+EXE->Sub_0
+Sub_0.Out->Latch_1.In
+REFERENCE->Comp_1.In1
+IORTI_COMP.MODE_EQ->MComp_0.Mode
+1->MComp_0.In2
+EXE->MComp_0
+MComp_0.StatusTsEdgePos->MDelay_0.In
+IORTI_COMP.MODE_EQ->MComp_1.Mode
+2->MComp_1.In2
+EXE->MComp_1
+MComp_1.StatusTsEdgePos->MDelay_1.In
+IORTI_COMP.MODE_EQ->MComp_2.Mode
+3->MComp_2.In2
+EXE->MComp_2
+MComp_2.StatusTsEdgePos->MDelay_2.In
+IORTI_COMP.MODE_EQ->MComp_3.Mode
+4->MComp_3.In2
+EXE->MComp_3
+MComp_3.StatusTsEdgePos->MDelay_3.In
+IORTI_COMP.MODE_EQ->MComp_4.Mode
+5->MComp_4.In2
+EXE->MComp_4
+MComp_4.StatusTsEdgePos->MDelay_4.In
+IORTI_COMP.MODE_EQ->MComp_5.Mode
+6->MComp_5.In2
+EXE->MComp_5
+MComp_5.StatusTsEdgePos->MDelay_5.In
+IORTI_COMP.MODE_EQ->MComp_6.Mode
+7->MComp_6.In2
+EXE->MComp_6
+MComp_6.StatusTsEdgePos->MDelay_6.In
+IORTI_COMP.MODE_EQ->MComp_7.Mode
+8->MComp_7.In2
+EXE->MComp_7
+MComp_7.StatusTsEdgePos->MDelay_7.In
+IORTI_COMP.MODE_GT->Comp_1.Mode
+0->Comp_1.In2
+EXE->Comp_1
+Comp_1.StatusTsEdgePos->Count_Run.Up_Clk
+REFERENCE->Delay_1.In
+EXE->MDelay_0
+MDelay_0.Out1->MLatch_0.Latch
+EXE->MDelay_1
+MDelay_1.Out1->MLatch_1.Latch
+EXE->MDelay_2
+MDelay_2.Out1->MLatch_2.Latch
+EXE->MDelay_3
+MDelay_3.Out1->MLatch_3.Latch
+EXE->MDelay_4
+MDelay_4.Out1->MLatch_4.Latch
+EXE->MDelay_5
+MDelay_5.Out1->MLatch_5.Latch
+EXE->MDelay_6
+MDelay_6.Out1->MLatch_6.Latch
+EXE->MDelay_7
+MDelay_7.Out1->MLatch_7.Latch
+EXE->Delay_1
+Delay_1.Out1->OldPeriod.Latch
+REFERENCE->Latch_1.Latch
+0->Count_Run.Mode
+EXE->Count_Run
+Count_Run.Out->Run.Data
+6->Par_ValidRPM.DpNr
+EXE->Par_ValidRPM
+Par_ValidRPM.Data->Comp_ValidRPM.In1
+EXE->Latch_1
+Latch_1.Out->SetRangeLLRL.In1
+REFERENCE->SetRangeUURL.In1
+REFERENCE->SetRangeLRL.In1
+REFERENCE->SetRangeURL.In1
+REFERENCE->Delay_ValidPeriod.In
+REFERENCE->Comp_ValidRPM.In2
+REFERENCE->Period.Data
+REFERENCE->MLatch_7.In
+REFERENCE->MLatch_6.In
+REFERENCE->MLatch_5.In
+REFERENCE->MLatch_4.In
+REFERENCE->MLatch_3.In
+REFERENCE->MLatch_2.In
+REFERENCE->MLatch_1.In
+REFERENCE->MLatch_0.In
+3->Run.DpNr
+EXE->Run
+Run.Simul->SimRun
+EXE->MLatch_0
+MLatch_0.Out->MAdd_0.In2
+EXE->MLatch_1
+MLatch_1.Out->MAdd_1.In2
+EXE->MLatch_2
+MLatch_2.Out->MAdd_2.In2
+EXE->MLatch_3
+MLatch_3.Out->MAdd_3.In2
+EXE->MLatch_4
+MLatch_4.Out->MAdd_4.In2
+EXE->MLatch_5
+MLatch_5.Out->MAdd_5.In2
+EXE->MLatch_6
+MLatch_6.Out->MAdd_6.In2
+EXE->MLatch_7
+MLatch_7.Out->MAdd_7.In2
+1->Period.DpNr
+EXE->Period
+Period.Simul->SimPeriod
+IORTI_COMP.MODE_LT->Comp_ValidRPM.Mode
+EXE->Comp_ValidRPM
+Comp_ValidRPM.Status->ValidRPM.Data
+EXE->Delay_ValidPeriod
+Delay_ValidPeriod.Out1->OldPeriod.In
+0->MAdd_0.In1
+EXE->MAdd_0
+MAdd_0.Out->MAdd_1.In1
+EXE->MAdd_1
+MAdd_1.Out->MAdd_2.In1
+EXE->MAdd_2
+MAdd_2.Out->MAdd_3.In1
+EXE->MAdd_3
+MAdd_3.Out->MAdd_4.In1
+EXE->MAdd_4
+MAdd_4.Out->MAdd_5.In1
+EXE->MAdd_5
+MAdd_5.Out->MAdd_6.In1
+EXE->MAdd_6
+MAdd_6.Out->MAdd_7.In1
+EXE->MAdd_7
+MAdd_7.Out->MLatch_25.In
+REFERENCE->MLatch_24.In
+REFERENCE->MLatch_23.In
+REFERENCE->MLatch_22.In
+REFERENCE->MLatch_21.In
+REFERENCE->MLatch_20.In
+REFERENCE->MLatch_19.In
+REFERENCE->MLatch_18.In
+REFERENCE->MLatch_17.In
+REFERENCE->MLatch_16.In
+REFERENCE->MLatch_15.In
+REFERENCE->MLatch_14.In
+REFERENCE->MLatch_13.In
+REFERENCE->MLatch_12.In
+REFERENCE->MLatch_11.In
+REFERENCE->MLatch_10.In
+4->ValidRPM.DpNr
+EXE->ValidRPM
+ValidRPM.Simul->SimValidRPM
+EXE->OldPeriod
+OldPeriod.Out->SetLLRL.In1
+REFERENCE->SetUURL.In1
+REFERENCE->SetLRL.In1
+REFERENCE->SetURL.In1
+REFERENCE->PeriodDiv2.In
+REFERENCE->PeriodDiv4.In
+2->PeriodDiv4.Shr
+EXE->PeriodDiv4
+PeriodDiv4.Out->SetLRL.In2
+REFERENCE->SetURL.In2
+1->PeriodDiv2.Shr
+EXE->PeriodDiv2
+PeriodDiv2.Out->SetLLRL.In2
+REFERENCE->SetUURL.In2
+IORTI_COMP.MODE_EQ->MComp_10.Mode
+1->MComp_10.In2
+EXE->MComp_10
+MComp_10.StatusTsEdgePos->MDelay_10.In
+IORTI_COMP.MODE_EQ->MComp_11.Mode
+2->MComp_11.In2
+EXE->MComp_11
+MComp_11.StatusTsEdgePos->MDelay_11.In
+IORTI_COMP.MODE_EQ->MComp_12.Mode
+3->MComp_12.In2
+EXE->MComp_12
+MComp_12.StatusTsEdgePos->MDelay_12.In
+IORTI_COMP.MODE_EQ->MComp_13.Mode
+4->MComp_13.In2
+EXE->MComp_13
+MComp_13.StatusTsEdgePos->MDelay_13.In
+IORTI_COMP.MODE_EQ->MComp_14.Mode
+5->MComp_14.In2
+EXE->MComp_14
+MComp_14.StatusTsEdgePos->MDelay_14.In
+IORTI_COMP.MODE_EQ->MComp_15.Mode
+6->MComp_15.In2
+EXE->MComp_15
+MComp_15.StatusTsEdgePos->MDelay_15.In
+IORTI_COMP.MODE_EQ->MComp_16.Mode
+7->MComp_16.In2
+EXE->MComp_16
+MComp_16.StatusTsEdgePos->MDelay_16.In
+IORTI_COMP.MODE_EQ->MComp_17.Mode
+8->MComp_17.In2
+EXE->MComp_17
+MComp_17.StatusTsEdgePos->MDelay_17.In
+IORTI_COMP.MODE_EQ->MComp_18.Mode
+9->MComp_18.In2
+EXE->MComp_18
+MComp_18.StatusTsEdgePos->MDelay_18.In
+IORTI_COMP.MODE_EQ->MComp_19.Mode
+10->MComp_19.In2
+EXE->MComp_19
+MComp_19.StatusTsEdgePos->MDelay_19.In
+IORTI_COMP.MODE_EQ->MComp_20.Mode
+11->MComp_20.In2
+EXE->MComp_20
+MComp_20.StatusTsEdgePos->MDelay_20.In
+IORTI_COMP.MODE_EQ->MComp_21.Mode
+12->MComp_21.In2
+EXE->MComp_21
+MComp_21.StatusTsEdgePos->MDelay_21.In
+IORTI_COMP.MODE_EQ->MComp_22.Mode
+13->MComp_22.In2
+EXE->MComp_22
+MComp_22.StatusTsEdgePos->MDelay_22.In
+IORTI_COMP.MODE_EQ->MComp_23.Mode
+14->MComp_23.In2
+EXE->MComp_23
+MComp_23.StatusTsEdgePos->MDelay_23.In
+IORTI_COMP.MODE_EQ->MComp_24.Mode
+15->MComp_24.In2
+EXE->MComp_24
+MComp_24.StatusTsEdgePos->MDelay_24.In
+IORTI_COMP.MODE_EQ->MComp_25.Mode
+16->MComp_25.In2
+EXE->MComp_25
+MComp_25.StatusTsEdgePos->MDelay_25.In
+EXE->MByte2Bit_SelectBuffer2Size
+MByte2Bit_SelectBuffer2Size.Out2->MMux_SelectBuffer2Size_1.Mux
+MByte2Bit_SelectBuffer2Size.Out3->MMux_SelectBuffer2Size_2.Mux
+MByte2Bit_SelectBuffer2Size.Out4->MMux_SelectBuffer2Size_3.Mux
+MByte2Bit_SelectBuffer2Size.Out5->MMux_SelectBuffer2Size_4.Mux
+EXE->SetURL
+SetURL.Out->SetRangeURL.In2
+EXE->SetLRL
+SetLRL.Out->SetRangeLRL.In2
+EXE->SetUURL
+SetUURL.Out->SetRangeUURL.In2
+EXE->SetLLRL
+SetLLRL.Out->SetRangeLLRL.In2
+EXE->MDelay_10
+MDelay_10.Out1->MLatch_10.Latch
+EXE->MDelay_11
+MDelay_11.Out1->MLatch_11.Latch
+EXE->MDelay_12
+MDelay_12.Out1->MLatch_12.Latch
+EXE->MDelay_13
+MDelay_13.Out1->MLatch_13.Latch
+EXE->MDelay_14
+MDelay_14.Out1->MLatch_14.Latch
+EXE->MDelay_15
+MDelay_15.Out1->MLatch_15.Latch
+EXE->MDelay_16
+MDelay_16.Out1->MLatch_16.Latch
+EXE->MDelay_17
+MDelay_17.Out1->MLatch_17.Latch
+EXE->MDelay_18
+MDelay_18.Out1->MLatch_18.Latch
+EXE->MDelay_19
+MDelay_19.Out1->MLatch_19.Latch
+EXE->MDelay_20
+MDelay_20.Out1->MLatch_20.Latch
+EXE->MDelay_21
+MDelay_21.Out1->MLatch_21.Latch
+EXE->MDelay_22
+MDelay_22.Out1->MLatch_22.Latch
+EXE->MDelay_23
+MDelay_23.Out1->MLatch_23.Latch
+EXE->MDelay_24
+MDelay_24.Out1->MLatch_24.Latch
+EXE->MDelay_25
+MDelay_25.Out1->MLatch_25.Latch
+IORTI_COMP.MODE_GT->SetRangeURL.Mode
+EXE->SetRangeURL
+SetRangeURL.StatusTsEdgePos->Delay_URL.In
+IORTI_COMP.MODE_LT->SetRangeLRL.Mode
+EXE->SetRangeLRL
+SetRangeLRL.StatusTsEdgePos->Delay_LRL.In
+IORTI_COMP.MODE_GT->SetRangeUURL.Mode
+EXE->SetRangeUURL
+SetRangeUURL.StatusTsEdgePos->Delay_UURL.In
+IORTI_COMP.MODE_LT->SetRangeLLRL.Mode
+EXE->SetRangeLLRL
+SetRangeLLRL.StatusTsEdgePos->Delay_LLRL.In
+0->MMux_SelectBuffer2Size_1.In1
+0->MMux_SelectBuffer2Size_1.In2
+EXE->MMux_SelectBuffer2Size_1
+MMux_SelectBuffer2Size_1.Out->Or_SelectBuffer2Size.In1
+0->MMux_SelectBuffer2Size_2.In1
+1->MMux_SelectBuffer2Size_2.In2
+EXE->MMux_SelectBuffer2Size_2
+MMux_SelectBuffer2Size_2.Out->Or_SelectBuffer2Size.In2
+0->MMux_SelectBuffer2Size_3.In1
+2->MMux_SelectBuffer2Size_3.In2
+EXE->MMux_SelectBuffer2Size_3
+MMux_SelectBuffer2Size_3.Out->Or_SelectBuffer2Size.In3
+0->MMux_SelectBuffer2Size_4.In1
+3->MMux_SelectBuffer2Size_4.In2
+EXE->MMux_SelectBuffer2Size_4
+MMux_SelectBuffer2Size_4.Out->Or_SelectBuffer2Size.In4
+EXE->Delay_URL
+Delay_URL.Out1->CountURL.Up_Clk
+EXE->Delay_LRL
+Delay_LRL.Out1->CountLRL.Up_Clk
+EXE->Delay_UURL
+Delay_UURL.Out1->CountUURL.Up_Clk
+EXE->Delay_LLRL
+Delay_LLRL.Out1->CountLLRL.Up_Clk
+0->CountURL.Mode
+EXE->CountURL
+CountURL.Out->URL.Data
+0->CountLRL.Mode
+EXE->CountLRL
+CountLRL.Out->LRL.Data
+0->CountUURL.Mode
+EXE->CountUURL
+CountUURL.Out->UURL.Data
+0->CountLLRL.Mode
+EXE->CountLLRL
+CountLLRL.Out->LLRL.Data
+EXE->MLatch_10
+MLatch_10.Out->MAdd_10.In2
+EXE->MLatch_11
+MLatch_11.Out->MAdd_11.In2
+EXE->MLatch_12
+MLatch_12.Out->MAdd_12.In2
+EXE->MLatch_13
+MLatch_13.Out->MAdd_13.In2
+EXE->MLatch_14
+MLatch_14.Out->MAdd_14.In2
+EXE->MLatch_15
+MLatch_15.Out->MAdd_15.In2
+EXE->MLatch_16
+MLatch_16.Out->MAdd_16.In2
+EXE->MLatch_17
+MLatch_17.Out->MAdd_17.In2
+EXE->MLatch_18
+MLatch_18.Out->MAdd_18.In2
+EXE->MLatch_19
+MLatch_19.Out->MAdd_19.In2
+EXE->MLatch_20
+MLatch_20.Out->MAdd_20.In2
+EXE->MLatch_21
+MLatch_21.Out->MAdd_21.In2
+EXE->MLatch_22
+MLatch_22.Out->MAdd_22.In2
+EXE->MLatch_23
+MLatch_23.Out->MAdd_23.In2
+EXE->MLatch_24
+MLatch_24.Out->MAdd_24.In2
+EXE->MLatch_25
+MLatch_25.Out->MAdd_25.In2
+5->URL.DpNr
+EXE->URL
+6->LRL.DpNr
+EXE->LRL
+7->UURL.DpNr
+EXE->UURL
+8->LLRL.DpNr
+EXE->LLRL
+EXE->Or_SelectBuffer2Size
+Or_SelectBuffer2Size.Out->Mux_SelectDivisor.Mux
+REFERENCE->Mux_SelectPeriodTotal.Mux
+0->MAdd_10.In1
+EXE->MAdd_10
+MAdd_10.Out->MAdd_11.In1
+EXE->MAdd_11
+MAdd_11.Out->Mux_SelectPeriodTotal.In1
+REFERENCE->MAdd_12.In1
+EXE->MAdd_12
+MAdd_12.Out->MAdd_13.In1
+EXE->MAdd_13
+MAdd_13.Out->Mux_SelectPeriodTotal.In2
+REFERENCE->MAdd_14.In1
+EXE->MAdd_14
+MAdd_14.Out->MAdd_15.In1
+EXE->MAdd_15
+MAdd_15.Out->MAdd_16.In1
+EXE->MAdd_16
+MAdd_16.Out->MAdd_17.In1
+EXE->MAdd_17
+MAdd_17.Out->Mux_SelectPeriodTotal.In3
+REFERENCE->MAdd_18.In1
+EXE->MAdd_18
+MAdd_18.Out->MAdd_19.In1
+EXE->MAdd_19
+MAdd_19.Out->MAdd_20.In1
+EXE->MAdd_20
+MAdd_20.Out->MAdd_21.In1
+EXE->MAdd_21
+MAdd_21.Out->MAdd_22.In1
+EXE->MAdd_22
+MAdd_22.Out->MAdd_23.In1
+EXE->MAdd_23
+MAdd_23.Out->MAdd_24.In1
+EXE->MAdd_24
+MAdd_24.Out->MAdd_25.In1
+EXE->MAdd_25
+MAdd_25.Out->Mux_SelectPeriodTotal.In4
+EXE->Mux_SelectPeriodTotal
+Mux_SelectPeriodTotal.Out->Shr_PeriodDivision.In
+4->Mux_SelectDivisor.In1
+5->Mux_SelectDivisor.In2
+6->Mux_SelectDivisor.In3
+7->Mux_SelectDivisor.In4
+EXE->Mux_SelectDivisor
+Mux_SelectDivisor.Out->Shr_PeriodDivision.Shr
+EXE->Shr_PeriodDivision
+Shr_PeriodDivision.Out->AveragePeriod.Data
+2->AveragePeriod.DpNr
+EXE->AveragePeriod
+AveragePeriod.Simul->SimAveragePeriod
+
+4->StartTP.DpNr
+SimStartTP->StartTP.Simul
+EXE->StartTP
+StartTP.Data->Xor_0.In2
+TP_1.Q->Xor_0.In1
+EXE->Xor_0
+Xor_0.Out->TP_0.IN
+5->PeriodTP.DpNr
+SimPeriodTP->PeriodTP.Simul
+EXE->PeriodTP
+PeriodTP.Data->Add_0.In1
+REFERENCE->Add_0.In2
+REFERENCE->TP_0.PT
+EXE->TP_0
+TP_0.Q->Dout_0.In
+REFERENCE->TP_1.IN
+EXE->Add_0
+Add_0.Out->TP_1.PT
+EXE->TP_1
+4->Dout_0.Channel
+1->Dout_0.Enable
+EXE->Dout_0
+Dout_0.Simul->SimDout_0
+
+2->Input_1.Channel
+0->Input_1.Mode
+EXE->Input_1
+Input_1.Out->Dout_1.In
+3->Dout_1.Channel
+1->Dout_1.Enable
+EXE->Dout_1
+Dout_1.Simul->SimDout_1
+<END_CONNECTIONS>
+(* REACTION_INFORMATION_0EE94921-86E2-4CF9-B2B9-F7C7BF0AEFC0_END *)

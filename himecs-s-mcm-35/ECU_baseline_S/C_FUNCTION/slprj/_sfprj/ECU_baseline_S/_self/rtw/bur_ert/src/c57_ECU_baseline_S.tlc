@@ -1,0 +1,32 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   2 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_CHECK_DO_ENGINE_STOPPED_PMS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXT_INTERFACE_GRU.CHECK_DO_ENGINE_STOPPED_PMS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c57_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?AutomationStudio FileVersion="4.9"?>
+<BR.AS.HardwareTopology>
+  <TimeStamps>
+    <TimeStamp LogicalPath="HiMECS_S_Acm2.Hardware.hw" LastWriteTime="06/10/2026 21:15:10" />
+  </TimeStamps>
+  <Modules>
+    <Module Name="1KA02_BB01" Type="X20BB62" X="75" Y="100" />
+    <Module Name="1KA01_IF01" Type="X20IF1082-2" X="75" Y="100" />
+    <Module Name="1KA02_PS01" Type="X20PS9600" X="125" Y="100" />
+    <Module Name="X20TB12" Type="X20TB12" X="125" Y="127" />
+    <Module Name="1KA02_CP01" Type="X20CP0482" X="100" Y="100" />
+  </Modules>
+  <Links />
+  <InfoElements />
+</BR.AS.HardwareTopology>

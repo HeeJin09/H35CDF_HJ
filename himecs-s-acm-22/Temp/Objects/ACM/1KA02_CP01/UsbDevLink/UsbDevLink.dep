@@ -1,0 +1,11 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsUSB/AsUSB.fun
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/DeivceLink/UsbDevLink/Variables.var
+$(AS_PROJECT_PATH)/Logical/Libraries/AsUSB/AsUSB.typ
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/DeivceLink/UsbDevLink/Types.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/AsUSB/AsUSB.var
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/DeivceLink/gxDevLink.var
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/DeivceLink/gxDevLink.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/gxSetPar.var
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/gxSetPar.typ

@@ -1,0 +1,172 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   22 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_PMAX_1_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_1_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_1_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_2_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_2_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_2_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_3_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_3_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_3_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_4_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_4_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_4_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_5_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_5_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_5_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_6_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_6_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_6_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_7_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_7_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_7_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_8_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_8_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_8_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_9_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_9_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_9_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PMAX_10_SF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_10_SF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_PMAX_SF_GRU.PMAX_10_SF_PRO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c25_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

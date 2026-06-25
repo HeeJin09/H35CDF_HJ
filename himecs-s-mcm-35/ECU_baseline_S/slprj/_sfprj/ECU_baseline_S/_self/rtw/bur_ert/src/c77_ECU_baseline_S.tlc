@@ -1,0 +1,137 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   17 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_SAFETY_FUNC"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CONF_DI.CONF_DI_SAFETY_FUNC.SAFETY_FUNC"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SAFETY_FUNC_NO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CONF_DI.CONF_DI_SAFETY_FUNC.SAFETY_FUNC.SAFETY_FUNC_NO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SAFETY_FUNC_NC"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CONF_DI.CONF_DI_SAFETY_FUNC.SAFETY_FUNC.SAFETY_FUNC_NC"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "TYPE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "TYPE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DI_DELAY"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DI_DELAY"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "SAFETY_OUTPUT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "SAFETY_OUTPUT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "CONT_TYPE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "CONT_TYPE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "EN_SAFETY"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "EN_SAFETY"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AL_TYPE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AL_TYPE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DI_CONF"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DI_CONF"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c77_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

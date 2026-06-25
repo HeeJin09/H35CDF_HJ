@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OpcUaSource FileVersion="4" ArVersion="G4.53">
+  <Aliases>
+    <ACLAliases />
+    <EURangeViolationAliases />
+    <EURangesAliases />
+    <EngineeringUnitAliases />
+  </Aliases>
+  <DefaultView>
+    <Module Name="&lt;Default&gt;">
+      <GlobalVariables Name="Global Variables">
+        <Variable Name="OpcUA_cmd" EnableArrayElements="True" />
+        <Variable Name="OpcUA_modifier" EnableArrayElements="True" />
+        <Variable Name="OpcUA_mon" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_1" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_10" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_11" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_12" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_13" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_14" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_15" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_16" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_2" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_20" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_21" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_22" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_23" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_24" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_25" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_26" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_27" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_3" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_30" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_4" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_5" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_6" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_7" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_8" EnableArrayElements="True" />
+        <Variable Name="OpcUA_set_9" EnableArrayElements="True" />
+      </GlobalVariables>
+    </Module>
+  </DefaultView>
+</OpcUaSource>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DKMS>
+  <DKM PATH="dkm_opcua.out.gz" INIT="opcuaInit" PROBE="probeOpcUa" />
+  <DKM PATH="dkm_scm.out" INIT="ScmScRegister" />
+  <DKM PATH="dkm_arUTFramework.out" INIT="dkm_arUTFrameworkInit" SUPPRESS_WARNING="1" />
+  <DKM PATH="dkm_arUT.out" INIT="dkm_arUT_Init" SUPPRESS_WARNING="1" PROBE="probeUT" />
+  <DKM PATH="dkm_gdbserver_brelf.out" INIT="dkmGdbserverBrelfInit" PROBE="probeGdbServer" SUPPRESS_WARNING="0"/>
+  <DKM PATH="dkm_gdbserver_ipa.out" INIT="dkmGdbserverIpaInit" PROBE="probeGdbServer" SUPPRESS_WARNING="0"/>
+  <DKM PATH="dkm_rbac.out" INIT="dkm_rbac_Init" SUPPRESS_WARNING="0" /> 
+</DKMS>

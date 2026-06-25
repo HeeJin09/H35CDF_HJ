@@ -1,0 +1,16 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/sys_lib/sys_lib.fun
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/ScaleFileHandling/ScaleFileHandling.var
+$(AS_PROJECT_PATH)/Logical/Global/gMiscellaneous.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/ScaleFileHandling/ScaleFileHandling.typ
+$(AS_PROJECT_PATH)/Logical/setTime/gVarSetPlcTime.var
+$(AS_PROJECT_PATH)/Logical/chkRunHour/gVarRunHr.var
+$(AS_PROJECT_PATH)/Logical/chkRunHour/gTypeRunHr.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/FileSystem.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/FileSystem.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.typ

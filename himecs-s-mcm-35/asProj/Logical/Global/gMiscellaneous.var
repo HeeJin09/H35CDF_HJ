@@ -1,0 +1,39 @@
+VAR
+	udiCpuScMcm : UDINT;
+END_VAR
+(*
+//*)
+VAR
+	bDiInitDone : BOOL;
+END_VAR
+(*
+// CPU temp*)
+VAR
+	iMcmCpuTemp : INT;
+	iMcmCoolingPlateTemp : INT;
+	iAcmCpuTemp : INT;
+	iAcmCoolingPlateTemp : INT;
+	iEsmCpuTemp : INT;
+	iEsmCoolingPlateTemp : INT;
+END_VAR
+(*
+// ACM SN*)
+VAR
+	udiAcmSn : UDINT;
+	uiAcmModNo : UINT;
+END_VAR
+(*
+// ESM SN*)
+VAR
+	udiEsmSn : UDINT;
+	uiEsmModNo : UINT;
+END_VAR
+(*
+// Parameter for FAN operation with CPU temperature*)
+VAR RETAIN
+	bEnableCpuTempFanCtrl : BOOL; (*// 0: Disable, 1: Enable // COSMO page 14 // Modbus = 45137*)
+	dMcmTempFanCtrlLim : LREAL; (*// COSMO page 14 // Modbus = 45138*)
+	dMcmTempFanCtrlHyst : LREAL; (*// COSMO page 14 // Modbus = 45139*)
+	dAcmTempFanCtrlLim : LREAL; (*// COSMO page 14 // Modbus = 45140*)
+	dAcmTempFanCtrlHyst : LREAL; (*// COSMO page 14 // Modbus = 45141*)
+END_VAR

@@ -1,0 +1,17 @@
+{
+  global:
+    fbBitMani;
+    fbBitManiPackUi;
+    fbBitManiUnpackUi;
+    fCalCode2Analog;
+    fCalAnalog2Physical;
+    fbCalAi;
+    fbCalAo;
+    fCalPhysical2Analog;
+    fCalAnalog2Code;
+    fbCalRtd;
+    fCalRtdCode2Temp;
+    fCalRtdTemp2Code;
+  local:
+    *;
+ };

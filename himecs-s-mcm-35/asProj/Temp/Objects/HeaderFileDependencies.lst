@@ -1,0 +1,9 @@
+<TempPath>\includes\globaltyp.h	<ProjectPath>\Logical\Libraries\IoCore\IoCore.var global
+<TempPath>\includes\global\io\mappingdata\gmappingtyp.h	<ProjectPath>\Logical\Libraries\IoCore\IoCore.var global
+<TempPath>\includes\baseframe\icnintf\gicnintftyp.h	<ProjectPath>\Logical\Libraries\IoCore\IoCore.var global
+<TempPath>\includes\baseframe\ioctrl\giomontyp.h	<ProjectPath>\Logical\Libraries\IoCore\IoCore.var global
+<TempPath>\includes\baseframe\ioctrl\gforcetyp.h	<ProjectPath>\Logical\Libraries\IoCore\IoCore.var global
+<TempPath>\includes\communication\can\lecmtyp.h	<ProjectPath>\Logical\Communication\CAN\LECM.var global
+<TempPath>\includes\communication\can\cmmtyp.h	<ProjectPath>\Logical\Communication\CAN\CMM.var global
+<TempPath>\includes\filesystem\filesystemtyp.h	<ProjectPath>\Logical\Global.var global
+<TempPath>\includes\source\initsetting\settingparameter\gxsetpartyp.h	<ProjectPath>\Logical\Source\InitSetting\SettingParameter\gxSetPar.var global

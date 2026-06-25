@@ -1,0 +1,26 @@
+(*
+// iCN interface for ACM*)
+VAR
+	gstrAcmIoIcn : typAcmIoIcn;
+END_VAR
+(*
+// iCN interface for ESM*)
+VAR
+	gstrEsmIoIcn : typEsmIoIcn;
+END_VAR
+(*
+// for ACM configurable IO*)
+VAR
+	adAcmAiValueMin : ARRAY[0..9] OF LREAL; (*// 0: TE80 Gas temperature, 1: Speed Ref. signal*)
+	adAcmAiValueMax : ARRAY[0..9] OF LREAL; (*// 0: TE80 Gas temperature, 1: Speed Ref. signal*)
+	adAcmAoValueMin : ARRAY[0..9] OF LREAL; (*// 0: CV82, Gas pressure control, 1: Gas supply pressure GRU inlet, 2: CV71 LT CW cmd, 3: CV75 HT CW cmd*)
+	adAcmAoValueMax : ARRAY[0..9] OF LREAL; (*// 0: CV82, Gas pressure control, 1: Gas supply pressure GRU inlet, 2: CV71 LT CW cmd, 3: CV75 HT CW cmd*)
+	adAcmAiActLoadMinMax : ARRAY[0..1] OF LREAL;
+	adAcmAiLoadDmdMinMax : ARRAY[0..1] OF LREAL;
+END_VAR
+(*
+// ESM Speed variables(temporary)*)
+VAR
+	fEsmInstSpeed : REAL;
+	fEsmAvrSpeed : REAL;
+END_VAR

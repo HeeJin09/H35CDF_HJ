@@ -1,0 +1,74 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   8 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_DROOP_SPEED_LOAD_CTRL_GRU1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DROOP_SPEED_LOAD_CTRL_GRU1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DROOP_SPEED_LOAD_CTRL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DROOP_SPEED_LOAD_CTRL_GRU1.DROOP_SPEED_LOAD_CTRL.DROOP_SPEED_LOAD_CTRL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_START_SPEED_LOAD_CTRL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "START_SPEED_LOAD_CTRL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "TEMP_SPEED"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "TEMP_SPEED"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "FLAG_SPEED"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "FLAG_SPEED"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c87_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

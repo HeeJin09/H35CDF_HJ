@@ -1,0 +1,37 @@
+VAR
+	bSetPlcTime : BOOL;
+END_VAR
+(*
+// User input*)
+VAR
+	uiInYear : UINT;
+	uiInMonth : UINT;
+	uiInDate : UINT;
+	uiInHour : UINT;
+	uiInMin : UINT;
+	uiInSec : UINT;
+	uiInTimeZone : UINT;
+END_VAR
+(*
+// Current time to check*)
+VAR
+	uiCurrYear : UINT;
+	uiCurrMonth : UINT;
+	uiCurrDate : UINT;
+	uiCurrHour : UINT;
+	uiCurrMin : UINT;
+	uiCurrSec : UINT;
+	uiCurrTimeZone : UINT;
+END_VAR
+(*
+// Flag*)
+VAR
+	bMcmTimeUpdated : BOOL;
+	bAcmTimeUpdated : BOOL;
+END_VAR
+(*
+// MCM PLC date and time*)
+VAR
+	uiMcmTimezone : UINT;
+	uiMcmDateTime : ARRAY[0..5] OF UINT; (*// 0: Year, 1: Month, 2: Date, 3: Hour, 4: Minute, 5: Second*)
+END_VAR

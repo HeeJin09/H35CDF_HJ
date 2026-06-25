@@ -1,0 +1,144 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   18 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_DVT_GRU_M4"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DVT_GRU_M4"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DVT_DIESEL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DVT_GRU_M4.CHECK.DVT_DIESEL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DVT_GAS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DVT_GRU_M4.CHECK.DVT_GAS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DVT_MSS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DVT_GRU_M4.CHECK.DVT_MSS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DVT_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DVT_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PREHEATER_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PREHEATER_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PREHEATER_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PREHEATER_GRU.CHECK.PREHEATER_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_DVT_OFF_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DVT_OFF_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "U_TICK50"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "U_TICK50"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c97_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

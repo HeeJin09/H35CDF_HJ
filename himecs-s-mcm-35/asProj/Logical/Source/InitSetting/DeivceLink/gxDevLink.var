@@ -1,0 +1,5 @@
+(*
+// Global variable for USB handling*)
+VAR
+	gxDevUsbLink : gDevLinkCtrl_typ;
+END_VAR

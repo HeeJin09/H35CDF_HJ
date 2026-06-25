@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.9.18 SP"?>
+<ProjectOptions
+  IecNamingConventions="true"
+  IecKeywordsAsStructureMembers="false"
+  IecExtendedConstants="true"
+  LogicalDirectory="D:\HiMECS_S\himecs-s-acm\Logical\"
+  TempDirectory="D:\HiMECS_S\himecs-s-acm\Temp\"
+  AutomationStudioVersion="4.12.9.18 SP"
+  AutomationStudioEdition="Standard"
+  BuildCrossReference="false"
+  ActiveConfiguration="ACM"
+  CreateAnsiCDeclarations="false" />

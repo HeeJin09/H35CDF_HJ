@@ -1,0 +1,5 @@
+(*
+// LOP communication failure*)
+VAR
+	bLopHmiCommFail : USINT; (*0: normal, 1: abnormal(Communication failure)*)
+END_VAR

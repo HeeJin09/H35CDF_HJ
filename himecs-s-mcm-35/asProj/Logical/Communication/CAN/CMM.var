@@ -1,0 +1,34 @@
+(*_______________________________________________________________ 
+ CMM J1939 Common Variables *)
+VAR CONSTANT
+	J1939_SA_ECS_CMM : USINT := 16#05; (* ECS source address for CMM interface *)
+	CMM_LINK_PRIMARY : USINT := 0; (* Primary redundant CAN link index *)
+	CMM_LINK_SECONDARY : USINT := 1; (* Secondary redundant CAN link index *)
+	CMM_CYL_MAX_IDX : USINT := 9; (* 0..9 = 10 cylinders *)
+	CMM_SPEED_MAX_IDX : USINT := 3; (* 0..3 = 4 speed channels *)
+END_VAR
+VAR
+	CmmSystemInitDone : {REDUND_UNREPLICABLE} BOOL; (* TRUE after CMM CAN network initialization is completed *)
+	CmmRxEnable : {REDUND_UNREPLICABLE} BOOL := TRUE; (* TRUE enables CMM Rx processing *)
+	CmmCanNet : {REDUND_UNREPLICABLE} CmmCanNetwork_typ; (* CMM redundant CAN network context *)
+	CmmRxActiveFlags : {REDUND_UNREPLICABLE} BOOL := TRUE; (* Driver compatibility flags *)
+	CmmDevNamePrimary : {REDUND_UNREPLICABLE} STRING[20] := 'SS2.IF2'; (* CMM primary CAN device name, adjust to actual topology *)
+	CmmDevNameSecondary : {REDUND_UNREPLICABLE} STRING[20] := 'SS3.IF2'; (* CMM secondary CAN device name, adjust to actual topology *)
+	CmmRxData : {REDUND_UNREPLICABLE} CmmRxData_typ; (* CMM Rx data used by control logic *)
+	CmmForcedRxData : {REDUND_UNREPLICABLE} CmmForcedRxData_typ; (* CMM Rx forcing data *)
+	CmmOtsRxData : {REDUND_UNREPLICABLE} CmmForcedRxData_typ; (* CMM Rx simulation/OTS data *)
+	CmmLinkCommFailed : {REDUND_UNREPLICABLE} ARRAY[0..1] OF BOOL; (* Communication failed per CMM CAN link: 0=Primary, 1=Secondary *)
+	CmmCommFailed : {REDUND_UNREPLICABLE} BOOL; (* TRUE if both CMM primary and secondary communication are failed *)
+	CmmCanHealthy : {REDUND_UNREPLICABLE} ARRAY[0..3] OF BOOL; (* TRUE if CMM internal communication channel is healthy*)
+	CmmLinkSpeedFailed : {REDUND_UNREPLICABLE} ARRAY[0..1] OF BOOL; (* Speed failed per CMM CAN link: 0=Primary, 1=Secondary *)
+	CmmSpeedFailed : {REDUND_UNREPLICABLE} BOOL; (* TRUE if CMM speed condition is failed *)
+END_VAR
+(* =================================================================================================
+   CMM Common Variable Additions for Tx Interface
+   -------------------------------------------------------------------------------------------------
+   Add these variables/constants to CMM.var.
+================================================================================================= *)
+VAR
+	CmmTxEnable : {REDUND_UNREPLICABLE} BOOL := TRUE; (* TRUE enables CMM Tx processing *)
+	CmmTxData : {REDUND_UNREPLICABLE} CmmTxData_typ; (* ECU-facing CMM Tx command data *)
+END_VAR

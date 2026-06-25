@@ -1,0 +1,4 @@
+VAR
+	Pickup01 : Pickup_typ; (*info structure of pickup*)
+	Pickup02 : Pickup_typ; (*info structure of pickup*)
+END_VAR

@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.12.6.106 FileVersion="4.9"?>
+<Hardware xmlns="http://br-automation.co.at/AS/Hardware">
+  <Module Name="X20AT2222" Type="X20AT2222" Version="1.6.0.0">
+    <Connection Connector="SS1" TargetModule="X20TB12a" TargetConnector="SS" />
+    <Connection Connector="SL" TargetModule="X20BM11a" TargetConnector="SL1" />
+    <Parameter ID="Supervision" Value="off" />
+  </Module>
+  <Module Name="X20BM11" Type="X20BM11" Version="1.1.0.0">
+    <Connection Connector="X2X1" TargetModule="X20CP1382_RT" TargetConnector="IF6" />
+  </Module>
+  <Module Name="X20BM11a" Type="X20BM11" Version="1.1.0.0">
+    <Connection Connector="X2X1" TargetModule="X20BM11" TargetConnector="X2X2" />
+  </Module>
+  <Module Name="X20CP1382_RT" Type="X20CP1382-RT" Version="1.14.0.0">
+    <Module Name="X1" Type="X1" Virtual="true" Version="1.14.0.0">
+      <Connection Connector="SS1" TargetModule="X20TB1F" TargetConnector="SS" />
+      <Connection Connector="SL" TargetModule="X20CP1382_RT" TargetConnector="X1" />
+    <Parameter ID="X1AI_ChannelType01" Value="4 to 20mA" />
+    <Parameter ID="X1AI1_LowerLimit_420mA" Value="-6144" />
+    <Parameter ID="X1AI2_LowerLimit_10V" Value="-1638" />
+  </Module>
+    <Module Name="X2" Type="X2" Virtual="true" Version="1.14.0.0">
+      <Connection Connector="SS1" TargetModule="X20TB1F1" TargetConnector="SS" />
+      <Connection Connector="SL" TargetModule="X20CP1382_RT" TargetConnector="X2" />
+    </Module>
+    <Module Name="X3" Type="X3" Virtual="true" Version="1.14.0.0">
+      <Connection Connector="SS1" TargetModule="X20TB1F2" TargetConnector="SS" />
+      <Connection Connector="SL" TargetModule="X20CP1382_RT" TargetConnector="X3" />
+    <Parameter ID="X3Channel05Config" Value="input" />
+    <Parameter ID="X3Channel06Config" Value="input" />
+    <Parameter ID="X3Channel07Config" Value="input" />
+    <Parameter ID="X3Channel08Config" Value="input" />
+  </Module>
+    <Connection Connector="X1" TargetModule="X1" TargetConnector="SL" />
+    <Connection Connector="X2" TargetModule="X2" TargetConnector="SL" />
+    <Connection Connector="X3" TargetModule="X3" TargetConnector="SL" />
+    <Connector Name="IF2">
+      <Parameter ID="ActivateDevice" Value="1" />
+      <Parameter ID="HostName" Value="esm" />
+      <Parameter ID="Mode" Value="Manual" />
+      <Parameter ID="InternetAddress" Value="172.16.8.100" />
+      <Parameter ID="SubnetMask" Value="255.255.255.0" />
+      <Parameter ID="InaNodeNumber" Value="0" />
+    </Connector>
+    <Connector Name="IF3">
+      <Parameter ID="Operation" Value="EthOnly" />
+      <Parameter ID="EthernetMode" Value="Manual" />
+      <Parameter ID="InternetAddress" Value="172.16.9.100" />
+      <Parameter ID="SubnetMask" Value="255.255.255.0" />
+      <Parameter ID="ActivateIna" Value="1" />
+      <Parameter ID="ActivateANSL" Value="1" />
+    </Connector>
+    <Parameter ID="ConfigurationID" Value="HiMECS_S_EsmBasicStr" />
+    <Parameter ID="ConfigVersion" Value="1.1.4" />
+    <Parameter ID="AutomaticTransferOfUserfiles" Value="on" />
+    <Parameter ID="PermanentPvSize" Value="1024" />
+    <Parameter ID="EnableUsbRemoteInstall" Value="1" />
+    <Parameter ID="SystemTick" Value="2000" />
+    <Parameter ID="IdleTaskClass" Value="3" />
+    <Parameter ID="Cyclic1Duration" Value="2000" />
+    <Parameter ID="Cyclic1Tolerance" Value="2000" />
+    <Parameter ID="Cyclic2Duration" Value="10000" />
+    <Parameter ID="Cyclic2Tolerance" Value="10000" />
+    <Parameter ID="TimeZone" Value="325" />
+    <Parameter ID="ReActionTask" Value="" />
+    <Parameter ID="ReActionTaskDisabled" Value="FALSE" />
+    <Parameter ID="TypePar1" Value="DINT" />
+    <Parameter ID="TypePar2" Value="DINT" />
+    <Parameter ID="TypePar3" Value="DINT" />
+    <Parameter ID="TypePar4" Value="BOOL" />
+    <Parameter ID="TypePar5" Value="DINT" />
+    <Parameter ID="TypePar6" Value="DINT" />
+    <Parameter ID="TypePar7" Value="DINT" />
+    <Parameter ID="TypeRes1" Value="DINT" />
+    <Parameter ID="TypeRes2" Value="DINT" />
+    <Parameter ID="TypeRes3" Value="DINT" />
+    <Parameter ID="TypeRes4" Value="BOOL" />
+    <Parameter ID="TypeRes5" Value="DINT" />
+    <Parameter ID="TypeRes6" Value="DINT" />
+    <Parameter ID="TypeRes7" Value="DINT" />
+    <Parameter ID="TemperatureCPUType" Value="INT" />
+    <Parameter ID="TemperatureENVType" Value="INT" />
+  </Module>
+  <Module Name="X20DI4375" Type="X20DI4375" Version="1.2.0.0">
+    <Connection Connector="SS1" TargetModule="X20TB12" TargetConnector="SS" />
+    <Connection Connector="SL" TargetModule="X20BM11" TargetConnector="SL1" />
+    <Parameter ID="Supervision" Value="off" />
+    <Parameter ID="AddModuleInfo" Value="on" />
+    <Parameter ID="SensorType01" Value="Parallel" />
+    <Parameter ID="SensorType02" Value="Parallel" />
+    <Parameter ID="SensorType03" Value="Parallel" />
+    <Parameter ID="SensorType04" Value="Parallel" />
+  </Module>
+  <Module Name="X20IF1082-2" Type="X20IF1082-2" Version="1.15.0.0">
+    <Connection Connector="SS" TargetModule="X20CP1382_RT" TargetConnector="SS1" />
+    <Connector Name="IF1">
+      <Parameter ID="DNAConfiguration" Value="manual" />
+      <Parameter ID="Mode" Value="CN" />
+      <Parameter ID="EplNatSubnet" Value="192.168.102.0" />
+      <Group ID="Channel1" />
+      <Parameter ID="ChannelID1" Value="bEsmPowerLinkStatus1" />
+      <Parameter ID="ChannelDirection1" Value="OUT" />
+      <Group ID="Channel2" />
+      <Parameter ID="ChannelID2" Value="bEsmPowerLinkStatus2" />
+      <Parameter ID="ChannelDirection2" Value="OUT" />
+      <Group ID="Channel3" />
+      <Parameter ID="ChannelID3" Value="iDo_0_Value" />
+      <Parameter ID="ChannelType3" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection3" Value="OUT" />
+      <Group ID="Channel4" />
+      <Parameter ID="ChannelID4" Value="iDo_0_ValueForce" Description="// for test mode" />
+      <Parameter ID="ChannelType4" Value="OCTET[2]" />
+      <Group ID="Channel5" />
+      <Parameter ID="ChannelID5" Value="iDo_0_Status" />
+      <Parameter ID="ChannelType5" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection5" Value="OUT" />
+      <Group ID="Channel6" />
+      <Parameter ID="ChannelID6" Value="iDo_ModuleFail" />
+      <Parameter ID="ChannelType6" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection6" Value="OUT" />
+      <Group ID="Channel7" />
+      <Parameter ID="ChannelID7" Value="iDi_0_Value" />
+      <Parameter ID="ChannelType7" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection7" Value="OUT" />
+      <Group ID="Channel8" />
+      <Parameter ID="ChannelID8" Value="iDi_1_Value" />
+      <Parameter ID="ChannelType8" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection8" Value="OUT" />
+      <Group ID="Channel9" />
+      <Parameter ID="ChannelID9" Value="iDi_2_Value" />
+      <Parameter ID="ChannelType9" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection9" Value="OUT" />
+      <Group ID="Channel10" />
+      <Parameter ID="ChannelID10" Value="iDi_ModuleFail" />
+      <Parameter ID="ChannelType10" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection10" Value="OUT" />
+      <Group ID="Channel11" />
+      <Parameter ID="ChannelID11" Value="iAi_0_CodeVal" />
+      <Parameter ID="ChannelType11" Value="OCTET[16]" />
+      <Parameter ID="ChannelDirection11" Value="OUT" />
+      <Group ID="Channel12" />
+      <Parameter ID="ChannelID12" Value="iAi_0_Status01" />
+      <Parameter ID="ChannelType12" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection12" Value="OUT" />
+      <Group ID="Channel13" />
+      <Parameter ID="ChannelID13" Value="iAi_ModuleFail" />
+      <Parameter ID="ChannelType13" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection13" Value="OUT" />
+      <Group ID="Channel14" />
+      <Parameter ID="ChannelID14" Value="iRtd_0_Value" />
+      <Parameter ID="ChannelType14" Value="OCTET[8]" />
+      <Parameter ID="ChannelDirection14" Value="OUT" />
+      <Group ID="Channel15" />
+      <Parameter ID="ChannelID15" Value="iRtd_0_Status" />
+      <Parameter ID="ChannelType15" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection15" Value="OUT" />
+      <Group ID="Channel16" />
+      <Parameter ID="ChannelID16" Value="iRtd_ModuleFail" />
+      <Parameter ID="ChannelType16" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection16" Value="OUT" />
+      <Group ID="Channel17" />
+      <Parameter ID="ChannelID17" Value="dEsmSpeed" />
+      <Parameter ID="ChannelType17" Value="REAL" />
+      <Parameter ID="ChannelDirection17" Value="OUT" />
+      <Group ID="Channel18" />
+      <Parameter ID="ChannelID18" Value="bTestMode" />
+      <Group ID="Channel19" />
+      <Parameter ID="ChannelID19" Value="bDiWb_0_Value" />
+      <Parameter ID="ChannelType19" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection19" Value="OUT" />
+      <Group ID="Channel20" />
+      <Parameter ID="ChannelID20" Value="bDiWb_0_Wb" />
+      <Parameter ID="ChannelType20" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection20" Value="OUT" />
+      <Group ID="Channel21" />
+      <Parameter ID="ChannelID21" Value="bDiWb_0_Sc" />
+      <Parameter ID="ChannelType21" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection21" Value="OUT" />
+      <Group ID="Channel22" />
+      <Parameter ID="ChannelID22" Value="iDiWb_ModuleFail" />
+      <Parameter ID="ChannelType22" Value="OCTET[2]" />
+      <Parameter ID="ChannelDirection22" Value="OUT" />
+      <Group ID="Channel23" />
+      <Parameter ID="ChannelID23" Value="AL_ESD_SPEED_SF" />
+      <Parameter ID="ChannelDirection23" Value="OUT" />
+      <Group ID="Channel24" />
+      <Parameter ID="ChannelID24" Value="AL_HT_TEMP_JACKET_OUT_2_SF" />
+      <Parameter ID="ChannelDirection24" Value="OUT" />
+      <Group ID="Channel25" />
+      <Parameter ID="ChannelID25" Value="AL_LO_ENG_PR_2_SF" />
+      <Parameter ID="ChannelDirection25" Value="OUT" />
+      <Group ID="Channel26" />
+      <Parameter ID="ChannelID26" Value="ESD_ESD_SPEED_O" />
+      <Parameter ID="ChannelDirection26" Value="OUT" />
+      <Group ID="Channel27" />
+      <Parameter ID="ChannelID27" Value="ESD_ESD_OIL_MIST_SHUTDOWN" />
+      <Parameter ID="ChannelDirection27" Value="OUT" />
+      <Group ID="Channel28" />
+      <Parameter ID="ChannelID28" Value="SD_HT_TEMP_JACKET_OUT_2_H3" />
+      <Parameter ID="ChannelDirection28" Value="OUT" />
+      <Group ID="Channel29" />
+      <Parameter ID="ChannelID29" Value="SD_LO_ENG_PR_2_L4" />
+      <Parameter ID="ChannelDirection29" Value="OUT" />
+      <Group ID="Channel30" />
+      <Parameter ID="ChannelID30" Value="P_ESD_Overspeed_TEST_ON" />
+      <Group ID="Channel31" />
+      <Parameter ID="ChannelID31" Value="PICKUP_PLS_CNT" />
+      <Parameter ID="ChannelType31" Value="DINT" />
+      <Parameter ID="ChannelDirection31" Value="OUT" />
+      <Group ID="Channel32" />
+      <Parameter ID="ChannelID32" Value="SPEED_INST" />
+      <Parameter ID="ChannelType32" Value="REAL" />
+      <Parameter ID="ChannelDirection32" Value="OUT" />
+      <Group ID="Channel33" />
+      <Parameter ID="ChannelID33" Value="SPEED_AVR" />
+      <Parameter ID="ChannelType33" Value="REAL" />
+      <Parameter ID="ChannelDirection33" Value="OUT" />
+      <Group ID="Channel34" />
+      <Parameter ID="ChannelID34" Value="SPEED_FLT_URL" />
+      <Parameter ID="ChannelType34" Value="DINT" />
+      <Parameter ID="ChannelDirection34" Value="OUT" />
+      <Group ID="Channel35" />
+      <Parameter ID="ChannelID35" Value="SPEED_FLT_LRL" />
+      <Parameter ID="ChannelType35" Value="DINT" />
+      <Parameter ID="ChannelDirection35" Value="OUT" />
+      <Group ID="Channel36" />
+      <Parameter ID="ChannelID36" Value="ESM_VER" />
+      <Parameter ID="ChannelType36" Value="OCTET[8]" />
+      <Parameter ID="ChannelDirection36" Value="OUT" />
+      <Group ID="Channel37" />
+      <Parameter ID="ChannelID37" Value="REF_LUT_SD_LO2" />
+      <Parameter ID="ChannelType37" Value="OCTET[8]" />
+      <Parameter ID="ChannelDirection37" Value="OUT" />
+      <Group ID="Channel38" />
+      <Parameter ID="ChannelID38" Value="REF_ESM_ESD_ACTUAL" />
+      <Parameter ID="ChannelType38" Value="OCTET[8]" />
+      <Parameter ID="ChannelDirection38" Value="OUT" />
+      <Group ID="Channel39" />
+      <Parameter ID="ChannelID39" Value="REF_SD_HT_CW_T_JOUT2" />
+      <Parameter ID="ChannelType39" Value="REAL" />
+      <Parameter ID="ChannelDirection39" Value="OUT" />
+      <Group ID="Channel40" />
+      <Parameter ID="ChannelID40" Value="REF_LUT_SD_LO2_X1" />
+      <Parameter ID="ChannelType40" Value="REAL" />
+      <Parameter ID="ChannelDirection40" Value="OUT" />
+      <Group ID="Channel41" />
+      <Parameter ID="ChannelID41" Value="REF_LUT_SD_LO2_X2" />
+      <Parameter ID="ChannelType41" Value="REAL" />
+      <Parameter ID="ChannelDirection41" Value="OUT" />
+      <Group ID="Channel42" />
+      <Parameter ID="ChannelID42" Value="REF_LUT_SD_LO2_X3" />
+      <Parameter ID="ChannelType42" Value="REAL" />
+      <Parameter ID="ChannelDirection42" Value="OUT" />
+      <Group ID="Channel43" />
+      <Parameter ID="ChannelID43" Value="REF_LUT_SD_LO2_X4" />
+      <Parameter ID="ChannelType43" Value="REAL" />
+      <Parameter ID="ChannelDirection43" Value="OUT" />
+      <Group ID="Channel44" />
+      <Parameter ID="ChannelID44" Value="REF_LUT_SD_LO2_X5" />
+      <Parameter ID="ChannelType44" Value="REAL" />
+      <Parameter ID="ChannelDirection44" Value="OUT" />
+      <Group ID="Channel45" />
+      <Parameter ID="ChannelID45" Value="REF_LUT_SD_LO2_Y1" />
+      <Parameter ID="ChannelType45" Value="REAL" />
+      <Parameter ID="ChannelDirection45" Value="OUT" />
+      <Group ID="Channel46" />
+      <Parameter ID="ChannelID46" Value="REF_LUT_SD_LO2_Y2" />
+      <Parameter ID="ChannelType46" Value="REAL" />
+      <Parameter ID="ChannelDirection46" Value="OUT" />
+      <Group ID="Channel47" />
+      <Parameter ID="ChannelID47" Value="REF_LUT_SD_LO2_Y3" />
+      <Parameter ID="ChannelType47" Value="REAL" />
+      <Parameter ID="ChannelDirection47" Value="OUT" />
+      <Group ID="Channel48" />
+      <Parameter ID="ChannelID48" Value="REF_LUT_SD_LO2_Y4" />
+      <Parameter ID="ChannelType48" Value="REAL" />
+      <Parameter ID="ChannelDirection48" Value="OUT" />
+      <Group ID="Channel49" />
+      <Parameter ID="ChannelID49" Value="REF_LUT_SD_LO2_Y5" />
+      <Parameter ID="ChannelType49" Value="REAL" />
+      <Parameter ID="ChannelDirection49" Value="OUT" />
+      <Group ID="Channel50" />
+      <Parameter ID="ChannelID50" Value="REF_OVRSPD_TEST_LIM" />
+      <Parameter ID="ChannelType50" Value="REAL" />
+      <Parameter ID="ChannelDirection50" Value="OUT" />
+      <Group ID="Channel51" />
+      <Parameter ID="ChannelID51" Value="fOvrSpdLimit" />
+      <Parameter ID="ChannelType51" Value="REAL" />
+      <Parameter ID="ChannelDirection51" Value="OUT" />
+      <Group ID="Channel52" />
+      <Parameter ID="ChannelID52" Value="fFlyWheel" />
+      <Parameter ID="ChannelType52" Value="UDINT" />
+      <Parameter ID="ChannelDirection52" Value="OUT" />
+      <Group ID="Channel53" />
+      <Parameter ID="ChannelID53" Value="REF_SPD_LIM_PT622" />
+      <Parameter ID="ChannelType53" Value="REAL" />
+      <Parameter ID="ChannelDirection53" Value="OUT" />
+      <Group ID="Channel54" />
+      <Parameter ID="ChannelID54" Value="FLAG_BLACKOUT" />
+      <Group ID="Channel55" />
+      <Parameter ID="ChannelID55" Value="BLACK_OUT_SET_TIME" />
+      <Parameter ID="ChannelType55" Value="REAL" />
+      <Group ID="Channel56" />
+      <Parameter ID="ChannelID56" Value="iEsmCpuTemp" />
+      <Parameter ID="ChannelType56" Value="INT" />
+      <Parameter ID="ChannelDirection56" Value="OUT" />
+      <Group ID="Channel57" />
+      <Parameter ID="ChannelID57" Value="iEsmCoolingPlateTemp" />
+      <Parameter ID="ChannelType57" Value="INT" />
+      <Parameter ID="ChannelDirection57" Value="OUT" />
+      <Group ID="Channel58" />
+      <Parameter ID="ChannelID58" Value="udiEsmSn" />
+      <Parameter ID="ChannelType58" Value="UDINT" />
+      <Parameter ID="ChannelDirection58" Value="OUT" />
+      <Group ID="Channel59" />
+      <Parameter ID="ChannelID59" Value="uiEsmModNo" />
+      <Parameter ID="ChannelType59" Value="UINT" />
+      <Parameter ID="ChannelDirection59" Value="OUT" />
+      <Group ID="Channel60" />
+      <Parameter ID="ChannelID60" Value="DATE_AND_TIME" />
+      <Parameter ID="ChannelType60" Value="OCTET[12]" />
+      <Group ID="Channel61" />
+      <Parameter ID="ChannelID61" Value="bMcmTimeUpdated" />
+      <Group ID="Channel62" />
+      <Parameter ID="ChannelID62" Value="bEsmTimeUpdated" />
+      <Parameter ID="ChannelDirection62" Value="OUT" />
+      <Group ID="Channel63" />
+      <Parameter ID="ChannelID63" Value="uiMcmTimeZone" />
+      <Parameter ID="ChannelType63" Value="UINT" />
+    </Connector>
+  </Module>
+  <Module Name="X20TB12" Type="X20TB12" Version="1.0.0.0" />
+  <Module Name="X20TB12a" Type="X20TB12" Version="1.0.0.0" />
+  <Module Name="X20TB1F" Type="X20TB1F" Version="1.0.0.0" />
+  <Module Name="X20TB1F1" Type="X20TB1F" Version="1.0.0.0" />
+  <Module Name="X20TB1F2" Type="X20TB1F" Version="1.0.0.0" />
+</Hardware>

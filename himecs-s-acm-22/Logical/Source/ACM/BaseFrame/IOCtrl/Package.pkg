@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.5.113 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">gIoMon.typ</Object>
+    <Object Type="File">gIoMon.var</Object>
+    <Object Type="File" Description="Package data types">gForce.typ</Object>
+    <Object Type="File" Description="Package variables">gForce.var</Object>
+    <Object Type="Package">chkForce</Object>
+    <Object Type="Package" Description="Digital input package">Input</Object>
+    <Object Type="Package" Description="Digital output package">Output</Object>
+  </Objects>
+</Package>

@@ -1,0 +1,67 @@
+(* Package : IOFramework
+  Task    : IoForce
+  File    : IoForce.var
+  Purpose : Local variables for force-management task
+ 
+  Design note:
+  - This task replaces the legacy BaseFrame chkForce task.
+  - TestMode behavior is kept compatible with legacy atTestMode.st.
+  - AI force handling uses ForceValue-only policy.
+  - AO force handling accepts Engineering Value or Analog Value.
+  - Code/current fields are maintained as COSMO display feedback.
+*)
+(* Task control and status *)
+VAR
+	IoForceEnable : BOOL := TRUE;
+	IoForceReady : BOOL := FALSE;
+	IoForceBusy : BOOL := FALSE;
+	IoForceError : BOOL := FALSE;
+	ForceApplyCounter : UDINT := 0;
+	ForceAiCounter : UDINT := 0;
+	ForceAoCounter : UDINT := 0;
+	ForceRtdCounter : UDINT := 0;
+	ForceSkipCounter : UDINT := 0;
+	ForceErrorCounter : UDINT := 0;
+END_VAR
+(* Loop and binding working variables *)
+VAR
+	PointIndex : UINT;
+	PointLimit : UINT;
+	ModuleIndex : UINT;
+	ChannelIndex : UINT;
+	Domain : IO_DOMAIN_enum;
+	Family : IO_FAMILY_enum;
+	Direction : IO_DIR_enum;
+	SignalType : UINT;
+	ActiveMin : REAL;
+	ActiveMax : REAL;
+END_VAR
+(* Force calculation working variables *)
+VAR
+	ForceValue : REAL;
+	ForceAnalogValue : REAL;
+	ForceCodeValue : INT;
+	SensorFail : BOOL;
+	RawMin : INT;
+	RawMax : INT;
+	RawRangeOk : BOOL;
+	AnalogMin : REAL;
+	AnalogMax : REAL;
+	AnalogRangeOk : BOOL;
+	AnalogRange : IoAnalogRange_typ;
+END_VAR
+(* TestMode working variables *)
+VAR
+	TestModeActive : BOOL;
+	GasLeakageActive : BOOL;
+	ModuleNo : UINT;
+	ChannelNo : UINT;
+END_VAR
+(* Force normalization constants *)
+VAR CONSTANT
+	IO_FORCE_AI_LOWER_CURRENT_MA : REAL := 3.0;
+	IO_FORCE_AI_UPPER_CURRENT_MA : REAL := 20.0;
+	IO_FORCE_RTD_MIN_TEMP : REAL := -200.0;
+	IO_FORCE_RTD_MAX_TEMP : REAL := 850.0;
+	IO_FORCE_RTD_SCALE : REAL := 10.0;
+END_VAR

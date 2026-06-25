@@ -1,0 +1,151 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   19 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_LOAD_REDUCTION_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_MAX"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.OFF.LOAD_MAX"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_REDUCTION_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_2.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_REDUCTION"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_LIMITATION_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_LIMITATION_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_LIMITATION_2.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_LIMITATION"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_LIMITATION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_LIMITATION.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_REDUCTION_LIMITATION_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_LIMITATION_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_LIMITATION_2.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_REDUCTION_LIMITATION"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_LIMITATION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_REQUEST_DO_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_REDUCTION_GRU.ON.LOAD_REDUCTION_LIMITATION.REQUEST_DO_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DO_LR_REQ_2_PMS_ACT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DO_LR_REQ_2_PMS_ACT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DO_LR_REQ_PMS_ACT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DO_LR_REQ_PMS_ACT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LOAD_LIMIT_STEP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LOAD_LIMIT_STEP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c85_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

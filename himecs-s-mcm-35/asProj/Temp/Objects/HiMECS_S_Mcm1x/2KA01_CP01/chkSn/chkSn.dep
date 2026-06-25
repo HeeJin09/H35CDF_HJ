@@ -1,0 +1,3 @@
+$(AS_PROJECT_PATH)/Logical/chkSn/chkSn/Variables.var
+$(AS_PROJECT_PATH)/Logical/chkSn/gSnParam.var
+$(AS_PROJECT_PATH)/Logical/Global/gMiscellaneous.var

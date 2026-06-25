@@ -1,0 +1,158 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   20 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_MSS_CA_TRIP"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_CA_TRIP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_KNOCK_TRIP_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_KNOCK_TRIP_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_KNOCK_TRIP_BLK.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_GAC_TRIP"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_GAC_TRIP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_KNOCK_TRIP"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_KNOCK_TRIP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_CA_TRIP_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_CA_TRIP_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_CA_TRIP_BLK.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_TRIP"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_TRIP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_GAC_TRIP_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_GAC_TRIP_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_GAC_TRIP_BLK.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MSS_TRIP_CA"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MSS_TRIP_CA"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MSS_TRIP_GAC"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MSS_TRIP_GAC"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MSS_TRIP_KNOCK"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MSS_TRIP_KNOCK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c83_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "presentTicks"\
+      Description  "CurrentCount"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "elapsedTicks"\
+      Description  "ElapsedCount"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "previousTicks"\
+      Description  "PreviousCount"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

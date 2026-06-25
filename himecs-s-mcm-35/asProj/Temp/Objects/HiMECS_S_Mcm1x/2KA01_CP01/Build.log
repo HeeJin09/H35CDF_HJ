@@ -1,0 +1,2 @@
+HiMECS_S_Mcm | HiMECS_S_Mcm1x | Build
+mingw32-make.exe, Error = False. Call = mingw32-make.exe  -r -f "D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\asProj\Temp\Objects\HiMECS_S_Mcm1x\2KA01_CP01\#cpu_tp.mak" -k

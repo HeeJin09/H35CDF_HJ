@@ -1,0 +1,12 @@
+VAR
+	testAi : ARRAY[0..2] OF typAi;
+	testCal : ARRAY[0..2] OF fbCalAi;
+	usiLoopCnt1 : USINT;
+	usiLoopCnt2 : USINT;
+	testAo : ARRAY[0..5] OF typAo;
+	testCalAo : ARRAY[0..5] OF fbCalAo;
+	fbBitManiUiPack : fbBitManiPackUi;
+	abTestArr : ARRAY[0..15] OF BOOL;
+	abTestArr2 : ARRAY[0..15] OF BOOL;
+	fbBitManiUiUnpack : fbBitManiUnpackUi;
+END_VAR

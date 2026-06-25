@@ -1,0 +1,63 @@
+(*
+AiValueType*)
+VAR CONSTANT
+	AI_RSVD : USINT := 0; (*No conversion (Reserved channel)*)
+	AI_BAR_10 : USINT := 1; (*0~10 bar*)
+	AI_BAR_16 : USINT := 2; (*0~16 bar*)
+	AI_BAR_40 : USINT := 3; (*0~40 bar*)
+	AI_BAR_1600 : USINT := 4; (*0~1600 bar*)
+	AI_BAR_M30_P30 : USINT := 5; (*-30~30 mbar*)
+	AI_MBAR_M100_P100 : USINT := 6; (*-100~100 mbar*)
+	AI_PCNT_100 : USINT := 7; (*0~100 %*)
+	AI_PCNT_108 : USINT := 8; (*0~108 %*)
+	AI_PCNT_110 : USINT := 9; (*0~110 %*)
+	AI_FLOWMETER : USINT := 10; (*25~400 m2/h*)
+	AI_RPM_1000 : USINT := 11; (*0~1000 rpm*)
+	AI_RPM_1200 : USINT := 12; (*0~1200 rpm*)
+	AI_VOLT_M10_P10 : USINT := 13; (*-10~10V / Code will be converted -10~10V value)*)
+	AI_CUR_4_20 : USINT := 14; (*4~20 mA (Code will be converted 4-20mA value)*)
+	AI_CUR_0_20 : USINT := 15; (*0~20 mA (Code will be converted 0-20mA value)*)
+	AI_CDEG_0_200 : USINT := 16; (*0~200 Celsius degree*)
+	AI_CONFIGURABLE : USINT := 17; (*Configurable*)
+	AI_CONF_OPT : USINT := 18; (*Minimum current and maximum physical value configurable*)
+END_VAR
+(*
+AiConfigType*)
+VAR CONSTANT
+	AI_CONF_CUR_4_20 : USINT := 0; (*4~20mA*)
+	AI_CONF_CUR_0_20 : USINT := 1; (*0~20mA*)
+	AI_CONF_VLT_M10_P10 : USINT := 2; (*-10~+10V*)
+	AI_CONF_CUR_4_20_OPT : USINT := 3; (*Minimum current and maximum physical value configurable*)
+END_VAR
+(*
+AoValueType*)
+VAR CONSTANT
+	AO_RSVD : USINT := 0; (*No conversion (Reserved channel)*)
+	AO_PCNT_100 : USINT := 1; (*0~100 %*)
+	AO_PCNT_110 : USINT := 2; (*0~110 %*)
+	AO_RPM_1000 : USINT := 3; (*0~1000 rpm*)
+	AO_RPM_1200 : USINT := 4; (*0~1200 rpm*)
+	AO_CUR_4_20 : USINT := 7; (*4~20mA*)
+	AO_CUR_0_20 : USINT := 8; (*0~20mA*)
+	AO_CONFIGURABLE : USINT := 9; (*Configurable*)
+END_VAR
+(*
+AoConfigType*)
+VAR CONSTANT
+	AO_CONF_CUR_4_20 : USINT := 0; (*4~20mA 0-32767*)
+	AO_CONF_CUR_0_20_T1 : USINT := 1; (*0~20mA 0-24000*)
+	AO_CONF_CUR_0_20_T2 : USINT := 2; (*0~20mA 0-32767*)
+	AO_CONF_CUR_0_20_T3 : USINT := 3; (*0~20mA 0-65535*)
+END_VAR
+(*
+AI/AO Mode*)
+VAR CONSTANT
+	AI_MODE : USINT := 0;
+	AO_MODE : USINT := 1;
+END_VAR
+(*
+Bit manipulation*)
+VAR CONSTANT
+	PACK : USINT := 0;
+	UNPACK : USINT := 1;
+END_VAR

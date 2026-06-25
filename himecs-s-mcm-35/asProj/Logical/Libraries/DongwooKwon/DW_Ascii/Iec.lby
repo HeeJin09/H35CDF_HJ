@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Library SubType="Iec" xmlns="http://br-automation.co.at/AS/Library">
+  <Files>
+    <File Description="Exported constants">DW_Ascii.var</File>
+  </Files>
+</Library>

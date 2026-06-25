@@ -1,0 +1,12 @@
+(*
+// Internal counter to check comm. failure*)
+VAR
+	uiHmiHbCnt : UINT;
+END_VAR
+VAR CONSTANT
+	HMI_HB_CNT_MAX : UINT := 30;
+END_VAR
+VAR
+	bHmiHbCurrVal : BOOL;
+	bHmiHbPrevVal : BOOL;
+END_VAR

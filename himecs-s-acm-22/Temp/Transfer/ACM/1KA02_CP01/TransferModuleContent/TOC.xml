@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Toc Version="2" MinorVersion="0">
+	<Application>
+		<Class Name="Os">
+			<Folder Name="Brm" ProjectDependent="1" IgnoreDifference="0">
+				<File Name="@cfX20CP04xx.br" Size="4100" HashValue="C594974A9F50A5AC9BA2CDB5AC0C8322" ProjectDependent="1" IgnoreDifference="0" />
+				<File Name="@sbX20CP04xx.br" Size="2264" HashValue="ACE783679B87322EBA1AB7E6CC9EE6D4" ProjectDependent="1" IgnoreDifference="0" />
+			</Folder>
+			<Folder Name="System" ProjectDependent="1" IgnoreDifference="0">
+				<Folder Name="BASE" ProjectDependent="1" IgnoreDifference="0">
+					<Folder Name="COMPONENTS" ProjectDependent="1" IgnoreDifference="0">
+						<File Name="ArLcTextP.br" Size="297124" HashValue="5718B68ED8B94A4B56792A8B85AEFB50" ProjectDependent="1" IgnoreDifference="0" />
+						<File Name="ArUnitSys.br" Size="497176" HashValue="AC2BAE474618E31485E9709828BCBA14" ProjectDependent="1" IgnoreDifference="0" />
+					</Folder>
+					<Folder Name="FW" ProjectDependent="1" IgnoreDifference="0">
+						<File Name="0030#0.bl.gz" Size="34359" HashValue="4E89C62BBDA9586923F8E899686E821A" ProjectDependent="1" IgnoreDifference="0" />
+					</Folder>
+					<Folder Name="HWD" ProjectDependent="1" IgnoreDifference="0">
+						<File Name="AsHwdhw_upl.xml.gz" Size="16565" HashValue="5BCEF8474EEC59BAC13161F4E5BD2D69" ProjectDependent="1" IgnoreDifference="0" />
+						<File Name="AsHwdx90cp.xml.gz" Size="19063" HashValue="FC19ACF9214523F781A1CC9A2F30937A" ProjectDependent="1" IgnoreDifference="0" />
+					</Folder>
+				</Folder>
+				<Folder Name="DKM" ProjectDependent="1" IgnoreDifference="0">
+					<File Name="dkm_gdbserver_brelf.out" Size="230074" HashValue="470E7C0C923485DC68A5280E0AF2F2EB" ProjectDependent="1" IgnoreDifference="0" />
+					<File Name="dkm_opcua.out.gz" Size="1062920" HashValue="C85B623BCBFE0D9E50C80901D96114CA" ProjectDependent="1" IgnoreDifference="0" />
+					<File Name="dkm_plkFwType6.out" Size="123762" HashValue="90A2764CA4E705D2341BE5B6CA93B2CB" ProjectDependent="1" IgnoreDifference="0" />
+					<File Name="dkm_rbac.out" Size="33934" HashValue="F25BC5D3077725ABEF65BC019392B574" ProjectDependent="1" IgnoreDifference="0" />
+					<File Name="dkm_scm.out" Size="145189" HashValue="A904621B3E6908648BAF2EBE8584AEF4" ProjectDependent="1" IgnoreDifference="0" />
+					<File Name="dkms.xml" Size="605" HashValue="5449677F0748C170F50189CD54ECC3FE" ProjectDependent="1" IgnoreDifference="0" />
+				</Folder>
+				<Folder Name="SDM" ProjectDependent="1" IgnoreDifference="0">
+					<File Name="arsdm.tar.gz" Size="545209" HashValue="6C1DED9BC3799ACA14C61B8CA3E087C5" ProjectDependent="1" IgnoreDifference="0" />
+				</Folder>
+				<Folder Name="TOC" ProjectDependent="1" IgnoreDifference="0">
+					<File Name="ftoc.xml" Size="185" HashValue="5236588FC50BAFD15276E800159B75C0" ProjectDependent="1" IgnoreDifference="0" />
+				</Folder>
+				<Folder Name="WEBSERV" ProjectDependent="1" IgnoreDifference="0">
+					<File Name="ArWebServ.br" Size="124112" HashValue="5871C25AEB2F22188499330B3760FCB5" ProjectDependent="1" IgnoreDifference="0" />
+				</Folder>
+			</Folder>
+		</Class>
+		<Memory Name="SYSROM">
+			<Module Name="::$$sysconf" Type="129" Size="67928" Modified="2026-06-21 00:16:50" Version="4.93" ProjectDependent="1" Reboot="1" />
+			<Module Name="::TCData" Type="209" Size="3796004" Modified="2026-06-21 00:15:30" Version="1.00" ProjectDependent="1" />
+			<Module Name="::arconfig" Type="132" Size="1565364" Modified="2026-06-21 00:16:50" Version="1.001" ProjectDependent="1" Reboot="1" />
+			<Module Name="::asfw" Type="67" Size="1943904" Modified="2026-06-21 00:16:50" Version="1.001" ProjectDependent="1" Reboot="1" />
+			<Module Name="::ashwd" Type="67" Size="11652" Modified="2026-06-21 00:16:51" Version="1.001" ProjectDependent="1" Reboot="1" />
+		</Memory>
+		<Memory Name="USERROM">
+			<Module Name="::AcmIcnRx" Type="17" Size="6832" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::AcmIcnTx" Type="17" Size="8868" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::AdapterPos" Type="17" Size="22088" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::AdapterPre" Type="17" Size="23432" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::AsARCfg" Type="18" Size="59608" Modified="2026-03-05 08:33:50" Version="4.93" ProjectDependent="1" />
+			<Module Name="::AsBrStr" Type="18" Size="11636" Modified="2026-03-05 08:41:39" Version="4.93" ProjectDependent="1" />
+			<Module Name="::AsIecCon" Type="18" Size="17508" Modified="2026-03-05 08:18:38" Version="4.93" ProjectDependent="1" />
+			<Module Name="::AsUSB" Type="18" Size="11764" Modified="2026-03-05 08:15:09" Version="4.93" ProjectDependent="1" />
+			<Module Name="::CheckPl" Type="17" Size="2448" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::Common" Type="18" Size="5404" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::DRV_mbus" Type="18" Size="25124" Modified="2026-03-05 08:36:03" Version="4.93" ProjectDependent="1" />
+			<Module Name="::DW_Ascii" Type="18" Size="1636" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::DW_MpError" Type="18" Size="1640" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::DW_MpNet" Type="18" Size="4276" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::DataObj" Type="18" Size="15564" Modified="2026-03-05 08:30:48" Version="4.93" ProjectDependent="1" />
+			<Module Name="::FileIO" Type="18" Size="45772" Modified="2026-03-05 08:48:31" Version="4.93" ProjectDependent="1" />
+			<Module Name="::IDInfoImpo" Type="17" Size="14460" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::IoBinding" Type="17" Size="7652" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::IoCore" Type="18" Size="6928" Modified="2026-06-14 12:54:01" Version="1.002" ProjectDependent="1" />
+			<Module Name="::IoForce" Type="17" Size="13564" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::IoHwStatus" Type="17" Size="9624" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::IpSetting" Type="17" Size="11648" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::MASTER" Type="65" Size="280" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::MbRtuSlave" Type="17" Size="9264" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::MbTcpSlave" Type="17" Size="25596" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::ParFile" Type="17" Size="9500" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::Role" Type="136" Size="760" Modified="2026-06-21 00:15:30" Version="1.00" ProjectDependent="1" />
+			<Module Name="::SetPlcTime" Type="17" Size="5232" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::UsbDevLink" Type="17" Size="7596" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::User" Type="136" Size="648" Modified="2026-06-21 00:15:30" Version="1.00" ProjectDependent="1" />
+			<Module Name="::ashwac" Type="136" Size="212" Modified="2026-06-21 00:15:30" Version="1.00" ProjectDependent="1" />
+			<Module Name="::asstring" Type="18" Size="10640" Modified="2026-03-05 08:05:03" Version="4.93" ProjectDependent="1" />
+			<Module Name="::astime" Type="18" Size="32272" Modified="2026-03-05 08:08:25" Version="4.93" ProjectDependent="1" />
+			<Module Name="::datamod" Type="65" Size="264" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::dvframe" Type="18" Size="29912" Modified="2026-03-05 08:41:22" Version="4.93" ProjectDependent="1" />
+			<Module Name="::gCheckSCRC" Type="17" Size="2632" Modified="2026-06-21 00:15:27" Version="1.001" ProjectDependent="1" />
+			<Module Name="::iomap" Type="50" Size="1445744" Modified="2026-06-21 00:16:51" Version="1.001" ProjectDependent="1" />
+			<Module Name="::runtime" Type="18" Size="30408" Modified="2026-03-05 08:57:15" Version="4.93" ProjectDependent="1" />
+			<Module Name="::standard" Type="18" Size="12204" Modified="2026-03-05 09:00:37" Version="4.93" ProjectDependent="1" />
+			<Module Name="::udbdef" Type="210" Size="70264" Modified="2014-04-10 10:00:00" Version="0.01" ProjectDependent="1" />
+		</Memory>
+	</Application>
+</Toc>

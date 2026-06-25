@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.5.113 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="Package" Description="IO initialization">IOInit</Object>
+    <Object Type="Package" Description="iCN interface">IcnIntf</Object>
+    <Object Type="Package" Description="IO control package">IOCtrl</Object>
+    <Object Type="Package">Parameters</Object>
+  </Objects>
+</Package>

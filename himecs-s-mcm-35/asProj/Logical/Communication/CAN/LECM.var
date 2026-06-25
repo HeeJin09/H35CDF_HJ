@@ -1,0 +1,151 @@
+(*_______________________________________________________________ 
+ J1939 COMMON*)
+VAR CONSTANT
+	CAN_PDU_SIZE : USINT := 8; (*CAN J1939 PDU Size = 8*)
+END_VAR
+VAR
+	InTestMode : BOOL; (*COSMO  test mode gate for Tx data*)
+	LecmSystemInitDone : BOOL; (* Lecm CAN Network Initialize Done*)
+	LecmCanNet : LecmCanNetworkType;
+	ConfigSystem : SystemConfigType; (* --- System Configuration & State --- *)
+	NodeBusMap : ARRAY[0..4] OF CanBusChannelEnum;
+END_VAR
+VAR CONSTANT
+	ICM_Primary : USINT := 0; (*Primary  for LECM*)
+	ICM_Secondary : USINT := 1; (*Secondary for LECM*)
+	MAX_LECM_NODES : USINT := 5; (* Max LECM Node Number*)
+	MAX_LECM_MIN_1 : USINT := MAX_LECM_NODES-1; (* Max LECM Node Number*)
+	MAX_CANNODE_MIN_1 : USINT := 1;
+	MAX_ECCI_MIN_1 : USINT := 9; (*0..9 = 10 Cylinders. Maximum allowed value for ECCIx minimum threshold*)
+	MAX_KNOCK_MIN_1 : USINT := 9; (*0..9 = 10 Knock Infomation*)
+	RTCDC_NODE : USINT := 0; (* Node Number of RTCDC*)
+END_VAR
+(*EID mode*)
+VAR CONSTANT
+	INJ_MODE : USINT := 1; (*EID injection mode*)
+	MIXED_MODE : USINT := 0; (*EID mixed mode*)
+END_VAR
+(*_______________________________________________________________ 
+ LECM*)
+VAR CONSTANT
+	RTCDC_NODE_IDX : USINT := 0; (*LECM node index dedicated to the RTCDC function (e.g., 0 = LECM#1)*)
+END_VAR
+(*Communication Status*)
+VAR
+	abIcmACommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*LECM A bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+	abIcmBCommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*LECM B bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+	abIcmCCommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*LECM C bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+	abIcmDCommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*LECM D bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+	abIcmECommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*LECM E bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+	abIcmASpeedFail : ARRAY[0..1] OF BOOL; (*ICM Speed fault for A bank*)
+	abIcmBSpeedFail : ARRAY[0..1] OF BOOL; (*ICM Speed fault for B bank*)
+	abIcmCSpeedFail : ARRAY[0..1] OF BOOL; (*ICM Speed fault for C bank*)
+	abIcmDSpeedFail : ARRAY[0..1] OF BOOL; (*ICM Speed fault for D bank*)
+	abIcmESpeedFail : ARRAY[0..1] OF BOOL; (*ICM Speed fault for E bank*)
+	abPressSensorFail_A : ARRAY[0..9] OF BOOL; (*RTCDC, Pressure sensor failure for A bank*)
+	abPressSensorFail_B : ARRAY[0..9] OF BOOL; (*RTCDC, Pressure sensor failure for B bank*)
+	abCan1Status : ARRAY[0..3] OF BOOL; (*index 0: CAN warning, index 1: CAN passive, index 2: CAN bus off, index 3: CAN RX buffer overrun*)
+	abCan1StatusAck : ARRAY[0..3] OF BOOL; (*index 0: CAN warning, index 1: CAN passive, index 2: CAN bus off, index 3: CAN RX buffer overrun*)
+	abCan2Status : ARRAY[0..3] OF BOOL; (*index 0: CAN warning, index 1: CAN passive, index 2: CAN bus off, index 3: CAN RX buffer overrun*)
+	abCan2StatusAck : ARRAY[0..3] OF BOOL; (*index 0: CAN warning, index 1: CAN passive, index 2: CAN bus off, index 3: CAN RX buffer overrun*)
+	abSparkCommFailFlag : ARRAY[0..1] OF BOOL; (*LECM A bank / 0: ICM CAN#2, 1: ICM CAN#3*)
+END_VAR
+(*TDC offset & Injector Testing*)
+VAR
+	usiEidMode : USINT := INJ_MODE; (*LECM EID mode 0=MIXED_MODE, 1=INJ_MODE*)
+	uiKnockcor : REAL;
+	bstrAuxTdcOffPPACycCntLocal : BOOL := FALSE; (*AUX TDC Offset & Peak Pressure Averaging Cycle Count Local Variables*)
+	bSparkMajorAl : USINT; (*0: normal, 1: abnormal(Communication failure)*)
+END_VAR
+(*TDC offset & Injector Testing*)
+VAR
+	bTdcoffInjTestEnable : BOOL := FALSE;
+	bTdcoffInjTestEnable_Pre : BOOL := FALSE;
+END_VAR
+(*Clear Active DTCs & Previously Active DTCs*)
+VAR
+	bClearActiveDTCsEnableLocal : BOOL := FALSE; (*Clear Active DTCs & Previously Active DTCs Local Variables*)
+	bClearActiveDTCsEnable : BOOL := FALSE;
+	bClearActiveDTCsEnableMCM : BOOL := FALSE;
+	bClearActiveDTCsEnableACM : BOOL := FALSE;
+	bClearActiveDTCsEnableCOSMO : BOOL := FALSE;
+END_VAR
+(*J1939 data structure for control logic*)
+VAR
+	strLecmA_Rx : typLecmRxData;
+	strLecmB_Rx : typLecmRxData;
+	strLecmC_Rx : typLecmRxData;
+	strLecmD_Rx : typLecmRxData;
+	strLecmE_Rx : typLecmRxData;
+	strLecmAForce_Rx : typLecmRxForce;
+	strLecmBForce_Rx : typLecmRxForce;
+	strLecmCForce_Rx : typLecmRxForce;
+	strLecmDForce_Rx : typLecmRxForce;
+	strLecmEForce_Rx : typLecmRxForce;
+	strLecmA_Tx : typLecmTxData;
+	strLecmB_Tx : typLecmTxData;
+	strLecmC_Tx : typLecmTxData;
+	strLecmD_Tx : typLecmTxData;
+	strLecmE_Tx : typLecmTxData;
+	strLecmA_Add1_Tx : typLecmTxData;
+	strLecmAMon_Tx : typLecmTxData;
+	strLecmBMon_Tx : typLecmTxData;
+	strLecmCMon_Tx : typLecmTxData;
+	strLecmDMon_Tx : typLecmTxData;
+	strLecmEMon_Tx : typLecmTxData;
+	strLecmA_Add1_Mon_Tx : typLecmTxData;
+	strLecmAOTS_Rx : typLecmRxForce;
+	strLecmBOTS_Rx : typLecmRxForce;
+	strLecmCOTS_Rx : typLecmRxForce;
+	strLecmDOTS_Rx : typLecmRxForce;
+	strLecmEOTS_Rx : typLecmRxForce;
+END_VAR
+(*Bit to check ICM Communication status*)
+VAR
+	abGavDetErr_A : ARRAY[0..9] OF BOOL;
+	abGavDetErr_B : ARRAY[0..9] OF BOOL;
+	abGavDetErr_C : ARRAY[0..9] OF BOOL;
+	abGavDetErr_D : ARRAY[0..9] OF BOOL;
+	abGavDetErr_E : ARRAY[0..9] OF BOOL;
+END_VAR
+(*Detrirmental error array*)
+VAR
+	abPilotDetErr_A : ARRAY[0..9] OF BOOL;
+	abPilotDetErr_B : ARRAY[0..9] OF BOOL;
+	abPilotDetErr_C : ARRAY[0..9] OF BOOL;
+	abPilotDetErr_D : ARRAY[0..9] OF BOOL;
+	abPilotDetErr_E : ARRAY[0..9] OF BOOL;
+END_VAR
+(*_______________________________________________________________ 
+ MIC6*)
+VAR CONSTANT
+	MAX_MIC6_CYLINDER_MIN_1 : USINT := 23; (*[CONSTANT] Max. Cylinder 1..24*)
+	MAX_MIC6_COMM_FAIL_COUNT : UINT := 5; (*[CONSTANT] Max. count value to check MIC6 communication failure*)
+END_VAR
+(*J1939 data structure for control logic*)
+VAR
+	strMIC6_Rx : typMIC6RxData;
+	strMIC6_Tx : typMIC6TxData;
+	strMIC6Mon_Tx : typMIC6TxData;
+END_VAR
+(*Communication Status*)
+VAR
+	auiMIC6CommFailCnt : ARRAY[0..1] OF UINT := [2(MAX_MIC6_COMM_FAIL_COUNT)];
+	abMIC6CommFailFlag : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*MIC6 / 0: MIC6 CAN#2, 1: MIC6 CAN#3*)
+	abMIC6MajorAlarm : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*MIC6 Major Alarm / 0: MIC6 CAN#2, 1: MIC6 CAN#3*)
+	abMIC6MinorAlarm : ARRAY[0..1] OF BOOL := [2(FALSE)]; (*MIC6 Minor Alarm / 0: MIC6 CAN#2, 1: MIC6 CAN#3*)
+END_VAR
+(*_______________________________________________________________ 
+ KMM*)
+VAR
+	IsKmmEnabled : BOOL;
+END_VAR
+VAR CONSTANT
+	KMM_NODE_IDX : USINT := 1; (*LECM node index dedicated to the KMM function (e.g., 1 = LECM#2)*)
+END_VAR
+VAR
+	bKmmCommFailFlag : BOOL := FALSE;
+	strKmm_Rx : typKmmRxData;
+	strKmmForce_Rx : typKmmRxForce;
+	EngineType : USINT;
+END_VAR

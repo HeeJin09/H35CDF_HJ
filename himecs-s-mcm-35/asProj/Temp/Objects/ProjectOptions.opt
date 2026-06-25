@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.8.41 SP"?>
+<ProjectOptions
+  IecNamingConventions="true"
+  IecKeywordsAsStructureMembers="false"
+  IecExtendedConstants="true"
+  LogicalDirectory="D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\asProj\Logical\"
+  TempDirectory="D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\asProj\Temp\"
+  AutomationStudioVersion="4.12.8.41 SP"
+  AutomationStudioEdition="Standard"
+  BuildCrossReference="false"
+  ActiveConfiguration="HiMECS_S_Mcm1x"
+  CreateAnsiCDeclarations="false" />

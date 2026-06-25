@@ -1,0 +1,60 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   6 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_PILOT_PR_CTRL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PILOT_CTRL_BLK.PILOT_PR_CTRL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_PR_RELIEF_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PILOT_CTRL_BLK.PILOT_PR_RELIEF_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "REF_MIN_AI_PILOT_FO_ENG_PR"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "REF_MIN_AI_PILOT_FO_ENG_PR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c2_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

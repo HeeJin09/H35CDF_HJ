@@ -1,0 +1,10 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/AsARCfg/AsARCfg.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/standard/standard.fun
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/IpSetting/Variables.var
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/gxSetPar.var
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNet.typ
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/gxSetPar.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNetState.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNet.fun
+$(AS_PROJECT_PATH)/Logical/Source/InitSetting/SettingParameter/IpSetting/Types.typ

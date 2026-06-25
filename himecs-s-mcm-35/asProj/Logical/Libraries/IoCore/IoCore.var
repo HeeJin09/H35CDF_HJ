@@ -1,0 +1,179 @@
+(********************************************************************
+ * Package: IOFramework / Common
+ * File   : IoConstants.var
+ * Purpose: Common constants for IO Framework binding and legacy gstr
+ ********************************************************************)
+(***************************************************************
+     * General point count
+***************************************************************)
+VAR CONSTANT
+	MAX_IO_POINTS : UINT := 512;
+	MAX_IO_POINTS_MINUS1 : UINT := MAX_IO_POINTS-1;
+END_VAR
+(***************************************************************
+     * SignalType from IDInfo
+***************************************************************)
+VAR CONSTANT
+	IO_SIG_NONE : UINT := 0;
+	IO_SIG_NO : UINT := 1;
+	IO_SIG_NC : UINT := 2;
+	IO_SIG_0_20MA : UINT := 3;
+	IO_SIG_4_20MA : UINT := 4;
+	IO_SIG_0_10V : UINT := 5;
+	IO_SIG_ETH : UINT := 6;
+	IO_SIG_PLK : UINT := 7;
+	IO_SIG_CAN : UINT := 8;
+	IO_SIG_RS485 : UINT := 9;
+	IO_SIG_RS422 : UINT := 10;
+	IO_SIG_RS232 : UINT := 11;
+	IO_SIG_REACTION : UINT := 12;
+	IO_SIG_PT100 : UINT := 13;
+	IO_SIG_PT1000 : UINT := 14;
+	IO_SIG_PICKUP : UINT := 15;
+END_VAR
+(***************************************************************
+     * Optional policy
+***************************************************************)
+VAR CONSTANT
+	IO_CFG_ALLOW_DIWB_VOLTAGE_SIGNAL : BOOL := FALSE;
+END_VAR
+(***************************************************************
+     * Common channel counts
+***************************************************************)
+VAR CONSTANT
+	IO_CH_DI16 : UINT := 16; (* X20DIF371 *)
+	IO_CH_DIWB4 : UINT := 4; (* X20DI4375 *)
+	IO_CH_DO16 : UINT := 16; (* X20DOF322 *)
+	IO_CH_AI8 : UINT := 8; (* X20AI8321 *)
+	IO_CH_AI2 : UINT := 2; (* X20AI2622 *)
+	IO_CH_AO2 : UINT := 2; (* X20AO2437 *)
+	IO_CH_RTD4 : UINT := 4; (* X20AT4222 *)
+	IO_CH_RTD2 : UINT := 2; (* X20AT2222 *) (* X20RT8001 logical DI/DO part for ESM. *)
+	IO_CH_RT_DI4 : UINT := 4;
+	IO_CH_RT_DO4 : UINT := 4; (* Legacy simulation RT element count. *)
+	IO_CH_RT_PICKUP1 : UINT := 1;
+	IO_CH_SIM_RT_ELEMENT6 : UINT := 6; (*Legacy HiLS / simulation RT mapping element count.
+   0: PERIOD
+   1: RPM
+   2: AVERAGE_RPM
+   3: ENGINE_RUN
+   4: URL
+   5: LRL*)
+END_VAR
+(***************************************************************
+     * MCM domain
+     * MCM domain includes MCM local IO + IOP + LOP remote IO.
+***************************************************************)
+VAR CONSTANT
+	MAX_MCM_DI_MODULE : UINT := 2;
+	MAX_MCM_DI_MODULE_MINUS1 : UINT := MAX_MCM_DI_MODULE-1;
+	MAX_MCM_DI_CHANNELS : UINT := 16;
+	MAX_MCM_DI_CHANNELS_MINUS1 : UINT := MAX_MCM_DI_CHANNELS-1;
+	MAX_MCM_DO_MODULE : UINT := 1;
+	MAX_MCM_DO_MODULE_MINUS1 : UINT := MAX_MCM_DO_MODULE-1;
+	MAX_MCM_DO_CHANNELS : UINT := 16;
+	MAX_MCM_DO_CHANNELS_MINUS1 : UINT := MAX_MCM_DO_CHANNELS-1;
+	MAX_MCM_AI_MODULE : UINT := 4;
+	MAX_MCM_AI_MODULE_MINUS1 : UINT := MAX_MCM_AI_MODULE-1;
+	MAX_MCM_AI_CHANNELS : UINT := 8;
+	MAX_MCM_AI_CHANNELS_MINUS1 : UINT := MAX_MCM_AI_CHANNELS-1;
+	MAX_MCM_AO_MODULE : UINT := 2;
+	MAX_MCM_AO_MODULE_MINUS1 : UINT := MAX_MCM_AO_MODULE-1;
+	MAX_MCM_AO_CHANNELS : UINT := 2;
+	MAX_MCM_AO_CHANNELS_MINUS1 : UINT := MAX_MCM_AO_CHANNELS-1;
+	MAX_MCM_RTD_MODULE : UINT := 7;
+	MAX_MCM_RTD_MODULE_MINUS1 : UINT := MAX_MCM_RTD_MODULE-1;
+	MAX_MCM_RTD_CHANNELS : UINT := 4;
+	MAX_MCM_RTD_CHANNELS_MINUS1 : UINT := MAX_MCM_RTD_CHANNELS-1; (* MCM X20RT8001 exists for legacy simulation / speed path. *)
+	MAX_MCM_RT_MODULE : UINT := 2;
+	MAX_MCM_RT_MODULE_MINUS1 : UINT := MAX_MCM_RT_MODULE-1;
+	MAX_MCM_RT_CHANNELS : UINT := IO_CH_RT_PICKUP1;
+	MAX_MCM_RT_CHANNELS_MINUS1 : UINT := MAX_MCM_RT_CHANNELS-1;
+END_VAR
+(***************************************************************
+     * ACM domain
+***************************************************************)
+VAR CONSTANT
+	MAX_ACM_DI_MODULE : UINT := 7; (*Original Qty: 6, 7 is Only test*)
+	MAX_ACM_DI_MODULE_MINUS1 : UINT := MAX_ACM_DI_MODULE-1;
+	MAX_ACM_DI_CHANNELS : UINT := 16;
+	MAX_ACM_DI_CHANNELS_MINUS1 : UINT := MAX_ACM_DI_CHANNELS-1;
+	MAX_ACM_DIWB_MODULE : UINT := 1;
+	MAX_ACM_DIWB_MODULE_MINUS1 : UINT := MAX_ACM_DIWB_MODULE-1;
+	MAX_ACM_DIWB_CHANNELS : UINT := 4;
+	MAX_ACM_DIWB_CHANNELS_MINUS1 : UINT := MAX_ACM_DIWB_CHANNELS-1;
+	MAX_ACM_DO_MODULE : UINT := 4;
+	MAX_ACM_DO_MODULE_MINUS1 : UINT := MAX_ACM_DO_MODULE-1;
+	MAX_ACM_DO_CHANNELS : UINT := 16;
+	MAX_ACM_DO_CHANNELS_MINUS1 : UINT := MAX_ACM_DO_CHANNELS-1;
+	MAX_ACM_AI_MODULE : UINT := 3; (*Original Qty: 2 3 is only test*)
+	MAX_ACM_AI_MODULE_MINUS1 : UINT := MAX_ACM_AI_MODULE-1;
+	MAX_ACM_AI_CHANNELS : UINT := 8;
+	MAX_ACM_AI_CHANNELS_MINUS1 : UINT := MAX_ACM_AI_CHANNELS-1;
+	MAX_ACM_AO_MODULE : UINT := 5;
+	MAX_ACM_AO_MODULE_MINUS1 : UINT := MAX_ACM_AO_MODULE-1;
+	MAX_ACM_AO_CHANNELS : UINT := 2;
+	MAX_ACM_AO_CHANNELS_MINUS1 : UINT := MAX_ACM_AO_CHANNELS-1;
+	MAX_ACM_RTD_MODULE : UINT := 1;
+	MAX_ACM_RTD_MODULE_MINUS1 : UINT := MAX_ACM_RTD_MODULE-1;
+	MAX_ACM_RTD_CHANNELS : UINT := 4;
+	MAX_ACM_RTD_CHANNELS_MINUS1 : UINT := MAX_ACM_RTD_CHANNELS-1; (* *) (* ESM X20RT8001 DI logical part, 5KA04 X2 *)
+END_VAR
+(*Insert your comment here.*)
+VAR CONSTANT
+	MAX_ESM_DI_MODULE : UINT := 3; (*Original Qty: 1, 3 is only test*)
+	MAX_ESM_DI_MODULE_MINUS1 : UINT := MAX_ESM_DI_MODULE-1;
+	MAX_ESM_DI_CHANNELS : UINT := IO_CH_RT_DI4;
+	MAX_ESM_DI_CHANNELS_MINUS1 : UINT := MAX_ESM_DI_CHANNELS-1; (* ESM X20DI4375 x 2 *)
+	MAX_ESM_DIWB_MODULE : UINT := 2;
+	MAX_ESM_DIWB_MODULE_MINUS1 : UINT := MAX_ESM_DIWB_MODULE-1;
+	MAX_ESM_DIWB_CHANNELS : UINT := 4;
+	MAX_ESM_DIWB_CHANNELS_MINUS1 : UINT := MAX_ESM_DIWB_CHANNELS-1; (* ESM X20RT8001 DO logical part, 5KA05 X3 *)
+	MAX_ESM_DO_MODULE : UINT := 1;
+	MAX_ESM_DO_MODULE_MINUS1 : UINT := MAX_ESM_DO_MODULE-1;
+	MAX_ESM_DO_CHANNELS : UINT := IO_CH_RT_DO4;
+	MAX_ESM_DO_CHANNELS_MINUS1 : UINT := MAX_ESM_DO_CHANNELS-1; (* ESM X20AI2622 *)
+	MAX_ESM_AI_MODULE : UINT := 1;
+	MAX_ESM_AI_MODULE_MINUS1 : UINT := MAX_ESM_AI_MODULE-1;
+	MAX_ESM_AI_CHANNELS : UINT := 2;
+	MAX_ESM_AI_CHANNELS_MINUS1 : UINT := MAX_ESM_AI_CHANNELS-1; (* No physical AO module in ESM. *)
+	MAX_ESM_AO_MODULE : UINT := 0;
+	MAX_ESM_AO_CHANNELS : UINT := 0; (* ESM X20AT2222 *)
+	MAX_ESM_RTD_MODULE : UINT := 1;
+	MAX_ESM_RTD_MODULE_MINUS1 : UINT := MAX_ESM_RTD_MODULE-1;
+	MAX_ESM_RTD_CHANNELS : UINT := 2;
+	MAX_ESM_RTD_CHANNELS_MINUS1 : UINT := MAX_ESM_RTD_CHANNELS-1; (* Legacy RT / simulation interface capacity *)
+	MAX_ESM_RT_MODULE : UINT := 1;
+	MAX_ESM_RT_MODULE_MINUS1 : UINT := MAX_ESM_RT_MODULE-1;
+	MAX_ESM_RT_CHANNELS : UINT := IO_CH_RT_PICKUP1;
+	MAX_ESM_RT_CHANNELS_MINUS1 : UINT := MAX_ESM_RT_CHANNELS-1;
+END_VAR
+(********************************************************************
+ * IDInfo.bin constants
+ ********************************************************************)
+VAR CONSTANT
+	MAX_IDINFO_FILE_BYTES : UINT := 32768;
+	MAX_IDINFO_FILE_BYTES_MINUS1 : UINT := MAX_IDINFO_FILE_BYTES-1;
+	MAX_IDINFO_PACKAGES : UINT := 32;
+	MAX_IDINFO_PACKAGES_MINUS1 : UINT := MAX_IDINFO_PACKAGES-1;
+	IDINFO_HEADER_SIZE : UDINT := 8;
+	IDINFO_ELEM_U16_SIZE : UDINT := 2;
+	IDINFO_PKG_TOP : UDINT := 10010000;
+	IDINFO_PKG_ID : UDINT := 10010100;
+	IDINFO_PKG_ADDRESS : UDINT := 10010200;
+	IDINFO_PKG_BIT : UDINT := 10010300;
+	IDINFO_PKG_MODULE_ID : UDINT := 10010400;
+	IDINFO_PKG_MODULE_NAME : UDINT := 10010500;
+	IDINFO_PKG_MODULE_CHANNEL : UDINT := 10010600;
+	IDINFO_PKG_MIN : UDINT := 10010700;
+	IDINFO_PKG_MAX : UDINT := 10010800;
+	IDINFO_PKG_SCALE : UDINT := 10010900;
+	IDINFO_PKG_SIGNAL_TYPE : UDINT := 10011000;
+	IDINFO_PKG_ALARM_TYPE : UDINT := 10011100;
+	IDINFO_PKG_ALARM_ID : UDINT := 10011200;
+	IDINFO_PKG_MODBUS_ID : UDINT := 10011300;
+	IDINFO_PKG_MONITORING_ID : UDINT := 10011400;
+	IDINFO_PKG_PARAMETER_ID : UDINT := 10011500;
+	IDINFO_PKG_PARAMETER_MIN_ID : UDINT := 10011600;
+	IDINFO_PKG_PARAMETER_MAX_ID : UDINT := 10011700;
+END_VAR

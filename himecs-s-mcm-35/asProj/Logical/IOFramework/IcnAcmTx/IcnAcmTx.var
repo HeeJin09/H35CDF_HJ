@@ -1,0 +1,38 @@
+(********************************************************************
+ * Package : IOFramework
+ * Task    : IcnAcmTx
+ * File    : IcnAcmTx.var
+ * Purpose : Local variables for MCM-side ACM iCN transmit task.
+ *
+ * Design note:
+ * - This task replaces the TX-related part of BaseFrame/IcnIntf.
+ * - It transmits final output commands after AdapterPost.
+ * - It must run after AdapterPost.
+ ********************************************************************)
+
+(* Task control *)
+VAR
+    IcnAcmTxEnable          : BOOL := TRUE;
+    IcnAcmTxReady           : BOOL := FALSE;
+    IcnAcmTxError           : BOOL := FALSE;
+    IcnAcmTxRun             : BOOL := FALSE;
+    IcnAcmTxPhysicalEnabled : BOOL := FALSE;
+END_VAR
+
+(* Loop variables *)
+VAR
+    ModuleIndex  : UINT;
+    ChannelIndex : UINT;
+END_VAR
+
+(* Diagnostic counters *)
+VAR
+    TxCycleCounter : UDINT;
+    TxSkipCounter  : UDINT;
+    TxInhibitCount : UDINT;
+END_VAR
+
+(* Bit packer instances for outgoing packed BOOL arrays *)
+VAR
+    AcmDoValuePacker : ARRAY[0..MAX_ACM_DO_MODULE_MINUS1] OF fbBitManiPackUi;
+END_VAR

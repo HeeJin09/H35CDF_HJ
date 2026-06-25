@@ -1,0 +1,9 @@
+VAR
+	usiModuleNo : UINT;
+	usiChannelNo : UINT;
+END_VAR
+(**)
+VAR
+	usiCnt : UINT;
+	bInitDone : BOOL;
+END_VAR

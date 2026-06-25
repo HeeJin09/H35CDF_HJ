@@ -1,0 +1,5 @@
+(*
+// AcmIoMon : Input/output monitoring *)
+VAR
+	gstrAcmIoMon : typAcmIoMon;
+END_VAR

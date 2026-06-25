@@ -1,0 +1,57 @@
+(********************************************************************
+ * COPYRIGHT -- Bernecker + Rainer
+ ********************************************************************
+ * Program: FileHandling
+ * File: FileHandling.var
+ * Author: Bernecker + Rainer
+ * Created: April 16, 2009
+ ********************************************************************
+ * Local variables of program FileHandling
+ ********************************************************************)
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*File handling*)
+VAR
+	Handling : FileHandling_typ := (0); (*Handlingdata for this fileio example*)
+	Error : UINT; (*return value from FileIoGetSysError()*)
+	Counter : UINT; (*Conuter for list file*)
+	ReadData : fiDIR_READ_EX_DATA; (*data-structure for command bDirRead*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Save trend data*)
+VAR
+	nxt_adr : UDINT; (*Temporary next address*)
+	trend_adr : UDINT; (*Specific trend data address*)
+	loop : UDINT; (*For loop variable*)
+	start_adr : UDINT; (*Temporary start address from Setting file*)
+	alarm_adr : UDINT; (*Temporary alarm address from Setting file*)
+	list_size : UDINT; (*Size of trend list block of trend file*)
+	list_OpcUA_mon_adr : OpcUAMonAdrList_typ; (*List buffer of OpcUA monitoring address*)
+	list_trend_adr : TrendAdrList_typ; (*List buffer of trend address*)
+	list_alarm_adr : AlarmAdrList_typ; (*List buffer of alarm address*)
+	cfg_data_block : CfgDataBlock_typ; (*Single configuration data block*)
+	cfg_data_block_10s : CfgDataBlock10s_typ; (*Stage configuration data block for 10 second  to write Configuration.bin*)
+	backup_cfg_data_block_10s : CfgDataBlock10s_typ; (*Backup cfg_data_block_10s*)
+	cfg_data_block_size : UDINT; (*Size of single cfg_data_block*)
+	nxt_block_adr : UDINT; (*temporary address for next configuration block*)
+	copy_cfg_data : ARRAY[0..SIZE_OF_CFG_BLOCK] OF USINT; (*Data buffer to save configuration.bin after read out*)
+	copy_cfg_data_size : UDINT; (*Size of configuration.bin file*)
+	block_counter : USINT; (*Counter for single block of trend and alarm data*)
+	partition_counter : USINT; (*Counter for partition block of trend and alarm data*)
+	write_cfg_data_block_10s : BOOL; (*File write command for configuration data block 10s*)
+	active_backup_data_block : BOOL; (*Store backup data block 10s when the file handler is busy*)
+	delay_on_timer : TON; (*Delay timer to operate file system*)
+	memsetstatus : UDINT; (*Address of the byte following the initialized bytes in the destination memory*)
+END_VAR
+VAR CONSTANT
+	SOX : UINT := 16#FFFE; (*Start identification of trend block(65534)*)
+	EOX : UINT := 16#FFFD; (*End identification of trend block (65533)*)
+	TREND_FILE_INTERVAL : USINT(5..20)  := 20; (*Time interval to create cosmo files. Set range is from 5 to 20 and the unit is minutes*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Load Configuration.bin*)
+VAR
+	IdNumber : UDINT; (*ID number of PROTOCOL_ID*)
+	write_OpcUA_mon : BOOL; (*Write OpcUA_mon[] values*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Local variables*)

@@ -1,0 +1,24 @@
+(*
+// Function block*)
+VAR
+	FB_DevLink : DevLink;
+	FB_UsbNodeListGet : UsbNodeListGet;
+	FB_UsbNodeGet : UsbNodeGet;
+END_VAR
+(*
+// Local variable*)
+VAR
+	UsbDevLinkCtrl : UsbDevLinkCtrl_typ;
+END_VAR
+(*
+// USB device link control state*)
+VAR
+	nUsbDevLinkState : UsbDevLinkState_enum;
+	nUsbCheckState : UsbCheckState_enum;
+	bUsbCheckStart : BOOL;
+END_VAR
+(*
+// To check usb drive connection*)
+VAR
+	udiPrevAttDetCnt : UDINT;
+END_VAR

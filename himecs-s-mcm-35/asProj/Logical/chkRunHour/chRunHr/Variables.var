@@ -1,0 +1,23 @@
+(*// only for debugging (to check cycle time)*)
+VAR
+	tCurrTime : TIME;
+	tTimeDiff : TIME;
+	tPrevTime : TIME;
+END_VAR
+(**)
+VAR
+	uiSecCnt : UINT;
+	uiSecCntPwrOn : UINT;
+	uiMinCnt : UINT;
+	uiHrCnt : UINT;
+END_VAR
+(**)
+VAR
+	b1SecFlag : BOOL;
+	b1SecFlagPwrOn : BOOL;
+END_VAR
+(**)
+VAR
+	bStartFlag : BOOL;
+	usiStartState : USINT;
+END_VAR

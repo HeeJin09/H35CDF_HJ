@@ -1,0 +1,13 @@
+(*
+// PowerLink lost*)
+VAR
+	bChkPowerLinkSynch : BOOL;
+	bAcmShutdown : BOOL;
+END_VAR
+VAR CONSTANT
+	usiSynchFaultLimit : USINT := 5;
+END_VAR
+VAR
+	usiCheckSynchFault : USINT;
+	usiSynchCheckCnt : USINT;
+END_VAR

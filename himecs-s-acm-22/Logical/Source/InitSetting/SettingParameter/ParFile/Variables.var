@@ -1,0 +1,30 @@
+(*
+// Local function block for file handling*)
+VAR
+	FB_FileOpen : FileOpen;
+	FB_FileRead : FileRead;
+	FB_FileClose : FileClose;
+END_VAR
+(*
+// Parameter setting file handling state*)
+VAR
+	nParSetState : ParFileState_enum;
+END_VAR
+(*
+// Local variable*)
+VAR
+	nFileIdent : UDINT;
+	i : UINT;
+	nDataCurIndex : UINT;
+	nDataStartIndex : UINT;
+	nDataLength : UINT;
+	nDataFindIndex : UINT;
+END_VAR
+(**)
+VAR
+	uiArrInd1 : UINT;
+	uiArrInd2 : UINT;
+	uiArrDataStartIndex : UINT;
+	uiArrDataCurrIndex : UINT;
+	uiArrDataDataLength : UINT;
+END_VAR

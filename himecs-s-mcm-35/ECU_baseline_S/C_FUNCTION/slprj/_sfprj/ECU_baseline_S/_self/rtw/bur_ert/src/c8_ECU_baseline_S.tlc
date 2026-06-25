@@ -1,0 +1,431 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   59 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_ACTUATOR_STARTER_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ACTUATOR_STARTER_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RUN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ACTUATOR_STARTER_GRU.RUN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SPEED_BO_SF"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_BO_SF"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_BO_SF.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_CTRL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DIESEL_CTRL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_CTRL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_CTRL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_PILOT_INJECTION_CTRL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STEP_PILOT_INJECTION_CTRL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_WG_CLOSE"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.WG_CLOSE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.WG_CLOSE.CHECK1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.WG_CLOSE.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_STEP_SPEED_I_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.LOAD_STEP_SPEED_I_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.LOAD_STEP_SPEED_I_PRO.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_DURATION"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.PILOT_DURATION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.PILOT_DURATION.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_RETARD"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.PILOT_RETARD"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP.PILOT_RETARD.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STABLE_CA_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STABLE_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK.PRO.STABLE_CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AFTER_OUT_RESET_SPEED_START"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AFTER_OUT_RESET_SPEED_START"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AFTER_OUT_RESET_SPEED_START.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SPEED_CB_OPEN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_CB_OPEN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_CB_OPEN.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_GLOBAL_TIMING_HFO_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DIESEL_GLOBAL_TIMING_HFO_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_GLOBAL_TIMING_HFO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DIESEL_GLOBAL_TIMING_HFO_PRO.CHECK.DIESEL_GLOBAL_TIMING_HFO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CB_STATUS_2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CB_STATUS_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SPEED_DEV_H_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_DEV_H_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SPEED_DEV_H_PRO.CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_PRESET"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "DIESEL_PRESET"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AO_GAS_IN_DURATION"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AO_GAS_IN_DURATION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AO_PILOT_IN_DURATION"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AO_PILOT_IN_DURATION"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AO_GAS_IN_START_ANGLE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AO_GAS_IN_START_ANGLE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AO_PILOT_IN_START_ANGLE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AO_PILOT_IN_START_ANGLE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "OUT_LOAD_STEP_SPEED_I"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "OUT_LOAD_STEP_SPEED_I"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "SPD_DEV_CB_OPEN"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "SPD_DEV_CB_OPEN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "TIME_SPD_CTRL_RESET"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "TIME_SPD_CTRL_RESET"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LOAD_TEMP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LOAD_TEMP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STABLE_CHECK"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STABLE_CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c8_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i12"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i13"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i14"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i15"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i16"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i17"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i18"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i19"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

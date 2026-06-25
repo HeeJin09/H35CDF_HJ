@@ -1,0 +1,10 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/Parameters/gParam.var
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/IOFramework/IoHwStatus/IoHwStatus.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gIoMon.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gIoMon.typ
+$(AS_PROJECT_PATH)/Logical/Global/IO/MappingData/gMapping.var
+$(AS_PROJECT_PATH)/Logical/Global/IO/MappingData/gMapping.typ
+$(AS_PROJECT_PATH)/Logical/Global/IO/ProcessData/gIO.var
+$(AS_PROJECT_PATH)/Logical/Global.typ

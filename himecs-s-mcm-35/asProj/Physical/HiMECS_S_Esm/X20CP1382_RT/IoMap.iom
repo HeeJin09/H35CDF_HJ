@@ -1,0 +1,135 @@
+VAR_CONFIG
+	::abEsmPowerLinkStatus[0] AT %IX."X20IF1082-2".IF1.LinkOk01;
+	::abEsmPowerLinkStatus[1] AT %IX."X20IF1082-2".IF1.LinkOk02;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[0].abValue[0] AT %IX."X1".DigitalInput01; (*Gas trip request from remote #1*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[0].abValue[2] AT %IX."X1".DigitalInput03; (*Shutdown override*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[0].abValue[3] AT %IX."X1".DigitalInput04; (*Rsvd*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Ai[0].aiCodeVal[0] AT %IW."X1".AnalogInput01; (*LO pressure, engine inlet 2*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Ai[0].aiCodeVal[1] AT %IW."X1".AnalogInput02; (*Stop valve cable supervision*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Ai[0].usiStatusInput01 AT %IB."X1".StatusInput01;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[0] AT %IX."X2".DigitalInput01; (*X2 : 11 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[1] AT %IX."X2".DigitalInput02; (*X2 : 21 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[2] AT %IX."X2".DigitalInput03; (*X2 : 12 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[3] AT %IX."X2".DigitalInput04; (*X2 : 22 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[4] AT %IX."X2".DigitalInput05; (*X2 : 13 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[7] AT %IX."X2".DigitalInput08; (*X2: 23 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[8] AT %IX."X2".DigitalInput09; (*X2: 14 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[9] AT %IX."X2".DigitalInput10; (*X2: 24 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[0] AT %QX."X3".DigitalOutput01; (*Stop valve from ESM*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[1] AT %QX."X3".DigitalOutput02; (*X3 : 21 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[2] AT %QX."X3".DigitalOutput03; (*Gas trip from ESM*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[3] AT %QX."X3".DigitalOutput04; (*X3 : 22 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[4] AT %QX."X3".DigitalOutput09; (*X3 : 15 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[5] AT %QX."X3".DigitalOutput10; (*X3 : 25 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[6] AT %QX."X3".DigitalOutput11; (*X3 : 16 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abValue[7] AT %QX."X3".DigitalOutput12; (*X3 : 26 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[2].abValue[0] AT %IX."X3".DigitalInput05; (*X3 : 13 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[2].abValue[1] AT %IX."X3".DigitalInput06; (*X3 : 23 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[2].abValue[2] AT %IX."X3".DigitalInput07; (*X3 : 14 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[2].abValue[3] AT %IX."X3".DigitalInput08; (*X3 : 24 (Rsvd)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[0] AT %IX."X3".StatusDigitalOutput01;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[1] AT %IX."X3".StatusDigitalOutput02;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[2] AT %IX."X3".StatusDigitalOutput03;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[3] AT %IX."X3".StatusDigitalOutput04;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[4] AT %IX."X3".StatusDigitalOutput09;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[5] AT %IX."X3".StatusDigitalOutput10;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[6] AT %IX."X3".StatusDigitalOutput11;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Do[0].abStatus[7] AT %IX."X3".StatusDigitalOutput12;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].bModuleFail AT %IX."X20DI4375".ModuleOk;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abValue[0] AT %IX."X20DI4375".DigitalInput01; (*Oil mist in crankcase SD*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abValue[1] AT %IX."X20DI4375".DigitalInput02; (*Emergency stop button LOP*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abValue[2] AT %IX."X20DI4375".DigitalInput03; (*Emergency stop button ACP*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abValue[3] AT %IX."X20DI4375".DigitalInput04; (*Emergency stop remote #1*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abWireBreak[0] AT %IX."X20DI4375".WB_DigitalInput01; (*Oil mist in crankcase SD / Wire break digital input 01 (0 = OK)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abWireBreak[1] AT %IX."X20DI4375".WB_DigitalInput02; (*Emergency stop button LOP / Wire break digital input 02 (0 = OK)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abWireBreak[2] AT %IX."X20DI4375".WB_DigitalInput03; (*Emergency stop button ACP / Wire break digital input 03 (0 = OK)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_DiWb[0].abWireBreak[3] AT %IX."X20DI4375".WB_DigitalInput04; (*Emergency stop remote #1 / Wire break digital input 04 (0 = OK)*)
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Rtd[0].bModuleFail AT %IX."X20AT2222".ModuleOk;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Rtd[0].aiCodeVal[0] AT %IW."X20AT2222".Temperature01;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Rtd[0].aiCodeVal[1] AT %IW."X20AT2222".Temperature02;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Rtd[0].usiStatusInput01 AT %IB."X20AT2222".StatusInput01;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[0].abValue[1] AT %IX."X1".DigitalInput02; (*Rsvd*)
+	::abEsmPowerLinkStatus[0] AT %QX."X20IF1082-2".IF1.bEsmPowerLinkStatus1;
+	::abEsmPowerLinkStatus[1] AT %QX."X20IF1082-2".IF1.bEsmPowerLinkStatus2;
+	::gstrEsmIoIcn.astrEsm_Do[0].abValue AT %QO."X20IF1082-2".IF1.iDo_0_Value;
+	::gstrEsmIoIcn.astrEsm_Do[0].abStatus AT %QO."X20IF1082-2".IF1.iDo_0_Status;
+	::gstrEsmIoIcn.iEsm_Do_ModuleFail AT %QO."X20IF1082-2".IF1.iDo_ModuleFail;
+	::gstrEsmIoIcn.astrEsm_Di[0].abValue AT %QO."X20IF1082-2".IF1.iDi_0_Value;
+	::gstrEsmIoIcn.astrEsm_Di[1].abValue AT %QO."X20IF1082-2".IF1.iDi_1_Value;
+	::gstrEsmIoIcn.astrEsm_Di[2].abValue AT %QO."X20IF1082-2".IF1.iDi_2_Value;
+	::gstrEsmIoIcn.iEsm_Di_ModuleFail AT %QO."X20IF1082-2".IF1.iDi_ModuleFail;
+	::gstrEsmIoIcn.astrEsm_Ai[0].aiCodeVal AT %QO."X20IF1082-2".IF1.iAi_0_CodeVal;
+	::gstrEsmIoIcn.astrEsm_Ai[0].usiStatusInput01 AT %QO."X20IF1082-2".IF1.iAi_0_Status01;
+	::gstrEsmIoIcn.iEsm_Ai_ModuleFail AT %QO."X20IF1082-2".IF1.iAi_ModuleFail;
+	::gstrEsmIoIcn.astrEsm_Rtd[0].aiCodeVal AT %QO."X20IF1082-2".IF1.iRtd_0_Value;
+	::gstrEsmIoIcn.astrEsm_Rtd[0].usiStatusInput01 AT %QO."X20IF1082-2".IF1.iRtd_0_Status;
+	::gstrEsmIoIcn.iEsm_Rtd_ModuleFail AT %QO."X20IF1082-2".IF1.iRtd_ModuleFail;
+	::Pickup:Pickup.Cmd.RTEnable AT %QX."X20CP1382_RT".RTEnable;
+	::Pickup:Pickup.Status.RTEngineRun AT %IX."X20CP1382_RT".RTEngineRun;
+	::Pickup:Pickup.Status.RTCycleCounter AT %IW."X20CP1382_RT".RTCycleCounter;
+	::Pickup:Pickup.Par.Filter AT %QD."X20CP1382_RT".PAR01;
+	::Pickup:Pickup.Par.NumOfBuffer1 AT %QD."X20CP1382_RT".PAR02;
+	::Pickup:Pickup.Par.NumOfBuffer2 AT %QD."X20CP1382_RT".PAR03;
+	::Pickup:Pickup.Cmd.StartTP AT %QX."X20CP1382_RT".PAR04_Bit1;
+	::Pickup:Pickup.Par.PeriodTP AT %QD."X20CP1382_RT".PAR05;
+	::Pickup:Pickup.Par.ValidRPM AT %QD."X20CP1382_RT".PAR06;
+	::Pickup:Pickup.Status.Period AT %ID."X20CP1382_RT".RES01;
+	::Pickup:Pickup.Status.AveragePeriod AT %ID."X20CP1382_RT".RES02;
+	::Pickup:Pickup.Status.EngineRun AT %ID."X20CP1382_RT".RES03;
+	::Pickup:Pickup.Status.IsValidRPM AT %IX."X20CP1382_RT".RES04_Bit1;
+	::Pickup:Pickup.Status.URL AT %ID."X20CP1382_RT".RES05;
+	::Pickup:Pickup.Status.LRL AT %ID."X20CP1382_RT".RES06;
+	::fAvrSpeed3 AT %QD."X20IF1082-2".IF1.dEsmSpeed;
+	::gstrEsmIoIcn.astrEsm_DiWb[0].abValue AT %QO."X20IF1082-2".IF1.bDiWb_0_Value;
+	::gstrEsmIoIcn.astrEsm_DiWb[0].abWireBreak AT %QO."X20IF1082-2".IF1.bDiWb_0_Wb;
+	::gstrEsmIoIcn.iEsm_DiWb_ModuleFail AT %QO."X20IF1082-2".IF1.iDiWb_ModuleFail;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[5] AT %IX."X2".DigitalInput06;
+	Cyclic#2.::gstrEsmIoMapping.astrEsm_Di[1].abValue[6] AT %IX."X2".DigitalInput07;
+	::ESM_BNR:AI_ESM_ENG_SPPED_SF AT %QX."X20IF1082-2".IF1.AL_ESD_SPEED_SF;
+	::ESM_BNR:AL_HT_TEMP_JACKET_OUT_2_SF AT %QX."X20IF1082-2".IF1.AL_HT_TEMP_JACKET_OUT_2_SF;
+	::ESM_BNR:AL_LO_ENG_PR_2_SF AT %QX."X20IF1082-2".IF1.AL_LO_ENG_PR_2_SF;
+	::ESM_BNR:ESM_ESD_SPEED_O AT %QX."X20IF1082-2".IF1.ESD_ESD_SPEED_O;
+	::ESM_BNR:ESM_ESD_OIL_MIST_SHUTDOWN AT %QX."X20IF1082-2".IF1.ESD_ESD_OIL_MIST_SHUTDOWN;
+	::ESM_BNR:SD_HT_TEMP_JACKET_OUT_2 AT %QX."X20IF1082-2".IF1.SD_HT_TEMP_JACKET_OUT_2_H3;
+	::ESM_BNR:SD_LO_ENG_PR_2 AT %QX."X20IF1082-2".IF1.SD_LO_ENG_PR_2_L4;
+	::ESM_BNR:ESM_ESD_SPEED_O_TEST_EN AT %IX."X20IF1082-2".IF1.P_ESD_Overspeed_TEST_ON;
+	::strEngineSpeed.diPulseCounter AT %QD."X20IF1082-2".IF1.PICKUP_PLS_CNT;
+	::strEngineSpeed.diUrl AT %QD."X20IF1082-2".IF1.SPEED_FLT_URL;
+	::strEngineSpeed.diLrl AT %QD."X20IF1082-2".IF1.SPEED_FLT_LRL;
+	::ConvData:fEsmInstSpeed AT %QD."X20IF1082-2".IF1.SPEED_INST;
+	::ConvData:fEsmAvrSpeed AT %QD."X20IF1082-2".IF1.SPEED_AVR;
+	::iEsmVer AT %QO."X20IF1082-2".IF1.ESM_VER;
+	::REF_LUT_SD_LO AT %QO."X20IF1082-2".IF1.REF_LUT_SD_LO2;
+	::ESM_BNR:ESM_ESD_SPEED_O_REF_ACTUAL AT %QO."X20IF1082-2".IF1.REF_ESM_ESD_ACTUAL;
+	::ESM_HT_CW_LIMIT AT %QD."X20IF1082-2".IF1.REF_SD_HT_CW_T_JOUT2;
+	::fSdLimLoEngIn2_X[0] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_X1;
+	::fSdLimLoEngIn2_X[1] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_X2;
+	::fSdLimLoEngIn2_X[2] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_X3;
+	::fSdLimLoEngIn2_X[3] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_X4;
+	::fSdLimLoEngIn2_X[4] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_X5;
+	::fSdLimLoEngIn2_Y[0] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_Y1;
+	::fSdLimLoEngIn2_Y[1] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_Y2;
+	::fSdLimLoEngIn2_Y[2] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_Y3;
+	::fSdLimLoEngIn2_Y[3] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_Y4;
+	::fSdLimLoEngIn2_Y[4] AT %QD."X20IF1082-2".IF1.REF_LUT_SD_LO2_Y5;
+	::usiEsmPwrLinkNodeSwitch AT %IB."X20IF1082-2".IF1.NodeSwitch;
+	::usiEsmPwrLinkNodeNumber AT %IB."X20IF1082-2".IF1.NodeNumber;
+	::ESM_OVERSPD_TEST_LIMIT AT %QD."X20IF1082-2".IF1.REF_OVRSPD_TEST_LIM;
+	::ESM_LO_SD_SPD_LIMIT AT %QD."X20IF1082-2".IF1.REF_SPD_LIM_PT622;
+	::bBlackout AT %IX."X20IF1082-2".IF1.FLAG_BLACKOUT;
+	Cyclic#4.::iEsmCpuTemp AT %IW."X20CP1382_RT".TemperatureCPU;
+	Cyclic#4.::iEsmCoolingPlateTemp AT %IW."X20CP1382_RT".TemperatureENV;
+	Cyclic#4.::udiEsmSn AT %ID."X20CP1382_RT".SerialNumber;
+	Cyclic#4.::uiEsmModNo AT %IW."X20CP1382_RT".ModuleID;
+	::iEsmCpuTemp AT %QW."X20IF1082-2".IF1.iEsmCpuTemp;
+	::iEsmCoolingPlateTemp AT %QW."X20IF1082-2".IF1.iEsmCoolingPlateTemp;
+	::udiEsmSn AT %QD."X20IF1082-2".IF1.udiEsmSn;
+	::uiEsmModNo AT %QW."X20IF1082-2".IF1.uiEsmModNo;
+	::uiMcmDateTime AT %IO."X20IF1082-2".IF1.DATE_AND_TIME;
+	::bMcmTimeUpdated AT %IX."X20IF1082-2".IF1.bMcmTimeUpdated;
+	::bEsmTimeUpdated AT %QX."X20IF1082-2".IF1.bEsmTimeUpdated;
+	::uiMcmTimezone AT %IW."X20IF1082-2".IF1.uiMcmTimeZone;
+	::ESM_FLY_WHL AT %QD."X20IF1082-2".IF1.fFlyWheel;
+	::ESM_SPD_LIMIT AT %QD."X20IF1082-2".IF1.fOvrSpdLimit;
+	::ESM_BLACK_OUT_SET_TIME AT %ID."X20IF1082-2".IF1.BLACK_OUT_SET_TIME;
+END_VAR

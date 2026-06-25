@@ -1,0 +1,8 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsBrStr/AsBrStr.fun
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/IoForce/IoForce.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gForce.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/IoFramework.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gForce.typ

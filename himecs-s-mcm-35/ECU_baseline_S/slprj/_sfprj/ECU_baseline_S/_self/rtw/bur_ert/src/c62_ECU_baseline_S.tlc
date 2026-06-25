@@ -1,0 +1,40 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   3 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_SAVE_DATA"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "SAVE_DATA"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "dInputArr"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "dInputArr"\
+      SrcLocation  ""\
+      Dimensions   [100]\
+    }\
+    ChartData {\
+      Name         "is_active_c62_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

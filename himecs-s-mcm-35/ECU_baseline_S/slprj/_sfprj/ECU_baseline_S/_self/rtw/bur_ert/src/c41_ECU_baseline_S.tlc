@@ -1,0 +1,494 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   68 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_GRU_LIMIT_SW_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GRU_LIMIT_SW_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_SH_CONF_ERR"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SH_CONF_ERR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SH_CONF_ERR.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_BOOST_SU_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_BOOST_SU_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_BOOST_SU_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_IN_VOLT_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_IN_VOLT_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_IN_VOLT_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_INT_TEMP_HIGH_WA"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_TEMP_HIGH_WA"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_TEMP_HIGH_WA.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_CAN2_COM_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_CAN2_COM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_CAN2_COM_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_MEM_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_MEM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_MEM_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_SU_VOLT_LOW_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SU_VOLT_LOW_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SU_VOLT_LOW_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_INT_TEMP_HIGH_CRI"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_TEMP_HIGH_CRI"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_TEMP_HIGH_CRI.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_CAN3_COM_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_CAN3_COM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_CAN3_COM_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LMSG_SH_DI_COM_TO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.LMSG_SH_DI_COM_TO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.LMSG_SH_DI_COM_TO.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_SU_VOLT_HIGH_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SU_VOLT_HIGH_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_SU_VOLT_HIGH_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_INT_ERR"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_ERR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_INT_ERR.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_MAIN_COM_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_MAIN_COM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_MAIN_COM_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_IO_LOCK_ST"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_IO_LOCK_ST"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_IO_LOCK_ST.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSG_OUT_FT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_OUT_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ICM_alarm_message.MSG_OUT_FT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_BOOST_SU_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_BOOST_SU_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_CAN2_COM_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_CAN2_COM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_CAN3_COM_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_CAN3_COM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_INT_ERR"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_INT_ERR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_INT_TEMP_HIGH_CRI"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_INT_TEMP_HIGH_CRI"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_INT_TEMP_HIGH_WA"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_INT_TEMP_HIGH_WA"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_IN_VOLT_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_IN_VOLT_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_IO_LOCK_ST"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_IO_LOCK_ST"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_MAIN_COM_FT_1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_MAIN_COM_FT_1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_MAIN_COM_FT_2"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_MAIN_COM_FT_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_MAIN_COM_FT_3"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_MAIN_COM_FT_3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_MAIN_COM_FT_4"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_MAIN_COM_FT_4"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_MEM_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_MEM_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_OUT_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_OUT_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_SH_CONF_ERR_1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_SH_CONF_ERR_1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_SH_CONF_ERR_2"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_SH_CONF_ERR_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_SH_DI_COM_TO"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_SH_DI_COM_TO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_SU_VOLT_HIGH_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_SU_VOLT_HIGH_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LMSG_SU_VOLT_LOW_FT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LMSG_SU_VOLT_LOW_FT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c41_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i12"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i13"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i14"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i15"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i16"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

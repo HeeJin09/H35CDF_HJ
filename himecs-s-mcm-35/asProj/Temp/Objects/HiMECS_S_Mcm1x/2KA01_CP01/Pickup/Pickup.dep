@@ -1,0 +1,8 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/Pickup/Pickup.var
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/Pickup/Pickup.typ
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.var
+$(AS_PROJECT_PATH)/Logical/Global/IO/MappingData/gMapping.var
+$(AS_PROJECT_PATH)/Logical/Global/IO/MappingData/gMapping.typ
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.typ

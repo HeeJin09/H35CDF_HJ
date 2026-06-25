@@ -1,0 +1,11 @@
+
+TYPE
+	MbSlave_enum : 
+		(
+		ST_MB_SLAVE_INIT,
+		ST_MB_SLAVE_OPEN,
+		ST_MB_SLAVE_COMM,
+		ST_MB_SLAVE_CLOSE,
+		ST_MB_SLAVE_ERROR
+		);
+END_TYPE

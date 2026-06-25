@@ -1,0 +1,8 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/astime/astime.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/Counter/Counter.fun
+$(AS_PROJECT_PATH)/Logical/chkRunHour/gVarRunHr.var
+$(AS_PROJECT_PATH)/Physical/HiMECS_S_Mcm1x/2KA01_CP01/Cpu.per
+$(AS_PROJECT_PATH)/Logical/chkRunHour/gTypeRunHr.typ
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/chkRunHour/chRunHr/Variables.var
+$(AS_PROJECT_PATH)/Logical/TestProgram/Var/gTestVarSf.var

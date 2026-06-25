@@ -1,0 +1,13 @@
+(********************************************************************
+ * COPYRIGHT -- B&R Korea
+ ********************************************************************
+ * Library: SK_Std
+ * File: SK_Std.var
+ * Author: kim4s
+ * Created: August 05, 2010
+ ********************************************************************
+ * Constants of library SK_Std
+ ********************************************************************)
+VAR CONSTANT
+	SK_STD_PRETIME_NOT_DEFINED : UINT := 20000; (*Preset time not defined*)
+END_VAR

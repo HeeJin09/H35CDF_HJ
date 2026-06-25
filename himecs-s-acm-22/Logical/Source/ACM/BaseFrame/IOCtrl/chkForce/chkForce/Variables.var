@@ -1,0 +1,4 @@
+VAR
+	usiModuleNo : USINT;
+	usiChannelNo : USINT;
+END_VAR

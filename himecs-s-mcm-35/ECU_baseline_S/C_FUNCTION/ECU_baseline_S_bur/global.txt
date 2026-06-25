@@ -1,0 +1,232 @@
+VAR
+	    bTestMode : BOOL := 0; (**)
+	    bTestModeLOP : BOOL := 0; (**)
+	    dActualLoad : LREAL := 0; (**)
+	    dEngineSpeed : LREAL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_PARAMETER : ARRAY0..4999 OF REAL:= [5000(0)]; (**)
+END_VAR
+VAR
+	    IF_ENGINE_TYPE : ARRAY0..20 OF REAL:= [21(0)]; (**)
+	    bSimGACdur : LREAL := 0; (**)
+	    bSimMPdur : LREAL := 0; (**)
+	    abEnableCylA : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abSf_En : ARRAY[0..699] OF BOOL:= [700(0)]; (**)
+	    afSf_T : ARRAY[0..699] OF REAL:= [700(0)]; (**)
+	    afRef : ARRAY[0..699] OF REAL:= [700(0)]; (**)
+	    abPowerLinkSt : ARRAY0..11 OF BOOL:= [12(0)]; (**)
+	    SYNC_ENABLE_LOP : BOOL := 0; (**)
+	    IF_COSMO_RESET : BOOL := 0; (**)
+	    IF_GAS_LEAKAGE_TEST : BOOL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_DIESEL_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    bSimCV50 : LREAL := 0; (**)
+	    abEnableCylB : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abIcmACommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abIcmBCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    bLopHmiCommFail : BOOL := 0; (**)
+	    abIcmASpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abIcmBSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abPressSensorFail_B : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abPressSensorFail_A : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abMcmModuleFailure : ARRAY0..19 OF BOOL:= [20(0)]; (**)
+	    abAcmModuleFailure : ARRAY[0..21] OF BOOL:= [22(0)]; (**)
+	    abEsmModuleFailure : ARRAY[0..5] OF BOOL:= [6(0)]; (**)
+	    IF_OVERSPEED_MAIN_TEST : BOOL := 0; (**)
+	    abMainBearingEnable : ARRAY0..11 OF BOOL:= [12(0)]; (**)
+	    bDiInitDone : BOOL := 0; (**)
+	    abIcmCCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abIcmDCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abIcmCSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abIcmDSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_IMEP_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    bSimMode : BOOL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_WG_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    bSimWG : LREAL := 0; (**)
+	    bSimPilotFOcon : LREAL := 0; (**)
+	    bSimPilotFOrelief : LREAL := 0; (**)
+	    dActualLoadPcnt : LREAL := 0; (**)
+	    bSimCBclosed : BOOL := 0; (**)
+	    bSimSpdIn : LREAL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_DIESEL_MATRIX_GAIN : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	END_VAR
+VAR RETAIN
+    IF_OUT_WG_MATRIX_RANGE : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    IF_TE76X : REAL := 0; (**)
+	    IF_POILOT_PREESE_VALVE_SET : REAL := 0; (**)
+	    IF_EGT_MIN : REAL := 0; (**)
+	    IF_EGT_MIN_MAX : REAL := 0; (**)
+	    IF_CA_PR_NOR : REAL := 0; (**)
+	    IF_CA_PR_SET : REAL := 0; (**)
+	    IF_HT_SET : REAL := 0; (**)
+	    IF_CA_TEMP_SET : REAL := 0; (**)
+	    IF_IMEP_MEAN_VALUE : REAL := 0; (**)
+	    IF_PMAX_MEAN_VALUE : REAL := 0; (**)
+	    IF_EGT_MEAN : REAL := 0; (**)
+	    IF_EGT_MAX : REAL := 0; (**)
+	    IF_MAIN_FO_FILTER_DIFF_PR : REAL := 0; (**)
+	    IF_PILOT_FO_FILTER_DIRR_PR : REAL := 0; (**)
+	    IF_PILOT_FO_SET : REAL := 0; (**)
+	    IF_GAS_PR_CHAGE_AIR_PR_DEV : REAL := 0; (**)
+	    IF_ACTUAL_LOAD_NOT_FILTER : REAL := 0; (**)
+	    IF_LO_FILTER_DIFF_PR_A : REAL := 0; (**)
+	    IF_CYL_MONITOR : ARRAY[0..109] OF REAL:= [110(0)]; (**)
+	    IF_LO_FILTER_DIFF_PR_B : REAL := 0; (**)
+	    IF_GENSET_STATE : ARRAY0..21 OF REAL:= [22(0)]; (**)
+	    IF_GAS_PR_SET_ABS : REAL := 0; (**)
+	    IF_GAS_PR_SET : REAL := 0; (**)
+	    IF_ENGINE_TYPE_0 : ARRAY0..16 OF REAL:= [17(0)]; (**)
+	    IF_LAMDA : ARRAY0..39 OF REAL:= [40(0)]; (**)
+	    IF_MONITOR : ARRAY[0..599] OF REAL:= [600(0)]; (**)
+	    IF_REF_SPEED : REAL := 0; (**)
+	    fControlSpeed : REAL := 0; (**)
+	    IF_PILOT_FO_PR_RELIEF_VAVLE_SET : REAL := 0; (**)
+	    IF_KNOCK_CON_ADJUST : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+	    IF_PT62X : REAL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_IMEP_MATRIX_GAIN : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    IF_TEST_ENGINE_STATUS_MODE : INT := 0; (**)
+	    IF_TEST_FUEL_MODE : INT := 0; (**)
+	    IF_ENGINE_SPEED_FOR_TEST : REAL := 0; (**)
+	    IF_ICP_MONITOR : ARRAY0..82 OF REAL:= [83(0)]; (**)
+	    IF_ENGINE_LOAD_FOR_TEST : REAL := 0; (**)
+	    IF_CONFI_DI_DELAY : ARRAY[0..3] OF REAL:= [4(0)]; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_WG_MATRIX_GAIN : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    IF_CONF_DO : ARRAY[0..4] OF INT:= [5(0)]; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_IMEP_MATRIX_RANGE : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    IF_AI_ENGINE_SPEED : REAL := 0; (**)
+	    IF_ACTUAL_LOAD : REAL := 0; (**)
+	END_VAR
+VAR RETAIN
+    IF_OUT_DIESEL_MATRIX_RANGE : ARRAY[0..9] OF REAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    bSimLTcon : LREAL := 0; (**)
+	    IF_STEP : ARRAY0..99 OF BOOL:= [100(0)]; (**)
+	END_VAR
+VAR RETAIN
+    IF_KNOCK_INTENSITY : ARRAY[0..9] OF LREAL:= [10(0)]; (**)
+END_VAR
+VAR
+	    abMemAlCode : ARRAY[0..799] OF BOOL:= [800(0)]; (**)
+	    abMemPtCode : ARRAY0..129 OF BOOL:= [130(0)]; (**)
+	    abMemGtCode : ARRAY0..499 OF BOOL:= [500(0)]; (**)
+	    abMemSbCode : ARRAY0..29 OF BOOL:= [30(0)]; (**)
+	    abMemSdCode : ARRAY[0..149] OF BOOL:= [150(0)]; (**)
+	    abMemEsdCode : ARRAY0..29 OF BOOL:= [30(0)]; (**)
+	    abMemLlCode : ARRAY[0..19] OF BOOL:= [20(0)]; (**)
+	    abMemLrCode : ARRAY0..199 OF BOOL:= [200(0)]; (**)
+	    abMonitoringMode : ARRAY[0..7] OF BOOL:= [8(0)]; (**)
+	    dTestCpara2036 : LREAL := 0; (**)
+	    adIfParam2047_2049 : ARRAY[0..2] OF LREAL:= [3(0)]; (**)
+	    adCpara_2047_2049 : ARRAY[0..2] OF LREAL:= [3(0)]; (**)
+	    ausiModes : ARRAY[0..4] OF UINT:= [5(0)]; (**)
+	    dSpChargeAirPr : LREAL := 0; (*Setpoint / Charge air pressure setpoint in gas mode*)
+	    dEngineSpeedOUT : LREAL := 0; (**)
+	    bSimDieselMode : BOOL := 0; (**)
+	    bSimGasMode : BOOL := 0; (**)
+	    bSimBackupMode : BOOL := 0; (**)
+	    bSimFSMreq : BOOL := 0; (**)
+	    bSimMSSreq : BOOL := 0; (**)
+	    uiKnockcor : LREAL := 0; (**)
+	    IF_EVENT : ARRAY0..239 OF BOOL:= [240(0)]; (**)
+	    abPilotDetErr_A : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abGavDetErr_A : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    IF_SCR : ARRAY0..19 OF INT:= [20(0)]; (**)
+	    abGavDetErr_B : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abGavDetErr_C : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    abPilotDetErr_B : ARRAY[0..9] OF BOOL:= [10(0)]; (**)
+	    afIcmSpeedA : LREAL := 0; (**)
+	    IF_TIME_REMAIN_NEX_CYCLIC_M : REAL := 0; (**)
+	    dPt82BeforeVenting : LREAL := 0; (**)
+	    IF_TIME_REMAIN_NEX_CYCLIC_S : REAL := 0; (**)
+	    IF_LO_PR_TC_IN_MIN_AL_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LO_PR_TC_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LO_PR_ENG_IN_MIN_SD_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_PT03_FILTERTIME : REAL := 0; (**)
+	    IF_LO_PR_ENG_IN_MIN_SD_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    bKmmCommFailFlag : BOOL := 0; (**)
+	    iMcmCpuTemp : INT := 0; (**)
+	    iAcmCpuTemp : INT := 0; (**)
+	    iEsmCpuTemp : INT := 0; (**)
+	    bEnableCpuTempFanCtrl : BOOL := 0; (**)
+	    dMcmTempFanCtrlLim : LREAL := 0; (**)
+	    dMcmTempFanCtrlHyst : LREAL := 0; (**)
+	    dAcmTempFanCtrlLim : LREAL := 0; (**)
+	    dAcmTempFanCtrlHyst : LREAL := 0; (**)
+	    IF_LO_PR_ENG_IN_MIN_LR_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LO_PR_ENG_IN_MIN_LR_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LO_PR_ENG_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LO_PR_ENG_IN_MIN_AL_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    abEsmEsd : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    gstrAcmDo1Force : ARRAY0..15 OF BOOL:= [16(0)]; (**)
+	    gstrMcmDo0Force : ARRAY0..15 OF BOOL:= [16(0)]; (**)
+	    bSimStart : BOOL := 0; (**)
+	    bSimStop : BOOL := 0; (**)
+	    bSimReset : BOOL := 0; (**)
+	    abEsmSd : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abEsmSf : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    IF_EGT_DEV_MAX_AL_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_EGT_DEV_MAX_AL_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LT_CW_PR_AC_IN_MIN_AL_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_LT_CW_PR_AC_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_HT_CW_PR_JACKET_IN_MIN_LR_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_HT_CW_PR_JACKET_IN_MIN_LR_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_HT_CW_PR_JACKET_IN_MIN_AL_REF : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_HT_CW_PR_JACKET_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL:= [5(0)]; (**)
+	    IF_OPERATION_MODE_TEST : BOOL := 0; (**)
+	    IF_CONFI_DI : ARRAY[0..3] OF INT:= [4(0)]; (**)
+	    IF_FUEL_MODE_ACT : REAL := 0; (**)
+	    IF_FUEL_MODE_CHANGE_STATE : REAL := 0; (**)
+	    abLogs : ARRAY[0..79] OF BOOL:= [80(0)]; (**)
+    strEngineSpeed1 : typEngineSpeed := (0); (**)
+    strEngineSpeed2 : typEngineSpeed := (0); (**)
+    gstrMcmIo : typMcmIo := (0); (**)
+    strEngineSpec : typEngineSpec := (0); (**)
+    strLecmA_Rx : typLecmRxData := (0); (**)
+    strKmm_Rx : typKmmRxData := (0); (**)
+    gstrAcmIo : typAcmIo := (0); (**)
+    gstrEsmIo : typEsmIo := (0); (**)
+    strLecmB_Rx : typLecmRxData := (0); (**)
+    strLecmC_Tx : typLecmTxData := (0); (**)
+    strLecmB_Tx : typLecmTxData := (0); (**)
+    strLecmAForce_Rx : typLecmRxForce := (0); (**)
+    strLecmAOTS_Rx : typLecmRxForce := (0); (**)
+    gstrMcmIoOTS : typMcmIo := (0); (**)
+    strLecmA_Tx : typLecmTxData := (0); (**)
+    gstrEsmIoOTS : typEsmIo := (0); (**)
+    gstrAcmIoOTS : typAcmIo := (0); (**)
+    gstrMcmIoMon : typMcmIo := (0); (**)
+    gstrAcmIoMon : typAcmIo := (0); (**)
+    CmmRxData : CmmRxData_typ := (0); (**)
+    strEngineSpeed3 : typEngineSpeed := (0); (**)
+END_VAR

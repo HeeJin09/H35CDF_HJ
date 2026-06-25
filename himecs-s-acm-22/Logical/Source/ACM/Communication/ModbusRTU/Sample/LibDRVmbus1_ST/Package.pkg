@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.4.123 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File" Description="Global data types">LibDRVmbus_ST.typ</Object>
+    <Object Type="File" Description="Global variables">LibDRVmbus_ST.var</Object>
+    <Object Type="DataObject" Language="Simple">datamod</Object>
+    <Object Type="Program" Language="IEC" Description="task for the master">mbus_mast</Object>
+    <Object Type="Program" Language="IEC" Description="task for the slave">mbus_slav</Object>
+  </Objects>
+  <Dependencies>
+    <Dependency ObjectName="drv_mbus" />
+  </Dependencies>
+</Package>

@@ -1,0 +1,10 @@
+(*
+// Internal variables*)
+VAR
+	nModuleNumber : USINT := 0;
+	nChannelNumber : USINT := 0;
+END_VAR
+(**)
+VAR
+	fbCalAcmAi : ARRAY[0..MAX_ACM_AI_MODULE_MINUS_ONE] OF fbCalAi;
+END_VAR

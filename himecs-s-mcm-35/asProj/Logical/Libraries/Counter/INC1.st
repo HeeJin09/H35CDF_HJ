@@ -1,0 +1,9 @@
+
+(* TODO: Add your comment here *)
+FUNCTION INC1
+	IF X >= N - 1 THEN
+		INC1 := 0;
+	ELSE
+		INC1 := X + 1;
+	END_IF;
+END_FUNCTION

@@ -1,0 +1,9 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/DRV_mbus/DRV_mbus.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/asstring/asstring.fun
+$(AS_PROJECT_PATH)/Physical/ACM/1KA02_CP01/Cpu.per
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Communication/ModbusRTU/gMBRTU.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Communication/ModbusRTU/MbRtuSlave/Variables.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Communication/ModbusRTU/gMBRTU.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Communication/ModbusRTU/MbRtuSlave/Types.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var
+$(AS_PROJECT_PATH)/Logical/Global.var

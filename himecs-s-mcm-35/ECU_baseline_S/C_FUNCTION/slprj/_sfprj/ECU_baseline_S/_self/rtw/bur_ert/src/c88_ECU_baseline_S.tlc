@@ -1,0 +1,256 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   34 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_CK_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_CK_BLK2.XFER_GAS_TO_DIESEL_CK_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_BACKUP_CK_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_BACKUP_BLK1.XFER_GAS_TO_DIESEL_BACKUP_CK_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_PRO.PRO.GT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT_PRO1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_PRO1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_PRO1.PRO.PT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT_BACKUP_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_BACKUP_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_FUEL_GT_PT_GRU3"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_FUEL_GT_PT_GRU3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_FUEL_GT_PT_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_FUEL_GT_PT_GRU3.XFER_GAS_TO_DIESEL_FUEL_GT_PT_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_BACKUP_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_BACKUP_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_BACKUP_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_BACKUP_GRU.XFER_GAS_TO_DIESEL_BACKUP_BLK.XFER_GAS_TO_DIESEL_BACKUP_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_GRU.XFER_GAS_TO_DIESEL_BLK.XFER_GAS_TO_DIESEL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_FUEL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_GRU.XFER_GAS_TO_DIESEL_BLK.XFER_GAS_TO_DIESEL_FUEL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_XFER_GAS_TO_DIESEL_FUEL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "XFER_GAS_TO_DIESEL_GRU.XFER_GAS_TO_DIESEL_BLK.XFER_GAS_TO_DIESEL_FUEL_GRU.XFER_GAS_TO_DIESEL_FUEL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_PRO.PT_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PT_TEST"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "PT_PRO.PT_BLK.PT_TEST"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "UiDIESEL_OVERLAP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "UiDIESEL_OVERLAP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "iDIESEL_OVERLAP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "iDIESEL_OVERLAP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "PT_ACT_1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "PT_ACT_1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "PT_ACT_2"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "PT_ACT_2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c88_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

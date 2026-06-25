@@ -1,0 +1,27 @@
+VAR
+	strEngineSpeed1 : typEngineSpeed;
+	strEngineSpeed2 : typEngineSpeed;
+	strEngineSpeed3 : typEngineSpeed; (*// for ESM (RESERVED)*)
+END_VAR
+(*
+// check validity*)
+VAR
+	bEngStopPickup1 : BOOL; (*1: Stopped, 0: running*)
+	bEngStopPickup2 : BOOL; (*1: Stopped, 0: running*)
+	diPrevPulseCnt1 : DINT;
+	diPrevPulseCnt2 : DINT;
+	diCurrPulseCnt1 : DINT;
+	diCurrPulseCnt2 : DINT;
+END_VAR
+VAR CONSTANT
+	usiStalledCntLim : USINT := 50; (*Limit for reset RPM when the engine is stalled. 2ms x 50 = 100ms*)
+END_VAR
+VAR
+	usiStalledCnt1 : USINT;
+	usiStalledCnt2 : USINT;
+END_VAR
+(*//*)
+VAR
+	fTmpSpeed1 : REAL; (*// to check minus value of engine speed 1(it can be caused by overflow of NumOfTeeth(DINT))*)
+	fTmpSpeed2 : REAL; (*// to check minus value of engine speed 1((it can be caused by overflow of NumOfTeeth(DINT))*)
+END_VAR

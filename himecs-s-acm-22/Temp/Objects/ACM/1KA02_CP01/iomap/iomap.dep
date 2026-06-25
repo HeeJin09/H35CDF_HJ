@@ -1,0 +1,11 @@
+$(AS_PROJECT_PATH)/logical/source/acm/communication/modbusrtu/gmbrtu.var
+$(AS_PROJECT_PATH)/logical/source/acm/communication/modbusrtu/gmbrtu.typ
+$(AS_PROJECT_PATH)/logical/source/acm/global/io/mappingdata/gmapping.var
+$(AS_PROJECT_PATH)/logical/source/acm/global/io/mappingdata/gmapping.typ
+$(AS_PROJECT_PATH)/logical/global.var
+$(AS_PROJECT_PATH)/logical/source/acm/baseframe/icnintf/gicnintf.var
+$(AS_PROJECT_PATH)/logical/source/acm/baseframe/icnintf/gicnintf.typ
+$(AS_PROJECT_PATH)/logical/source/acm/checkcomm/gcheckcomm.var
+$(AS_PROJECT_PATH)/logical/source/acm/global/io/processdata/gio.var
+$(AS_PROJECT_PATH)/logical/source/acm/communication/modbusrtu/mbrtuslave/variables.var
+$(AS_PROJECT_PATH)/logical/source/acm/settime/gvarsetplctime.var

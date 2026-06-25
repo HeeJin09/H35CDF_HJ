@@ -1,0 +1,26 @@
+VAR RETAIN
+	strEngineSpec : typEngineSpec;
+END_VAR
+(*
+// Array to enable function along with "NoOfCyl" and type(inline or vt-ype) of the engine*)
+VAR
+	abEnableCylA : ARRAY[0..9] OF BOOL; (*Cyl #1 to #10 for A bank*)
+	abEnableCylB : ARRAY[0..9] OF BOOL; (*Cyl #1 to #10 for B bank*)
+END_VAR
+(*
+// CONSTANT (Engine model code)(DO NOT USE THIS. It should be discussed later)*)
+VAR CONSTANT
+	NOINFO : USINT := 0;
+	H22CDF : USINT := 1;
+END_VAR
+(*
+// CONSTANT (Engine type)*)
+VAR CONSTANT
+	INLINE : USINT := 0;
+	VTYPE : USINT := 1;
+END_VAR
+(*
+// CONSTANT*)
+VAR CONSTANT
+	MAX_CYL_NO : USINT := 10;
+END_VAR

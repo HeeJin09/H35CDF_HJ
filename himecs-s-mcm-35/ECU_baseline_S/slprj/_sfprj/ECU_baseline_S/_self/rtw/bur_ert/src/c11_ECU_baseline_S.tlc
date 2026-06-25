@@ -1,0 +1,298 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   40 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_GAS_STOP_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_STOP_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_STOP_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_STOP_BLK.GAS_STOP_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_SHUTDOWN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_SHUTDOWN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_SHUTDOWN_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_SHUTDOWN_BLK.GAS_SHUTDOWN_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_EMERGENCY_SHUTDOWN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_EMERGENCY_SHUTDOWN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_EMERGENCY_SHUTDOWN_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_EMERGENCY_SHUTDOWN_BLK.GAS_EMERGENCY_SHUTDOWN_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_SD_ESD_GAS_VENTING_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.STEP_SD_ESD_GAS_VENTING_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_SD_ESD_GAS_VENTING_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.STEP_SD_ESD_GAS_VENTING_GRU.STEP_SD_ESD_GAS_VENTING_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_EXHAUST_VENTING_PRO1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.GAS_EXHAUST_VENTING_PRO1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EXT_VENT_TIMER"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.CHECK_EXT_VENT_REMAIN_TIME.EXT_VENT_TIMER"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_SHUTDOWN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_SHUTDOWN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_SHUTDOWN_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_SHUTDOWN_BLK.DIESEL_SHUTDOWN_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_STOP_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_STOP_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_STOP_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_STOP_BLK.DIESEL_STOP_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_XFER_GAS_VENTING_STOP_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.STEP_XFER_GAS_VENTING_STOP_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DELAY"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.STEP_XFER_GAS_VENTING_STOP_GRU.DELAY"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_EMERGENCY_SHUTDOWN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_EMERGENCY_SHUTDOWN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DIESEL_EMERGENCY_SHUTDOWN_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.DIESEL_EMERGENCY_SHUTDOWN_BLK.DIESEL_EMERGENCY_SHUTDOWN_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_NAT_PURGING_TIMER"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.CHECK_NATURAL_PURGING_REMAIN_TIME.NAT_PURGING_TIMER"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INERT_GAS_NATURAL_PURGING_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.INERT_GAS_NATURAL_PURGING_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INERT_GAS_NATURAL_PURGING_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STOP_SD_ESD_GRU.INERT_GAS_NATURAL_PURGING_GRU.INERT_GAS_NATURAL_PURGING_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fExtVentRemainTimePrev"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fExtVentRemainTimePrev"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fCheckParamVentDur"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fCheckParamVentDur"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fCheckParamNatVentDur"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fCheckParamNatVentDur"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fCheckParamVentDurPrev"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fCheckParamVentDurPrev"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fCheckParamNatVentDurPrev"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fCheckParamNatVentDurPrev"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "fNatPurgeRemainTimePrev"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "fNatPurgeRemainTimePrev"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STEP_GAS_EXHAUST_VENTING_ACTIVE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STEP_GAS_EXHAUST_VENTING_ACTIVE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c11_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

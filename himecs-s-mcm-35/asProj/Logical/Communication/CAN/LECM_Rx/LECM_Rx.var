@@ -1,0 +1,229 @@
+(*==================================================================================
+  DRIVERS & MAIN LOOP CONTROL
+  - Controls cyclic Rx pop processing and bus-level redundancy handling
+  - All variables in this section are NON-REPLICABLE (local to CPU)
+==================================================================================*)
+(* -------------------------------------------------------------------------------
+   Loop Control Variables
+   - Used in main cyclic repeat loops for controlled Pop processing
+   - LOOP_BUDGET_TOTAL limits worst-case execution time (2ms task protection)
+------------------------------------------------------------------------------- *)
+VAR
+	loopCnt : {REDUND_UNREPLICABLE} USINT; (* Repeat-loop counter for Pop processing budget control *)
+	i : {REDUND_UNREPLICABLE} USINT; (* Generic loop variable (small local loops) *)
+	idx : {REDUND_UNREPLICABLE} USINT; (* Internal index used in PGN-specific parsing *)
+	NodeIdx : {REDUND_UNREPLICABLE} USINT(0..4) ; (* Node iteration index (0..4 for max 5 LECMs) *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Rx Context Variables (Fed by Bus-Level RxDriver.Pop)
+   - Represent one validated CAN frame selected by redundancy logic
+------------------------------------------------------------------------------- *)
+VAR
+	CanBusID : {REDUND_UNREPLICABLE} CanBusChannelEnum; (* 0 = BusA (LECM 1~3), 1 = BusB (LECM 4~5) *)
+	FromSecondary : {REDUND_UNREPLICABLE} BOOL; (* TRUE  = Frame selected from Secondary channel, FALSE = Frame selected from Primary channel*)
+	SA : {REDUND_UNREPLICABLE} USINT; (* J1939 Source Address (Node identification) *)
+	PGN : {REDUND_UNREPLICABLE} UDINT; (* Parameter Group Number extracted from 29-bit CAN ID *)
+	pData : {REDUND_UNREPLICABLE} UDINT; (* Pointer (ADR) to 8-byte CAN payload buffer *)
+	Node : {REDUND_UNREPLICABLE} USINT; (* Internal Node index (0..4) derived from SA mapping *)
+END_VAR
+VAR CONSTANT
+	LOOP_BUDGET_TOTAL : USINT := 64; (* Maximum Pop attempts per cycle (protect 2ms task execution time) *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Address Tables
+   - Static mapping: Node index -> ECU structure base address
+   - Allows legacy structure names (strLecmA_Rx, strLecm2_Rx, etc.)
+     to be abstracted via pointer binding
+------------------------------------------------------------------------------- *)
+VAR
+	LecmRxDataAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> ADR(strLecmX_Rx) *)
+	LecmRxForceAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> ADR(strLecmXForce_Rx) *)
+	LecmRxOTSAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> ADR(strLecmXOTS_Rx) *)
+	IcmCommFailFlagAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> ICM communication fail flag array *)
+	IcmSpeedFailFlagAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> ICM speed fail flag array *)
+	PilotDetErrAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> Pilot detection error array *)
+	GasValveDetErrAddr : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Map: Node -> Gas valve detection error array *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Working Pointers
+   - Bound at runtime by _BindLecmPointers()
+   - Abstract Node-specific ECU structures for unified parsing logic
+------------------------------------------------------------------------------- *)
+VAR
+	IsBindSuccess : {REDUND_UNREPLICABLE} BOOL; (* TRUE if pointer binding succeeded *)
+	pCurrentLecmRxData : REFERENCE TO typLecmRxData; (* Bound pointer to active Node's Rx data structure *)
+	pCurrentLecmRxForce : REFERENCE TO typLecmRxForce; (* Bound pointer to Node-specific forcing structure *)
+	pCurrentLecmRxOTS : REFERENCE TO typLecmRxForce; (* OTS structure uses same layout as Force *)
+	pCurrentIcmCommFailFlag : REFERENCE TO ARRAY[0..1] OF BOOL; (* Pointer to Primary/Secondary communication fail flags *)
+	pCurrentIcmSpeedFail : REFERENCE TO ARRAY[0..1] OF BOOL; (* Pointer to Primary/Secondary speed fail flags *)
+END_VAR
+(*Sub-Structure Pointers (Convenience)*)
+VAR
+	pLecm_AI : REFERENCE TO ARRAY[0..LECM_AI_MAX_IDX] OF REAL; (* Pointer to Analog Input data arra *)
+	pLecm_TC : REFERENCE TO ARRAY[0..LECM_TC_MAX_IDX] OF REAL; (* Pointer to Thermocouple (TC) input data array *)
+	pLecm_RTD : REFERENCE TO ARRAY[0..LECM_RTD_MAX_IDX] OF REAL; (* Pointer to RTD (Resistance Temperature Detector) input data array *)
+	pLecm_Speed : REFERENCE TO ARRAY[0..LECM_SPD_MAX_IDX] OF REAL; (* Pointer to Speed input data array *)
+END_VAR
+(*Error Interface Pointers*)
+VAR
+	pCurrentPilotDetErr : REFERENCE TO ARRAY[0..9] OF BOOL;
+	pCurrentGasValveDetErr : REFERENCE TO ARRAY[0..9] OF BOOL;
+END_VAR
+(* -------------------------------------------------------------------------------
+   Raw Data Buffers
+   - Store last received raw J1939 frames before parsing
+   - One buffer per LECM Node
+------------------------------------------------------------------------------- *)
+VAR
+	LecmRxRawData : {REDUND_UNREPLICABLE} ARRAY[0..MAX_LECM_MIN_1] OF LecmRxRawDataType; (* Raw J1939 payload buffer per Node *)
+	KmmRxRawData : {REDUND_UNREPLICABLE} KmmRxRawDataType; (* Dedicated raw buffer for KMM interface (single instance) *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   J1939 PARSERS & CONVERTERS
+------------------------------------------------------------------------------- *)
+VAR
+	J1939RawData : {REDUND_UNREPLICABLE} ARRAY[0..7] OF USINT; (* Raw J1939 CAN message buffer *)
+	J1939RealData : {REDUND_UNREPLICABLE} ARRAY[0..3] OF REAL; (* Converted J1939 data values in REAL format *)
+	CopySize : {REDUND_UNREPLICABLE} UDINT; (* Stores the size of a specific data structure in bytes *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   J1939 Parser Function Blocks
+   - Convert raw 8-byte payload into typed ECU structures
+------------------------------------------------------------------------------- *)
+VAR
+	fbJ1939RawData2Real4 : {REDUND_UNREPLICABLE} J1939RawData2Real4; (* Converts 8-byte J1939 raw data into 4 channels of 16-bit values (Lo, Hi), mapped as REAL[4] *)
+	fbJ1939RawData2Bit64 : {REDUND_UNREPLICABLE} J1939RawData2Bit64; (* Converts 8-byte J1939 raw data into a 64-bit bitfield *)
+	fbEIDStatusInfoParser : {REDUND_UNREPLICABLE} EIDStatusInfoParser; (* Parses EID (Equipment/Engine Identification) status information *)
+	fbRTCDCHeartbeatParser : {REDUND_UNREPLICABLE} RTCDCHeartbeatParser; (* Parses RTCDC heartbeat messages *)
+	fbRTCDCECCIxParser : {REDUND_UNREPLICABLE} RTCDCECCIxParser; (* Parses ECCIx raw data info from RTCDC device *)
+	fbRTCDCECCAIxParser : {REDUND_UNREPLICABLE} RTCDCECCAIxParser; (* Parses ECCAIx raw data info from RTCDC device *)
+	fbRTCDCECCEIxParser : {REDUND_UNREPLICABLE} RTCDCECCEIxParser; (* Parses ECCEIx raw data info from RTCDC device *)
+	fbCurReadbackLSO1LSO4Parser : {REDUND_UNREPLICABLE} CurReadbackLSO1LSO4Parser; (* Parses Current Readback LSO#1~LSO#4 *)
+	fbKmmKnockAuxStatusParser : {REDUND_UNREPLICABLE} KmmKnockAuxStatusParser; (* Parse Knock/AUX Status from KMM *)
+	fbKmmKnockInfoParser : {REDUND_UNREPLICABLE} KmmKnockInfoParser; (* Parse Knock Infomation 1~10 from KMM *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Communication Supervision
+   - CAN2/CAN3 independent monitoring
+   - Primary/Fallback fail decision logic
+------------------------------------------------------------------------------- *)
+VAR
+	LastPrimaryLT : {REDUND_UNREPLICABLE} UDINT; (* Local tick counter snapshot when primary frame received *)
+	LastSecondaryLT : {REDUND_UNREPLICABLE} UDINT; (* Local tick counter snapshot when secondary frame received *)
+END_VAR
+VAR CONSTANT
+	COMM_TIMEOUT_CYCLE_LIMIT : UINT := 200; (* 200 ms timeout threshold (based on 10ms base cycle) *)
+END_VAR
+VAR
+	PrimaryFailCnt : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UINT := [5(COMM_TIMEOUT_CYCLE_LIMIT)];
+	SecondaryFailCnt : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UINT := [5(COMM_TIMEOUT_CYCLE_LIMIT)];
+	PreviousPrimaryLT : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT; (* Previous HW Timestamp (us) for change detection *)
+	PreviousSecondaryLT : {REDUND_UNREPLICABLE} ARRAY[0..4] OF UDINT;
+	IsPrimaryFail : {REDUND_UNREPLICABLE} BOOL;
+	IsSecondaryFail : {REDUND_UNREPLICABLE} BOOL;
+	PrimaryOnly : {REDUND_UNREPLICABLE} BOOL; (* Flag for Partial Init logic *)
+END_VAR
+(*Speed & Sync Check*)
+VAR
+	IsSpeedAboveLimit : {REDUND_UNREPLICABLE} BOOL;
+	IsPrimarySyncOK : {REDUND_UNREPLICABLE} BOOL;
+	IsSecondarySyncOK : {REDUND_UNREPLICABLE} BOOL;
+	IsPrimaryOK : {REDUND_UNREPLICABLE} BOOL; (* TRUE = normal, FALSE = Fail *)
+	IsSecondaryOK : {REDUND_UNREPLICABLE} BOOL; (* TRUE = normal, FALSE = Fail *)
+END_VAR
+(*Press Sensor FMI Check*)
+VAR CONSTANT
+	PRELIMINARY_FMI_OK : USINT := 31; (* RTCDC Preliminary FMI: 31 = Error free *)
+END_VAR
+(*Speed Check Constants*)
+VAR CONSTANT
+	IDX_ENGINE_SPEED_CTRL : USINT := 0; (* EngineSpeed[0] *)
+	IDX_SPEED_LIMIT_PARAM : USINT := 11; (* IF_PARAMETER[11] = Speed limit parameter (45211) *)
+	EID_CRANK_SYNCED : USINT := 2; (* Rotating synchronized, no errors *)
+END_VAR
+VAR
+	KmmFailTimer : {REDUND_UNREPLICABLE} TON := (IN:=FALSE,PT:=T#200ms); (* Timer for KMM communication down-counter *)
+	KmmCommFailCnt : {REDUND_UNREPLICABLE} UINT := KMM_COMM_TIMEOUT_LIMIT; (* Counter that decreases in real time *)
+END_VAR
+VAR CONSTANT
+	KMM_COMM_TIMEOUT_LIMIT : USINT := 5; (* 5 times based on 200ms timer = 1 seconds timeout *)
+	KMM_KL_MAX_IDX : USINT := 9; (* 10 Cylinders (0..9) *)
+END_VAR
+(*Check received PGN*)
+VAR
+	IsKmmPGN : {REDUND_UNREPLICABLE} BOOL; (* KMM message PGN, Knock/AUX Status, Knock Information 1~10*)
+	isRtcdcPGN : {REDUND_UNREPLICABLE} BOOL; (* RTCDC message PGN, ECCIx, ECCAIx, ECCEIx 1~10*)
+END_VAR
+(* -------------------------------------------------------------------------------
+   CAN NETWORK MANAGEMENT
+------------------------------------------------------------------------------- *)
+VAR
+	CommStartTM : {REDUND_UNREPLICABLE} TON;
+	CommStartDelay : {REDUND_UNREPLICABLE} TIME := T#3s;
+END_VAR
+(*References for Abstracted Logic (_CanChannelManage) *)
+VAR
+	pCanChMgr : REFERENCE TO CanManager;
+	pCanChState : REFERENCE TO UDINT;
+	pCanChErrorConfirmDelayTM : REFERENCE TO TON;
+	pCanChQuitPulse : REFERENCE TO TON;
+END_VAR
+(* -------------------------------------------------------------------------------
+   Scaling Factors
+   - Used for physical unit conversion from raw J1939 values
+------------------------------------------------------------------------------- *)
+(*Array Limits*)
+VAR CONSTANT
+	LECM_AI_MAX_IDX : USINT := 7; (* 0..7 = 8 Channels *)
+	LECM_TC_MAX_IDX : USINT := 15; (* 0..15 = 16 Channels *)
+	LECM_RTD_MAX_IDX : USINT := 7; (* 0..7 = 8 Channels *)
+	LECM_SPD_MAX_IDX : USINT := 3; (* 0..3 = 4 Channels *)
+	LECM_PWMRDB_MAX_IDX : USINT := 3; (* 0..3 = 4 Channels *)
+	RTCDC_PRESSURE_MAX_IDX : USINT := 9; (* 0..9 = 10 Channels *)
+END_VAR
+(*Scaling & Offsets*)
+VAR CONSTANT
+	LECM_AI_RES : REAL := 0.000390625; (* Analog input resolution *)
+	LECM_TEMP_RES : REAL := 0.03125; (* Temperature resolution *)
+	LECM_TEMP_OFFSET : REAL := -273.0; (* Absolute temperature offset *)
+	LECM_SPEED_RES : REAL := 0.1; (* Speed resolution *)
+	LECM_PWMRDB_RES : LREAL := 0.0020; (* PWM RDB resolution *)
+	LECM_PWMRDB_OFFSET : LREAL := -1.0; (* PWM RDB offset *)
+	LECM_HR_IMEP_RES : LREAL := 0.0001220703125; (* HR IMEP resolution *)
+	LECM_HR_IMEP_OFFSET : LREAL := -1.0; (* HR IMEP offset *)
+	LECM_APP_RES : LREAL := 0.009765625; (* 0.009765625, 1/1024 (MPA) to * 10 (Bar) *)
+	LECM_PP_LOC_RES : LREAL := 0.0625; (* Pressure location resolution *)
+	LECM_PP_LOC_OFFSET : LREAL := -2048; (* Pressure location offset *)
+	LECM_PP_RES : LREAL := 0.0009765625; (* Pressure resolution *)
+	LECM_SOC_COC_DOC_RES : LREAL := 0.0078125; (* SOC COC DOC resolution *)
+	LECM_SOC_COC_OFFSET : LREAL := -250.0; (* SOC COC offset *)
+	RTCDC_PEAKPRESS_MAX : LREAL := 500; (* RTCDC - Max Peak Pressure (PP), Unit: Bar *)
+END_VAR
+(*General PGNs*)
+VAR CONSTANT
+	PGN_DIGITAL_INPUTS : UDINT := 16#FFF5;
+	PGN_EID_STATUS_INFO : UDINT := 16#FFE8;
+	PGN_EID_CYL_01_05 : UDINT := 16#FFE9;
+	PGN_EID_CYL_06_10 : UDINT := 16#FFEA;
+	PGN_LECM_STATUS : UDINT := 16#FFEF;
+	PGN_AI_01_04 : UDINT := 16#FFF0;
+	PGN_AI_05_08 : UDINT := 16#FFF1;
+	PGN_RTD_01_04 : UDINT := 16#FFF2;
+	PGN_RTD_05_08 : UDINT := 16#FFF3;
+	PGN_SPEED_01_04 : UDINT := 16#FFF4;
+	PGN_TC_01_04 : UDINT := 16#FFFA;
+	PGN_TC_05_08 : UDINT := 16#FFFB;
+	PGN_TC_09_12 : UDINT := 16#FFFC;
+	PGN_TC_13_14 : UDINT := 16#FFFD;
+	PGN_CUR_RDB_LSO1_LSO4 : UDINT := 16#FFEE;
+END_VAR
+(*RTCDC PGNs*)
+VAR CONSTANT
+	PGN_RTCDC_HEARTBEAT : UDINT := 16#FC95;
+	PGN_ECCI_START : UDINT := 16#F03A;
+	PGN_ECCI_END : UDINT := 16#F043;
+	PGN_ECCAI_START : UDINT := 16#F04E;
+	PGN_ECCAI_END : UDINT := 16#F057;
+	PGN_ECCEI_START : UDINT := 16#FFC6;
+	PGN_ECCEI_END : UDINT := 16#FFCF;
+END_VAR

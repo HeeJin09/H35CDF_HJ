@@ -1,0 +1,334 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   45 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_PID_AFR_CTRL_BK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.PID_AFR_CTRL_BK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EGT_TC_SPEED_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.EGT_TC_SPEED_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EGT_TC_SPEED_LOAD_HYS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.EGT_TC_SPEED_LOAD_HYS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EGT_TC_SPEED_LOAD_HYS_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.EGT_TC_SPEED_LOAD_HYS.EGT_TC_SPEED_LOAD_HYS_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INIT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.EGT_TC_SPEED_LOAD_HYS.EGT_TC_SPEED_LOAD_HYS_PRO.INIT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.EGT_TC_SPEED_LOAD_HYS.EGT_TC_SPEED_LOAD_HYS_PRO.GAS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TC_SPEED_LOAD_HYS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.TC_SPEED_LOAD_HYS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TC_SPEED_LOAD_HYS_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.TC_SPEED_LOAD_HYS.TC_SPEED_LOAD_HYS_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TC_SPEED_HYS"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.TC_SPEED_HYS"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TC_SPEED_HYS_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AIR_FUEL_RATIO_CTRL_GRU.TC_SPEED_HYS.TC_SPEED_HYS_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CA_OFFSET_DVT_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CA_OFFSET_DVT_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STABLE_CA_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_STEP_SAVED"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_STEP_SAVED"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CA_PR_OFFSET_XFER_DIESEL_TO_GAS_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CA_PR_OFFSET_XFER_DIESEL_TO_GAS_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CA_PR_OFFSET_EGT_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CA_PR_OFFSET_EGT_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_START_CA_PR_OFFSET_EGT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CA_PR_OFFSET_EGT_BLK.START_CA_PR_OFFSET_EGT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ABP_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_3_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_3_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_3_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_3_BLK.STEP_ABP_3_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_1_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_1_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_1_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_1_BLK.STEP_ABP_1_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_2_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_2_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STEP_ABP_2_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ABP_GRU.ABP_BLK.STEP_ABP_2_BLK.STEP_ABP_2_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "EGT_TC_SPEED_FLAG"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "EGT_TC_SPEED_FLAG"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STEP_ABP_CTRL"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STEP_ABP_CTRL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STEP_ABP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STEP_ABP"\
+      SrcLocation  ""\
+      Dimensions   [3]\
+    }\
+    ChartData {\
+      Name         "STEP_GO_ABP_1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STEP_GO_ABP_1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "IN_TEMP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "IN_TEMP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "TC_SPEED_LOAD_HYS_FLAG"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "TC_SPEED_LOAD_HYS_FLAG"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "EGT_TC_SPEED_LOAD_HYS_FLAG"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "EGT_TC_SPEED_LOAD_HYS_FLAG"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "TC_SPEED_HYS_FLAG"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "TC_SPEED_HYS_FLAG"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c19_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

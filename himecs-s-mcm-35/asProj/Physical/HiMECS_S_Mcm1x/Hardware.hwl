@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?AutomationStudio FileVersion="4.9"?>
+<BR.AS.HardwareTopology>
+  <TimeStamps>
+    <TimeStamp LogicalPath="HiMECS_S_Mcm1x.Hardware.hw" LastWriteTime="06/15/2026 20:45:25" />
+  </TimeStamps>
+  <Modules>
+    <Module Name="epl_Acm" Type="epl_icn" X="510" Y="330" />
+    <Module Name="ModbusTcp_any" Type="ModbusTcp_any" X="380" Y="434" />
+    <Module Name="2KA01_CP01" Type="X20CP3687X" X="260" Y="71" />
+    <Module Name="2KA03_CS02" Type="X20IF2772" X="422" Y="71" />
+    <Module Name="2KA03_CS01" Type="X20IF2772" X="397" Y="71" />
+    <Module Name="2KA02_IF01" Type="X20IF1082-2" X="372" Y="71" />
+    <Module Name="X20BM11b" Type="X20BM11" X="460" Y="71" />
+    <Module Name="2KA06_SI01" Type="X20RT8001" X="460" Y="71" />
+    <Module Name="X20TB12b" Type="X20TB12" X="460" Y="98" />
+    <Module Name="X20BM11c" Type="X20BM11" X="473" Y="71" />
+    <Module Name="2KA07_SI02" Type="X20RT8001" X="473" Y="71" />
+    <Module Name="X20TB12c" Type="X20TB12" X="473" Y="98" />
+    <Module Name="X20BM11d" Type="X20BM11" X="486" Y="71" />
+    <Module Name="2KA08_DI01" Type="X20DIF371" X="486" Y="71" />
+    <Module Name="X20TB1F" Type="X20TB1F" X="486" Y="98" />
+    <Module Name="X20BM11e" Type="X20BM11" X="499" Y="71" />
+    <Module Name="2KA09_DO01" Type="X20DOF322" X="499" Y="71" />
+    <Module Name="X20TB1F1" Type="X20TB1F" X="499" Y="98" />
+    <Module Name="X20BM11f" Type="X20BM11" X="512" Y="71" />
+    <Module Name="2KA10_AI01" Type="X20AI8321" X="512" Y="71" />
+    <Module Name="X20TB1F2" Type="X20TB1F" X="512" Y="98" />
+    <Module Name="X20BM11g" Type="X20BM11" X="525" Y="71" />
+    <Module Name="2KA11_AI02" Type="X20AI8321" X="525" Y="71" />
+    <Module Name="X20TB1F3" Type="X20TB1F" X="525" Y="98" />
+    <Module Name="X20BM11h" Type="X20BM11" X="538" Y="71" />
+    <Module Name="2KA12_AO01" Type="X20AO2437" X="538" Y="71" />
+    <Module Name="X20TB12d" Type="X20TB12" X="538" Y="98" />
+    <Module Name="X20BM11i" Type="X20BM11" X="551" Y="71" />
+    <Module Name="2KA13_AO02" Type="X20AO2437" X="551" Y="71" />
+    <Module Name="X20TB12e" Type="X20TB12" X="551" Y="98" />
+    <Module Name="X20BM11j" Type="X20BM11" X="564" Y="71" />
+    <Module Name="2KA14_RTD01" Type="X20AT4222" X="564" Y="71" />
+    <Module Name="X20TB12f" Type="X20TB12" X="564" Y="98" />
+    <Module Name="X20BM11k" Type="X20BM11" X="577" Y="71" />
+    <Module Name="2KA15_RTD02" Type="X20AT4222" X="577" Y="71" />
+    <Module Name="X20TB12g" Type="X20TB12" X="577" Y="98" />
+    <Module Name="X20BM11l" Type="X20BM11" X="590" Y="71" />
+    <Module Name="2KA16_RTD03" Type="X20AT4222" X="590" Y="71" />
+    <Module Name="X20TB12h" Type="X20TB12" X="590" Y="98" />
+    <Module Name="X20BM11m" Type="X20BM11" X="603" Y="71" />
+    <Module Name="2KA17_RTD04" Type="X20AT4222" X="603" Y="71" />
+    <Module Name="X20TB12i" Type="X20TB12" X="603" Y="98" />
+    <Module Name="X20BM11n" Type="X20BM11" X="616" Y="71" />
+    <Module Name="2KA18_RTD05" Type="X20AT4222" X="616" Y="71" />
+    <Module Name="X20TB12j" Type="X20TB12" X="616" Y="98" />
+    <Module Name="2KA19_BB01" Type="X20BB80" X="650" Y="317" />
+    <Module Name="2KA20_PS01" Type="X20PS9400" X="675" Y="317" />
+    <Module Name="X20TB12k" Type="X20TB12" X="675" Y="344" />
+    <Module Name="2KA19_BC01" Type="X20BC0083" X="650" Y="317" />
+    <Module Name="3KA01_BB01" Type="X20BB80" X="739" Y="316" />
+    <Module Name="X20BM11o" Type="X20BM11" X="777" Y="316" />
+    <Module Name="3KA03_AI01" Type="X20AI8321" X="777" Y="316" />
+    <Module Name="X20TB1F4" Type="X20TB1F" X="777" Y="343" />
+    <Module Name="X20BM11p" Type="X20BM11" X="790" Y="316" />
+    <Module Name="3KA04_AI02" Type="X20AI8321" X="790" Y="316" />
+    <Module Name="X20TB1F5" Type="X20TB1F" X="790" Y="343" />
+    <Module Name="X20BM11q" Type="X20BM11" X="803" Y="316" />
+    <Module Name="3KA05_RTD01" Type="X20AT4222" X="803" Y="316" />
+    <Module Name="X20TB12m" Type="X20TB12" X="803" Y="343" />
+    <Module Name="X20BM11r" Type="X20BM11" X="816" Y="316" />
+    <Module Name="3KA06_RTD02" Type="X20AT4222" X="816" Y="316" />
+    <Module Name="X20TB12n" Type="X20TB12" X="816" Y="343" />
+    <Module Name="3KA02_PS01" Type="X20PS9400" X="764" Y="316" />
+    <Module Name="X20TB12l" Type="X20TB12" X="764" Y="343" />
+    <Module Name="3KA01_BC01" Type="X20BC0083" X="739" Y="316" />
+    <Module Name="4KA01_BB01" Type="X20BB80" X="881" Y="316" />
+    <Module Name="X20BM11s" Type="X20BM11" X="919" Y="316" />
+    <Module Name="4KA03_DI01" Type="X20DIF371" X="919" Y="316" />
+    <Module Name="X20TB1F6" Type="X20TB1F" X="919" Y="343" />
+    <Module Name="X20BM11" Type="X20BM11" X="932" Y="316" />
+    <Module Name="4KA04_CS01" Type="X20CS1030" X="932" Y="316" />
+    <Module Name="X20TB12" Type="X20TB12" X="932" Y="343" />
+    <Module Name="4KA02_PS01" Type="X20PS9400" X="906" Y="316" />
+    <Module Name="X20TB12o" Type="X20TB12" X="906" Y="343" />
+    <Module Name="4KA01_BC01" Type="X20BC0083" X="881" Y="316" />
+  </Modules>
+  <Links>
+    <Link From="2KA01_CP01" To="ModbusTcp_any" FromPort="IF2" ToPort="ETH1" IsRoutedByUser="False">
+      <Point X="292" Y="158" />
+      <Point X="292" Y="158" />
+      <Point X="292" Y="172" />
+      <Point X="292" Y="495" />
+      <Point X="414" Y="495" />
+      <Point X="414" Y="485" />
+      <Point X="414" Y="478" />
+      <Point X="414" Y="478" />
+    </Link>
+    <Link From="2KA02_IF01" To="epl_Acm" FromPort="IF1" ToPort="PLK1" IsRoutedByUser="False">
+      <Point X="386" Y="162" />
+      <Point X="386" Y="162" />
+      <Point X="386" Y="172" />
+      <Point X="386" Y="385" />
+      <Point X="543" Y="385" />
+      <Point X="543" Y="376" />
+      <Point X="543" Y="369" />
+      <Point X="543" Y="369" />
+    </Link>
+    <Link From="2KA02_IF01" To="4KA01_BC01" FromPort="PLK2" ToPort="PLK2" IsRoutedByUser="False">
+      <Point X="386" Y="146" />
+      <Point X="377.75" Y="146" />
+      <Point X="377.75" Y="178" />
+      <Point X="377.75" Y="185" />
+      <Point X="842" Y="185" />
+      <Point X="842" Y="406" />
+      <Point X="880" Y="406" />
+      <Point X="895" Y="406" />
+      <Point X="895" Y="406" />
+    </Link>
+    <Link From="2KA19_BC01" To="epl_Acm" FromPort="PLK1" ToPort="PLK2" IsRoutedByUser="False">
+      <Point X="664" Y="392" />
+      <Point X="664" Y="392" />
+      <Point X="649" Y="392" />
+      <Point X="568" Y="392" />
+      <Point X="568" Y="376" />
+      <Point X="568" Y="369" />
+      <Point X="568" Y="369" />
+    </Link>
+    <Link From="2KA19_BC01" To="3KA01_BC01" FromPort="PLK2" ToPort="PLK1" IsRoutedByUser="False">
+      <Point X="664" Y="407" />
+      <Point X="664" Y="407" />
+      <Point X="664" Y="417" />
+      <Point X="664" Y="425" />
+      <Point X="695" Y="425" />
+      <Point X="695" Y="391" />
+      <Point X="738" Y="391" />
+      <Point X="753" Y="391" />
+      <Point X="753" Y="391" />
+    </Link>
+    <Link From="3KA01_BC01" To="4KA01_BC01" FromPort="PLK2" ToPort="PLK1" IsRoutedByUser="False">
+      <Point X="753" Y="406" />
+      <Point X="753" Y="406" />
+      <Point X="753" Y="417" />
+      <Point X="753" Y="425" />
+      <Point X="835" Y="425" />
+      <Point X="835" Y="391" />
+      <Point X="880" Y="391" />
+      <Point X="895" Y="391" />
+      <Point X="895" Y="391" />
+    </Link>
+  </Links>
+  <InfoElements />
+</BR.AS.HardwareTopology>

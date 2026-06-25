@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BootSettings>
+	<Target Stationnumber="64">
+		<PIPCONFIG Path="64_X20CPx68x/pipconfig.xml" />
+	</Target>
+	<Station Node="64">
+		<Include Name="64_X20CPx68x_RemoteInstall/RemoteInstall.xml" />
+	</Station>
+</BootSettings>

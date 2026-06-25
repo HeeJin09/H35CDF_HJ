@@ -1,0 +1,15 @@
+(*
+// Internal variables*)
+VAR
+	nModuleNumber : UINT := 0;
+	nChannelNumber : UINT := 0;
+END_VAR
+(**)
+VAR
+	fbCalAcmAo : ARRAY[0..MAX_ACM_AO_MODULE_MINUS1] OF fbCalAo;
+	fbCalMcmAo : ARRAY[0..MAX_MCM_AO_MODULE_MINUS1] OF fbCalAo;
+END_VAR
+(**)
+VAR
+	adDummy : ARRAY[0..1] OF LREAL;
+END_VAR

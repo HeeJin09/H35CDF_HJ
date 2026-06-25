@@ -1,0 +1,23 @@
+(*Global Variables to interface with Stateflow (only for test)*)
+VAR
+	bDiDieselGasSw : BOOL; (*Diesel/Gas SW on LOP (only for test)*)
+	bDiStartBtnLop : BOOL; (*Start button on LOP (only for test)*)
+	bDiStopBtnLop : BOOL; (*Stop button on LOP (only for test)*)
+	bDiResetBtnLop : BOOL; (*Reset button on LOP (only for test)*)
+	dActualLoad : LREAL; (*Actual load (only for test)*)
+	adMap_CaGasMode_Xaxis : ARRAY[0..9] OF LREAL; (*MAP : Charge air pressure in gas mode / X-axis of Charge air pressure setpoint (Load) (only for test)*)
+	adMap_CaGasMode_Val : ARRAY[0..9] OF LREAL; (*MAP : Charge air pressure in gas mode / Charge air pressure setpoint (only for test)*)
+	dMainFuelActuator : LREAL; (*Main fuel actuator (only for test)*)
+	dGasDuration : LREAL; (*Gas injection duration (only for test)*)
+	dMpDuration : LREAL; (*Micro pilot injection duration (only for test)*)
+END_VAR
+(**)
+VAR
+	ausiModes : ARRAY[0..4] OF UINT; (*[0]: OP_MODE, [1]: (FUEL)MODE, [2]: EV_MODE, [3]: PT_MODE, [4] GT_MODE*)
+	abLogs : ARRAY[0..79] OF BOOL; (*Operational log*)
+END_VAR
+(**)
+VAR
+	dSpChargeAirPr : LREAL; (*Charge air pressure setpoint in gas mode (only for test)*)
+	dEngineSpeedDbg : LREAL; (*To check "AI_ENGINE_SPEED1" (only for test)*)
+END_VAR

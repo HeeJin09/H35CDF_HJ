@@ -1,0 +1,16 @@
+(*
+
+// Modbus RTU comm function block*)
+VAR
+	FB_MB_Open : MBMOpen; (*0 is not used. 1 ~ 9*)
+	FB_MB_Master : MBMaster;
+	FB_MB_Close : MBMClose;
+END_VAR
+(*
+// Modbus RTU for Master*)
+VAR
+	nMbMasterState : MbMaster_enum;
+	nCommIdent : UDINT;
+	nMbMasterErrStatus : UINT;
+	bMbMasterErrReset : BOOL;
+END_VAR

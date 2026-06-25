@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.9.18 SP"?>
+<ConfigurationOptions
+  Name="ACM"
+  Target="SG4"
+  GccVersion="4.1.2"
+  SaveSourceOnTarget="false"
+  ActivateSdm="true"
+  WebServer="true"
+  ARMSimulation="False"
+  ArVersion="S4.93">
+  <ModuleMemoryData>
+    <Module
+      Name=""
+      Memory="580" />
+  </ModuleMemoryData>
+  <Memories
+    PermanentAnalogMemory="0"
+    PermanentDigitalMemory="80"
+    VolatileMemory="524280" />
+</ConfigurationOptions>

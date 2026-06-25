@@ -1,0 +1,18 @@
+(*
+
+// ACM*)
+VAR
+	gstrAcmIo : typAcmIo;
+END_VAR
+(*
+// Miscellaneous*)
+VAR
+	usiAcmPwrLinkNodeSwitch : USINT;
+	usiAcmPwrLinkNodeNumber : USINT;
+END_VAR
+(**)
+VAR
+	bCs1030St1ModuleFail : BOOL;
+	bCs1030St2ModuleFail : BOOL;
+	bPs3300ModuleFail : BOOL;
+END_VAR

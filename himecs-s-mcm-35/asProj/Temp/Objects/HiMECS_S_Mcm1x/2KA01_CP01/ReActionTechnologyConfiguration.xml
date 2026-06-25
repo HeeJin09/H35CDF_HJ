@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?ReActionTechnologyConfiguration Version="1.0"?>
+<MappedReActionTasks CpuModuleNumber="X20CP3687X" CpuModuleVersion="1.10.0.0">
+  <MappedReActionTask ModuleName="2KA06_SI01" ModuleNumber="X20RT8001" ModuleVersion="1.10.0.0" ReActionTask="PickupRT" ReActionCycleTime="10" ReActionCycleTimeResolution="1000" />
+  <MappedReActionTask ModuleName="2KA07_SI02" ModuleNumber="X20RT8001" ModuleVersion="1.10.0.0" ReActionTask="PickupRT" ReActionCycleTime="10" ReActionCycleTimeResolution="1000" />
+</MappedReActionTasks>

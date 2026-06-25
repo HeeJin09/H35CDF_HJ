@@ -1,0 +1,12 @@
+(*
+// Internal variables*)
+VAR
+	nModuleNumber : UINT := 0;
+	nChannelNumber : UINT := 0;
+END_VAR
+(**)
+VAR
+	fbCalAcmRtd : ARRAY[0..MAX_ACM_RTD_MODULE_MINUS1] OF fbCalRtd;
+	fbCalMcmRtd : ARRAY[0..MAX_MCM_RTD_MODULE_MINUS1] OF fbCalRtd;
+	fbCalEsmRtd : ARRAY[0..MAX_ESM_RTD_MODULE_MINUS1] OF fbCalRtd;
+END_VAR

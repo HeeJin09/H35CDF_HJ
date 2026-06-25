@@ -1,0 +1,7 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/Common/common.fun
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/AcmIcnRx/AcmIcnRx.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IcnIntf/gIcnIntf.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IcnIntf/gIcnIntf.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Global/IO/ProcessData/gIO.var
+$(AS_PROJECT_PATH)/Logical/Global.typ

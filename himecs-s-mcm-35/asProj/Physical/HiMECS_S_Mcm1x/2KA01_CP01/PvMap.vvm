@@ -1,0 +1,5 @@
+VAR_CONFIG
+	Cyclic#2.::SetPlcTime:bMcmTimeSetDone AT %Q.Cyclic#2.::EsmMbusM:bMcmTimeSetDone; (*Insert your comment here...*)
+	Cyclic#2.::SetPlcTime:uiMcmTimeZone AT %Q.Cyclic#2.::EsmMbusM:uiMcmTimeZone; (*Insert your comment here...*)
+	Cyclic#2.::SetPlcTime:auiPlcDateTime AT %Q.Cyclic#2.::EsmMbusM:auiPlcDateTime; (*Insert your comment here...*)
+END_VAR

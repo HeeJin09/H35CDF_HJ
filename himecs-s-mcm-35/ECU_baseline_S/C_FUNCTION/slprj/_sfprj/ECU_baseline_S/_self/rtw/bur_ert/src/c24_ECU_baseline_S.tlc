@@ -1,0 +1,63 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   6 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_LOAD_TEST"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_TEST"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_LOAD"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_LOAD"\
+      SrcLocation  ""\
+      Dimensions   [200]\
+    }\
+    ChartData {\
+      Name         "MEM_CA"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_CA"\
+      SrcLocation  ""\
+      Dimensions   [200]\
+    }\
+    ChartData {\
+      Name         "MEM_IMEP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_IMEP"\
+      SrcLocation  ""\
+      Dimensions   [200]\
+    }\
+    ChartData {\
+      Name         "is_active_c24_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

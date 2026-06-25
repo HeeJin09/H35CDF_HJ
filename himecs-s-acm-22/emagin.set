@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.9.18 SP"?>
+<ProjectSettings xmlns="http://br-automation.co.at/AS/ProjectSettings">
+  <ConfigurationManager ActiveConfigurationName="ACM" />
+  <Deployment Value="ActiveCpu" />
+  <ExportProject ExportFilePath="D:\02_BR_PRJ\BR_PRJ_2019\BR190503_HHI_DFengine\Software\HiMECS\H35CDF\Archive\HiMECS_S_ACM_260615a.zip" />
+  <Print Footer="%cPage: %p" Header="%lProject: %n%c%x" />
+</ProjectSettings>

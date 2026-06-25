@@ -1,0 +1,207 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   27 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_RESET_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.RESET_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ESD_PRO1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.ESD_PRO1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RESET_GRU1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.RESET_GRU1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LR_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.LR_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LR"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.LR_PRO.PRO.LR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ESD_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.ESD_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ESD"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.ESD_PRO.PRO.ESD"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.LL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.LL_PRO.PRO.LL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.AL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.AL_PRO.PRO.AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SD_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.SD_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SD"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ESD_SD_BLK.SD_PRO.PRO.SD"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_FUEL_MODE_D_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "FUEL_MODE_D_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_Normal"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "FUEL_MODE_D_PRO.Normal"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RESET_PT_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "RESET_PT_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RESET_PT_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "RESET_PT_PRO.RESET_PT_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RESET_PT_CK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "RESET_PT_PRO.RESET_PT_BLK.RESET_PT_CK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c27_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

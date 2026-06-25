@@ -1,0 +1,292 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   39 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_MSS_AVAILABLE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_AVAILABLE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_AVAILABLE_BLK.MSS_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_LOAD_AVAILABLE"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.MSS_LOAD_AVAILABLE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AFTER_GAS_START"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.AFTER_GAS_START"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.AFTER_GAS_START.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_SET_VALVUE_STATUS_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.STATUS_SWITCH_BLK.MSS_SET_VALVUE_STATUS_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_SETTING_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.MSS_SETTING_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_SETTING_BLK_ON"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_STATUE_BLK.MSS_SETTING_BLK.MSS_SETTING_BLK_ON"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MSS_CA_DEV_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MSS_CA_DEV_GRU.MSS_CA_DEV_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CCO_MIN_CAL1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CCO_MIN_CAL1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CCO_STEP_SEQUENCE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CCO_MIN_CAL1.CCO_STEP_SEQUENCE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MPI_COMMAND_SEQEUNCE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MPI_COMMAND_SEQEUNCE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MPI_COMMAND_SEQEUNCE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MPI_COMMAND_SEQEUNCE_BLK.MPI_COMMAND_SEQEUNCE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MPI_ACTIVE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MPI_ACTIVE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CCO_ACTIVE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CCO_ACTIVE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CCO_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CCO_ACTIVE_BLK.CCO_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "CCO_LOAD_AVAILABLE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "CCO_LOAD_AVAILABLE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "AFTER_GAS_START"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "AFTER_GAS_START"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "step_mss"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "step_mss"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "CCO_RAPID_OUT_MEM"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "CCO_RAPID_OUT_MEM"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_GAV"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_GAV"\
+      SrcLocation  ""\
+      Dimensions   [200]\
+    }\
+    ChartData {\
+      Name         "L_LOAD_STEP_ACTIVE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "L_LOAD_STEP_ACTIVE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MPI_PRE_PILOT_DUR_RAMP_UP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MPI_PRE_PILOT_DUR_RAMP_UP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MPI_PRE_PILOT_DUR_RAMP_DOWN"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MPI_PRE_PILOT_DUR_RAMP_DOWN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c82_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i12"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i13"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

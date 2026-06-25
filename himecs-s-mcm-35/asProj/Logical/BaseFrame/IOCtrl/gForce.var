@@ -1,0 +1,60 @@
+(*
+IO forcing status*)
+VAR CONSTANT
+	IO_FORCED : BOOL := TRUE; (*Force status*)
+	IO_UNFORCED : BOOL := FALSE; (*Force status*)
+END_VAR
+(**)
+VAR
+	gMcmIoForce : typMcmIoForce;
+	gAcmIoForce : typAcmIoForce := (0); (*IO forcing variable*)
+	gEsmIoForce : typEsmIoForce := (0); (*IO forcing variable*)
+END_VAR
+(**)
+(**)
+VAR
+	bGasLeakageTest : BOOL := FALSE; (*Test mode command via MCM (PowerLink)*)
+END_VAR
+(**)
+VAR
+	bTestMode : BOOL := FALSE; (*Test mode command via MCM (PowerLink)*)
+	bTestModeLOP : BOOL; (*Test mode command from LOP*)
+	bTestModeFinish : BOOL;
+	bTestModeStatus : BOOL := FALSE; (*To reset forcing values during test mode.*)
+	bSimValuereset : BOOL := FALSE;
+	bSimReset : BOOL := FALSE; (*Simulation mode*)
+	bSimDieselMode : BOOL := FALSE; (*To start in simulation mode*)
+	bSimGasMode : BOOL := FALSE; (*To start in simulation mode*)
+	bSimBackupMode : BOOL := FALSE; (*To start in simulation mode*)
+	bSimEmergencystop : BOOL := FALSE; (*To start in simulation mode*)
+	bSimSpdSelect : BOOL := FALSE; (*To start in simulation mode*)
+	bSimMPdur : LREAL := 0.0; (*To start in simulation mode*)
+	bSimGACdur : LREAL := 0.0; (*To start in simulation mode*)
+	bSimPilotFOrelief : LREAL := 0.0; (*To start in simulation mode*)
+	bSimPilotFOcon : LREAL := 0.0; (*To start in simulation mode*)
+	bSimLTcon : LREAL := 0.0; (*To start in simulation mode*)
+	bSimWG : LREAL := 0.0; (*To start in simulation mode*)
+	bSimCV50 : LREAL := 0.0; (*To start in simulation mode*)
+	bSimFSMreq : BOOL := FALSE;
+	bSimMSSreq : BOOL := FALSE;
+	bSimSpdIn : LREAL := 0.0; (*To start in simulation mode*)
+	bSimCBclosed : BOOL := FALSE; (*To start in simulation mode*)
+	bSimLoad : REAL := 0.0;
+	bSimStop : BOOL := FALSE; (*Simulation mode*)
+	bSimStart : BOOL := FALSE; (*Simulation mode*)
+	bSimMode : BOOL := FALSE; (*Simulation mode*)
+	bSigForceMode : BOOL := FALSE; (*Signal forcing mode*)
+	bSigForceMode_T : BOOL;
+	uiSigForceLeftTime : UINT; (*Signal forcing mode, remained time to deactive*)
+END_VAR
+(**)
+VAR
+	gstrAcmDo0Force : ARRAY[0..15] OF BOOL; (*To read forced value in Stateflow*)
+	gstrAcmDo1Force : ARRAY[0..15] OF BOOL; (*To read forced value in Stateflow*)
+	gstrAcmDo2Force : ARRAY[0..15] OF BOOL; (*To read forced value in Stateflow*)
+	gstrAcmDo3Force : ARRAY[0..15] OF BOOL; (*To read forced value in Stateflow*)
+END_VAR
+(**)
+VAR
+	gstrMcmDo0Force : ARRAY[0..15] OF BOOL; (*To read forced value in Stateflow*)
+END_VAR

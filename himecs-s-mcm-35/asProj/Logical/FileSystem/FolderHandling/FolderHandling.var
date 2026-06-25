@@ -1,0 +1,35 @@
+(********************************************************************
+ * COPYRIGHT -- Bernecker + Rainer
+ ********************************************************************
+ * Program: FolderHandling
+ * File: FolderHandling.var
+ * Author: Bernecker + Rainer
+ * Created: April 17, 2009
+ ********************************************************************
+ * Local variables of program FolderHandling
+ *******************************************************************
+*)
+VAR
+	Handling : DirHandling_typ := (0); (*Handlingdata for this fileio example*)
+	Error : UINT; (*return value from FileIoGetSysError()*)
+	Counter : UINT; (*counter-variable for command bDirRead*)
+	ReadData : fiDIR_READ_EX_DATA; (*data-structure for command bDirRead*)
+	sStep : Sequence_typ; (*Step variable of state machine*)
+	loop : UDINT; (*FOR loop statement variable*)
+	tmpDate : STRING[32]; (*Temporary string variable*)
+	tmpDT1 : DATE_AND_TIME; (*Temporary DT varieble  for exist date on file list*)
+	tmpDT2 : DATE_AND_TIME; (*Temporary DT varieble  for today*)
+	CurDT : DATE_AND_TIME;
+	OldDT : DATE_AND_TIME;
+	diffDate : UDINT; (*Different days between two days*)
+	target_delete_file : SINT; (*Index of file list array to delete foleder*)
+	memsetstatus : UDINT; (*Address of the byte following the initialized bytes in the destination memory*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Constant variable*)
+VAR CONSTANT
+	DAY_TO_SECOND : UDINT := 86400; (*Convert a day to seconds*)
+	INVALID_FOLDER_NAME : UDINT := 0; (*Invalid folder name*)
+	MAX_NUM_ENTRY : USINT := 40; (*Max numer of entries on the root folder*)
+	STORAGE_PERIOD : UDINT := 30; (*Period to store files at USER ROM. It should be less than MAX_NUM_ENTRY - default entries on the ROOT*)
+END_VAR

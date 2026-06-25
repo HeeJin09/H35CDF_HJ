@@ -1,0 +1,177 @@
+(*
+// AL, PT, GT, SB, ESD, LL, LR overall*)
+VAR
+	uiAlCode : UINT; (*Number of AL*)
+	uiPtCode : UINT; (*Number of PT*)
+	uiGtCode : UINT; (*Number of GT*)
+	uiSbCode : UINT; (*Number of SB*)
+	uiSdCode : UINT; (*Number of SD*)
+	uiEsdCode : UINT; (*Number of ESD*)
+	uiLlCode : UINT; (*Number of LL*)
+	uiLrCode : UINT; (*Number of LR*)
+	uiMsgCode : UINT; (*Number of MSG*)
+END_VAR
+(*// monitoring flag (reserved.. without SB)*)
+VAR
+	bAlCode : BOOL;
+	bPtCode : BOOL;
+	bGtCode : BOOL;
+	bSbCode : BOOL;
+	bSdCode : BOOL;
+	bEsdCode : BOOL;
+	bLlCode : BOOL;
+	bLrCode : BOOL;
+	bMsgCode : BOOL;
+END_VAR
+(*
+// monitoring flag for lamp on the COSMO*)
+VAR
+	abMonitoringMode : ARRAY[0..7] OF BOOL; (*0: AL, 1: reserved, *)
+END_VAR
+(*
+// Individual codes*)
+VAR
+	abMemAlCode : ARRAY[0..799] OF BOOL; (*Array for AL*)
+	abMemPtCode : ARRAY[0..129] OF BOOL; (*Array for PT*)
+	abMemGtCode : ARRAY[0..499] OF BOOL; (*Array for GT*)
+	abMemSbCode : ARRAY[0..29] OF BOOL; (*Array for Sb*)
+	abMemSdCode : ARRAY[0..149] OF BOOL; (*Array for Sd*)
+	abMemEsdCode : ARRAY[0..29] OF BOOL; (*Array for Esd*)
+	abMemLlCode : ARRAY[0..19] OF BOOL; (*Array for LL*)
+	abMemLrCode : ARRAY[0..199] OF BOOL; (*Array for LR*)
+	abMemMsgCode : ARRAY[0..299] OF BOOL; (*Array for MSG(Message)*)
+	abMemMsgCode1 : ARRAY[0..129] OF BOOL; (*Array for MSG(Message)*)
+END_VAR
+(**)
+VAR CONSTANT
+	AL_NUM : UINT := 800;
+	PT_NUM : UINT := 130;
+	GT_NUM : UINT := 500;
+	SB_NUM : UINT := 30;
+	SD_NUM : UINT := 150;
+	ESD_NUM : UINT := 30;
+	LL_NUM : UINT := 20;
+	LR_NUM : UINT := 200;
+	MSG_NUM : UINT := 300;
+END_VAR
+(*
+// PowerLink status*)
+VAR
+	abPowerLinkSt : ARRAY[0..11] OF BOOL; (*0: MCM_X1, 1: MCM_X2, 2: ACM_X1, 3: ACM_X2, 4: MCM_RM_MCP_IF1, 5: MCM_RM_MCP_IF2, 6: MCM_RM_IOP_IF1, 7: MCM_RM_IOP_IF2, 8: MCM_RM_LOP_IF1, 9: MCM_RM_LOP_IF2, 10: ESM_X1, 11: ESM_X2*)
+	usiMcmNode : USINT;
+END_VAR
+(**)
+VAR
+	bMcmPwrLink1 : BOOL;
+	bMcmPwrLink2 : BOOL;
+	bAcmPwrLink1 : BOOL;
+	bAcmPwrLink2 : BOOL;
+	bMcmRm1PwrLink1 : BOOL;
+	bMcmRm1PwrLink2 : BOOL;
+	bMcmRm2PwrLink1 : BOOL;
+	bMcmRm2PwrLink2 : BOOL;
+	bMcmRm3PwrLink1 : BOOL;
+	bMcmRm3PwrLink2 : BOOL;
+	bEsmPwrLink1 : BOOL;
+	bEsmPwrLink2 : BOOL;
+END_VAR
+(*
+// RS485 status*)
+VAR
+	abSerialLinkSt : BOOL; (*0: ESM*)
+END_VAR
+(**)
+VAR
+	bEsmSerialLink : BOOL;
+END_VAR
+(*
+// Module failure*)
+(*
+// Module failure*)
+VAR
+	abMcmModuleFailure : ARRAY[0..19] OF BOOL;
+	abAcmModuleFailure : ARRAY[0..21] OF BOOL;
+	abEsmModuleFailure : ARRAY[0..5] OF BOOL;
+END_VAR
+(*
+// Module failure (MCM, additional)*)
+VAR
+	bCanModule1Fail : BOOL;
+	bCanModule2Fail : BOOL;
+	bPickupModule1Fail : BOOL;
+	bPickupModule2Fail : BOOL;
+END_VAR
+(*
+// Module failure (ACM, additional)*)
+VAR
+	bAcmPowerLinkModuleOk : BOOL;
+	bAcmCs1030St1ModFail : BOOL;
+	bAcmCs1030St2ModFail : BOOL;
+	bAcmPs3300ModFail : BOOL;
+END_VAR
+(*
+// Force to active*)
+VAR
+	uiActCnt : UINT;
+END_VAR
+VAR CONSTANT
+	uiStartInd : UINT := 386; (*// 374 -> 386*)
+END_VAR
+VAR
+	afActDelay : ARRAY[0..41] OF REAL := [0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,10(0.0)]; (*// forced safety timing delay (afSf_T)*)
+	afActRef : ARRAY[0..41] OF REAL := [0.0,0.0,0.0,0.0,0.0,0.0,1.8,0.0,85.5,90.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,10(0.0)]; (*// forced safety limit value (afRef)*)
+END_VAR
+VAR CONSTANT
+	uiNoOfForce : UINT := 16;
+END_VAR
+(*
+//*)
+VAR
+	afIcmSpeedA : REAL; (*// 0 : ICM A speed, 1: ICM B speed*)
+	fControlSpeed : REAL;
+	fControlSpeedOut : REAL;
+END_VAR
+(*
+// ACM PowerLink node SW position and node number*)
+VAR
+	usiAcmPowerLinkNodeSw : USINT;
+	usiAcmPowerLinkNodeNo : USINT;
+END_VAR
+(*
+// ESM PowerLink node SW position and node number*)
+VAR
+	usiEsmPowerLinkNodeSw : USINT;
+	usiEsmPowerLinkNodeNo : USINT;
+END_VAR
+(*
+// MCM Over speed test mode enable bit (for Stateflow)*)
+VAR
+	bMcmOvrSpdTestEnable : BOOL;
+END_VAR
+(*
+// MSG (IF_EVENT[206]) / Pilot fuel check failed*)
+VAR
+	bMsgMpCheckFailed : BOOL;
+END_VAR
+(*
+// Number of main bearing temperature (No. Cyl + 1)*)
+VAR
+	usiNoOfMainBearing : USINT;
+	abMainBearingEnable : ARRAY[0..11] OF BOOL;
+END_VAR
+VAR CONSTANT
+	NO_OF_BEARING_MAX : USINT := 12;
+END_VAR
+VAR
+	usiCntBearing : USINT;
+END_VAR
+(*
+// ACM Modbus RTU configuration*)
+VAR
+	usiAcmMbusRtuSlaveId : USINT;
+	usiAcmMbusRtuBaud : USINT;
+	usiAcmMbusRtuDb : USINT;
+	usiAcmMbusRtuSb : USINT;
+	usiAcmMbusRtuParity : USINT;
+	usiAcmSerialMode : USINT;
+END_VAR

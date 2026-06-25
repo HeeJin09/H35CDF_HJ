@@ -1,0 +1,12 @@
+(********************************************************************
+ * COPYRIGHT -- Bernecker + Rainer
+ ********************************************************************
+ * File: Global.var
+ * Author: Bernecker + Rainer
+ * Created: February 12, 2010
+ ********************************************************************
+ * Global variables of project Modbus
+ ********************************************************************)
+VAR
+	LibDRVmbus : LibDRVmbus_typ; (*Variable with the Local PV and Event PV struct*)
+END_VAR

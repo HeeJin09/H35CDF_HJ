@@ -1,0 +1,65 @@
+(********************************************************************
+ * Copyright: COPYRIGHT (C) B&R, KOREA
+ ********************************************************************
+ * Program: SetFileHandling
+ * File: SetFileHandling.var
+ * Author: Seungchel Seo
+ * Created: Mar.22.2020
+ ********************************************************************
+ * Local variables of program SetFileHandling
+ ********************************************************************)
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*File handling*)
+VAR
+	Handling : FileHandling_typ := (0); (*Handlingdata for this fileio example*)
+	Error : UINT; (*return value from FileIoGetSysError()*)
+	ReadData : fiDIR_READ_EX_DATA; (*data-structure for command bDirRead*)
+	Counter : UINT; (*file read counter*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Load MemMap_Setting.bin*)
+VAR
+	nxt_adr : UDINT; (*Next address temporary*)
+	start_adr : UDINT; (*Start address of data block temporary*)
+	start_adr_value : UDINT; (*Start address of data block temporary*)
+	loop : UDINT; (*Loop variable*)
+	internal_loop : UDINT; (*Internal loop variable*)
+	list_size : UDINT; (*Size of list*)
+	list_adr : SettingAdrList_typ; (*List buffer of Protocol_ID.MemMap_Setting.Addr_List[]*)
+	setting_data_block : SettingDataBlock_typ; (*Single setting data block to write MemMap_Setting.bin*)
+	target_setting_page : UDINT; (*Target setting page*)
+	setting_adr : UDINT; (*Single address of Protocol_ID.MemMap_Setting.Addr_List[]*)
+	IdNumber : UDINT; (*ID number of PROTOCOL_ID*)
+	PageNumber : UDINT; (*Setting page number*)
+	tmpMemMap_Setting_EachPage_Info : Protocol_Data_typ; (*temporary variable of MemMap_Setting_EachPage_Info*)
+	ParsingMemMap_Setting_Data : BOOL; (*Enable parsing setting data*)
+	MemMap_Setting_Size : UDINT; (*Size of setting fie*)
+	memsetstatus : UDINT; (*Address of the byte following the initialized bytes in the destination memory*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Add on MemMap_Setting.bin*)
+VAR
+	payload_size : UDINT; (*Total size of setting_value_info*)
+END_VAR
+VAR CONSTANT
+	UDINT_SIZE : UDINT := 4; (*UDINT size*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*User constant variable*)
+VAR CONSTANT
+	INDEX_PAGE_NUM : UINT := 20; (*Index of page number on user data array*)
+	INDEX_SAVE_SETTING : UINT := 19; (*Index of event trigger on user data array*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Pointer variable*)
+VAR
+	pMemMap_Setting_Data : REFERENCE TO ARRAY[0..25999] OF USINT; (*Pointer of Handling.ReadData*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Protocol_ID constant variable*)
+VAR CONSTANT
+	ID_MemMap_Setting_Page_Num : UDINT := 10100200; (*ID of page number on MemMap_Setting.bin*)
+	ID_MemMap_Setting_Value_List : UDINT := 10100400; (*ID of value list on MemMap_Setting.bin*)
+	ID_MemMap_Setting_Value_Info : UDINT := 10100500; (*ID of value info on MemMap_Setting.bin*)
+	ID_MemMap_Setting_TD_Index : UDINT := 10100600; (*ID of TD_Index on MemMap_Setting.bin*)
+END_VAR

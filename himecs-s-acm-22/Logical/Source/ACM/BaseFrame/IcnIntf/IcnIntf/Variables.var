@@ -1,0 +1,24 @@
+VAR
+	usiModuleNo : USINT;
+	usiChannelNo : USINT;
+END_VAR
+(**)
+VAR
+	fbDoUnpack : ARRAY[0..MAX_ACM_DO_MODULE_MINUS_ONE] OF fbBitManiUnpackUi;
+	fbDoStatusPack : ARRAY[0..MAX_ACM_DO_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+END_VAR
+(**)
+VAR
+	fbDiPack : ARRAY[0..MAX_ACM_DI_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+END_VAR
+(**)
+VAR
+	fbDiWbPack : ARRAY[0..MAX_ACM_DIWB_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+	fbDiWbStatusPack : ARRAY[0..MAX_ACM_DIWB_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+END_VAR
+(**)
+VAR
+	fbAoOpenLinePack : ARRAY[0..MAX_ACM_AO_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+	fbAoConvTempPack : ARRAY[0..MAX_ACM_AO_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+	fbAoModPwrErrPack : ARRAY[0..MAX_ACM_AO_MODULE_MINUS_ONE] OF fbBitManiPackUi;
+END_VAR

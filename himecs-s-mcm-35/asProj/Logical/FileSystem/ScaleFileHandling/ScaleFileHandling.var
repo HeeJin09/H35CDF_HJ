@@ -1,0 +1,107 @@
+(********************************************************************
+ * Copyright: COPYRIGHT (C) B&R, KOREA
+ ********************************************************************
+ * Program: ScaleFileHandling
+ * File: ScaleFileHandling.var
+ * Author: Seungchel Seo
+ * Created: Jul.01.2021
+ ********************************************************************
+ * Local variables of program ScaleFileHandling
+ ********************************************************************)
+(**** File handling ****)
+VAR
+	add_adr : BOOL; (*Enable to regist address to list array*)
+	test : BOOL;
+	ReadData : fiDIR_READ_EX_DATA; (*data-structure for command bDirRead*)
+	Handling : FileHandling_typ := (0); (*Handlingdata for this fileio example*)
+	uitarget_setting_page : INT; (*Start address of data block temporary*)
+	div : INT; (*division of address (abSf_En, afRef, afSf_T)*)
+	scale : INT; (*Scale value from MemMap_Setting_Scale.bin*)
+	pModbus_holdxx : REFERENCE TO ARRAY[0..MAX_NUM_ITEMS_MODBUS_HOLD] OF INT; (*Dynamic access for Modbus_holdxx_1*)
+	pModbus_holdxx_1 : REFERENCE TO ARRAY[0..MAX_NUM_ITEMS_MODBUS_HOLD] OF INT; (*Dynamic access for Modbus_holdxx_1*)
+	pOpcUA_set_page : REFERENCE TO ARRAY[0..MAX_NUM_ITEMS_ON_PAGE] OF INT; (*Dynamic access for OpcUA_set_page variable*)
+END_VAR
+(*Insert your comment here.*)
+VAR
+	tmpMemMap_Setting_EachPage_Info : Protocol_Data_typ; (*temporary variable of MemMap_Setting_EachPage_Info*)
+	list_adr : SettingAdrList_typ; (*List buffer of Protocol_ID.MemMap_Setting.Addr_List[]*)
+END_VAR
+(*Insert your comment here.*)
+VAR
+	target_setting_page_string : STRING[2]; (*String type of trget setting page*)
+	Modbus_holdxx_index_string : STRING[2]; (*User defined vaiable name of Modbus_holdxx_1 variable*)
+	OpcUA_set_page_index_string : STRING[3]; (*User defined index number of OpcUA_set_page variable*)
+	Modbus_holdxx_adr : STRING[3]; (*User defined vaiable name of Modbus_holdxx_1 variable*)
+END_VAR
+(**** Variable service to manipulate process variables  ****)
+VAR
+	OpcUA_set_page_pv_name : STRING[12]; (*Name of the OpcUA_set_page variable (page = number)*)
+	Modbus_holdxx_pv_name_1 : STRING[80]; (*Name of the Modbus_holdxx_1 variable (xx = index number)*)
+	Modbus_holdxx_pv_name : STRING[80]; (*Name of the Modbus_holdxx_1 variable (xx = index number)*)
+	start_adr_scale : UDINT; (*Start address of data block temporary*)
+	memsetstatus : UDINT; (*Address of the byte following the initialized bytes in the destination memory*)
+	internal_loop2 : UDINT; (*Loop counter*)
+	internal_loop : UDINT; (*Loop counter*)
+	IdNumber : UDINT; (*ID number of PROTOCOL_ID*)
+	target_setting_page1 : UDINT; (*Target setting page*)
+	target_setting_page : UDINT; (*Target setting page*)
+END_VAR
+(**** Load MemMap_Setting_Scale.bin ****)
+VAR
+	loop : UDINT; (*Loop counter*)
+	uiCnt1 : UDINT; (*Start address of data block temporary*)
+	uiCnt : UDINT; (*Start address of data block temporary*)
+	list_size : UDINT; (*Size of list*)
+	start_adr : UDINT; (*Start address of data block temporary*)
+	data_len : UDINT; (*Length of the process variable in bytes*)
+	PageNumber : UDINT; (*Setting page number*)
+	pv_adr : UDINT; (*PV address for dynamic access*)
+	pv_adr_1 : UDINT; (*PV address for dynamic access*)
+	data_typ : UDINT; (*Data type of the PV*)
+	pSetting_set_15 : ARRAY[0..6] OF UDINT;
+	pSetting_set_16 : ARRAY[0..21] OF UDINT;
+	pSetting_set_14 : ARRAY[0..42] OF UDINT;
+	list_pv_adr_OpcUA_set_page : ARRAY[0..MAX_NUM_ITEMS_MODBUS_WHOLD] OF UDINT; (*Address list of OpcUA_set_page[] process variable*)
+	list_pv_adr_Modbus_wholdxx : ARRAY[0..MAX_NUM_ITEMS_MODBUS_WHOLD] OF UDINT; (*Address list of Modbus_wholdxx[] process variable*)
+	list_adr_OpcUA_set_page : ARRAY[0..MAX_NUM_SETTING_PAGE] OF UDINT; (*Address list of OpcUA_set_page variable*)
+END_VAR
+VAR CONSTANT
+	MAX_NUM_ITEMS_MODBUS_WHOLD : UINT := 1000; (*Maximum number of address be registered*)
+END_VAR
+VAR
+	SET_OFFSET : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+	Modbus_wholdxx_index : UINT; (*User defined index number of Modbus_holdxx_1 variable*)
+	dimension : UINT; (*Number of array or structure elements*)
+END_VAR
+(**** Parsing registed modbus_whold variable  service to manipulate process variables  ****)
+VAR
+	Modbus_wholdxx_adr : UINT; (*Address of modbus_whold to be registered*)
+END_VAR
+VAR CONSTANT
+	EN_REF_T : UINT := 10000; (*User defined constant variable*)
+END_VAR
+VAR
+	Error : UINT; (*return value from FileIoGetSysError()*)
+	Case_add_adr : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+END_VAR
+VAR CONSTANT
+	MAX_NUM_ADDR_MODBUS_WHOLD : UINT := 14000; (*Maximum number of whold address*)
+END_VAR
+VAR
+	idiv : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+	IF_PARAMETER_index : UINT; (*Index of IF_PARAMETER array*)
+END_VAR
+(**** User constant variable ****)
+VAR CONSTANT
+	IF_PARAMETER_OFFSET : UINT := 5200; (*User defined constant variable*)
+END_VAR
+VAR
+	imod : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+	Modbus_holdxx_index : UINT; (*User defined index number of Modbus_holdxx_1 variable*)
+	status_xgetadr_1 : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+	status_xgetadr : UINT; (*Error number (0 = no error, 14710 = PV not found)*)
+	status_ninfo : UINT; (*Error number <err_pv.html> (0 = no error)*)
+	loop_set_cnt : UINT := 0; (*Size of buffer for setting data*)
+	list_adr_Modbus_wholdxx : ARRAY[0..MAX_NUM_ITEMS_MODBUS_WHOLD] OF UINT; (*Address list of modbus_whold to be registered*)
+	Counter : UINT; (*file read counter*)
+END_VAR

@@ -1,0 +1,46 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   4 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_START_BLOCK_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "START_BLOCK_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LMEM_SB_CODE_CK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "START_BLOCK_PRO.CKECK.LMEM_SB_CODE_CK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c14_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

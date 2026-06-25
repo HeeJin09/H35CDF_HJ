@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.4.123 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">gMBRTU.typ</Object>
+    <Object Type="File">gMBRTU.var</Object>
+    <Object Type="Program" Language="IEC">MbRtuSlave</Object>
+    <Object Type="Program" Language="IEC">MbRtuMaster</Object>
+    <Object Type="Package">CommDataObj</Object>
+    <Object Type="Package">Sample</Object>
+  </Objects>
+</Package>

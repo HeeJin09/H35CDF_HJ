@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?BR Image Settings Version="1.0"?>
+<ImageSettings>
+	<Section Id="System" Version="0.0.0" Force="true">
+		<Delete Name="C:/Brm" Type="dir" />
+		<Delete Name="C:/System" Type="dir" />
+		<Delete Name="C:/arimg" Type="file" />
+		<Delete Name="C:/RPSHD/SYSROM" Type="dir" />
+		<Delete Name="C:/RPSHDS/SYSROM" Type="dir" />
+		<Delete Name="D:/RPSHD/SYSROM" Type="dir" />
+		<Delete Name="E:/RPSHDS/SYSROM" Type="dir" />
+		<File Source="64_X20CPx68x_RemoteInstall/Brm/@cfX20CPx68x.br" Destination="C:/Brm" />
+		<File Source="64_X20CPx68x_RemoteInstall/Brm/@sbX20CPx68x.br" Destination="C:/Brm" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/BASE/COMPONENTS/ArLcTextP.br" Destination="C:/System/BASE/COMPONENTS" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/BASE/COMPONENTS/ArUnitSys.br" Destination="C:/System/BASE/COMPONENTS" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/BASE/FW/0030#0.bl.gz" Destination="C:/System/BASE/FW" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/BASE/HWD/AsHwdhw_upl.xml.gz" Destination="C:/System/BASE/HWD" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/BASE/HWD/AsHwdx20cpx68x.xml.gz" Destination="C:/System/BASE/HWD" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkms.xml" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkm_gdbserver_brelf.out" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkm_gdbserver_ipa.out" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkm_opcua.out.gz" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkm_rbac.out" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/DKM/dkm_scm.out" Destination="C:/System/DKM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/SDM/arsdm.tar.gz" Destination="C:/System/SDM" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/TOC/fscfg.xml" Destination="C:/System/TOC" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/TOC/ftoc.xml" Destination="C:/System/TOC" />
+		<File Source="64_X20CPx68x_RemoteInstall/System/WEBSERV/ArWebServ.br" Destination="C:/System/WEBSERV" />
+		<File Source="64_X20CPx68x_RemoteInstall/arconfig.br" Destination="C:/RPSHD/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/arconfig.br" Destination="C:/RPSHDS/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/asfw.br" Destination="C:/RPSHD/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/asfw.br" Destination="C:/RPSHDS/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/ashwd.br" Destination="C:/RPSHD/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/ashwd.br" Destination="C:/RPSHDS/SYSROM" />
+		<File Source="64_X20CPx68x_RemoteInstall/arimg" Destination="C:" />
+		<Reboot Type="cold" />
+	</Section>
+</ImageSettings>

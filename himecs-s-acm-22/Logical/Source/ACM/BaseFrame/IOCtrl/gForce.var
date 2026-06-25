@@ -1,0 +1,13 @@
+(*
+IO forcing status*)
+VAR CONSTANT
+	IO_FORCED : BOOL := TRUE; (*Force status*)
+	IO_UNFORCED : BOOL := FALSE; (*Force status*)
+END_VAR
+(**)
+(**)
+VAR
+	gAcmIoForce : typAcmIoForce := (0); (*IO forcing variable*)
+	bTestMode : BOOL := FALSE; (*Test mode command via MCM (PowerLink)*)
+	bTestModeStatus : BOOL := FALSE; (*To reset forcing values during test mode.*)
+END_VAR

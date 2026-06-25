@@ -1,0 +1,5 @@
+(*//SCR Communication bit*)
+VAR
+	b1SecFlag : BOOL;
+	bStartFlag : BOOL;
+END_VAR

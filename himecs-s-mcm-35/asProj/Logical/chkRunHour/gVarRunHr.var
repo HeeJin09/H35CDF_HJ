@@ -1,0 +1,51 @@
+VAR RETAIN
+	gstrRunHourTotal : RunHour;
+	gstrRunHourDieselMDO : RunHour;
+	gstrRunHourDieselHFO : RunHour;
+	gstrRunHourDiesel : RunHour;
+	gstrRunHourGas : RunHour;
+	gstrRunHourBackup : RunHour;
+	gstrRunHourPwrOn : RunHour;
+	gudiStartCounter : INT;
+	guiStartCounter10000 : INT;
+END_VAR
+(*
+// CONSTANT / OP_MODE*)
+VAR CONSTANT
+	OPMODE_NONE : USINT := 0;
+	OPMODE_STOPPED : USINT := 1;
+	OPMODE_READY : USINT := 2;
+	OPMODE_START : USINT := 3;
+	OPMODE_RUN : USINT := 4;
+	OPMODE_STOPPING : USINT := 5;
+END_VAR
+(*
+// CONSTANT / MODE(FUEL)*)
+VAR CONSTANT
+	FMODE_NONE : USINT := 0;
+	FMODE_DIESEL : USINT := 1;
+	FMODE_GAS : USINT := 2;
+	FMODE_BACKUP : USINT := 3;
+	FMODE_BLACKOUT : USINT := 4;
+END_VAR
+(*
+// CONSTANT / Number of start check logic*)
+VAR CONSTANT
+	CHECK_START_WAIT : USINT := 0;
+	CHECK_START_START : USINT := 1;
+	CHECK_START_RUNNING : USINT := 2;
+END_VAR
+(*
+// Running hours by manual*)
+VAR
+	gstrRunHourTotal_In : RunHour;
+	gstrRunHourDiesel_In : RunHour;
+	gstrRunHourGas_In : RunHour;
+	gstrRunHourBackup_In : RunHour;
+	gstrRunHourDiesel_MDO_In : RunHour;
+	gstrRunHourDiesel_HFO_In : RunHour;
+	gstrRunHourPwrOn_In : RunHour;
+	guiStartCounter_In10000 : INT;
+	guiStartCounter_In : INT;
+	bRunHourManualFlag : BOOL;
+END_VAR

@@ -1,0 +1,5 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/IoBinding/IoBinding.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/IoFramework.var

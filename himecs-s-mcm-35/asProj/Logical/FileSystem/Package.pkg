@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File" Private="true">FileSystem.typ</Object>
+    <Object Type="File" Private="true">FileSystem.var</Object>
+    <Object Type="File">_HandlingSequence.st</Object>
+    <Object Type="File">_DateAndTime.st</Object>
+    <Object Type="File">_Interlock.st</Object>
+    <Object Type="Program" Language="IEC" Description="Cyclic code">FolderHandling</Object>
+    <Object Type="Program" Language="IEC" Description="Cyclic code">CfgFileHandling</Object>
+    <Object Type="Program" Language="IEC">SetFileHandling</Object>
+    <Object Type="Program" Language="IEC">ScaleFileHandling</Object>
+    <Object Type="Program" Language="IEC">AlarmHandling</Object>
+    <Object Type="Program" Language="IEC" Description="Implementing the compression of COSMO files">zipArchive</Object>
+    <Object Type="Program" Language="IEC">IDInfoImport</Object>
+  </Objects>
+</Package>

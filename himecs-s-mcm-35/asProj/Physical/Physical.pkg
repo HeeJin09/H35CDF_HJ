@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Physical xmlns="http://br-automation.co.at/AS/Physical">
+  <Objects>
+    <Object Type="Configuration">Config1</Object>
+    <Object Type="Configuration">HiMECS_S_Test</Object>
+    <Object Type="Configuration">HiMECS_S_Esm</Object>
+    <Object Type="Configuration">HiMECS_S_Acm</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm0</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm1</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm2</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm3</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm4</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm0x</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm1x</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm2x</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm3x</Object>
+    <Object Type="Configuration">HiMECS_S_Mcm4x</Object>
+    <Object Type="Configuration">HiMECS_S_OTS</Object>
+    <Object Type="Configuration">HiMECS_S_Acm2</Object>
+  </Objects>
+</Physical>

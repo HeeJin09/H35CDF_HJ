@@ -1,0 +1,14 @@
+(********************************************************************
+ * COPYRIGHT -- Bernecker + Rainer
+ ********************************************************************
+ * Program: mbus_slav
+ * File: mbus_slav.var
+ * Author: Bernecker + Rainer
+ * Created: February 17, 2010
+ ********************************************************************
+ * Local variables of program mbus_slav
+ ********************************************************************)
+VAR
+	Slave : Slave_typ; (*Variable with the slave_typ struct*)
+	nTimeCount : USINT;
+END_VAR

@@ -1,0 +1,22 @@
+(*
+// McmIoMon : input/output monitoring*)
+VAR
+	gstrMcmIoMon : typMcmIoMon;
+END_VAR
+(*
+// AcmIoMon : Input/output monitoring *)
+VAR
+	gstrAcmIoMon : typAcmIoMon;
+END_VAR
+(*
+// EsmIoMon : Input/output monitoring *)
+VAR
+	gstrEsmIoMon : typEsmIoMon;
+END_VAR
+(*
+// actual load*)
+VAR
+	dActualLoadPcnt : LREAL;
+	dActualLoadKwRawData : LREAL;
+	dActualLoadKw : LREAL;
+END_VAR

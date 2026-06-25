@@ -1,0 +1,1283 @@
+(*// Engine speed to send to COSMO (via Modbus)*)
+VAR
+	abEsmEsd : ARRAY[0..1] OF BOOL; (*0: Overspeed, 1: OMD shutdown*)
+	abEsmSd : ARRAY[0..1] OF BOOL; (*0:HT temp jacket outlet 2, 1: LO pressure engine inlet 2*)
+	abEsmSf : ARRAY[0..1] OF BOOL; (*0:HT temp jacket outlet 2, 1: LO pressure engine inlet 2*)
+END_VAR
+VAR RETAIN
+	abSf_En : ARRAY[0..699] OF INT;
+END_VAR
+(*
+// Engine speed 3 (average)*)
+(*
+//*)
+VAR
+	AcmMod : ARRAY[0..499] OF INT;
+	ACM_SW_MIDDLE : ARRAY[0..1] OF INT;
+	ACM_SW_MIDDLE_STRING_3 : STRING[3];
+	ACM_SW_MIDDLE_STRING_4 : STRING[4];
+END_VAR
+VAR RETAIN
+	ACM_SW_VERSION : ARRAY[0..3] OF STRING[2];
+END_VAR
+VAR
+	Active_HiLS : BOOL;
+	Active_OTS : BOOL;
+	adCpara_2047_2049 : ARRAY[0..2] OF LREAL;
+	adIfParam2047_2049 : ARRAY[0..2] OF LREAL;
+END_VAR
+VAR RETAIN
+	afRef : ARRAY[0..699] OF REAL;
+	afSf_T : ARRAY[0..699] OF REAL;
+END_VAR
+(**)
+VAR
+	aiAcmSwVer : ARRAY[0..3] OF INT; (*Version data of ACM will be received via PowerLink*)
+	aiEsmSwVer : ARRAY[0..3] OF INT; (*Version data of ESM will be received via PowerLink*)
+	bBlackout : BOOL;
+	bModbusTask : BOOL;
+	bSigTest : ARRAY[0..4] OF LREAL;
+	bSiminput : ARRAY[0..4] OF LREAL;
+END_VAR
+VAR RETAIN
+	bThrustBearingTempEnable : BOOL;
+END_VAR
+VAR
+	CANCEL_GAS_LINE_PURGING_LOP : BOOL;
+	CHANGE_DT : BOOL;
+END_VAR
+VAR RETAIN
+	CMM_SW_VERSION : ARRAY[0..1] OF STRING[2];
+END_VAR
+VAR
+	dEngineOFFSig : BOOL;
+	dEngineSpeed : LREAL; (*Engine speed via engine model (only for test)*)
+	dEngineSpeedOUT : LREAL; (*Engine speed via engine model (only for test)*)
+	DE_LOAD_LOP : BOOL;
+END_VAR
+(*
+// Additional parameter for debugging*)
+VAR
+	dPt82BeforeVenting : LREAL;
+	EngineSpeed : ARRAY[0..2] OF REAL;
+	Engine_Gas_Mode : BOOL;
+	ESM_BLACK_OUT_SET_TIME : REAL;
+	ESM_FLY_WHL : UDINT;
+	ESM_HT_CW_LIMIT : REAL;
+	ESM_LO_SD_SPD_LIMIT : REAL;
+	ESM_OVERSPD_TEST_LIMIT : REAL;
+	ESM_SPD_LIMIT : REAL;
+	ESM_SW_MIDDLE : ARRAY[0..1] OF INT;
+	ESM_SW_MIDDLE_STRING_3 : STRING[3];
+	ESM_SW_MIDDLE_STRING_4 : STRING[4];
+END_VAR
+VAR RETAIN
+	ESM_SW_VERSION : ARRAY[0..3] OF STRING[2];
+END_VAR
+VAR
+	fAvrSpeed3 : REAL;
+	FB_MbWriteData_Status : UINT;
+	FILE_SAVE_TIME : ARRAY[0..10] OF UINT;
+	File_Setting_Done : INT;
+	File_Setting_Page_No : INT;
+	ForceValueNot : ARRAY[0..5] OF BOOL;
+	Forcing_Done : BOOL;
+	Forcing_Mode_runtime : TIME;
+	GSTEP : UINT;
+	HEART_BEAT_LOP : BOOL;
+END_VAR
+VAR RETAIN
+	ICM_SW_VERSION : ARRAY[0..1] OF STRING[2];
+END_VAR
+VAR
+	IF_ABS_SET_A : REAL;
+	IF_ABS_SET_B : REAL;
+	IF_ACTUAL_LOAD : REAL;
+	IF_ACTUAL_LOAD_NOT_FILTER : REAL;
+	IF_ACTUAL_POWER : REAL;
+	IF_AI_ENGINE_SPEED : REAL;
+	IF_AVR_PICK_PULSE : REAL;
+	IF_AVR_PICK_VELOCITY : REAL;
+	IF_CA_PR_NOR : REAL;
+	IF_CA_PR_SET : REAL;
+	IF_CA_TEMP_SET : REAL;
+END_VAR
+(*
+//*)
+VAR RETAIN
+	IF_CONFI_DI : ARRAY[0..3] OF INT;
+	IF_CONFI_DI_DELAY : ARRAY[0..3] OF REAL;
+	IF_CONF_DO : ARRAY[0..4] OF INT; (*Configurable DO #1~#4(index 0-3) and 1KA17(DO3) Ch. 10(index 4)*)
+END_VAR
+VAR
+	IF_COSMO_RESET : BOOL;
+END_VAR
+VAR RETAIN
+	IF_CRC : REAL;
+END_VAR
+VAR
+	IF_CYL_MONITOR : ARRAY[0..109] OF REAL;
+	IF_CYL_NUM_CLICK_TEST : ARRAY[0..2] OF INT := [3(0)];
+	IF_CYL_NUM_CLICK_TEST_C : ARRAY[0..2] OF INT := [3(0)];
+END_VAR
+VAR RETAIN
+	IF_DEV : ARRAY[0..20] OF REAL;
+END_VAR
+VAR
+	IF_DEV_POWER : REAL;
+END_VAR
+VAR RETAIN
+	IF_ECS_OP_HOURS_1 : REAL;
+	IF_ECS_OP_HOURS_10000 : REAL;
+	IF_EGT_DEV_MAX_AL_REF : ARRAY[0..4] OF REAL;
+	IF_EGT_DEV_MAX_AL_VAL : ARRAY[0..4] OF REAL;
+END_VAR
+VAR
+	IF_EGT_GAS_VENT_SQ_STATE : REAL;
+	IF_EGT_MAX : REAL; (*Stateflow Interface : Done*)
+	IF_EGT_MEAN : REAL; (*Stateflow Interface : Done*)
+	IF_EGT_MIN : REAL; (*Stateflow Interface : Done*)
+	IF_EGT_MIN_MAX : REAL;
+	IF_ENABLE_ICM_CLICK_TEST : ARRAY[0..2] OF BOOL;
+	IF_ENABLE_ICM_CLICK_TEST_C : ARRAY[0..2] OF BOOL;
+END_VAR
+VAR RETAIN
+	IF_ENABLE_TDCOFFSET_RTCDC : BOOL;
+END_VAR
+VAR
+	IF_ENGINE_LOAD_FOR_TEST : REAL;
+END_VAR
+VAR RETAIN
+	IF_ENGINE_MUM_CYL : REAL;
+	IF_ENGINE_NUMBER : REAL;
+END_VAR
+VAR
+	IF_ENGINE_SPEED_FOR_TEST : REAL;
+END_VAR
+VAR RETAIN
+	IF_ENGINE_TYPE : ARRAY[0..25] OF REAL;
+END_VAR
+VAR
+	IF_ENGINE_TYPE_0 : ARRAY[0..16] OF REAL;
+	IF_ENGINE_VESSELNUM : ARRAY[0..3] OF REAL;
+	IF_EVENT : ARRAY[0..240] OF BOOL;
+	IF_FSM_RATIO : REAL;
+	IF_FUEL_MODE_ACT : REAL;
+	IF_FUEL_MODE_APP : REAL;
+	IF_FUEL_MODE_CHANGE_STATE : REAL;
+	IF_FUEL_MODE_REQ : REAL;
+	IF_GAS_FILTER_DIFF_PR : LREAL;
+	IF_GAS_LEAKAGE_TEST : BOOL;
+	IF_GAS_LEAK_RESULT : REAL;
+	IF_GAS_LEAK_STATE : REAL;
+	IF_GAS_PR_CHAGE_AIR_PR_DEV : REAL;
+	IF_GAS_PR_SET : REAL;
+	IF_GAS_PR_SET_ABS : REAL;
+	IF_GAS_VALVE_STOP_SEQ_STATE : REAL;
+	IF_GENSET_STATE : ARRAY[0..21] OF REAL;
+END_VAR
+VAR RETAIN
+	IF_HT_CW_PR_JACKET_IN_MIN_AL_REF : ARRAY[0..4] OF REAL;
+	IF_HT_CW_PR_JACKET_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL;
+	IF_HT_CW_PR_JACKET_IN_MIN_LR_REF : ARRAY[0..4] OF REAL;
+	IF_HT_CW_PR_JACKET_IN_MIN_LR_VAL : ARRAY[0..4] OF REAL;
+END_VAR
+VAR
+	IF_HT_SET : REAL;
+	IF_ICP_MONITOR : ARRAY[0..82] OF REAL;
+END_VAR
+VAR RETAIN
+	IF_IMEP_AVR : ARRAY[0..20] OF REAL;
+END_VAR
+VAR
+	IF_IMEP_H : REAL;
+	IF_IMEP_L : REAL;
+	IF_IMEP_MEAN_VALUE : REAL;
+	IF_IN_SET_POWER : REAL;
+END_VAR
+VAR RETAIN
+	IF_IN_WG_MATRIX_GAIN : ARRAY[0..9] OF REAL;
+	IF_IN_WG_MATRIX_RANGE : ARRAY[0..9] OF REAL;
+	IF_KNOCK_CON_ADJUST : ARRAY[0..10] OF REAL;
+END_VAR
+VAR
+	IF_KNOCK_INTENSITY : ARRAY[0..9] OF LREAL;
+	IF_LAI : ARRAY[0..133] OF REAL;
+END_VAR
+VAR RETAIN
+	IF_LAMDA : ARRAY[0..39] OF REAL;
+END_VAR
+VAR
+	IF_LO_FILTER_DIFF_PR_A : REAL;
+	IF_LO_FILTER_DIFF_PR_B : REAL;
+END_VAR
+VAR RETAIN
+	IF_LO_PR_ENG_IN_MIN_AL_REF : ARRAY[0..4] OF REAL;
+	IF_LO_PR_ENG_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL;
+	IF_LO_PR_ENG_IN_MIN_LR_REF : ARRAY[0..4] OF REAL;
+	IF_LO_PR_ENG_IN_MIN_LR_VAL : ARRAY[0..4] OF REAL;
+	IF_LO_PR_ENG_IN_MIN_SD_REF : ARRAY[0..4] OF REAL;
+	IF_LO_PR_ENG_IN_MIN_SD_VAL : ARRAY[0..4] OF REAL;
+	IF_LO_PR_TC_IN_MIN_AL_REF : ARRAY[0..4] OF REAL;
+	IF_LO_PR_TC_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL;
+	IF_LT_CW_PR_AC_IN_MIN_AL_REF : ARRAY[0..4] OF REAL;
+	IF_LT_CW_PR_AC_IN_MIN_AL_VAL : ARRAY[0..4] OF REAL;
+END_VAR
+VAR
+	IF_MAIN_FO_FILTER_DIFF_PR : REAL;
+	IF_MODEUBS_HB : REAL;
+END_VAR
+VAR RETAIN
+	IF_MONITOR : ARRAY[0..599] OF REAL;
+	IF_NO_CYLINDER : REAL;
+	IF_NO_TEETH_CAM : REAL;
+	IF_NO_TEETH_FLY : REAL;
+	IF_NO_TEETH_TC : REAL;
+END_VAR
+VAR
+	IF_OPERATION_MODE_TEST : BOOL;
+END_VAR
+VAR RETAIN
+	IF_OP_HOURS_1 : REAL;
+	IF_OP_HOURS_10000 : REAL;
+	IF_OP_HOURS_BACKUP_1 : REAL;
+	IF_OP_HOURS_BACKUP_10000 : REAL;
+	IF_OP_HOURS_DIESEL_1 : REAL;
+	IF_OP_HOURS_DIESEL_10000 : REAL;
+	IF_OUT_IMEP_MATRIX_GAIN : ARRAY[0..9] OF REAL;
+	IF_OUT_IMEP_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL;
+	IF_OUT_IMEP_MATRIX_RANGE : ARRAY[0..9] OF REAL;
+	IF_OP_HOURS_GAS_1 : REAL;
+	IF_OP_HOURS_GAS_10000 : REAL;
+END_VAR
+VAR
+	IF_OP_MONITOR : ARRAY[0..120] OF REAL;
+END_VAR
+VAR RETAIN
+	IF_OUT_DIESEL_MATRIX_GAIN : ARRAY[0..9] OF REAL;
+	IF_OUT_DIESEL_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL;
+	IF_OUT_DIESEL_MATRIX_RANGE : ARRAY[0..9] OF REAL;
+	IF_OUT_WG_MATRIX_GAIN : ARRAY[0..9] OF REAL;
+	IF_OUT_WG_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL;
+	IF_OUT_WG_MATRIX_RANGE : ARRAY[0..9] OF REAL;
+END_VAR
+VAR
+	IF_OVERSPEED_MAIN_TEST : BOOL;
+	IF_OVERSPEED_SAFETY_TEST : BOOL;
+END_VAR
+VAR RETAIN
+	IF_PARAMETER : ARRAY[0..MAX_NUM_ITEMS_IF_PARAMETER] OF REAL;
+	IF_PARAMETER_TC_SPD : ARRAY[0..1] OF REAL; (*// Index 0 : Min., Index 1 : Max.*)
+END_VAR
+VAR
+	IF_PILOT_FO_FILTER_DIRR_PR : REAL; (*// typo in name..('RR -> FF') //*)
+	IF_PILOT_FO_PR_RELIEF_VAVLE_SET : REAL;
+END_VAR
+VAR RETAIN
+	IF_PILOT_FO_SET : REAL;
+END_VAR
+VAR
+	IF_PILOT_FUEL_CK_RESULT : REAL;
+	IF_PILOT_FUEL_CK_SATE : REAL; (*// typo in name.. (SATE -> STATE) //*)
+	IF_PILOT_PR_CTRL_STATE : REAL;
+END_VAR
+VAR RETAIN
+	IF_PMAX_AVR : ARRAY[0..20] OF REAL;
+END_VAR
+VAR
+	IF_PMAX_H : REAL;
+	IF_PMAX_L : REAL;
+	IF_PMAX_MEAN_VALUE : REAL;
+END_VAR
+VAR RETAIN
+	IF_POILOT_PREESE_VALVE_SET : REAL;
+	IF_PT03_FILTERTIME : REAL;
+END_VAR
+VAR
+	IF_PT62X : LREAL;
+	IF_PT89_TIME_REMAIN_START_BLOCK : REAL;
+END_VAR
+VAR RETAIN
+	IF_QPER_WORKING_CYCLE : ARRAY[0..20] OF REAL;
+	IF_REF_SPEED : REAL;
+	IF_SCR : ARRAY[0..19] OF INT;
+END_VAR
+VAR
+	IF_SE11_SPEED : REAL; (*LONG TERM SPEED  ???????*)
+END_VAR
+VAR RETAIN
+	IF_SOC_AVR : ARRAY[0..20] OF REAL;
+END_VAR
+VAR
+	IF_SOC_MEAN : REAL;
+	IF_SPEED : ARRAY[0..15] OF REAL;
+END_VAR
+VAR RETAIN
+	IF_START_CNT_1 : REAL;
+	IF_START_CNT_10000 : REAL;
+END_VAR
+VAR
+	IF_STEP : ARRAY[0..99] OF BOOL;
+END_VAR
+VAR RETAIN
+	IF_TDC_OFFSET_1 : REAL;
+	IF_TDC_OFFSET_2 : REAL;
+END_VAR
+VAR
+	IF_TE76X : LREAL;
+	IF_TEST_ENGINE_STATUS_MODE : INT;
+	IF_TEST_FUEL_MODE : INT;
+	IF_TIME_REMAIN_NEX_CYCLIC_M : REAL;
+	IF_TIME_REMAIN_NEX_CYCLIC_S : REAL;
+END_VAR
+VAR RETAIN
+	IF_VESS_1 : REAL;
+	IF_VESS_2 : REAL;
+	IF_VESS_3 : REAL;
+END_VAR
+VAR
+	INIT_SAVE_FLAG : {REDUND_UNREPLICABLE} UINT := 1;
+	IP_ACM_IF2 : ARRAY[0..7] OF INT;
+	IP_ACM_IF3 : ARRAY[0..7] OF INT;
+	IP_MCM_IF2 : ARRAY[0..7] OF INT;
+	IP_MCM_IF3 : ARRAY[0..7] OF INT;
+	IP_MCM_IF_2_DATA : ARRAY[0..7] OF STRING[2];
+	IP_MCM_IF_3_DATA : ARRAY[0..7] OF STRING[2];
+	IP_MCM_SUB : ARRAY[0..7] OF INT;
+	IP_MCM_SUB_DATA : ARRAY[0..7] OF STRING[2];
+END_VAR
+(*//SCR Communication *)
+VAR
+	iScrStatusInput : ARRAY[0..19] OF INT;
+	IVCS_COM_ALARM : BOOL;
+END_VAR
+VAR RETAIN
+	KMM_SW_VERSION : ARRAY[0..1] OF STRING[2];
+END_VAR
+VAR
+	LOP_COM_ALARM : BOOL;
+	LOP_SW_MIDDLE : ARRAY[0..1] OF INT;
+	LOP_SW_MIDDLE_STRING_3 : STRING[3];
+	LOP_SW_MIDDLE_STRING_4 : STRING[4];
+END_VAR
+VAR RETAIN
+	LOP_SW_VERSION : ARRAY[0..2] OF STRING[2];
+END_VAR
+VAR
+	MASTER_GAS_LINE_PURGING_LOP : BOOL;
+END_VAR
+VAR CONSTANT
+	MAX_NUM_ITEMS_IF_PARAMETER : UINT := 4999;
+END_VAR
+(*//*)
+VAR CONSTANT
+	MAX_NUM_ITEMS_MODBUS_HOLD : UINT := 99;
+	MAX_NUM_ITEMS_OPCUA_MON : UINT := 1350; (*Maximum number of OpcUA monitoring data (2026.05.27: 1000 -> 1030),  2026.06.23  1300 -> 1350*)
+	MAX_NUM_ITEMS_PAGE_1 : UINT := 150; (*2026.06.05   140 -> 150*)
+	MAX_NUM_ITEMS_PAGE_2 : UINT := 390;
+	MAX_NUM_ITEMS_PAGE_3 : UINT := 720; (*2026.06.05 120 -> 700, 26.06.09 700 -> 720*)
+	MAX_NUM_ITEMS_PAGE_4 : UINT := 600;
+	MAX_NUM_ITEMS_PAGE_5 : UINT := 230; (*2026.06.05 90 -> 230*)
+	MAX_NUM_ITEMS_PAGE_6 : UINT := 650;
+	MAX_NUM_ITEMS_PAGE_7 : UINT := 240;
+	MAX_NUM_ITEMS_PAGE_8 : UINT := 160;
+	MAX_NUM_ITEMS_PAGE_9 : UINT := 80;
+	MAX_NUM_ITEMS_PAGE_10 : UINT := 135;
+	MAX_NUM_ITEMS_PAGE_11 : UINT := 290; (*2026.04.15:        70 -> 160  // 2026.06.05 160 -> 280*)
+	MAX_NUM_ITEMS_PAGE_12 : UINT := 50;
+	MAX_NUM_ITEMS_PAGE_13 : UINT := 550;
+	MAX_NUM_ITEMS_PAGE_14 : UINT := 90;
+	MAX_NUM_ITEMS_PAGE_15 : UINT := 20;
+	MAX_NUM_ITEMS_PAGE_16 : UINT := 40;
+	MAX_NUM_ITEMS_PAGE_20 : UINT := 140;
+	MAX_NUM_ITEMS_PAGE_21 : UINT := 140;
+	MAX_NUM_ITEMS_PAGE_22 : UINT := 120;
+	MAX_NUM_ITEMS_PAGE_23 : UINT := 90;
+	MAX_NUM_ITEMS_PAGE_24 : UINT := 120;
+	MAX_NUM_ITEMS_PAGE_25 : UINT := 120;
+	MAX_NUM_ITEMS_PAGE_26 : UINT := 160;
+	MAX_NUM_ITEMS_PAGE_27 : UINT := 190;
+	MAX_NUM_ITEMS_PAGE_30 : UINT := 835; (*2026.05.27: 815 -> 820*)
+	MAX_NUM_ITEMS_PAGE_CMD : UDINT := 20; (*Maximum number of setting page*)
+	MAX_NUM_ITEMS_PAGE_MOD : UDINT := 70; (*Maximum number of setting page*)
+	MAX_NUM_SETTING_PAGE : UDINT := 40; (*Maximum number of setting page*)
+	MAX_NUM_SETTING_PAGE_29 : UDINT := 29; (*Maximum number of setting page*)
+	MAX_NUM_SETTING_PAGE_30 : UDINT := 30; (*Maximum number of setting page*)
+END_VAR
+(*
+//*)
+VAR
+	MCM_SW_MIDDLE : ARRAY[0..1] OF INT;
+	MCM_SW_MIDDLE_STRING_3 : STRING[3];
+	MCM_SW_MIDDLE_STRING_4 : STRING[4];
+END_VAR
+VAR RETAIN
+	MCM_SW_VERSION : ARRAY[0..3] OF STRING[2];
+END_VAR
+VAR
+	Modbus_coil0 : BOOL;
+	Modbus_coil1 : BOOL;
+	Modbus_coil2 : BOOL;
+	Modbus_coil3 : BOOL;
+	Modbus_coil4 : BOOL;
+	Modbus_coil5 : BOOL;
+	Modbus_coil6 : BOOL;
+	Modbus_coil7 : BOOL;
+	Modbus_coil8 : BOOL;
+	Modbus_coil9 : BOOL;
+	Modbus_coil10 : BOOL;
+	Modbus_coil11 : BOOL;
+	Modbus_coil12 : BOOL;
+	Modbus_coil13 : BOOL;
+	Modbus_coil14 : BOOL;
+	Modbus_coil15 : BOOL;
+	Modbus_coil16 : BOOL;
+	Modbus_coil17 : BOOL;
+	Modbus_coil18 : BOOL;
+	Modbus_coil19 : BOOL;
+	Modbus_coil20 : BOOL;
+	Modbus_coil21 : BOOL;
+	Modbus_coil22 : BOOL;
+	Modbus_coil23 : BOOL;
+	Modbus_coil24 : BOOL;
+	Modbus_coil25 : BOOL;
+	Modbus_coil26 : BOOL;
+	Modbus_coil27 : BOOL;
+	Modbus_coil28 : BOOL;
+	Modbus_coil29 : BOOL;
+	Modbus_coil30 : BOOL;
+	Modbus_coil31 : BOOL;
+	Modbus_coil32 : BOOL;
+	Modbus_coil33 : BOOL;
+	Modbus_coil34 : BOOL;
+	Modbus_coil35 : BOOL;
+	Modbus_coil36 : BOOL;
+	Modbus_coil37 : BOOL;
+	Modbus_coil38 : BOOL;
+	Modbus_coil39 : BOOL;
+	Modbus_coil40 : BOOL;
+	Modbus_coil41 : BOOL;
+	Modbus_coil42 : BOOL;
+	Modbus_coil43 : BOOL;
+	Modbus_coil44 : BOOL;
+	Modbus_coil45 : BOOL;
+	Modbus_coil46 : BOOL;
+	Modbus_coil47 : BOOL;
+	Modbus_coil48 : BOOL;
+	Modbus_coil49 : BOOL;
+	Modbus_coil50 : BOOL;
+	Modbus_coil51 : BOOL;
+	Modbus_coil52 : BOOL;
+	Modbus_coil53 : BOOL;
+	Modbus_coil54 : BOOL;
+	Modbus_coil55 : BOOL;
+	Modbus_coil56 : BOOL;
+	Modbus_coil57 : BOOL;
+	Modbus_coil58 : BOOL;
+	Modbus_coil59 : BOOL;
+	Modbus_coil60 : BOOL;
+	Modbus_coil61 : BOOL;
+	Modbus_coil62 : BOOL;
+	Modbus_coil63 : BOOL;
+	Modbus_coil64 : BOOL;
+	Modbus_coil65 : BOOL;
+	Modbus_coil66 : BOOL;
+	Modbus_coil67 : BOOL;
+	Modbus_coil68 : BOOL;
+	Modbus_coil69 : BOOL;
+	Modbus_coil70 : BOOL;
+	Modbus_coil71 : BOOL;
+	Modbus_coil72 : BOOL;
+	Modbus_coil73 : BOOL;
+	Modbus_coil74 : BOOL;
+	Modbus_coil75 : BOOL;
+	Modbus_coil76 : BOOL;
+	Modbus_coil77 : BOOL;
+	Modbus_coil78 : BOOL;
+	Modbus_coil79 : BOOL;
+	Modbus_coil80 : BOOL;
+	Modbus_coil81 : BOOL;
+	Modbus_coil82 : BOOL;
+	Modbus_coil83 : BOOL;
+	Modbus_coil84 : BOOL;
+	Modbus_coil85 : BOOL;
+	Modbus_coil86 : BOOL;
+	Modbus_coil87 : BOOL;
+	Modbus_coil88 : BOOL;
+	Modbus_coil89 : BOOL;
+	Modbus_coil90 : BOOL;
+	Modbus_coil91 : BOOL;
+	Modbus_coil92 : BOOL;
+	Modbus_coil93 : BOOL;
+	Modbus_coil94 : BOOL;
+	Modbus_coil95 : BOOL;
+	Modbus_coil96 : BOOL;
+	Modbus_coil97 : BOOL;
+	Modbus_coil98 : BOOL;
+	Modbus_coil99 : BOOL;
+	Modbus_hold0 : ARRAY[0..99] OF INT;
+	Modbus_hold1 : ARRAY[0..99] OF INT;
+	Modbus_hold2 : ARRAY[0..99] OF INT;
+	Modbus_hold3 : ARRAY[0..99] OF INT;
+	Modbus_hold4 : ARRAY[0..99] OF INT;
+	Modbus_hold5 : ARRAY[0..99] OF INT;
+	Modbus_hold6 : ARRAY[0..99] OF INT;
+	Modbus_hold7 : ARRAY[0..99] OF INT;
+	Modbus_hold8 : ARRAY[0..99] OF INT;
+	Modbus_hold9 : ARRAY[0..99] OF INT;
+	Modbus_hold10 : ARRAY[0..99] OF INT;
+	Modbus_hold11 : ARRAY[0..99] OF INT;
+	Modbus_hold12 : ARRAY[0..99] OF INT;
+	Modbus_hold13 : ARRAY[0..99] OF INT;
+	Modbus_hold14 : ARRAY[0..99] OF INT;
+	Modbus_hold15 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold15_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold16 : ARRAY[0..99] OF INT;
+	Modbus_hold17 : ARRAY[0..99] OF INT;
+	Modbus_hold18 : ARRAY[0..99] OF INT;
+	Modbus_hold19 : ARRAY[0..99] OF INT;
+	Modbus_hold20 : ARRAY[0..99] OF INT;
+	Modbus_hold21 : ARRAY[0..99] OF INT;
+	Modbus_hold22 : ARRAY[0..99] OF INT;
+	Modbus_hold23 : ARRAY[0..99] OF INT;
+	Modbus_hold24 : ARRAY[0..99] OF INT;
+	Modbus_hold25 : ARRAY[0..99] OF INT;
+	Modbus_hold26 : ARRAY[0..99] OF INT;
+	Modbus_hold27 : ARRAY[0..99] OF INT;
+	Modbus_hold28 : ARRAY[0..99] OF INT;
+	Modbus_hold29 : ARRAY[0..99] OF INT;
+	Modbus_hold30 : ARRAY[0..99] OF INT;
+	Modbus_hold31 : ARRAY[0..99] OF INT;
+	Modbus_hold32 : ARRAY[0..99] OF INT;
+	Modbus_hold33 : ARRAY[0..99] OF INT;
+	Modbus_hold34 : ARRAY[0..99] OF INT;
+	Modbus_hold35 : ARRAY[0..99] OF INT;
+	Modbus_hold36 : ARRAY[0..99] OF INT;
+	Modbus_hold37 : ARRAY[0..99] OF INT;
+	Modbus_hold38 : ARRAY[0..99] OF INT;
+	Modbus_hold39 : ARRAY[0..99] OF INT;
+	Modbus_hold40 : ARRAY[0..99] OF INT;
+	Modbus_hold41 : ARRAY[0..99] OF INT;
+	Modbus_hold42 : ARRAY[0..99] OF INT;
+	Modbus_hold43 : ARRAY[0..99] OF INT;
+	Modbus_hold44 : ARRAY[0..99] OF INT;
+	Modbus_hold45 : ARRAY[0..99] OF INT;
+	Modbus_hold46 : ARRAY[0..99] OF INT;
+	Modbus_hold47 : ARRAY[0..99] OF INT;
+	Modbus_hold48 : ARRAY[0..99] OF INT;
+	Modbus_hold49 : ARRAY[0..99] OF INT;
+	Modbus_hold50 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold50_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold50_2 : ARRAY[0..99] OF INT;
+	Modbus_hold51 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold51_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold52 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold52_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold53 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold53_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold54 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold54_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold55 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold55_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold56 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold56_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold57 : ARRAY[0..99] OF INT;
+	Modbus_hold58 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold58_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold59 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold59_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold60 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold60_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold61 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold61_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold62 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold62_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold63 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold63_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold64 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold64_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold65 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold65_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold66 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold66_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold67 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold67_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold68 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold68_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold69 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold69_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold70 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold70_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold71 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold71_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold72 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold72_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold73 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold73_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold74 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold74_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold75 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold75_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold76 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold76_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold77 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold77_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold78 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold78_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold79 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold79_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold80 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold80_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold81 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold81_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold82 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold82_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold83 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold83_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold84 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold84_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold85 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold85_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold86 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold86_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold87 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold87_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold88 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold88_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold89 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold89_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold90 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold90_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold91 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold91_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold92 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold92_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold93 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold93_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold95 : ARRAY[0..99] OF INT;
+	Modbus_hold100 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold100_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold101 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold101_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold102 : ARRAY[0..99] OF INT;
+	Modbus_hold103 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold103_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold104 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold104_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold105 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold105_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold106 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold106_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold107 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold107_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold108 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold108_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold109 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold109_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold110 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold110_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold111 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold111_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold112 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold112_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold113 : ARRAY[0..99] OF INT;
+	Modbus_hold114 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold114_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold115 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold115_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold116 : ARRAY[0..99] OF INT;
+	Modbus_hold117 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold117_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold118 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold118_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold119 : ARRAY[0..99] OF INT;
+	Modbus_hold120 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold120_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold121 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold121_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold122 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold122_1 : ARRAY[0..99] OF INT;
+	Modbus_hold122_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold123 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold123_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold123_2 : ARRAY[0..99] OF INT;
+	Modbus_hold130 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold130_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold131 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold131_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold132 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold132_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold133 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold133_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold134 : ARRAY[0..99] OF INT;
+	Modbus_hold135 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold135_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold136 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold136_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold137 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold137_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold138 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold1381_2 : ARRAY[0..99] OF INT;
+	Modbus_hold138_2 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold139 : ARRAY[0..99] OF INT;
+	Modbus_hold571 : ARRAY[0..99] OF INT;
+END_VAR
+VAR RETAIN
+	Modbus_hold571_1 : ARRAY[0..99] OF INT;
+END_VAR
+VAR
+	Modbus_hold_write : BOOL;
+	Modbus_input0 : ARRAY[0..99] OF INT;
+	Modbus_input1 : ARRAY[0..99] OF INT;
+	Modbus_input2 : ARRAY[0..99] OF INT;
+	Modbus_input3 : ARRAY[0..99] OF INT;
+	Modbus_input4 : ARRAY[0..99] OF INT;
+	Modbus_input5 : ARRAY[0..99] OF INT;
+	Modbus_input6 : ARRAY[0..99] OF INT;
+	Modbus_input7 : ARRAY[0..99] OF INT;
+	Modbus_input8 : ARRAY[0..99] OF INT;
+	Modbus_input9 : ARRAY[0..99] OF INT;
+	Modbus_input10 : ARRAY[0..99] OF INT;
+	Modbus_input11 : ARRAY[0..99] OF INT;
+	Modbus_input12 : ARRAY[0..99] OF INT;
+	Modbus_input13 : ARRAY[0..99] OF INT;
+	Modbus_input14 : ARRAY[0..99] OF INT;
+	Modbus_input15 : ARRAY[0..99] OF INT;
+	Modbus_input16 : ARRAY[0..99] OF INT;
+	Modbus_input17 : ARRAY[0..99] OF INT;
+	Modbus_input18 : ARRAY[0..99] OF INT;
+	Modbus_input19 : ARRAY[0..99] OF INT;
+	Modbus_input20 : ARRAY[0..99] OF INT;
+	Modbus_input21 : ARRAY[0..99] OF INT;
+	Modbus_input22 : ARRAY[0..99] OF INT;
+	Modbus_input23 : ARRAY[0..99] OF INT;
+	Modbus_input24 : ARRAY[0..99] OF INT;
+	Modbus_input25 : ARRAY[0..99] OF INT;
+	Modbus_input26 : ARRAY[0..99] OF INT;
+	Modbus_input27 : ARRAY[0..99] OF INT;
+	Modbus_input28 : ARRAY[0..99] OF INT;
+	Modbus_input29 : ARRAY[0..99] OF INT;
+	Modbus_input30 : ARRAY[0..99] OF INT;
+	Modbus_input31 : ARRAY[0..99] OF INT;
+	Modbus_input32 : ARRAY[0..99] OF INT;
+	Modbus_input33 : ARRAY[0..99] OF INT;
+	Modbus_input34 : ARRAY[0..99] OF INT;
+	Modbus_input35 : ARRAY[0..99] OF INT;
+	Modbus_input36 : ARRAY[0..99] OF INT;
+	Modbus_input37 : ARRAY[0..99] OF INT;
+	Modbus_input38 : ARRAY[0..99] OF INT;
+	Modbus_input39 : ARRAY[0..99] OF INT;
+	Modbus_input40 : ARRAY[0..99] OF INT;
+	Modbus_input41 : ARRAY[0..99] OF INT;
+	Modbus_input42 : ARRAY[0..99] OF INT;
+	Modbus_input43 : ARRAY[0..99] OF INT;
+	Modbus_input44 : ARRAY[0..99] OF INT;
+	Modbus_input45 : ARRAY[0..99] OF INT;
+	Modbus_input46 : ARRAY[0..99] OF INT;
+	Modbus_input47 : ARRAY[0..99] OF INT;
+	Modbus_input48 : ARRAY[0..99] OF INT;
+	Modbus_input49 : ARRAY[0..99] OF INT;
+	Modbus_input50 : ARRAY[0..99] OF INT;
+	Modbus_input51 : ARRAY[0..99] OF INT;
+	Modbus_input52 : ARRAY[0..99] OF INT;
+	Modbus_input53 : ARRAY[0..99] OF INT;
+	Modbus_input54 : ARRAY[0..99] OF INT;
+	Modbus_input55 : ARRAY[0..99] OF INT;
+	Modbus_input56 : ARRAY[0..99] OF INT;
+	Modbus_input57 : ARRAY[0..99] OF INT;
+	Modbus_input58 : ARRAY[0..99] OF INT;
+	Modbus_input59 : ARRAY[0..99] OF INT;
+	Modbus_inputST0 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST1 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST2 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST3 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST4 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST5 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST6 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST7 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST8 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST9 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST10 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST11 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST12 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST13 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST14 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST15 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST16 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST17 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST18 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST19 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST20 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST21 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST22 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST23 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST24 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST25 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST26 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST27 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST28 : ARRAY[0..99] OF BOOL;
+	Modbus_inputST29 : ARRAY[0..99] OF BOOL;
+	Modbus_TEST_Address : INT;
+	Modbus_TEST_FAIL : BOOL;
+	Modbus_TEST_ON : BOOL;
+	Modbus_wcoil : ARRAY[0..99] OF BOOL;
+	Modbus_whold15 : ARRAY[0..99] OF INT;
+	Modbus_whold50 : ARRAY[0..99] OF INT;
+	Modbus_whold50_2 : ARRAY[0..99] OF INT;
+	Modbus_whold51 : ARRAY[0..99] OF INT;
+	Modbus_whold52 : ARRAY[0..99] OF INT;
+	Modbus_whold53 : ARRAY[0..99] OF INT;
+	Modbus_whold54 : ARRAY[0..99] OF INT;
+	Modbus_whold55 : ARRAY[0..99] OF INT;
+	Modbus_whold56 : ARRAY[0..99] OF INT;
+	Modbus_whold57 : ARRAY[0..99] OF INT;
+	Modbus_whold58 : ARRAY[0..99] OF INT;
+	Modbus_whold59 : ARRAY[0..99] OF INT;
+	Modbus_whold60 : ARRAY[0..99] OF INT;
+	Modbus_whold61 : ARRAY[0..99] OF INT;
+	Modbus_whold62 : ARRAY[0..99] OF INT;
+	Modbus_whold63 : ARRAY[0..99] OF INT;
+	Modbus_whold64 : ARRAY[0..99] OF INT;
+	Modbus_whold65 : ARRAY[0..99] OF INT;
+	Modbus_whold66 : ARRAY[0..99] OF INT;
+	Modbus_whold67 : ARRAY[0..99] OF INT;
+	Modbus_whold68 : ARRAY[0..99] OF INT;
+	Modbus_whold69 : ARRAY[0..99] OF INT;
+	Modbus_whold70 : ARRAY[0..99] OF INT;
+	Modbus_whold71 : ARRAY[0..99] OF INT;
+	Modbus_whold72 : ARRAY[0..99] OF INT;
+	Modbus_whold73 : ARRAY[0..99] OF INT;
+	Modbus_whold74 : ARRAY[0..99] OF INT;
+	Modbus_whold75 : ARRAY[0..99] OF INT;
+	Modbus_whold76 : ARRAY[0..99] OF INT;
+	Modbus_whold77 : ARRAY[0..99] OF INT;
+	Modbus_whold78 : ARRAY[0..99] OF INT;
+	Modbus_whold79 : ARRAY[0..99] OF INT;
+	Modbus_whold80 : ARRAY[0..99] OF INT;
+	Modbus_whold81 : ARRAY[0..99] OF INT;
+	Modbus_whold84 : ARRAY[0..99] OF INT;
+	Modbus_whold85 : ARRAY[0..99] OF INT;
+	Modbus_whold86 : ARRAY[0..99] OF INT;
+	Modbus_whold87 : ARRAY[0..99] OF INT;
+	Modbus_whold88 : ARRAY[0..99] OF INT;
+	Modbus_whold89 : ARRAY[0..99] OF INT;
+	Modbus_whold90 : ARRAY[0..99] OF INT;
+	Modbus_whold95 : ARRAY[0..99] OF INT;
+	Modbus_whold100 : ARRAY[0..99] OF INT;
+	Modbus_whold101 : ARRAY[0..99] OF INT;
+	Modbus_whold102 : ARRAY[0..99] OF INT;
+	Modbus_whold103 : ARRAY[0..99] OF INT;
+	Modbus_whold104 : ARRAY[0..99] OF INT;
+	Modbus_whold105 : ARRAY[0..99] OF INT;
+	Modbus_whold106 : ARRAY[0..99] OF INT;
+	Modbus_whold107 : ARRAY[0..99] OF INT;
+	Modbus_whold108 : ARRAY[0..99] OF INT;
+	Modbus_whold109 : ARRAY[0..99] OF INT;
+	Modbus_whold110 : ARRAY[0..99] OF INT;
+	Modbus_whold111 : ARRAY[0..99] OF INT;
+	Modbus_whold112 : ARRAY[0..99] OF INT;
+	Modbus_whold113 : ARRAY[0..99] OF INT;
+	Modbus_whold114 : ARRAY[0..99] OF INT;
+	Modbus_whold115 : ARRAY[0..99] OF INT;
+	Modbus_whold116 : ARRAY[0..99] OF INT;
+	Modbus_whold117 : ARRAY[0..99] OF INT;
+	Modbus_whold118 : ARRAY[0..99] OF INT;
+	Modbus_whold119 : ARRAY[0..99] OF INT;
+	Modbus_whold120 : ARRAY[0..99] OF INT;
+	Modbus_whold121 : ARRAY[0..99] OF INT;
+	Modbus_whold122 : ARRAY[0..99] OF INT;
+	Modbus_whold130 : ARRAY[0..99] OF INT;
+	Modbus_whold131 : ARRAY[0..99] OF INT;
+	Modbus_whold132 : ARRAY[0..99] OF INT;
+	Modbus_whold133 : ARRAY[0..99] OF INT;
+	Modbus_whold134 : ARRAY[0..99] OF INT;
+	Modbus_whold135 : ARRAY[0..99] OF INT;
+	Modbus_whold136 : ARRAY[0..99] OF INT;
+	Modbus_whold137 : ARRAY[0..99] OF INT;
+	Modbus_whold138 : ARRAY[0..99] OF INT;
+END_VAR
+(*// OpeUA_set*)
+VAR
+	Modbus_whold139 : ARRAY[0..99] OF INT;
+END_VAR
+(**)
+VAR
+	Mod_Step : INT;
+	OpcUA_cmd : ARRAY[0..MAX_NUM_ITEMS_PAGE_CMD] OF INT;
+	OpcUA_modifier : ARRAY[0..MAX_NUM_ITEMS_PAGE_MOD] OF USINT;
+	OpcUA_mon : ARRAY[0..MAX_NUM_ITEMS_OPCUA_MON] OF INT;
+	OpcUA_Setting_Page_No : INT;
+END_VAR
+VAR RETAIN
+	OpcUA_set_1 : ARRAY[0..MAX_NUM_ITEMS_PAGE_1] OF INT;
+	OpcUA_set_2 : ARRAY[0..MAX_NUM_ITEMS_PAGE_2] OF INT;
+	OpcUA_set_3 : ARRAY[0..MAX_NUM_ITEMS_PAGE_3] OF INT;
+	OpcUA_set_4 : ARRAY[0..MAX_NUM_ITEMS_PAGE_4] OF INT;
+	OpcUA_set_5 : ARRAY[0..MAX_NUM_ITEMS_PAGE_5] OF INT;
+	OpcUA_set_6 : ARRAY[0..MAX_NUM_ITEMS_PAGE_6] OF INT;
+	OpcUA_set_7 : ARRAY[0..MAX_NUM_ITEMS_PAGE_7] OF INT;
+	OpcUA_set_8 : ARRAY[0..MAX_NUM_ITEMS_PAGE_8] OF INT;
+	OpcUA_set_9 : ARRAY[0..MAX_NUM_ITEMS_PAGE_9] OF INT;
+	OpcUA_set_10 : ARRAY[0..MAX_NUM_ITEMS_PAGE_10] OF INT;
+	OpcUA_set_11 : ARRAY[0..MAX_NUM_ITEMS_PAGE_11] OF INT;
+	OpcUA_set_12 : ARRAY[0..MAX_NUM_ITEMS_PAGE_12] OF INT;
+	OpcUA_set_13 : ARRAY[0..MAX_NUM_ITEMS_PAGE_13] OF INT;
+	OpcUA_set_14 : ARRAY[0..MAX_NUM_ITEMS_PAGE_14] OF INT;
+	OpcUA_set_15 : ARRAY[0..MAX_NUM_ITEMS_PAGE_15] OF INT;
+	OpcUA_set_16 : ARRAY[0..MAX_NUM_ITEMS_PAGE_16] OF INT;
+	OpcUA_set_20 : ARRAY[0..MAX_NUM_ITEMS_PAGE_20] OF INT;
+	OpcUA_set_21 : ARRAY[0..MAX_NUM_ITEMS_PAGE_21] OF INT;
+	OpcUA_set_22 : ARRAY[0..MAX_NUM_ITEMS_PAGE_22] OF INT;
+	OpcUA_set_23 : ARRAY[0..MAX_NUM_ITEMS_PAGE_23] OF INT;
+	OpcUA_set_24 : ARRAY[0..MAX_NUM_ITEMS_PAGE_24] OF INT;
+	OpcUA_set_25 : ARRAY[0..MAX_NUM_ITEMS_PAGE_25] OF INT;
+	OpcUA_set_26 : ARRAY[0..MAX_NUM_ITEMS_PAGE_26] OF INT;
+	OpcUA_set_27 : ARRAY[0..MAX_NUM_ITEMS_PAGE_27] OF INT;
+	OpcUA_set_30 : ARRAY[0..MAX_NUM_ITEMS_PAGE_30] OF INT;
+END_VAR
+VAR
+	OpcUA_set_flag : BOOL;
+	OverspeedtestOff : BOOL;
+	OverspeedtestOff_S : BOOL;
+	OverspeedTestTime : TON;
+	OverspeedTestTime_S : TON;
+	PLC_DATA_SYNC : BOOL;
+	PLC_DATE : ARRAY[0..2] OF INT;
+	PLC_DATE_W : ARRAY[0..2] OF INT;
+	PLC_TIME : ARRAY[0..2] OF INT;
+	PLC_TIME_SYNC : BOOL;
+	PLC_TIME_W : ARRAY[0..2] OF INT;
+	PLC_TIME_ZONE : REAL;
+END_VAR
+(*// ESM *)
+VAR
+	REF_LUT_SD_LO : LREAL;
+END_VAR
+(*// Modbus_Any_Status*)
+VAR
+	RESET_COUNT : USINT;
+	Setting_Done : BOOL;
+	Setting_Page_No : INT;
+END_VAR
+(*
+// *)
+VAR
+	SimPickupSpeed : INT;
+	StartSaveFile : BOOL;
+	StartSaveLog : UINT;
+	StartSaveLog_Done : UINT;
+	SYNC_ENABLE_LOP : BOOL;
+	TCSpeed : ARRAY[0..3] OF REAL;
+	TDCount : UDINT; (*Time conunter*)
+	TDCount_HL : ARRAY[0..1] OF UINT;
+	tmpUserData : ARRAY[0..20000] OF UINT;
+	uiComCnt : UINT;
+	uiComCnt1 : UINT;
+	uiDebugCnt : UINT;
+	uiDebugCnt1 : UINT;
+	uiDebugCnt2 : UINT;
+END_VAR
+VAR RETAIN
+	usiMbusRtuBaud : USINT;
+	usiMbusRtuDb : USINT;
+	usiMbusRtuParity : USINT;
+	usiMbusRtuSb : USINT;
+END_VAR
+(*
+// ACM, Serial configuration*)
+VAR RETAIN
+	usiMbusRtuSlaveId : USINT;
+	usiSerialMode : USINT;
+	VERSION_DAT : STRING[1];
+END_VAR
+VAR
+	VERSION_DATA : ARRAY[0..50] OF INT;
+END_VAR

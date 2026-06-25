@@ -1,0 +1,10 @@
+$(AS_PROJECT_PATH)/Logical/BaseFrame/Parameters/gParam.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/Parameters/checkParam/checkParam.var
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/IcnIntf/gIcnIntf.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.typ
+$(AS_PROJECT_PATH)/Logical/Global/gEngSpec.var
+$(AS_PROJECT_PATH)/Logical/Global.typ
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.var
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.typ

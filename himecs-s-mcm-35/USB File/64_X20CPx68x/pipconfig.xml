@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PIPCONFIG>
+	<InstallationSettings>
+		<ForceInitialInstallation>0</ForceInitialInstallation>
+		<AllowInitialInstallation>1</AllowInitialInstallation>
+		<IgnoreVersion>1</IgnoreVersion>
+		<AllowDowngrade>0</AllowDowngrade>
+		<AllowPartitioning>1</AllowPartitioning>
+		<Reboot>0</Reboot>
+		<CiR>0</CiR>
+		<!--AllowGPOSReboot is only relevant for hypervisor targets-->
+		<AllowGPOSReboot>1</AllowGPOSReboot>
+		<KeepPvValues>0</KeepPvValues>
+		<ExecuteEI>1</ExecuteEI>
+		<ConsistentInstallation>1</ConsistentInstallation>
+	</InstallationSettings>
+	<!--Warning: Do not edit beyond this line-->
+	<Info>
+		<ConfigId>HiMECS_S_McmX</ConfigId>
+		<CompatibleCpuCode></CompatibleCpuCode>
+		<OrderNo>X20CP1686X</OrderNo>
+		<ArType>AR Embedded</ArType>
+		<ConfigVersion>1.3.19</ConfigVersion>
+		<PartitionInfos>
+			<Part1>33674063</Part1>
+			<Part2>88116720</Part2>
+			<Part3>28553712</Part3>
+			<Part4>14680064000</Part4>
+		</PartitionInfos>
+	</Info>
+	<Commands>
+		<processTrsfm srcPath="artransfer.br" />
+	</Commands>
+</PIPCONFIG>

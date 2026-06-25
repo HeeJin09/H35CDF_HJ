@@ -1,0 +1,20 @@
+(*
+IO variables*)
+VAR
+	gstrMcmIoMapping : typMcmIoMapping;
+	gstrAcmIoMapping : typAcmIoMapping;
+	gstrEsmIoMapping : typEsmIoMapping;
+END_VAR
+(*Global variables for interfacing HiLS*)
+VAR
+	gstrMcmSimMapping : typMcmSimMapping;
+	gstrAcmSimMapping : typAcmSimMapping;
+	gstrEsmSimMapping : typEsmSimMapping;
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Global variables for interfacing OTS*)
+VAR
+	gstrMcmOTSMapping : typMcmSimMapping;
+	gstrAcmOTSMapping : typAcmSimMapping;
+	gstrEsmOTSMapping : typEsmSimMapping;
+END_VAR

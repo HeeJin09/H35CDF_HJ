@@ -1,0 +1,65 @@
+(********************************************************************
+ * Copyright: COPYRIGHT (C) B&R, KOREA
+ ********************************************************************
+ * Program: FileSystem
+ * File: FileSystem.var
+ * Author: Seungchel Seo
+ * Created: Mar.22.2020
+ ********************************************************************
+ * Local data types of program FileSystem
+ ********************************************************************)
+(*Trend file variables*)
+VAR
+	Protocol_ID : Protocol_ID_typ; (*Data structure of Protocol ID*)
+END_VAR
+VAR CONSTANT
+	INDEX_START_TREND : UINT := 22; (*Index of user data array to start saveing tnd and alarm data*)
+	MAX_NUM_ITEMS_ON_PAGE : UINT := 1000; (*Maximum number of setting items per page*)
+	SIZE_OF_SETTING_BLOCK : UINT := MAX_NUM_ITEMS_ON_PAGE*2+8; (*Size of buffer for setting data*)
+	MAX_NUM_ITEMS_TREND : UINT := 1500; (*Maximum number of trend data 800->850*)
+	MAX_NUM_ITEMS_ALARM : UINT := 150; (*Maximum number of alarm data*)
+	MAX_NUM_ITEMS_MONITORING : UINT := 2100; (*Maximum number of monitoring data with others ; Addr_List_All + Addr_List_Monitoring  2026.06.10  1700 -> 2000*)
+	SIZE_OF_CFG_BLOCK : UINT := (MAX_NUM_ITEMS_TREND+MAX_NUM_ITEMS_ALARM+MAX_NUM_ITEMS_MONITORING)*2; (*Size of buffer for configuration data (UINT = USINT *2)*)
+	SIZE_OF_CFG_BLOCK_10S : UDINT := SIZE_OF_CFG_BLOCK*100; (*Size of buffer for configuration data during 10second (10sec = 100ms X 100)*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Date and time*)
+VAR
+	strDTGetTime : strDTGetTime_typ; (*String type of DT type*)
+	isChangeDT : isChangeDT_typ; (*Change trigger of DT each element*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+VAR
+	DTGetTime0 : DTGetTime; (*Reads the current time in the DATE_AND_TIME data type*)
+	DTStructure0 : DTStructure; (*Structure of Date and Time*)
+	status_gettime : UINT; (*Status RTC get time function block*)
+	rtc_gettime : RTCtime_typ; (*Current RTC time*)
+	oldRtc_gettime : RTCtime_typ; (*Previous RTC time to get trigger bit*)
+	status_DTGetTime : UINT; (*Status of DTGetTime function block*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Folder handling*)
+VAR
+	is_link_device_ok : BOOL; (*Check new link for today folder*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*File handling*)
+VAR
+	start_data_record : BOOL; (*Be assigned from user command of "Start data record "*)
+	snapshot_dump : BOOL; (*Exports the current data in the internal buffer to the file*)
+	snapshot_dump_alarm : BOOL; (*Exports the current log data to .csv file o the UserROM*)
+	timestamp : STRING[21]; (*Timestamp to use file name*)
+	create_new_cfg_file : BOOL; (*Command create new configuration file*)
+	create_new_setting_file : BOOL; (*Command create new setting file*)
+	read_setting_scale_file : BOOL; (*Command read scale file*)
+	interlock_create_file : BOOL; (*Check interlock before creating a file*)
+	interlock_read_file : BOOL; (*Check interlock before reading a file*)
+	file_system_status : UDINT; (*Status of file system*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*zipArchive variable*)
+VAR
+	isRunzipArchive : BOOL; (*Run zipArchive state machine*)
+	zipArchive_file_name : STRING[32]; (*zipArchive file name*)
+	zipArchive_dir_name : STRING[10]; (*Target directory to archive zip file*)
+END_VAR

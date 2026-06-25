@@ -1,0 +1,5 @@
+VAR
+	udiSn : UDINT;
+	uiModId : UINT;
+	auiSn2Send : ARRAY[0..5] OF UINT;
+END_VAR

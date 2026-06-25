@@ -1,0 +1,6 @@
+(*
+
+IO variables*)
+VAR
+	gstrAcmIoMapping : typAcmIoMapping;
+END_VAR

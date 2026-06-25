@@ -1,0 +1,277 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   37 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_GT_PMAX_H5_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_PMAX_H5_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_PMAX_H2_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_PMAX_H2_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_MISFIRE_L1_CK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_MISFIRE_L1_CK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MISFIRE_GT_CYCLE_CK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MISFIRE_GT_CYCLE_CK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AL_PMAX_H3_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AL_PMAX_H3_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AL_PMAX_H1_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "AL_PMAX_H1_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_MISFIRE_L3_CK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_MISFIRE_L3_CK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MISFIRE_DETECT_NUM_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MISFIRE_DETECT_NUM_DETECTION.MISFIRE_DETECT_NUM_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LR_PMAX_H4_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LR_PMAX_H4_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STABLE_CA_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STABLE_CHECK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STABLE_CA_BLK.PRO.STABLE_CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_STATISTICAL_IMEP"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "STATISTICAL_IMEP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_GT_PMAX_H5"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_GT_PMAX_H5"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_GT_PMAX_H2"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_GT_PMAX_H2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DETECT_NUM_ALL"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DETECT_NUM_ALL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "DETECT_NUM_EACH"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "DETECT_NUM_EACH"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_GT_MISFIRE_L1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_GT_MISFIRE_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_GT_MISFIRE_L3"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_GT_MISFIRE_L3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_AL_PMAX_H1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_AL_PMAX_H1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_AL_PMAX_H3"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_AL_PMAX_H3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_LR_PMAX_H4"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_LR_PMAX_H4"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STABLE_CHECK"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STABLE_CHECK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "LOAD_TEMP"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "LOAD_TEMP"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c80_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

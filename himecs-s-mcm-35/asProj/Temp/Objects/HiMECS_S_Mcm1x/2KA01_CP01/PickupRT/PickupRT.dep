@@ -1,0 +1,4 @@
+$(AS_PROJECT_PATH)/Temp/Objects/HiMECS_S_Mcm1x/2KA01_CP01/ReActionTechnologyConfiguration.xml
+$(AS_PROJECT_PATH)/Logical/reACTIOIN/PickupRT/PickupRT.var
+$(AS_PROJECT_PATH)/Logical/Libraries/AsIORTI/AsIORTI.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsIORTI/AsIORTI.typ

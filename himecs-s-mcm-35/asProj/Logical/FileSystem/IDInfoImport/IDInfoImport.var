@@ -1,0 +1,47 @@
+(********************************************************************
+ * Package : FileSystem
+ * Task    : IDInfoImport
+ * File    : IDInfoImport.var
+ * Purpose : Import IDInfo.bin and build IoRegistry
+ ********************************************************************)
+(***************************************************************
+     * Existing FileSystem handling
+     ***************************************************************)
+VAR
+	Handling : FileHandling_typ := (0);
+	Error : UINT;
+	ReadData : fiDIR_READ_EX_DATA;
+	Counter : UINT;
+	memsetstatus : UDINT; (***************************************************************
+     * IDInfo import raw table
+     ***************************************************************)
+	IoPointImportTbl : IoPointImportTbl_typ := (0);
+	IoPkgDir : IoPkgDir_typ := (0);
+	IoPointCount : UINT := 0;
+	IoImportReq : BOOL := FALSE;
+	IoImportDone : BOOL := FALSE;
+	IoImportValid : BOOL := FALSE;
+	IoImportStatus : IoImportStatus_enum := IO_IMPORT_IDLE;
+	IoImportError : IoImportError_enum := IO_IMPORT_ERR_NONE; (***************************************************************
+     * Parser working variables
+     ***************************************************************)
+	parseOfs : UDINT;
+	payloadStart : UDINT;
+	payloadEnd : UDINT;
+	pkgId : UDINT;
+	pkgSize : UDINT;
+	fileSize : UDINT;
+	valueCount : UINT; (***************************************************************
+     * Registry build working variables
+     ***************************************************************)
+	RegistryIndex : UINT;
+	ScaleValue : UINT;
+	MinValue : INT;
+	MaxValue : INT;
+END_VAR
+VAR CONSTANT
+	IDINFO_FILE_NAME : STRING[12] := 'IDInfo.bin';
+	IDINFO_DEVICE_NAME : STRING[32] := 'LOCAL_DEVICE'; (* Maximum number of points to import. 
+       This should be <= MAX_IO_POINTS and <= IO_POINT_MAX_IDX. *)
+	IO_IMPORT_POINT_CAPACITY : UINT := MAX_IO_POINTS;
+END_VAR

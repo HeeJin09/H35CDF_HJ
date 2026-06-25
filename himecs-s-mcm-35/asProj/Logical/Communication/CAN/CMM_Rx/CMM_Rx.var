@@ -1,0 +1,106 @@
+(*==================================================================================
+  DRIVERS & MAIN LOOP CONTROL
+  - Controls cyclic Cmm Rx pop processing and bus-level redundancy handling
+  - All variables in this section are NON-REPLICABLE (local to CPU)
+==================================================================================*)
+VAR
+	loopCnt : {REDUND_UNREPLICABLE} USINT; (* Repeat-loop counter for Pop processing budget control *)
+	idx : {REDUND_UNREPLICABLE} USINT; (* Internal index used in PGN-specific parsing *)
+END_VAR
+VAR CONSTANT
+	LOOP_BUDGET_TOTAL : USINT := 64; (* Maximum Pop attempts per cycle, protects 2ms task execution time *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Rx Context Variables (Fed by Bus-Level RxDriver.Pop)
+------------------------------------------------------------------------------- *)
+VAR
+	FromSecondary : {REDUND_UNREPLICABLE} BOOL; (* TRUE = selected frame came from secondary channel *)
+	SA : {REDUND_UNREPLICABLE} USINT; (* J1939 source address *)
+	PGN : {REDUND_UNREPLICABLE} UDINT; (* Parameter Group Number extracted from 29-bit CAN ID *)
+	pData : {REDUND_UNREPLICABLE} UDINT; (* Pointer to 8-byte CAN payload buffer *)
+	IsCmmPGN : {REDUND_UNREPLICABLE} BOOL; (* TRUE when PGN is one of Cmm Rx PGNs *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Raw Data Buffers
+------------------------------------------------------------------------------- *)
+VAR
+	CmmRxRawData : {REDUND_UNREPLICABLE} CmmRxRawData_typ; (* Raw J1939 payload buffer for Cmm *)
+	J1939RawData : {REDUND_UNREPLICABLE} ARRAY[0..7] OF USINT; (* Working raw payload snapshot *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   J1939 Parser Function Blocks
+------------------------------------------------------------------------------- *)
+VAR
+	fbCmmHeartbeatParser : {REDUND_UNREPLICABLE} CmmHeartbeatParser; (* Parser for CMM heartbeat message *)
+	fbCmmSpeedParser : {REDUND_UNREPLICABLE} CmmSpeedParser; (* Parser for CMM speed channels message *)
+	fbCmmKnockLevelParser : {REDUND_UNREPLICABLE} CmmKnockLevelParser; (* Parser for CMM knock level messages *)
+	fbCmmECCIxParser : {REDUND_UNREPLICABLE} CmmECCIxParser; (* Parser for CMM ECCI messages *)
+	fbCmmECCAIxParser : {REDUND_UNREPLICABLE} CmmECCAIxParser; (* Parser for CMM ECCAI messages *)
+	fbCmmECCEIxParser : {REDUND_UNREPLICABLE} CmmECCEIxParser; (* Parser for CMM ECCEI messages *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Communication Supervision
+   - Primary/Secondary independent monitoring
+   - Based on Rx driver diagnostic local timestamp
+------------------------------------------------------------------------------- *)
+VAR
+	CmmLastPrimaryLT : {REDUND_UNREPLICABLE} UDINT; (* Last primary local timestamp from Rx driver diagnostic *)
+	CmmLastSecondaryLT : {REDUND_UNREPLICABLE} UDINT; (* Last secondary local timestamp from Rx driver diagnostic *)
+	CmmPreviousPrimaryLT : {REDUND_UNREPLICABLE} UDINT; (* Previous primary local timestamp for change detection *)
+	CmmPreviousSecondaryLT : {REDUND_UNREPLICABLE} UDINT; (* Previous secondary local timestamp for change detection *)
+	CmmPrimaryFailCnt : {REDUND_UNREPLICABLE} UINT; (* Primary communication fail down-counter *)
+	CmmSecondaryFailCnt : {REDUND_UNREPLICABLE} UINT; (* Secondary communication fail down-counter *)
+	IsCmmPrimaryFail : {REDUND_UNREPLICABLE} BOOL; (* TRUE if primary CMM communication is failed *)
+	IsCmmSecondaryFail : {REDUND_UNREPLICABLE} BOOL; (* TRUE if secondary CMM communication is failed *)
+	IsCmmSecondaryFallback : {REDUND_UNREPLICABLE} BOOL; (* TRUE when only secondary is alive *)
+END_VAR
+VAR CONSTANT
+	CMM_COMM_TIMEOUT_CYCLE_LIMIT : UINT := 250; (* 250 cycles at 2ms = 500ms timeout *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Speed / Synchronization Supervision
+------------------------------------------------------------------------------- *)
+VAR
+	IsCmmSpeedAboveLimit : {REDUND_UNREPLICABLE} BOOL; (* TRUE if engine speed is above CMM speed supervision threshold *)
+	IsCmmSyncOK : {REDUND_UNREPLICABLE} BOOL; (* TRUE if CMM crank synchronization is valid *)
+	IsCmmSpeedOK : {REDUND_UNREPLICABLE} BOOL; (* TRUE if CMM speed supervision condition is satisfied *)
+END_VAR
+VAR CONSTANT
+	CMM_CRANK_SYNCED : USINT := 2; (* Rotating synchronized, no errors *)
+	IDX_CMM_ENGINE_SPEED_CTRL : USINT := 0; (* EngineSpeed[0] *)
+	IDX_CMM_SPEED_LIMIT_PARAM : USINT := 11; (* IF_PARAMETER[11] *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   CAN Network Management
+------------------------------------------------------------------------------- *)
+VAR
+	CommStartTM : {REDUND_UNREPLICABLE} TON; (* Startup delay timer before enabling CMM Rx processing *)
+	CommStartDelay : {REDUND_UNREPLICABLE} TIME := T#3s; (* Startup delay time for CMM Rx processing *)
+	pCanChMgr : REFERENCE TO CanManager; (* Reference to selected CAN channel manager *)
+	pCanChState : REFERENCE TO UDINT; (* Reference to selected CAN channel state *)
+	pCanChErrorConfirmDelayTM : REFERENCE TO TON; (* Reference to selected CAN channel error confirmation timer *)
+	pCanChQuitPulse : REFERENCE TO TON; (* Reference to selected CAN channel reset pulse timer *)
+END_VAR
+(* -------------------------------------------------------------------------------
+   Scaling Factors and PGNs
+------------------------------------------------------------------------------- *)
+VAR CONSTANT
+	CMM_SPEED_RES : REAL := 0.1; (* Speed resolution, unit: RPM/bit *)
+	CMM_HR_RES : LREAL := 0.0009765625; (* Heat Release resolution, 1/1024 kJ/l/bit *)
+	CMM_HR_OFFSET : LREAL := -1.0; (* Heat Release offset, unit: kJ/l *)
+	CMM_PP_RES : LREAL := 0.0009765625; (* Pressure resolution, 1/1024 MPa/bit *)
+	CMM_IMEP_RES : LREAL := 0.0001220703125; (* IMEP resolution, 1/8192 MPa/bit *)
+	CMM_IMEP_OFFSET : LREAL := -1.0; (* IMEP offset, unit: MPa *)
+	CMM_CA_RES : LREAL := 0.1; (* Crank angle resolution, 0.1 deg CA/bit *)
+	CMM_FMI_OK : USINT := 31; (* Pressure sensor preliminary FMI: 31 = Error free or not available *)
+	PGN_CMM_HEARTBEAT : UDINT := 16#FF10; (* CMM Heartbeat / ECPMSI *)
+	PGN_CMM_SPEED_01_04 : UDINT := 16#FF11; (* CMM speed channels 01..04 *)
+	PGN_CMM_ENGINE_KL1 : UDINT := 16#FF20; (* CMM engine knock level #1 *)
+	PGN_CMM_ENGINE_KL2 : UDINT := 16#FF21; (* CMM engine knock level #2 *)
+	PGN_CMM_ECCI_START : UDINT := 16#FF50; (* First CMM ECCI PGN *)
+	PGN_CMM_ECCI_END : UDINT := 16#FF59; (* Last CMM ECCI PGN *)
+	PGN_CMM_ECCAI_START : UDINT := 16#FF5A; (* First CMM ECCAI PGN *)
+	PGN_CMM_ECCAI_END : UDINT := 16#FF63; (* Last CMM ECCAI PGN *)
+	PGN_CMM_ECCEI_START : UDINT := 16#FF64; (* First CMM ECCEI PGN *)
+	PGN_CMM_ECCEI_END : UDINT := 16#FF6D; (* Last CMM ECCEI PGN *)
+END_VAR

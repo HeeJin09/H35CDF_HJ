@@ -1,0 +1,13 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.fun
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/AdapterPost/AdapterPost.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/IOFramework/IoFramework.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gIoMon.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gIoMon.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Global/IO/MappingData/gMapping.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Global/IO/MappingData/gMapping.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gForce.var
+$(AS_PROJECT_PATH)/Logical/Source/ACM/BaseFrame/IOCtrl/gForce.typ
+$(AS_PROJECT_PATH)/Logical/Source/ACM/Global/IO/ProcessData/gIO.var
+$(AS_PROJECT_PATH)/Logical/Global.typ

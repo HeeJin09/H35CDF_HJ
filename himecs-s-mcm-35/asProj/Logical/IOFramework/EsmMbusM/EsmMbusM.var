@@ -1,0 +1,141 @@
+(********************************************************************
+ * Package : MCM / IOFramework / EsmMbusM
+ * File    : EsmMbusM.var
+ * Purpose : Local variables for H35CDF ESM Modbus RTU master task
+ *
+ * DataObj command events:
+ * - The DataObj.dat command event PVs use task-local variables:
+ *      EsmMbusM::CmdReq[0]
+ *      EsmMbusM::CmdReq[1]
+ * - This follows the PromF300 implementation style and keeps command
+ *   request bits local to the communication task.
+ ********************************************************************)
+VAR
+	EsmMbus : {REDUND_UNREPLICABLE} DevEsmMbus;
+	EsmMbusPar : {REDUND_UNREPLICABLE} EsmMbusPar_typ;
+	EsmMbusStat : {REDUND_UNREPLICABLE} EsmMbusStatus_typ;
+	CmdReq : {REDUND_UNREPLICABLE} ARRAY[0..RS485_MBUS_MAX_CMD_MIN_1] OF BOOL;
+	ErrorReset : BOOL;
+	WorkWord : UINT;
+	ChannelIndex : UINT;
+	BitMask : UINT;
+	ModuleIndex : UINT;
+	ModuleFail : BOOL;
+END_VAR
+(********************************************************************
+ * Package : MCM / Global / IO / EsmModbusData
+ * File    : gEsmModbus.var
+ * Purpose : H35CDF ESM Modbus RTU master register buffers and map
+ *
+ * Communication role:
+ * - MCM is the Modbus RTU master.
+ * - ESM is the Modbus RTU slave/server.
+ * - Holding registers 3600..3619 are written by MCM to ESM.
+ * - Input registers   3620..3699 are read by MCM from ESM.
+ *
+ * Implementation policy:
+ * - DataObj.dat references only simple global register buffers.
+ * - Deep legacy structures such as gstrEsmIoIcn are updated in local
+ *   ST actions, not directly inside the DataObj command file.
+ * - Register buffers are compact. Index 0 corresponds to the first
+ *   Modbus register address of each area.
+ ********************************************************************)
+(***************************************************************
+     * Slave station and command indexes used by EsmMbusM task
+     ***************************************************************)
+VAR CONSTANT
+	ESM_MBM_SLAVE_ID : USINT := 1;
+	ESM_MBM_CMD_WRITE_HOLDING : USINT := 0;
+	ESM_MBM_CMD_READ_INPUT : USINT := 1;
+	ESM_MBM_CMD_COUNT : USINT := 2;
+	ESM_MBM_CMD_COUNT_MINUS1 : USINT := ESM_MBM_CMD_COUNT-1; (***************************************************************
+     * Holding register area, MCM master -> ESM slave
+     * Slave accepts 3600..3619. Current map uses 3600..3609 and
+     * reserves 3610..3619 for future expansion.
+     ***************************************************************)
+	ESM_MBM_HOLD_FIRST : UINT := 3600;
+	ESM_MBM_HOLD_LAST : UINT := 3619;
+	ESM_MBM_HOLD_COUNT : UINT := 20;
+	ESM_MBM_HOLD_COUNT_MINUS1 : UINT := ESM_MBM_HOLD_COUNT-1;
+	ESM_HOLD_IDX_BOOL_WORD : UINT := 0; (* 3600 *)
+	ESM_HOLD_IDX_BLACKOUT_TIME : UINT := 1; (* 3601..3602 REAL *)
+	ESM_HOLD_IDX_TIME_ZONE : UINT := 3; (* 3603 *)
+	ESM_HOLD_IDX_YEAR : UINT := 4; (* 3604 *)
+	ESM_HOLD_IDX_MONTH : UINT := 5; (* 3605 *)
+	ESM_HOLD_IDX_DAY : UINT := 6; (* 3606 *)
+	ESM_HOLD_IDX_HOUR : UINT := 7; (* 3607 *)
+	ESM_HOLD_IDX_MINUTE : UINT := 8; (* 3608 *)
+	ESM_HOLD_IDX_SECOND : UINT := 9; (* 3609 *)
+	ESM_HOLD_BIT_OVERSPEED_TEST : UINT := 1; (* 3600.0 *)
+	ESM_HOLD_BIT_BLACKOUT : UINT := 2; (* 3600.1 *)
+	ESM_HOLD_BIT_MCM_TIME_UPDATED : UINT := 4; (* 3600.2 *) (***************************************************************
+     * Input register area, ESM slave -> MCM master
+     * Slave provides 3620..3699. Current map uses 3620..3685 and
+     * reserves 3686..3699 for future expansion.
+     ***************************************************************)
+	ESM_MBM_INPUT_FIRST : UINT := 3620;
+	ESM_MBM_INPUT_LAST : UINT := 3699;
+	ESM_MBM_INPUT_COUNT : UINT := 80;
+	ESM_MBM_INPUT_COUNT_MINUS1 : UINT := ESM_MBM_INPUT_COUNT-1;
+	ESM_IN_IDX_STATUS_BOOL_WORD : UINT := 0; (* 3620 *)
+	ESM_IN_IDX_DO0_VALUE : UINT := 1; (* 3621 *)
+	ESM_IN_IDX_DO0_STATUS : UINT := 2; (* 3622 *)
+	ESM_IN_IDX_DO_MODULE_FAIL : UINT := 3; (* 3623 *)
+	ESM_IN_IDX_DI0_VALUE : UINT := 4; (* 3624 *)
+	ESM_IN_IDX_DI1_VALUE : UINT := 5; (* 3625 *)
+	ESM_IN_IDX_DI2_VALUE : UINT := 6; (* 3626 *)
+	ESM_IN_IDX_DI_MODULE_FAIL : UINT := 7; (* 3627 *)
+	ESM_IN_IDX_AI0_CODE_CH0 : UINT := 8; (* 3628 *)
+	ESM_IN_IDX_AI0_STATUS01 : UINT := 16; (* 3636 *)
+	ESM_IN_IDX_AI_MODULE_FAIL : UINT := 17; (* 3637 *)
+	ESM_IN_IDX_RTD0_CODE_CH0 : UINT := 18; (* 3638 *)
+	ESM_IN_IDX_RTD0_STATUS01 : UINT := 22; (* 3642 *)
+	ESM_IN_IDX_RTD_MODULE_FAIL : UINT := 23; (* 3643 *)
+	ESM_IN_IDX_ESM_SPEED : UINT := 24; (* 3644..3645 REAL *)
+	ESM_IN_IDX_DIWB0_VALUE : UINT := 26; (* 3646 *)
+	ESM_IN_IDX_DIWB0_WB : UINT := 27; (* 3647 *)
+	ESM_IN_IDX_DIWB1_VALUE : UINT := 28; (* 3648 *)
+	ESM_IN_IDX_DIWB1_WB : UINT := 29; (* 3649 *)
+	ESM_IN_IDX_DIWB2_VALUE : UINT := 30; (* 3650 legacy reserved *)
+	ESM_IN_IDX_DIWB2_WB : UINT := 31; (* 3651 legacy reserved *)
+	ESM_IN_IDX_DIWB_MODULE_FAIL : UINT := 32; (* 3652 *)
+	ESM_IN_IDX_PICKUP_PULSE_COUNT : UINT := 33; (* 3653..3654 DINT *)
+	ESM_IN_IDX_SPEED_INST : UINT := 35; (* 3655..3656 REAL *)
+	ESM_IN_IDX_SPEED_AVR : UINT := 37; (* 3657..3658 REAL *)
+	ESM_IN_IDX_SPEED_FLT_URL : UINT := 39; (* 3659..3660 DINT *)
+	ESM_IN_IDX_SPEED_FLT_LRL : UINT := 41; (* 3661..3662 DINT *)
+	ESM_IN_IDX_VER_MAJOR : UINT := 43; (* 3663 *)
+	ESM_IN_IDX_VER_MINOR : UINT := 44; (* 3664 *)
+	ESM_IN_IDX_VER_PATCH : UINT := 45; (* 3665 *)
+	ESM_IN_IDX_VER_REVISION : UINT := 46; (* 3666 *)
+	ESM_IN_IDX_REF_LUT_SD_LO2 : UINT := 47; (* 3667..3670 LREAL *)
+	ESM_IN_IDX_REF_SD_HT_CW : UINT := 51; (* 3671..3672 REAL *)
+	ESM_IN_IDX_REF_OVRSPD_TEST : UINT := 53; (* 3673..3674 REAL *)
+	ESM_IN_IDX_OVRSPD_LIMIT : UINT := 55; (* 3675..3676 REAL *)
+	ESM_IN_IDX_FLYWHEEL : UINT := 57; (* 3677..3678 UDINT *)
+	ESM_IN_IDX_REF_SPD_LIM_PT622 : UINT := 59; (* 3679..3680 REAL *)
+	ESM_IN_IDX_CPU_TEMP : UINT := 61; (* 3681 *)
+	ESM_IN_IDX_COOLING_TEMP : UINT := 62; (* 3682 *)
+	ESM_IN_IDX_SERIAL_NUMBER : UINT := 63; (* 3683..3684 UDINT *)
+	ESM_IN_IDX_MODULE_NUMBER : UINT := 65; (* 3685 *)
+	ESM_IN_BIT_PWRLINK_STATUS_1 : UINT := 1; (* 3620.0 *)
+	ESM_IN_BIT_PWRLINK_STATUS_2 : UINT := 2; (* 3620.1 *)
+	ESM_IN_BIT_AL_HT_TEMP_SF : UINT := 4; (* 3620.2 *)
+	ESM_IN_BIT_AL_LO_ENG_PR_SF : UINT := 8; (* 3620.3 *)
+	ESM_IN_BIT_ESD_SPEED : UINT := 16; (* 3620.4 *)
+	ESM_IN_BIT_ESD_OIL_MIST : UINT := 32; (* 3620.5 *)
+	ESM_IN_BIT_SD_HT_TEMP : UINT := 64; (* 3620.6 *)
+	ESM_IN_BIT_SD_LO_ENG_PR : UINT := 128; (* 3620.7 *)
+	ESM_IN_BIT_ESM_TIME_UPDATED : UINT := 256; (* 3620.8 *)
+END_VAR
+VAR
+	EsmMbusHoldingReg : ARRAY[0..ESM_MBM_HOLD_COUNT_MINUS1] OF UINT;
+	EsmMbusInputReg : ARRAY[0..ESM_MBM_INPUT_COUNT_MINUS1] OF UINT; (* Additional decoded image used for non-IO ESM data and diagnostics. *)
+	EsmMbusImage : EsmMbusImage_typ;
+END_VAR
+(*Set Esm time variable from setTime task*)
+VAR
+	bMcmTimeSetDone : BOOL;
+	uiMcmTimeZone : UINT;
+	auiPlcDateTime : ARRAY[0..5] OF UINT;
+END_VAR

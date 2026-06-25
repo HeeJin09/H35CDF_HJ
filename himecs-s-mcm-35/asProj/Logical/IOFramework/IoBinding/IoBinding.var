@@ -1,0 +1,35 @@
+(********************************************************************
+ * Task : IoBinding
+ * File    : IoBinding.var
+ * Purpose : Local variables for IO binding task
+ ********************************************************************)
+(***************************************************************
+     * Function block instance
+     * Note:
+     * Function block type name = IO_BuildBinding
+     * Instance name                  = IO_BuildBinder
+     ***************************************************************)
+VAR
+	IO_BuildBinder : IO_BuildBinding;
+END_VAR
+(***************************************************************
+     * Control flags
+***************************************************************)
+VAR
+	AutoBuildEnable : BOOL := TRUE;
+	BuildRequest : BOOL := FALSE;
+	RebuildRequest : BOOL := FALSE;
+	BuildExecute : BOOL := FALSE;
+	BuildRequested : BOOL := FALSE;
+END_VAR
+(***************************************************************
+     * Status mirror for watch/debug
+***************************************************************)
+VAR
+	BuildDone : BOOL := FALSE;
+	BuildBusy : BOOL := FALSE;
+	BuildError : BOOL := FALSE;
+	BuildResult : IO_BIND_RESULT_enum := IO_BIND_OK;
+	LastRegistryReady : BOOL := FALSE;
+	LastBindingReady : BOOL := FALSE;
+END_VAR

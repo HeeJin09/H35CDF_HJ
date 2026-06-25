@@ -1,0 +1,25 @@
+VAR
+	bSetPlcTime : BOOL;
+END_VAR
+(*
+// User input*)
+VAR
+	uiInYear : UINT;
+	uiInMonth : UINT;
+	uiInDate : UINT;
+	uiInHour : UINT;
+	uiInMin : UINT;
+	uiInSec : UINT;
+	uiInTimeZone : UINT;
+END_VAR
+(*
+// Current time to check*)
+VAR
+	uiCurrYear : UINT;
+	uiCurrMonth : UINT;
+	uiCurrDate : UINT;
+	uiCurrHour : UINT;
+	uiCurrMin : UINT;
+	uiCurrSec : UINT;
+	uiCurrTimeZone : UINT;
+END_VAR

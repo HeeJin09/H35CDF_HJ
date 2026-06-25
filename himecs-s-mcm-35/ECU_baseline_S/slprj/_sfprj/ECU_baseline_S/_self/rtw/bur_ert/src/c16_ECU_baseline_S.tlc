@@ -1,0 +1,242 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   32 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_GAS_LEAKAGE_TEST_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_LEAKAGE_TEST_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_LEAKAGE_TEST_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_LEAKAGE_TEST_BLK.GAS_LEAKAGE_TEST_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DELAY1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_LEAKAGE_TEST_BLK.GAS_LEAKAGE_TEST_PRO.DELAY1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DELAY3"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_LEAKAGE_TEST_BLK.GAS_LEAKAGE_TEST_PRO.DELAY3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK_DEGASING_VV_STEP1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_DEGASING_VV_STEP1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RUN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_DEGASING_VV_STEP1.RUN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INERT_LEAKTEST_FAIL1_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL1_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL1_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INERT_LEAKTEST_FAIL2_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL2_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL2_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_INERT_LEAKTEST_FAIL3_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL3_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INERT_LEAKTEST_FAIL_GRU.INERT_LEAKTEST_FAIL3_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CONTROL_AIR_VALVE_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CONTROL_AIR_VALVE_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CONTROL_AIR_VALVE_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CONTROL_AIR_VALVE_BLK.CONTROL_AIR_VALVE_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TEST_MODE_GAS_LEAKAGE_TEST_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "TEST_MODE_GAS_LEAKAGE_TEST_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_LEAKAGE_TEST_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "TEST_MODE_GAS_LEAKAGE_TEST_GRU.GAS_LEAKAGE_TEST_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DELAY1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "TEST_MODE_GAS_LEAKAGE_TEST_GRU.GAS_LEAKAGE_TEST_PRO.DELAY1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_DELAY3"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "TEST_MODE_GAS_LEAKAGE_TEST_GRU.GAS_LEAKAGE_TEST_PRO.DELAY3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "PRE_AI_GAS_PR"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "PRE_AI_GAS_PR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "PRE_AI_INERTGAS_PR"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "PRE_AI_INERTGAS_PR"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_AL_INERT_LEAKTEST_FAIL1"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_AL_INERT_LEAKTEST_FAIL1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_AL_INERT_LEAKTEST_FAIL2"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_AL_INERT_LEAKTEST_FAIL2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_AL_INERT_LEAKTEST_FAIL3"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_AL_INERT_LEAKTEST_FAIL3"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c16_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

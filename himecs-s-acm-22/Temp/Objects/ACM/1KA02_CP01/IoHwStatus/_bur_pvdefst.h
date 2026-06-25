@@ -1,0 +1,11 @@
+_BUR_LOCAL plcbit IoHwStatusEnable;
+_BUR_LOCAL plcbit IoHwStatusReady;
+_BUR_LOCAL plcbit IoHwStatusRun;
+_BUR_LOCAL plcbit IoHwStatusError;
+_BUR_LOCAL unsigned short ModuleIndex;
+_BUR_LOCAL plcbit ModuleFail;
+_BUR_LOCAL plcbit AcmPowerLinkOk;
+_BUR_LOCAL plcbit AcmInterfaceModuleFail;
+_BUR_LOCAL unsigned long HwStatusUpdateCounter;
+_BUR_LOCAL unsigned long HwStatusErrorCounter;
+_BUR_LOCAL unsigned long HwStatusModuleFailCount;

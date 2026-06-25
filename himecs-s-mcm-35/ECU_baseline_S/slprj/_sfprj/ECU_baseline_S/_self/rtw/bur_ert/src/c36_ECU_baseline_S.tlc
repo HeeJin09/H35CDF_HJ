@@ -1,0 +1,585 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   81 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_LOAD_DEMAND_SIGNAL_FAIL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.LOAD_DEMAND_SIGNAL_FAIL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.LOAD_DEMAND_SIGNAL_FAIL_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ACTUAL_LOAD_SIGNAL_FAIL_AL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_FAIL_AL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_FAIL_AL_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ACTUAL_LOAD_SIGNAL_FAIL_GT_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_FAIL_GT_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_FAIL_GT_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ACTUAL_LOAD_SIGNAL_TORQUE_FAIL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_TORQUE_FAIL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ADDED_LOAD_GRU.ACTUAL_LOAD_SIGNAL_TORQUE_FAIL_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRE_LO_PUMP_ALARM_BU_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PRE_LO_PUMP_ALARM_BU_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PRE_LO_PUMP_ALARM_BU_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_FO_PUMP_NOT_RUNNING_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PILOT_FO_PUMP_NOT_RUNNING_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PILOT_FO_PUMP_NOT_RUNNING_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_JACKET_COOL_PRE_ALARM_BU_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.JACKET_COOL_PRE_ALARM_BU_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.JACKET_COOL_PRE_ALARM_BU_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_TURNING_GEAR_ALARM_BU_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.TURNING_GEAR_ALARM_BU_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.TURNING_GEAR_ALARM_BU_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_FO_PUMP_ALARM_BU_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PILOT_FO_PUMP_ALARM_BU_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "INTERFACE_MOTOR_GRU.PILOT_FO_PUMP_ALARM_BU_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_L1_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L1_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L1_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_L2_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L2_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L2_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_L3_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L3_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L3_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_H1_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_H1_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_H1_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_L4_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L4_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L4_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_O1_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_O1_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_O1_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_O2_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_O2_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_O2_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_LOAD_L5_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L5_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_GRU1.LOAD_L5_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_DEVIATION_FR_REF_LL1_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.GT_DEVIATION_FR_REF_LL1_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.GT_DEVIATION_FR_REF_LL1_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_AL_DEVIATION_FR_REF_LL1_GRU1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.AL_DEVIATION_FR_REF_LL1_GRU1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.AL_DEVIATION_FR_REF_LL1_GRU1.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SD_DEVIATION_FR_REF_LL1_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.SD_DEVIATION_FR_REF_LL1_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.SD_DEVIATION_FR_REF_LL1_GRU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_SD_DEVIATION_FR_REF_LL2"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.SD_DEVIATION_FR_REF_LL2"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LOAD_DEVIATION_FROM_REFERENCE_GRU.SD_DEVIATION_FR_REF_LL2.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_VALVE_SF"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_VALVE_SF"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_VALVE_SF.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_FAN_SF"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_SF"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_SF.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_FAN_VV_FAIL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_VV_FAIL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_VV_FAIL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_FAN_MISMAT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_MISMAT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAN_MISMAT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_VV_MISMAT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_VV_MISMAT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_VV_MISMAT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VENT_FAIL_OVERALL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EXH_VENTILATION_GRU.VENT_FAIL_OVERALL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c36_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i12"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i13"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i14"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i15"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i16"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i17"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i18"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i19"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i20"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i21"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i22"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i23"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i24"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i25"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i26"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

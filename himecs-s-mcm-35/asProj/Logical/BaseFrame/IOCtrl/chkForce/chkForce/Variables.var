@@ -1,0 +1,6 @@
+VAR
+	usiModuleNo : UINT;
+	usiChannelNo : UINT;
+	bFlagTestMode : BOOL;
+	bFlagGasLeakage : BOOL;
+END_VAR

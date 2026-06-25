@@ -1,0 +1,26 @@
+VAR
+	fbSetPlcTimeStr : DTStructureSetTime;
+	usiSetPlcTimeState : USINT;
+	fbGetPlcTimeStr : DTStructureGetTime;
+	strInputTime : DTStructure;
+	strCurrentTime : DTStructure;
+	fbSetPlcTimeZone : CfgSetTimeZone;
+	fbGetPlcTimeZone : CfgGetTimeZone;
+END_VAR
+(*
+// Var*)
+VAR
+	auiPlcDateTime : ARRAY[0..5] OF UINT;
+END_VAR
+VAR CONSTANT
+	SET_PLC_TIME_INIT : USINT := 0;
+	SET_PLC_TIME_SET : USINT := 1;
+	SET_PLC_TIME_WAIT : USINT := 2;
+	SET_PLC_TIME_DONE : USINT := 3;
+END_VAR
+VAR
+	bMcmTimeSetDone : BOOL;
+	bAcmTimeSetDone : BOOL;
+	bEsmTimeSetDone : BOOL;
+	uiMcmTimeZone : UINT;
+END_VAR

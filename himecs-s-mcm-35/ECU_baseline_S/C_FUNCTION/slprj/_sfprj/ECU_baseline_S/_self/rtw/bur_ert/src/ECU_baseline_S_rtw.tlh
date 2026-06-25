@@ -1,0 +1,59 @@
+%implements "machineHeader" "C"
+%function CacheOutputs(block,system) void
+     %<LibAddToCommonIncludes("<string.h>")>
+ %assign srcFileName = SLibGetFullFileNameForSystemCode("sys_src_incl", system.SystemIdx)
+%openfile typedefsBuf   
+            
+%closefile typedefsBuf
+%<SLibCacheCodeToFile("sf_machine_typedef",typedefsBuf)>
+%if !WHITE_SPACE(typedefsBuf)
+  %<SLibUpdateHeadersNeededByFile(srcFileName, SLibGetFullFileNameForCode("sf_machine_typedef"))>
+%endif
+%openfile definesBuf   
+   #define STEP_DIESEL_SPEED_CTRL ((uint16_T)0U)         
+   #define STEP_GAS_SPEED_CTRL ((uint16_T)5U)         
+   #define STEP_PF_TEST_CTRL ((uint16_T)20U)         
+   #define STEP_PILOT_INJECTION_CTRL ((uint16_T)10U)         
+   #define STEP_PILOT_PR_CTRL ((uint16_T)15U)         
+   #define PID_DIESEL_SPEED_RATE ((uint16_T)3U)         
+   #define PID_DIESEL_SPEED_SET ((uint16_T)2U)         
+   #define PID_GAS_SPEED_RATE ((uint16_T)8U)         
+   #define PID_GAS_SPEED_SET ((uint16_T)7U)         
+   #define PID_PILOT_INJECTION_RATE ((uint16_T)13U)         
+   #define PID_PILOT_INJECTION_SET ((uint16_T)12U)         
+   #define SELECT_DIESEL_SPEED_CTRL ((uint16_T)1U)         
+   #define SELECT_PILOT_INJECTION_CTRL ((uint16_T)11U)         
+   #define SELECT_GAS_SPEED_CTRL ((uint16_T)6U)         
+   #define SELECT_PMS_MODE ((uint16_T)22U)         
+   #define STEP_PID_CYL_BAL ((uint16_T)21U)         
+   #define PID_PILOT_PR_SET ((uint16_T)17U)         
+   #define STEP_PID_SOC_CYL_BAL ((uint16_T)22U)         
+%closefile definesBuf
+%<SLibCacheCodeToFile("sf_machine_data_define",definesBuf)>
+%if !WHITE_SPACE(definesBuf)
+  %<SLibUpdateHeadersNeededByFile(srcFileName, SLibGetFullFileNameForCode("sf_machine_data_define"))>
+%endif
+%openfile externDataBuf
+%closefile externDataBuf
+%<SLibCacheCodeToFile("sf_machine_extern_data_decl",externDataBuf)>
+%if !WHITE_SPACE(externDataBuf)
+  %<SLibUpdateHeadersNeededByFile(srcFileName, SLibGetFullFileNameForCode("sf_machine_extern_data_decl"))>
+%endif
+%openfile externDataBuf
+%closefile externDataBuf
+%<SLibCacheCodeToFile("sf_machine_public_extern_data_decl",externDataBuf)>
+%if !WHITE_SPACE(externDataBuf)
+  %<SLibUpdateHeadersNeededByFile(srcFileName, SLibGetFullFileNameForCode("sf_machine_public_extern_data_decl"))>
+%endif
+%openfile externDataBuf
+
+            
+            
+%closefile externDataBuf
+%<SLibCacheCodeToFile("sf_machine_extern_fcn_decl",externDataBuf)>
+%if !WHITE_SPACE(externDataBuf)
+  %<SLibUpdateHeadersNeededByFile(srcFileName, SLibGetFullFileNameForCode("sf_machine_extern_fcn_decl"))>
+%endif
+%endfunction %% CacheOutputs
+ 
+

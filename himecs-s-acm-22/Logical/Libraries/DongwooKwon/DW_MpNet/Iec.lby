@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.5.113 SP?>
+<Library SubType="Iec" xmlns="http://br-automation.co.at/AS/Library">
+  <Files>
+    <File Description="Exported data types">DW_MpNetState.typ</File>
+    <File Description="Exported data types">DW_MpNet.typ</File>
+    <File Description="Exported constants">DW_MpNet.var</File>
+    <File>DW_MpNet.fun</File>
+    <File>MpNetIp.st</File>
+    <File>MpNetConv.st</File>
+  </Files>
+</Library>

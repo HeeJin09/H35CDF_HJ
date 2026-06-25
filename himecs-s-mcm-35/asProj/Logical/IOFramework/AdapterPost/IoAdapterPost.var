@@ -1,0 +1,63 @@
+(********************************************************************
+ * Package : IOFramework
+ * Task    : AdapterPost
+ * File    : AdapterPost.var
+ * Purpose : Local variables for output-side IO Adapter task
+ ********************************************************************)
+(* Task Control *)
+VAR
+	AdapterPostEnable : BOOL := TRUE;
+	AdapterPostReady : BOOL := FALSE;
+	AdapterPostError : BOOL := FALSE;
+	AdapterPostRun : BOOL := FALSE;
+END_VAR
+(* Loop variables *)
+VAR
+	PointIndex : UINT;
+	PointLimit : UINT;
+	ModuleIndex : UINT;
+	ChannelIndex : UINT;
+END_VAR
+(* Working variables from binding entry *)
+VAR
+	Source : IO_SOURCE_enum;
+	Domain : IO_DOMAIN_enum;
+	Family : IO_FAMILY_enum;
+	Direction : IO_DIR_enum;
+	SignalType : UINT;
+	ActiveMin : REAL;
+	ActiveMax : REAL;
+	RawCommand : INT;
+	EngCommand : REAL;
+	BoolCommand : BOOL;
+	PhysicalCommand  : BOOL;
+END_VAR
+(* Source and diagnostic working variables *)
+VAR
+	ForceEnable : BOOL;
+	HilsEnable : BOOL;
+	OtsEnable : BOOL;
+	DomainEnabled : BOOL;
+	ModuleFail : BOOL;
+	StatusDo : BOOL;
+	StatusOpenLine : BOOL;
+	StatusConvTempErr : BOOL;
+	StatusModPwrErr : BOOL;
+	AoDriverFail : BOOL;
+END_VAR
+(* Analog conversion working variables *)
+VAR
+	RawMin : INT;
+	RawMax : INT;
+	AnalogMin : REAL;
+	AnalogMax : REAL;
+	AnalogValue : REAL;
+	AnalogRangeOk : BOOL;
+	AnalogRange : IoAnalogRange_typ;
+END_VAR
+(* Local counters *)
+VAR
+	PostUpdateCounter : UDINT;
+	PostSkipCounter : UDINT;
+	PostErrorCounter : UDINT;
+END_VAR

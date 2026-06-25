@@ -1,0 +1,15 @@
+VAR
+	gMbCtrl : gMbCtrl_typ;
+	MB4 : ARRAY[0..2] OF UINT; (*Simulation Variable*)
+	MB1 : ARRAY[0..2999] OF BOOL; (*Descrete input*)
+	MB3 : ARRAY[0..1999] OF UINT; (*Input register*)
+END_VAR
+(**)
+VAR RETAIN
+	usiMbusRtuSlaveIdSaved : USINT;
+	usiMbusRtuBaudSaved : USINT;
+	usiMbusRtuDbSaved : USINT;
+	usiMbusRtuSbSaved : USINT;
+	usiMbusRtuParitySaved : USINT;
+	usiSerialModeSaved : USINT;
+END_VAR

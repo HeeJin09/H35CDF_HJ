@@ -1,0 +1,43 @@
+(********************************************************************
+ * Package : IOFramework
+ * Task    : IcnAcmRx
+ * File    : IcnAcmRx.var
+ * Purpose : Local variables for MCM-side ACM iCN receive task.
+ *
+ * Design note:
+ * - This task replaces the RX-related part of BaseFrame/IcnIntf.
+ * - It converts incoming ACM iCN data to gstrAcmIoMapping.
+ * - It must run before AdapterPre.
+ ********************************************************************)
+
+(* Task control *)
+VAR
+    IcnAcmRxEnable : BOOL := TRUE;
+    IcnAcmRxReady  : BOOL := FALSE;
+    IcnAcmRxError  : BOOL := FALSE;
+    IcnAcmRxRun    : BOOL := FALSE;
+END_VAR
+
+(* Loop variables *)
+VAR
+    ModuleIndex  : UINT;
+    ChannelIndex : UINT;
+END_VAR
+
+(* Diagnostic counters *)
+VAR
+    RxCycleCounter : UDINT;
+    RxSkipCounter  : UDINT;
+    RxErrorCounter : UDINT;
+END_VAR
+
+(* Bit unpacker instances for incoming packed BOOL arrays *)
+VAR
+    AcmDoStatusUnpacker      : ARRAY[0..MAX_ACM_DO_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmDiValueUnpacker       : ARRAY[0..MAX_ACM_DI_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmDiWbValueUnpacker     : ARRAY[0..MAX_ACM_DIWB_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmDiWbWireBreakUnpacker : ARRAY[0..MAX_ACM_DIWB_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmAoOpenLineUnpacker    : ARRAY[0..MAX_ACM_AO_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmAoConvTempUnpacker    : ARRAY[0..MAX_ACM_AO_MODULE_MINUS1] OF fbBitManiUnpackUi;
+    AcmAoModPwrUnpacker      : ARRAY[0..MAX_ACM_AO_MODULE_MINUS1] OF fbBitManiUnpackUi;
+END_VAR

@@ -1,0 +1,36 @@
+
+(********************************************************************
+ * DataObject : DObj_EsmMb
+ * File       : DObj_EsmMb.dat
+ * Purpose    : DRV_mbus MBMaster command file for H35CDF MCM -> ESM
+ *              Modbus RTU communication.
+ *
+ * Command event PV policy:
+ * - Event PVs are task-local variables using Automation Studio syntax:
+ *      EsmMbusM::CmdReq[0]
+ *      EsmMbusM::CmdReq[1]
+ * - This follows the PromF300 implementation style.
+ *
+ * Data PV policy:
+ * - Data PVs are simple global register arrays.
+ * - Deep legacy structures such as gstrEsmIoIcn are intentionally not
+ *   referenced here. They are connected in ST pack/unpack actions.
+ ********************************************************************)
+ 
+;--------------------
+; Modbus command file
+;--------------------
+
+ "EsmMbusM:CmdReq[0]             ", 16, $01, "EsmMbusM:EsmMbusHoldingReg     ", 3600, 0020
+ "EsmMbusM:CmdReq[1]             ", 04, $01, "EsmMbusM:EsmMbusInputReg       ", 3620, 0080
+; \_____________________________/	|    |    \_____________________________/    |      |
+;			 	 |					|    |				  	 |				     |      |
+;		   31 Characters		    |    |			   31 Characters  		     |      |_Number of coils or registers
+;			 						|    |				   						 |_Offset of the Modbus Variables
+;									|    |
+;									|    |_Target Address of the slave station
+;			 						|
+;			 						|_ Modbus function
+
+; Command 0: FC16 write 20 holding registers 3600..3619
+; Command 1: FC04 read  80 input registers   3620..3699

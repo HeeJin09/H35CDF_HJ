@@ -1,0 +1,23 @@
+(*
+// Function block for IP setting*)
+VAR
+	FB_MpNetIp_IF2 : MpNetIp := (0);
+	FB_MpNetIp_IF3 : MpNetIp := (0);
+	FB_MpNetIp_IF2ST1 : MpNetIp := (0);
+	FB_GetIpAddr : CfgGetIPAddr;
+	FB_GetSubnetAddr : CfgGetSubnetMask;
+END_VAR
+(*
+// Local variable*)
+VAR
+	nIpSetState : IpSetState_enum;
+	bIpFirstSetDone : BOOL;
+	nLength : USINT;
+	nStatus : UINT;
+	j : INT;
+	i : INT;
+	tmpsubStr : STRING[16];
+	tmpStrif2 : STRING[16];
+	tmpStrif3 : STRING[16];
+	a : INT;
+END_VAR

@@ -1,0 +1,6 @@
+(*
+// Internal variables*)
+VAR
+	nModuleNumber : UINT := 0;
+	nChannelNumber : UINT := 0;
+END_VAR

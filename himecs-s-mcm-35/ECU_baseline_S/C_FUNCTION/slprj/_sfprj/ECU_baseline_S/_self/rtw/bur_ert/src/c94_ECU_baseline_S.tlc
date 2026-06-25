@@ -1,0 +1,81 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   9 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_EX_VVT_CTRL_RPO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EX_VVT_CTRL_RPO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_IN_VVT_CTRL_RPO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "IN_VVT_CTRL_RPO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_VVT_VAL_TARGET_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "VVT_VAL_TARGET_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_IVC_DU_MIN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "IVC_DU_MIN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EVC_DU_MIN_BLK"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EVC_DU_MIN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "bal_change_index"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "bal_change_index"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c94_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

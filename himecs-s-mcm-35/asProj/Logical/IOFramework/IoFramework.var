@@ -1,0 +1,10 @@
+(********************************************************************
+ * Package : IOFramework
+ * File    : IOFramework.var
+ * Scope   : Project global variables
+ ********************************************************************)
+VAR
+	IoRegistry : IoRegistry_typ;
+	IoBind : IoBindTable_typ;
+	IoAdapter : IoAdapter_typ;
+END_VAR

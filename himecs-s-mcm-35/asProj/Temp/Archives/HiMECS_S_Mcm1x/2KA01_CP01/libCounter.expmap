@@ -1,0 +1,7 @@
+{
+  global:
+    INC10000;
+    INC1;
+  local:
+    *;
+ };

@@ -1,0 +1,12 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/J1939/J1939.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/ArCan/ArCan.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/ArCan/ArCan.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/standard/standard.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsBrStr/AsBrStr.fun
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/CMM_Tx/CMM_Tx.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/CMM.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/CMM.typ
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/J1939/J1939.typ
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/CMM_Tx/CMM_TxFB.fun
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/CMM_Tx/CMM_Tx.typ

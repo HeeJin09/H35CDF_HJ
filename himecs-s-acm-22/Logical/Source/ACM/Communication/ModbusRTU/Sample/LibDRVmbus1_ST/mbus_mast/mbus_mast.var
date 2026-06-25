@@ -1,0 +1,13 @@
+(********************************************************************
+ * COPYRIGHT -- Bernecker + Rainer
+ ********************************************************************
+ * Program: mbus_mast
+ * File: mbus_mast.var
+ * Author: Bernecker + Rainer
+ * Created: February 17, 2010
+ ********************************************************************
+ * Local variables of program mbus_mast
+ ********************************************************************)
+VAR
+	Master : Master_typ; (*Variable with the Master_typ struct*)
+END_VAR

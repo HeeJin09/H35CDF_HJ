@@ -1,0 +1,8 @@
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/Parameters/gParam.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gIoMon.var
+$(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gIoMon.typ
+$(AS_PROJECT_PATH)/Logical/TestProgram/AcpMod/Variables.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.typ

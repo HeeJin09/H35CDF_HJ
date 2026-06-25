@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.8.41 SP"?>
+<ConfigurationOptions
+  Name="HiMECS_S_Mcm1x"
+  Target="SG4"
+  GccVersion="4.1.2"
+  SaveSourceOnTarget="false"
+  ActivateSdm="true"
+  WebServer="true"
+  ARMSimulation="False"
+  ArVersion="S4.93">
+  <ModuleMemoryData>
+    <Module
+      Name=""
+      Memory="65579" />
+  </ModuleMemoryData>
+  <Memories
+    PermanentAnalogMemory="0"
+    PermanentDigitalMemory="44"
+    VolatileMemory="1310700" />
+</ConfigurationOptions>

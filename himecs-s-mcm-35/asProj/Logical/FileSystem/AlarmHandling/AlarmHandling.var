@@ -1,0 +1,50 @@
+(********************************************************************
+ * Copyright: COPYRIGHT (C) B&R, KOREA
+ ********************************************************************
+ * Program: AlarmHandling
+ * File: AlarmHandling.var
+ * Author: Seungchel Seo
+ * Created: Mar.10.2021
+ ********************************************************************
+ * Local variables of program AlarmHandling
+ ********************************************************************)
+(*================= MpAlarmXCore Function Block  ====================*)
+VAR
+	MpAlarmXCore_0 : MpAlarmXCore; (*Records and manages alarms*)
+END_VAR
+(*================= MpAlarmX Add-On Function Block ====================*)
+VAR
+	MpAlarmXListUI_0 : MpAlarmXListUI; (*Creates a list of active or unacknowledged alarms*)
+	MpAlarmXListUIConnect : MpAlarmXListUIConnectType; (*MpAlarmXListUI UI connection points*)
+	MpAlarmXAcknowledgeAll_0 : MpAlarmXAcknowledgeAll; (*Acknowledge all alarms*)
+END_VAR
+(*================= MpAlarmXHistory ====================*)
+VAR
+	MpAlarmXHistory_0 : MpAlarmXHistory; (*Export the alarm history to a specified data storage device*)
+END_VAR
+(*================= MpAlarmXHistory Add-On Function Block ====================*)
+VAR
+	MpAlarmXHistoryUI_0 : MpAlarmXHistoryUI; (*Creates a list of all alarms with status changes*)
+	MpAlarmXHistoryUIConnect : MpAlarmXHistoryUIConnectType; (*MpAlarmXHistoryUI UI connection points*)
+END_VAR
+(*================= MpFileManager UI Function Block ====================*)
+VAR
+	MpFileManagerUI_0 : MpFileManagerUI; (*File management system*)
+	MpFileManagerUISetup : MpFileManagerUISetupType; (*Additional configuration options for the HMI application*)
+	MpFileManagerUIConnect : MpFileManagerUIConnectType; (*all of the information necessary to establish a connection to the HMI application*)
+END_VAR
+(*================= Alarm handling task variable ====================*)
+VAR
+	ClearAlarmHistory : BOOL; (*Clear alarm history and acknowledge all alarm*)
+	DirCreate_0 : DirCreate; (*Create directories*)
+END_VAR
+VAR CONSTANT
+	MAX_NUM_LOG_FILE : UINT := 30; (*Maximum number of log file*)
+	INDEX_EXPORT_LOG : UINT := 50; (*Index of user data array to export log data*)
+	MAX_NUM_PENDING_ALARMS : UINT := 3000;
+END_VAR
+VAR
+	TON_0 : TON; (*Timer for test*)
+	loop : UDINT; (*Loop counter for test*)
+	num_delete_file : UDINT;
+END_VAR

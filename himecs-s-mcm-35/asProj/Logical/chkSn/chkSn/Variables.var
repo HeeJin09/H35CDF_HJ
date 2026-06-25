@@ -1,0 +1,26 @@
+VAR
+	dSnFull : LREAL;
+	stSn : STRING[80];
+	stModId : STRING[80];
+END_VAR
+(**)
+VAR
+	uiTmpQuot : UINT;
+	uiTmpMod : UINT;
+	uiCnt : UINT;
+	uiTmpModId : UINT;
+	uiTmpAsciiCode : ARRAY[0..3] OF UINT;
+	stModIdHex : STRING[80];
+	stModIdHexTmp : STRING[80];
+END_VAR
+(**)
+VAR
+	stTmp2Byte : ARRAY[0..1] OF STRING[2];
+	ui2ByteCnt : UINT;
+END_VAR
+(**)
+VAR
+	stSnTmp : STRING[80];
+	stSnFinal : STRING[80];
+	uiAsciiZero : UINT;
+END_VAR

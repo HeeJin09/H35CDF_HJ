@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.9.18 SP"?>
+<ConfigInfo xmlns="http://br-automation.co.at/AS/BuildInfo">
+  <TaskClass
+    Name="Cyclic#1">
+    <Task
+      Name="IOInit"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOInit.IOInit"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IOInit\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IOInit\atIoInit.st.var" />
+    </Task>
+    <Task
+      Name="AcmIcnRx"
+      Disable="false"
+      Source="Source.ACM.IOFramework.AcmIcnRx"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnRx\AcmIcnRx.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\AcmIcnRx.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\AcmIcnRx.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnRx\_IcnRxAcmDO.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnRx\_IcnRxAcmAO.st.var" />
+    </Task>
+    <Task
+      Name="IoForce"
+      Disable="false"
+      Source="Source.ACM.IOFramework.IoForce"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoForce\IoForce.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IoForce.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IoForce.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoForce\_ForceApplyTestMode.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoForce\_ForceNormalizeAI.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoForce\_ForceNormalizeAO.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoForce\_ForceNormalizeRTD.st.var" />
+    </Task>
+    <Task
+      Name="AdapterPos"
+      Disable="false"
+      Source="Source.ACM.IOFramework.AdapterPost"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPos\AdapterPost.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\AdapterPost.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\AdapterPost.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPos\_AdapterPost.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPos\_AdapterOutputDO.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPos\_AdapterOutputAO.st.var" />
+    </Task>
+    <Task
+      Name="AdapterPre"
+      Disable="false"
+      Source="Source.ACM.IOFramework.AdapterPre"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\AdapterPre.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\AdapterPre.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\AdapterPre.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\_AdapterPre.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\_AdapterInputDI.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\_AdapterInputAI.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\_AdapterInputRTD.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AdapterPre\_AdapterUpdateRange.st.var" />
+    </Task>
+    <Task
+      Name="IoHwStatus"
+      Disable="false"
+      Source="Source.ACM.IOFramework.IoHwStatus"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoHwStatus\IoHwStatus.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IoHwStatus.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IoHwStatus.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoHwStatus\_UpdateModuleFailure.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoHwStatus\_UpdateCommStatus.st.var" />
+    </Task>
+    <Task
+      Name="AcmIcnTx"
+      Disable="false"
+      Source="Source.ACM.IOFramework.AcmIcnTx"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\AcmIcnTx.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\AcmIcnTx.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\AcmIcnTx.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmDI.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmDIWB.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmDOStatus.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmAI.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmAOStatus.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AcmIcnTx\_IcnTxAcmRTD.st.var" />
+    </Task>
+    <Task
+      Name="chkForce"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\chkForce\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\chkForce\atTestMode.st.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\chkForce\atCheckForce.st.var" />
+    </Task>
+    <Task
+      Name="IcnIntf"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IcnIntf.IcnIntf"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IcnIntf\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IcnIntf\atIcnIntf.st.var" />
+    </Task>
+    <Task
+      Name="DICtrl"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\DICtrl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\DI.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\DI.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\DICtrl\AT_Input.st.var" />
+    </Task>
+    <Task
+      Name="AICtrl"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AICtrl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AICtrl\AT_Input.st.var" />
+    </Task>
+    <Task
+      Name="RTDCtrl"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\RTDCtrl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\RTDCtrl\AT_Input.st.var" />
+    </Task>
+    <Task
+      Name="DOCtrl"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\DOCtrl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\DOCtrl\AT_Output.st.var" />
+    </Task>
+    <Task
+      Name="AOCtrl"
+      Disable="true"
+      Source="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AOCtrl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\AOCtrl\At_Output.st.var" />
+    </Task>
+    <Task
+      Name="MbRtuMaste"
+      Disable="true"
+      Source="Source.ACM.Communication.ModbusRTU.MbRtuMaster"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\MbRtuMaste\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\MbRtuMaste\AT_DataCtrl.st.var" />
+    </Task>
+    <Task
+      Name="mbus_slav"
+      Disable="true"
+      Source="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\mbus_slav\mbus_slav.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\mbus_slav.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\mbus_slav.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\mbus_slav\AT_DataCtrl.st.var" />
+    </Task>
+    <Task
+      Name="mbus_mast"
+      Disable="true"
+      Source="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_mast"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\mbus_mast\mbus_mast.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\mbus_mast.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\mbus_mast.var" />
+    </Task>
+  </TaskClass>
+  <TaskClass
+    Name="Cyclic#2">
+    <Task
+      Name="IoBinding"
+      Disable="false"
+      Source="Source.ACM.IOFramework.IoBinding"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IoBinding\IoBinding.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IoBinding.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IoBinding.var" />
+    </Task>
+    <Task
+      Name="IDInfoImpo"
+      Disable="false"
+      Source="Source.ACM.IOFramework.IDInfoImport"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IDInfoImpo\IDInfoImport.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IDInfoImport.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IDInfoImport.var" />
+    </Task>
+    <Task
+      Name="CheckPl"
+      Disable="false"
+      Source="Source.ACM.CheckComm.CheckPl"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\CheckPl\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\Variables.var" />
+    </Task>
+    <Task
+      Name="test"
+      Disable="true"
+      Source="Source.ACM.TestProg.test"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\test\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\test\atInit.st.var" />
+    </Task>
+    <Task
+      Name="UsbDevLink"
+      Disable="false"
+      Source="Source.InitSetting.DeivceLink.UsbDevLink"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\UsbDevLink\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\UsbDevLink\AT_SUPPORT.st.var" />
+    </Task>
+    <Task
+      Name="IpSetting"
+      Disable="false"
+      Source="Source.InitSetting.SettingParameter.IpSetting"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\IpSetting\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\Variables.var" />
+    </Task>
+    <Task
+      Name="ParFile"
+      Disable="false"
+      Source="Source.InitSetting.SettingParameter.ParFile"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\ParFile\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\ParFile\AT_DataHandling.st.var" />
+    </Task>
+    <Task
+      Name="MbTcpSlave"
+      Disable="false"
+      Source="Source.ACM.Communication.ModbusTCP.MbTcpSlave"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\MbTcpSlave\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\Variables.var" />
+    </Task>
+    <Task
+      Name="MbRtuSlave"
+      Disable="false"
+      Source="Source.ACM.Communication.ModbusRTU.MbRtuSlave"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\MbRtuSlave\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\Variables.var" />
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\MbRtuSlave\AT_DataCtrl.st.var" />
+    </Task>
+    <Task
+      Name="SetPlcTime"
+      Disable="false"
+      Source="Source.ACM.setTime.SetPlcTime"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\SetPlcTime\Main.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\Types.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\Variables.var" />
+    </Task>
+  </TaskClass>
+  <TaskClass
+    Name="Cyclic#3">
+    <Task
+      Name="gCheckSCRC"
+      Disable="false"
+      Source="Source.ACM.CheckComm.gCheckSCRComm"
+      Language="IEC">
+      <InternalFile
+        Path="D:\HiMECS_S\himecs-s-acm\Temp\Objects\ACM\1KA02_CP01\gCheckSCRC\gCheckSCRComm.st.var" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\gCheckSCRComm.typ" />
+      <File
+        Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\gCheckSCRComm.var" />
+    </Task>
+  </TaskClass>
+</ConfigInfo>

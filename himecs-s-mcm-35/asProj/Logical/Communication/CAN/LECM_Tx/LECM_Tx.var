@@ -1,0 +1,111 @@
+(* ================================================================================== *)
+(* CAN NETWORK & TIMING MANAGEMENT                                                *)
+(* ================================================================================== *)
+VAR
+	CommStartTM : TON; (* Timer to delay CAN transmission at startup *)
+	CommStartDelay : TIME := T#5s; (* 5 seconds delay before starting CAN Tx/Rx *)
+	Tick_2ms : UDINT; (* 2ms Cyclic task execution counter *)
+END_VAR
+(* ================================================================================== *)
+(* SCHEDULER STATES & INDICES (2ms Wheel Architecture)                            *)
+(* ================================================================================== *)
+VAR
+	WheelSlot_10ms : USINT; (* 10ms scheduler wheel slot index (0..4) *) (* --- Job Execution States --- *)
+	SlotJob_10ms : ARRAY[0..MAX_LECM_MIN_1] OF SlotJob_10msType; (* 100ms offset RR per node *)
+	SlotJob_50ms : State_SlotJob_50msType; (* 50ms RR index and 500ms divider *)
+	SlotJob_200ms : SlotJob_200msType; (* 200ms RR index and 40ms divider *) (* --- Target Node Indices --- *)
+	TargetLecm : USINT; (* Global context index for the currently processing LECM node *)
+	TargetLecm_50ms : USINT; (* Target node index specifically for the 50ms Job *)
+	TargetLecm_200ms : USINT; (* Target node index specifically for the 200ms Job *)
+	TargetLecm_500ms : USINT; (* Target node index specifically for the 500ms Job *)
+	Is100msBoundary : BOOL; (* Flag indicating the 100ms transmission boundary *)
+END_VAR
+(* ================================================================================== *)
+(* CONTEXT POINTERS (Dynamic Memory Mapping)                                      *)
+(* ================================================================================== *)
+VAR
+	pLecmTxData : REFERENCE TO typLecmTxData; (* Source: Pointer to the specific LECM's Tx data structure *)
+	pTargetTx_Primary : REFERENCE TO CanTxCtxType; (* Destination: Pointer to the active Primary(CAN2) Tx Driver *)
+	pTargetTx_Secondary : REFERENCE TO CanTxCtxType; (* Destination: Pointer to the active Secondary(CAN3) Tx Driver *)
+	CurrentEcsSA : USINT; (* Source Address (SA) corresponding to the current TargetLecm *)
+END_VAR
+(* ================================================================================== *)
+(* DATA BUFFERS & FLAGS                                                           *)
+(* ================================================================================== *)
+VAR
+	LECMTxRawData : ARRAY[0..MAX_LECM_MIN_1] OF LECM_RawDataType; (* Main buffer holding fully scaled CAN payloads *)
+	J1939RawData : ARRAY[0..7] OF USINT; (* Temporary 8-byte buffer for bit-packing operations *)
+	ClearDTCs_Armed : ARRAY[0..4] OF BOOL; (* One-shot trigger flags to send Clear Active DTCs (DM11) *)
+END_VAR
+(* ================================================================================== *)
+(* FUNCTION BLOCKS                                                                *)
+(* ================================================================================== *)
+VAR
+	J1939FrameBuilder : J1939TxFrameBuilder; (* Standard J1939 Frame Composer *)
+	J1939FrameBuilder_ClearDTCs : J1939TxFrameBuilder_ClearDTCs; (* Specialized Composer for Clear DTCs (DM11) *)
+END_VAR
+(* ================================================================================== *)
+(* SCALING & PACKING TEMPORARY VARIABLES (Used inside Pack Actions)               *)
+(* ================================================================================== *)
+VAR
+	LSO1PwmFreq : UDINT; (* --- PWM Frequencies --- *)
+	LSO2PwmFreq : UDINT;
+	LSO3PwmFreq : UDINT;
+	LSO4PwmFreq : UDINT; (* --- Main Injection Timings & Durations --- *)
+	dMainGasDur_A : LREAL;
+	dMainGasTim_A : LREAL;
+	dMainPilotDur_A : LREAL;
+	dMainPilotTim_A : LREAL; (* --- Injection Offsets --- *)
+	dGasDurOffTmp_A : LREAL;
+	dGasTimOffTmp_A : LREAL;
+	dPilotDurOffTmp_A : LREAL;
+	dPilotTimOffTmp_A : LREAL; (* --- Multi-Pulse Timings & Durations (Diesel/Pilot) --- *)
+	dMultiPulseTim_Pre1 : LREAL;
+	dMultiPulseTim_Pre2 : LREAL;
+	dMultiPulseTim_Post1 : LREAL;
+	dMultiPulseTim_Post2 : LREAL;
+	dMultiPulseDur_Pre1 : LREAL;
+	dMultiPulseDur_Pre2 : LREAL;
+	dMultiPulseDur_Post1 : LREAL;
+	dMultiPulseDur_Post2 : LREAL; (* --- Multi-Pulse Timings & Durations (Gas) --- *)
+	dMultiPulseTim_GasPre1 : LREAL;
+	dMultiPulseTim_GasPre2 : LREAL;
+	dMultiPulseTim_GasPost1 : LREAL;
+	dMultiPulseTim_GasPost2 : LREAL;
+	dMultiPulseDur_GasPre1 : LREAL;
+	dMultiPulseDur_GasPre2 : LREAL;
+	dMultiPulseDur_GasPost1 : LREAL;
+	dMultiPulseDur_GasPost2 : LREAL; (* --- Aux TDC & Injector Testing --- *)
+	dAuxTdcOffPPACycCnt_Prim : LREAL;
+	dAuxTdcOffPPACycCnt_Alter : LREAL;
+	dTdcInjTest_Prim : LREAL;
+	dTdcInjTest_Alter : LREAL; (* --- Cylinder Arrays & Counters --- *)
+	abEnablePilotGav_A : ARRAY[0..9] OF BOOL; (* Temporary array for skip-fire/cylinder enable masking *)
+	uiEnCnt : UINT; (* FOR loop counter for cylinder array processing *)
+END_VAR
+(* ================================================================================== *)
+(* CONSTANTS (PGNs, System Limits, Bitmasks)                                      *)
+(* ================================================================================== *)
+VAR CONSTANT
+	SLOT_IDX_3 : USINT := 3; (* Wheel slot 3 allocated for 50ms/500ms Jobs *)
+	SLOT_IDX_4 : USINT := 4; (* Wheel slot 4 allocated for 200ms Job *)
+	TX_FRAME_QUEUE_SIZE : USINT := 16; (* Maximum allowed frames in the SW transmit queue *)
+	MAX_EID_CTRL_MIN_1 : USINT := 9; (* Maximum cylinder index for EID Control offsets (10 cyls) *)
+	usiDefaultCyl : USINT := 6; (* Default number of cylinders if spec is missing *) (* --- Bitmask Helpers --- *)
+	B0_CLR_BIT7 : USINT := 16#7F; (* Bitmask to clear Bit 7 (used for CAN Node A identification) *)
+	B0_SET_BIT7 : USINT := 16#80; (* Bitmask to set Bit 7 (used for CAN Node B identification) *) (* --- LECM Tx PGN Constants --- *)
+	PGN_LECM_OUTPUT_CHANNELS_1 : UDINT := 65526; (* 0xFFF6 *)
+	PGN_LECM_OUTPUT_CHANNELS_2 : UDINT := 65528; (* 0xFFF8 *)
+	PGN_LECM_MAIN_AUX_EID_CONTROL : UDINT := 65488; (* 0xFFD0 *)
+	PGN_EID_CONTROL_MAIN_DUR_TIMING : UDINT := 65489; (* 0xFFD1 *)
+	PGN_EID_CTRL_BASE : UDINT := 65490; (* 0xFFD2 (Base PGN for Duration/Timing Offsets 1~10) *)
+	PGN_EID_CONTROL2 : UDINT := 65502; (* 0xFFDE *)
+	PGN_PWM_FREQ_LSO1_4 : UDINT := 65517; (* 0xFFED *)
+	PGN_RTCDC_INT_EXH_COND1 : UDINT := 65270; (* 0xFEF6 *)
+	PGN_EID_MULTI_PULSE_TIMINGS : UDINT := 65500; (* 0xFFDC *)
+	PGN_EID_MULTI_PULSE_DURATIONS : UDINT := 65501; (* 0xFFDD *)
+	PGN_EID_MULTI_PULSE_TIMINGS_GAS : UDINT := 65503; (* 0xFFDF *)
+	PGN_EID_MULTI_PULSE_DURATION_GAS : UDINT := 65504; (* 0xFFE0 *)
+	PGN_EID_TDC_OFFSETS_INJ_TEST : UDINT := 65516; (* 0xFFEC *)
+	PGN_AUX_TDC_OFF_PK_PRESS_AVG_CNT : UDINT := 65515; (* 0xFFEB *)
+END_VAR

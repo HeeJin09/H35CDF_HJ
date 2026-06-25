@@ -1,0 +1,1839 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version="4.12.9.18 SP"?>
+<Objects>
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Package.pkg"
+    LogicalPath=""
+    Type="Package.ParentUnknown"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Global.typ"
+    LogicalPath="Global.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Global.var"
+    LogicalPath="Global.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Package.pkg"
+    LogicalPath="Libraries"
+    Type="Package"
+    LastWriteTime="134259624360000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\operator\binary.lby"
+    LogicalPath="Libraries.operator"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\operator\operator.fun"
+    LogicalPath="Libraries.operator.operator.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\operator\operator.typ"
+    LogicalPath="Libraries.operator.operator.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\operator\operator.var"
+    LogicalPath="Libraries.operator.operator.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\runtime\binary.lby"
+    LogicalPath="Libraries.runtime"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\runtime\runtime.fun"
+    LogicalPath="Libraries.runtime.runtime.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\runtime\runtime.typ"
+    LogicalPath="Libraries.runtime.runtime.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\runtime\runtime.var"
+    LogicalPath="Libraries.runtime.runtime.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\astime\binary.lby"
+    LogicalPath="Libraries.astime"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\astime\astime.fun"
+    LogicalPath="Libraries.astime.astime.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\astime\astime.typ"
+    LogicalPath="Libraries.astime.astime.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\astime\astime.var"
+    LogicalPath="Libraries.astime.astime.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsIecCon\binary.lby"
+    LogicalPath="Libraries.AsIecCon"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsIecCon\AsIecCon.fun"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsIecCon\AsIecCon.typ"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsIecCon\AsIecCon.var"
+    LogicalPath="Libraries.AsIecCon.AsIecCon.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\asstring\binary.lby"
+    LogicalPath="Libraries.asstring"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\asstring\asstring.fun"
+    LogicalPath="Libraries.asstring.asstring.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\asstring\asstring.typ"
+    LogicalPath="Libraries.asstring.asstring.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\asstring\asstring.var"
+    LogicalPath="Libraries.asstring.asstring.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\standard\binary.lby"
+    LogicalPath="Libraries.standard"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\standard\standard.fun"
+    LogicalPath="Libraries.standard.standard.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\standard\standard.typ"
+    LogicalPath="Libraries.standard.standard.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\standard\standard.var"
+    LogicalPath="Libraries.standard.standard.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DRV_mbus\binary.lby"
+    LogicalPath="Libraries.DRV_mbus"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DRV_mbus\DRV_mbus.fun"
+    LogicalPath="Libraries.DRV_mbus.DRV_mbus.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DRV_mbus\DRV_mbus.typ"
+    LogicalPath="Libraries.DRV_mbus.DRV_mbus.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DRV_mbus\DRV_mbus.var"
+    LogicalPath="Libraries.DRV_mbus.DRV_mbus.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\dvframe\binary.lby"
+    LogicalPath="Libraries.dvframe"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\dvframe\dvframe.fun"
+    LogicalPath="Libraries.dvframe.dvframe.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\dvframe\dvframe.typ"
+    LogicalPath="Libraries.dvframe.dvframe.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\dvframe\dvframe.var"
+    LogicalPath="Libraries.dvframe.dvframe.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DataObj\binary.lby"
+    LogicalPath="Libraries.DataObj"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DataObj\DataObj.fun"
+    LogicalPath="Libraries.DataObj.DataObj.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DataObj\DataObj.typ"
+    LogicalPath="Libraries.DataObj.DataObj.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DataObj\DataObj.var"
+    LogicalPath="Libraries.DataObj.DataObj.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsUSB\binary.lby"
+    LogicalPath="Libraries.AsUSB"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsUSB\AsUSB.fun"
+    LogicalPath="Libraries.AsUSB.AsUSB.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsUSB\AsUSB.typ"
+    LogicalPath="Libraries.AsUSB.AsUSB.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsUSB\AsUSB.var"
+    LogicalPath="Libraries.AsUSB.AsUSB.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\FileIO\binary.lby"
+    LogicalPath="Libraries.FileIO"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\FileIO\FileIO.fun"
+    LogicalPath="Libraries.FileIO.FileIO.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\FileIO\FileIO.typ"
+    LogicalPath="Libraries.FileIO.FileIO.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\FileIO\FileIO.var"
+    LogicalPath="Libraries.FileIO.FileIO.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsBrStr\binary.lby"
+    LogicalPath="Libraries.AsBrStr"
+    Type="Library"
+    LastWriteTime="134253281600000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsBrStr\AsBrStr.fun"
+    LogicalPath="Libraries.AsBrStr.AsBrStr.fun"
+    Type="File"
+    LastWriteTime="134253281600000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsBrStr\AsBrStr.typ"
+    LogicalPath="Libraries.AsBrStr.AsBrStr.typ"
+    Type="File"
+    LastWriteTime="134253281600000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsBrStr\AsBrStr.var"
+    LogicalPath="Libraries.AsBrStr.AsBrStr.var"
+    Type="File"
+    LastWriteTime="134253281600000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsARCfg\binary.lby"
+    LogicalPath="Libraries.AsARCfg"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsARCfg\AsARCfg.fun"
+    LogicalPath="Libraries.AsARCfg.AsARCfg.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsARCfg\AsARCfg.typ"
+    LogicalPath="Libraries.AsARCfg.AsARCfg.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\AsARCfg\AsARCfg.var"
+    LogicalPath="Libraries.AsARCfg.AsARCfg.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\IEC.lby"
+    LogicalPath="Libraries.Common"
+    Type="Library"
+    LastWriteTime="134253281860000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\Types.typ"
+    LogicalPath="Libraries.Common.Types.typ"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\Constants.var"
+    LogicalPath="Libraries.Common.Constants.var"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\common.fun"
+    LogicalPath="Libraries.Common.common.fun"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbBitMani.st"
+    LogicalPath="Libraries.Common.fbBitMani.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbBitManiPackUi.st"
+    LogicalPath="Libraries.Common.fbBitManiPackUi.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbBitManiUnpackUi.st"
+    LogicalPath="Libraries.Common.fbBitManiUnpackUi.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbCalAi.st"
+    LogicalPath="Libraries.Common.fbCalAi.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalCode2Analog.st"
+    LogicalPath="Libraries.Common.fCalCode2Analog.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalAnalog2Physical.st"
+    LogicalPath="Libraries.Common.fCalAnalog2Physical.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbCalAo.st"
+    LogicalPath="Libraries.Common.fbCalAo.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalPhysical2Analog.st"
+    LogicalPath="Libraries.Common.fCalPhysical2Analog.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalAnalog2Code.st"
+    LogicalPath="Libraries.Common.fCalAnalog2Code.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fbCalRtd.st"
+    LogicalPath="Libraries.Common.fbCalRtd.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalRtdCode2Temp.st"
+    LogicalPath="Libraries.Common.fCalRtdCode2Temp.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\Common\fCalRtdTemp2Code.st"
+    LogicalPath="Libraries.Common.fCalRtdTemp2Code.st"
+    Type="File"
+    LastWriteTime="134253281860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\Package.pkg"
+    LogicalPath="Libraries.DongwooKwon"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_Ascii\Iec.lby"
+    LogicalPath="Libraries.DongwooKwon.DW_Ascii"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_Ascii\DW_Ascii.var"
+    LogicalPath="Libraries.DongwooKwon.DW_Ascii.DW_Ascii.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpError\IEC.lby"
+    LogicalPath="Libraries.DongwooKwon.DW_MpError"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpError\DW_MpError.var"
+    LogicalPath="Libraries.DongwooKwon.DW_MpError.DW_MpError.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\Iec.lby"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\DW_MpNetState.typ"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.DW_MpNetState.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\DW_MpNet.typ"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.DW_MpNet.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\DW_MpNet.var"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.DW_MpNet.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\DW_MpNet.fun"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.DW_MpNet.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\MpNetIp.st"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.MpNetIp.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\DW_MpNet\MpNetConv.st"
+    LogicalPath="Libraries.DongwooKwon.DW_MpNet.MpNetConv.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\SK_Std\Binary.lby"
+    LogicalPath="Libraries.DongwooKwon.SK_Std"
+    Type="Library"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\SK_Std\SK_Std.typ"
+    LogicalPath="Libraries.DongwooKwon.SK_Std.SK_Std.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\SK_Std\SK_Std.var"
+    LogicalPath="Libraries.DongwooKwon.SK_Std.SK_Std.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\DongwooKwon\SK_Std\SK_Std.fun"
+    LogicalPath="Libraries.DongwooKwon.SK_Std.SK_Std.fun"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\IoCore\Binary.lby"
+    LogicalPath="Libraries.IoCore"
+    Type="Library"
+    LastWriteTime="134259624360000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\IoCore\IoCore.typ"
+    LogicalPath="Libraries.IoCore.IoCore.typ"
+    Type="File"
+    LastWriteTime="134259624360000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\IoCore\IoCore.var"
+    LogicalPath="Libraries.IoCore.IoCore.var"
+    Type="File"
+    LastWriteTime="134259624360000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Libraries\IoCore\IoCore.fun"
+    LogicalPath="Libraries.IoCore.IoCore.fun"
+    Type="File"
+    LastWriteTime="134259624360000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\Package.pkg"
+    LogicalPath="Source"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Package.pkg"
+    LogicalPath="Source.ACM"
+    Type="Package"
+    LastWriteTime="134253280160000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\Package.pkg"
+    LogicalPath="Source.ACM.Global"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\Package.pkg"
+    LogicalPath="Source.ACM.Global.IO"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\ProcessData\Package.pkg"
+    LogicalPath="Source.ACM.Global.IO.ProcessData"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\ProcessData\gIO.var"
+    LogicalPath="Source.ACM.Global.IO.ProcessData.gIO.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\MappingData\Package.pkg"
+    LogicalPath="Source.ACM.Global.IO.MappingData"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\MappingData\gMapping.typ"
+    LogicalPath="Source.ACM.Global.IO.MappingData.gMapping.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Global\IO\MappingData\gMapping.var"
+    LogicalPath="Source.ACM.Global.IO.MappingData.gMapping.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IOInit"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOInit.IOInit"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOInit.IOInit.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOInit.IOInit.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOInit.IOInit.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOInit\IOInit\atIoInit.st"
+    LogicalPath="Source.ACM.BaseFrame.IOInit.IOInit.atIoInit.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\gIcnIntf.typ"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.gIcnIntf.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\gIcnIntf.var"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.gIcnIntf.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.IcnIntf"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.IcnIntf.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.IcnIntf.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.IcnIntf.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IcnIntf\IcnIntf\atIcnIntf.st"
+    LogicalPath="Source.ACM.BaseFrame.IcnIntf.IcnIntf.atIcnIntf.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\gIoMon.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.gIoMon.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\gIoMon.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.gIoMon.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\gForce.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.gForce.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\gForce.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.gForce.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\atTestMode.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce.atTestMode.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\chkForce\chkForce\atCheckForce.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.chkForce.chkForce.atCheckForce.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\DI.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl.DI.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\DI.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl.DI.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\DICtrl\AT_Input.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.DICtrl.AT_Input.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\AICtrl\AT_Input.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.AICtrl.AT_Input.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Input\RTDCtrl\AT_Input.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Input.RTDCtrl.AT_Input.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\Package.pkg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\DOCtrl\AT_Output.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.DOCtrl.AT_Output.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\IEC.prg"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\Main.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\Types.typ"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\Variables.var"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\BaseFrame\IOCtrl\Output\AOCtrl\At_Output.st"
+    LogicalPath="Source.ACM.BaseFrame.IOCtrl.Output.AOCtrl.At_Output.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\Package.pkg"
+    LogicalPath="Source.ACM.Communication"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Package.pkg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\gMBRTU.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.gMBRTU.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\gMBRTU.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.gMBRTU.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\IEC.prg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuSlave"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\Main.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuSlave.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\Types.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuSlave.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\Variables.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuSlave.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuSlave\AT_DataCtrl.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuSlave.AT_DataCtrl.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\IEC.prg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuMaster"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\Main.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuMaster.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\Types.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuMaster.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\Variables.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuMaster.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\MbRtuMaster\AT_DataCtrl.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.MbRtuMaster.AT_DataCtrl.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\CommDataObj\Package.pkg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.CommDataObj"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\CommDataObj\MASTER\Simple.dob"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.CommDataObj.MASTER"
+    Type="DataObject"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\CommDataObj\MASTER\MASTER.dat"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.CommDataObj.MASTER.MASTER.dat"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\Package.pkg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\Package.pkg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\LibDRVmbus_ST.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.LibDRVmbus_ST.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\LibDRVmbus_ST.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.LibDRVmbus_ST.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\datamod\Simple.dob"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.datamod"
+    Type="DataObject"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\datamod\datamod.dat"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.datamod.datamod.dat"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\IEC.prg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_mast"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\mbus_mast.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_mast.mbus_mast.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\mbus_mast.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_mast.mbus_mast.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_mast\mbus_mast.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_mast.mbus_mast.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\IEC.prg"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\mbus_slav.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav.mbus_slav.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\mbus_slav.typ"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav.mbus_slav.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\mbus_slav.var"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav.mbus_slav.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusRTU\Sample\LibDRVmbus1_ST\mbus_slav\AT_DataCtrl.st"
+    LogicalPath="Source.ACM.Communication.ModbusRTU.Sample.LibDRVmbus1_ST.mbus_slav.AT_DataCtrl.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\Package.pkg"
+    LogicalPath="Source.ACM.Communication.ModbusTCP"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\gMBTCP.typ"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.gMBTCP.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\gMBTCP.var"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.gMBTCP.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\IEC.prg"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.MbTcpSlave"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\Main.st"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.MbTcpSlave.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\Types.typ"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.MbTcpSlave.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\Communication\ModbusTCP\MbTcpSlave\Variables.var"
+    LogicalPath="Source.ACM.Communication.ModbusTCP.MbTcpSlave.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\Package.pkg"
+    LogicalPath="Source.ACM.CheckComm"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckComm.var"
+    LogicalPath="Source.ACM.CheckComm.gCheckComm.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\IEC.prg"
+    LogicalPath="Source.ACM.CheckComm.CheckPl"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\Main.st"
+    LogicalPath="Source.ACM.CheckComm.CheckPl.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\Types.typ"
+    LogicalPath="Source.ACM.CheckComm.CheckPl.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\CheckPl\Variables.var"
+    LogicalPath="Source.ACM.CheckComm.CheckPl.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\IEC.prg"
+    LogicalPath="Source.ACM.CheckComm.gCheckSCRComm"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\gCheckSCRComm.st"
+    LogicalPath="Source.ACM.CheckComm.gCheckSCRComm.gCheckSCRComm.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\gCheckSCRComm.typ"
+    LogicalPath="Source.ACM.CheckComm.gCheckSCRComm.gCheckSCRComm.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\CheckComm\gCheckSCRComm\gCheckSCRComm.var"
+    LogicalPath="Source.ACM.CheckComm.gCheckSCRComm.gCheckSCRComm.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\Package.pkg"
+    LogicalPath="Source.ACM.TestProg"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\gTestVar.var"
+    LogicalPath="Source.ACM.TestProg.gTestVar.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\IEC.prg"
+    LogicalPath="Source.ACM.TestProg.test"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\Main.st"
+    LogicalPath="Source.ACM.TestProg.test.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\Types.typ"
+    LogicalPath="Source.ACM.TestProg.test.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\Variables.var"
+    LogicalPath="Source.ACM.TestProg.test.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\TestProg\test\atInit.st"
+    LogicalPath="Source.ACM.TestProg.test.atInit.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\Package.pkg"
+    LogicalPath="Source.ACM.setTime"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\gVarSetPlcTime.var"
+    LogicalPath="Source.ACM.setTime.gVarSetPlcTime.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\IEC.prg"
+    LogicalPath="Source.ACM.setTime.SetPlcTime"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\Main.st"
+    LogicalPath="Source.ACM.setTime.SetPlcTime.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\Types.typ"
+    LogicalPath="Source.ACM.setTime.SetPlcTime.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\setTime\SetPlcTime\Variables.var"
+    LogicalPath="Source.ACM.setTime.SetPlcTime.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\Package.pkg"
+    LogicalPath="Source.ACM.IOFramework"
+    Type="Package"
+    LastWriteTime="134264413215063629" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoFramework.var"
+    LogicalPath="Source.ACM.IOFramework.IoFramework.var"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost"
+    Type="Program"
+    LastWriteTime="134252868880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\AdapterPost.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost.AdapterPost.st"
+    Type="File"
+    LastWriteTime="134255714240000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\AdapterPost.typ"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost.AdapterPost.typ"
+    Type="File"
+    LastWriteTime="134255714240000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\AdapterPost.var"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost.AdapterPost.var"
+    Type="File"
+    LastWriteTime="134264374110158105"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\_AdapterPost.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost._AdapterPost.st"
+    Type="File"
+    LastWriteTime="134264374392809815"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\_AdapterOutputDO.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost._AdapterOutputDO.st"
+    Type="File"
+    LastWriteTime="134264374394378198"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPost\_AdapterOutputAO.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPost._AdapterOutputAO.st"
+    Type="File"
+    LastWriteTime="134264374393608147"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre"
+    Type="Program"
+    LastWriteTime="134256147347124537" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\AdapterPre.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre.AdapterPre.st"
+    Type="File"
+    LastWriteTime="134255714240000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\AdapterPre.typ"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre.AdapterPre.typ"
+    Type="File"
+    LastWriteTime="134255714240000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\AdapterPre.var"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre.AdapterPre.var"
+    Type="File"
+    LastWriteTime="134264373612051492"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\_AdapterPre.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre._AdapterPre.st"
+    Type="File"
+    LastWriteTime="134264374395184059"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\_AdapterInputDI.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre._AdapterInputDI.st"
+    Type="File"
+    LastWriteTime="134264372548450733"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\_AdapterInputAI.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre._AdapterInputAI.st"
+    Type="File"
+    LastWriteTime="134264372809785963"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\_AdapterInputRTD.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre._AdapterInputRTD.st"
+    Type="File"
+    LastWriteTime="134264372893173355"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AdapterPre\_AdapterUpdateRange.st"
+    LogicalPath="Source.ACM.IOFramework.AdapterPre._AdapterUpdateRange.st"
+    Type="File"
+    LastWriteTime="134264373092169783"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx"
+    Type="Program"
+    LastWriteTime="134252868880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\AcmIcnRx.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx.AcmIcnRx.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\AcmIcnRx.typ"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx.AcmIcnRx.typ"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\AcmIcnRx.var"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx.AcmIcnRx.var"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\_IcnRxAcmDO.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx._IcnRxAcmDO.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnRx\_IcnRxAcmAO.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnRx._IcnRxAcmAO.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx"
+    Type="Program"
+    LastWriteTime="134252868880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\AcmIcnTx.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx.AcmIcnTx.st"
+    Type="File"
+    LastWriteTime="134264417439691873"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\AcmIcnTx.typ"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx.AcmIcnTx.typ"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\AcmIcnTx.var"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx.AcmIcnTx.var"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmDI.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmDI.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmDIWB.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmDIWB.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmDOStatus.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmDOStatus.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmAI.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmAI.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmAOStatus.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmAOStatus.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\AcmIcnTx\_IcnTxAcmRTD.st"
+    LogicalPath="Source.ACM.IOFramework.AcmIcnTx._IcnTxAcmRTD.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.IoForce"
+    Type="Program"
+    LastWriteTime="134252868880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IoForce.st"
+    LogicalPath="Source.ACM.IOFramework.IoForce.IoForce.st"
+    Type="File"
+    LastWriteTime="134264404309948739"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IoForce.typ"
+    LogicalPath="Source.ACM.IOFramework.IoForce.IoForce.typ"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\IoForce.var"
+    LogicalPath="Source.ACM.IOFramework.IoForce.IoForce.var"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\_ForceApplyTestMode.st"
+    LogicalPath="Source.ACM.IOFramework.IoForce._ForceApplyTestMode.st"
+    Type="File"
+    LastWriteTime="134264404289073576"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\_ForceNormalizeAI.st"
+    LogicalPath="Source.ACM.IOFramework.IoForce._ForceNormalizeAI.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\_ForceNormalizeAO.st"
+    LogicalPath="Source.ACM.IOFramework.IoForce._ForceNormalizeAO.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoForce\_ForceNormalizeRTD.st"
+    LogicalPath="Source.ACM.IOFramework.IoForce._ForceNormalizeRTD.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.IoBinding"
+    Type="Program"
+    LastWriteTime="134252868880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IoBinding.st"
+    LogicalPath="Source.ACM.IOFramework.IoBinding.IoBinding.st"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IoBinding.typ"
+    LogicalPath="Source.ACM.IOFramework.IoBinding.IoBinding.typ"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoBinding\IoBinding.var"
+    LogicalPath="Source.ACM.IOFramework.IoBinding.IoBinding.var"
+    Type="File"
+    LastWriteTime="134252868880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.IDInfoImport"
+    Type="Program"
+    LastWriteTime="134253604460000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IDInfoImport.st"
+    LogicalPath="Source.ACM.IOFramework.IDInfoImport.IDInfoImport.st"
+    Type="File"
+    LastWriteTime="134253972860000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IDInfoImport.typ"
+    LogicalPath="Source.ACM.IOFramework.IDInfoImport.IDInfoImport.typ"
+    Type="File"
+    LastWriteTime="134253972840000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IDInfoImport\IDInfoImport.var"
+    LogicalPath="Source.ACM.IOFramework.IDInfoImport.IDInfoImport.var"
+    Type="File"
+    LastWriteTime="134253972860000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IEC.prg"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus"
+    Type="Program"
+    LastWriteTime="134264417425512530" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IoHwStatus.st"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus.IoHwStatus.st"
+    Type="File"
+    LastWriteTime="134264412556945177"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IoHwStatus.typ"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus.IoHwStatus.typ"
+    Type="File"
+    LastWriteTime="134264356620000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\IoHwStatus.var"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus.IoHwStatus.var"
+    Type="File"
+    LastWriteTime="134264356620000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\_UpdateModuleFailure.st"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus._UpdateModuleFailure.st"
+    Type="File"
+    LastWriteTime="134264417425501187"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\ACM\IOFramework\IoHwStatus\_UpdateCommStatus.st"
+    LogicalPath="Source.ACM.IOFramework.IoHwStatus._UpdateCommStatus.st"
+    Type="File"
+    LastWriteTime="134264356620000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\Package.pkg"
+    LogicalPath="Source.InitSetting"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\Package.pkg"
+    LogicalPath="Source.InitSetting.DeivceLink"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\gxDevLink.typ"
+    LogicalPath="Source.InitSetting.DeivceLink.gxDevLink.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\gxDevLink.var"
+    LogicalPath="Source.InitSetting.DeivceLink.gxDevLink.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\IEC.prg"
+    LogicalPath="Source.InitSetting.DeivceLink.UsbDevLink"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\Main.st"
+    LogicalPath="Source.InitSetting.DeivceLink.UsbDevLink.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\Types.typ"
+    LogicalPath="Source.InitSetting.DeivceLink.UsbDevLink.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\Variables.var"
+    LogicalPath="Source.InitSetting.DeivceLink.UsbDevLink.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\DeivceLink\UsbDevLink\AT_SUPPORT.st"
+    LogicalPath="Source.InitSetting.DeivceLink.UsbDevLink.AT_SUPPORT.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\Package.pkg"
+    LogicalPath="Source.InitSetting.SettingParameter"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\gxSetPar.typ"
+    LogicalPath="Source.InitSetting.SettingParameter.gxSetPar.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\gxSetPar.var"
+    LogicalPath="Source.InitSetting.SettingParameter.gxSetPar.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\IEC.prg"
+    LogicalPath="Source.InitSetting.SettingParameter.IpSetting"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\Main.st"
+    LogicalPath="Source.InitSetting.SettingParameter.IpSetting.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\Types.typ"
+    LogicalPath="Source.InitSetting.SettingParameter.IpSetting.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\IpSetting\Variables.var"
+    LogicalPath="Source.InitSetting.SettingParameter.IpSetting.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\IEC.prg"
+    LogicalPath="Source.InitSetting.SettingParameter.ParFile"
+    Type="Program"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\Main.st"
+    LogicalPath="Source.InitSetting.SettingParameter.ParFile.Main.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\Types.typ"
+    LogicalPath="Source.InitSetting.SettingParameter.ParFile.Types.typ"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\Variables.var"
+    LogicalPath="Source.InitSetting.SettingParameter.ParFile.Variables.var"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="true" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Logical\Source\InitSetting\SettingParameter\ParFile\AT_DataHandling.st"
+    LogicalPath="Source.InitSetting.SettingParameter.ParFile.AT_DataHandling.st"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\Config.pkg"
+    LogicalPath="ACM"
+    Type="Configuration.ParentUnknown"
+    LastWriteTime="134254342540000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\Hardware.hw"
+    LogicalPath="ACM.Hardware.hw"
+    Type="File"
+    LastWriteTime="134259487540000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\Hardware.hwl"
+    LogicalPath="ACM.Hardware.hwl"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\Cpu.pkg"
+    LogicalPath="ACM.1KA02_CP01"
+    Type="Cpu"
+    LastWriteTime="134264419212033901" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\Cpu.sw"
+    LogicalPath="ACM.1KA02_CP01.Cpu.sw"
+    Type="File"
+    LastWriteTime="134264420989395893"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\Cpu.per"
+    LogicalPath="ACM.1KA02_CP01.Cpu.per"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\IoMap.iom"
+    LogicalPath="ACM.1KA02_CP01.IoMap.iom"
+    Type="File"
+    LastWriteTime="134263340002235898"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\PvMap.vvm"
+    LogicalPath="ACM.1KA02_CP01.PvMap.vvm"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\Connectivity\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.Connectivity"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\Connectivity\OpcUA\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.Connectivity.OpcUA"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\TextSystem\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.TextSystem"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\UnitSystem\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.UnitSystem"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\UserRoleSystem\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.UserRoleSystem"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\UserRoleSystem\Role.role"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.UserRoleSystem.Role.role"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\UserRoleSystem\User.user"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.UserRoleSystem.User.user"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\OwnCertificates\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.OwnCertificates"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\OwnCertificates\Certificates\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.OwnCertificates.Certificates"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\OwnCertificates\PrivateKeys\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.OwnCertificates.PrivateKeys"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\ThirdPartyCertificates\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.ThirdPartyCertificates"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\ThirdPartyCertificates\SoftwareCertificates\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.ThirdPartyCertificates.SoftwareCertificates"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\CertificateRevocationLists\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.CertificateRevocationLists"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\CertificateStore\CertificateSigningRequests\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.CertificateStore.CertificateSigningRequests"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\AccessAndSecurity\TransportLayerSecurity\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.AccessAndSecurity.TransportLayerSecurity"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\mappServices\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.mappServices"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\1KA02_CP01\mappView\Package.pkg"
+    LogicalPath="ACM.1KA02_CP01.mappView"
+    Type="Package"
+    LastWriteTime="134252544880000000" />
+  <Object
+    Path="D:\HiMECS_S\himecs-s-acm\Physical\ACM\Hardware.jpg"
+    LogicalPath="ACM.Hardware.jpg"
+    Type="File"
+    LastWriteTime="134252544880000000"
+    Private="false" />
+</Objects>

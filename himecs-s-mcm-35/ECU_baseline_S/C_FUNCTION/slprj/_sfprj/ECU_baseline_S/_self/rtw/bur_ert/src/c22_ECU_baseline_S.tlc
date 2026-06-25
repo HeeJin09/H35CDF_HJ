@@ -1,0 +1,172 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   22 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_GAS_PRESSURE_DIFF_MONITORING"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_PRESSURE_DIFF_MONITORING"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK_DIFF"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_PRESSURE_DIFF_MONITORING.CHECK_DIFF"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_PR_CTRL_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_PR_CTRL_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GAS_PR_OFFSET_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GAS_PR_OFFSET_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_MASTER_GAS_PURGING_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MASTER_GAS_PURGING_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PURGING"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MASTER_GAS_PURGING_GRU.PURGING"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RUN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "MASTER_GAS_PURGING_GRU.PURGING.RUN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK_MASTER_GAS_PURGING_DI"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_MASTER_GAS_PURGING_DI"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RUN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_MASTER_GAS_PURGING_DI.RUN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CHECK_MASTER_PURGING_AF_GAS_STOP_DELAY"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_MASTER_PURGING_AF_GAS_STOP_DELAY"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_RUN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CHECK_MASTER_PURGING_AF_GAS_STOP_DELAY.RUN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_MASTER_PURGING_TIMEOUT"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_MASTER_PURGING_TIMEOUT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "STEP_MPURG_ACTIVE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "STEP_MPURG_ACTIVE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MEM_MPURG_REDGE"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MEM_MPURG_REDGE"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "MASTER_PURGING_AF_GAS_STOP_DELAY"\
+      Description  "ChartLocal"\
+      SFName       ""\
+      Path         "MASTER_PURGING_AF_GAS_STOP_DELAY"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c22_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

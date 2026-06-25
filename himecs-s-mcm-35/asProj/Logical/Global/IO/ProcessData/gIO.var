@@ -1,0 +1,18 @@
+(*
+// MCM*)
+VAR
+	gstrMcmIo : typMcmIo;
+	gstrMcmIoOTS : typMcmIo;
+END_VAR
+(*
+// ACM*)
+VAR
+	gstrAcmIo : typAcmIo;
+	gstrAcmIoOTS : typAcmIo;
+END_VAR
+(*
+// ESM*)
+VAR
+	gstrEsmIo : typEsmIo;
+	gstrEsmIoOTS : typEsmIo;
+END_VAR

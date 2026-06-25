@@ -1,0 +1,30 @@
+(*
+// Local var*)
+VAR
+	bInitDone : BOOL;
+	usiCnt : UINT;
+	uiLoopCnt : UINT;
+END_VAR
+(**)
+VAR
+	uiAlCodeTmp : UINT;
+	uiPtCodeTmp : UINT;
+	uiGtCodeTmp : UINT;
+	uiSbCodeTmp : UINT;
+	uiSdCodeTmp : UINT;
+	uiEsdCodeTmp : UINT;
+	uiLlCodeTmp : UINT;
+	uiLrCodeTmp : UINT;
+	uiMsgCodeTmp : UINT;
+END_VAR
+(*
+// Reserved data*)
+VAR
+	fEsmLoSdMapAxisX : ARRAY[0..4] OF REAL; (*SD limit lookup table(Ref)*)
+	fEsmLoSdMapAxisY : ARRAY[0..4] OF REAL; (*SD limit lookup table(Limit value)*)
+	fEsmLoSdLutLimit : USINT; (*PT622, SD limit value*)
+	fEsmLoSdSpeedLimit : REAL; (*Speed limit of PT622 suppression(If engine speed is lower than this limit, then SD will be suppressed)*)
+	fEsmOverSpeedLimit : REAL; (*ESM overspeed emergency shutdown limit*)
+	fEsmOverspeedTestLimit : REAL; (*ESM overspeed emergency shutdown test limit*)
+	fEsmHtCwJckOutSdLimit : REAL; (*TE762, SD limit value*)
+END_VAR

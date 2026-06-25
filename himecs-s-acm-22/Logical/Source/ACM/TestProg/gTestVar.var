@@ -1,0 +1,10 @@
+(*//*)
+VAR
+	abTest : ARRAY[0..15] OF BOOL;
+	abTest1 : ARRAY[0..15] OF BOOL;
+	iPackedOut : UINT;
+END_VAR
+(*//*)
+VAR RETAIN
+	iTestRetain : INT := 0;
+END_VAR

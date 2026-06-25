@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=3.0?>
+<Transfer xmlns="http://br-automation.co.at/AS/Transfer">
+  <OperatingSystem Version="S4.93"/>
+  <Hardware Target="SG4"/>
+  <Operation Delete="AlarmHandl.br"/>
+  <Operation Delete="IpSetting.br"/>
+  <Operation Delete="SetPlcTime.br"/>
+  <Operation Delete="chkSn.br"/>
+  <Operation Delete="ScaleFileH.br"/>
+  <Operation Delete="IDInfoImpo.br"/>
+  <Operation Delete="IoBinding.br"/>
+  <Operation Delete="IoHwStatus.br"/>
+  <Operation Delete="chRunHr.br"/>
+  <Operation Delete="zipArchive.br"/>
+  <Operation Delete="AcpMod.br"/>
+  <Operation Delete="HmiCommSt.br"/>
+  <Operation Delete="SetFileHan.br"/>
+  <Operation Delete="Modbus.br"/>
+  <Operation Delete="checkParam.br"/>
+  <Operation Delete="CfgFileHan.br"/>
+  <Operation Delete="FolderHand.br"/>
+  <Operation Delete="ECU_Logic.br"/>
+  <Operation Delete="IcnAcmTx.br"/>
+  <Operation Delete="AdapterPos.br"/>
+  <Operation Delete="Pickup.br"/>
+  <Operation Delete="AdapterPre.br"/>
+  <Operation Delete="IoForce.br"/>
+  <Operation Delete="IcnAcmRx.br"/>
+  <Operation Delete="EsmMbusM.br"/>
+  <Operation Delete="CMM_Tx.br"/>
+  <Operation Delete="CMM_Rx.br"/>
+  <Operation Delete="LECM_Tx.br"/>
+  <Operation Delete="LECM_Rx.br"/>
+  <Operation Delete="SK_Std.br"/>
+  <Operation Delete="AsMbTCP.br"/>
+  <Operation Delete="AsIOAcc.br"/>
+  <Operation Delete="CAN_Lib.br"/>
+  <Operation Delete="AsARCfg.br"/>
+  <Operation Delete="Counter.br"/>
+  <Operation Delete="AsZip.br"/>
+  <Operation Delete="brsystem.br"/>
+  <Operation Delete="IoCore.br"/>
+  <Operation Delete="Common.br"/>
+  <Operation Delete="MbusRTU.br"/>
+  <Operation Delete="J1939.br"/>
+  <Operation Delete="DRV_mbus.br"/>
+  <Operation Delete="dvframe.br"/>
+  <Operation Delete="ArCan.br"/>
+  <Operation Delete="AsIecCon.br"/>
+  <Operation Delete="MpAlarmX.br"/>
+  <Operation Delete="MpFile.br"/>
+  <Operation Delete="MpBase.br"/>
+  <Operation Delete="astime.br"/>
+  <Operation Delete="DataObj.br"/>
+  <Operation Delete="FileIO.br"/>
+  <Operation Delete="sys_lib.br"/>
+  <Operation Delete="AsUSB.br"/>
+  <Operation Download="ashwd.br" Memory="SystemROM"/>
+  <Operation Download="asfw.br" Memory="SystemROM"/>
+  <Operation Download="arconfig.br" Memory="SystemROM"/>
+  <Operation Download="sysconf.br" Memory="SystemROM"/>
+  <Operation Restart="warm"/>
+  <Operation Download="runtime.br" Memory="UserROM"/>
+  <Operation Download="AsBrStr.br" Memory="UserROM"/>
+  <Operation Download="arsvcreg.br" Memory="UserROM"/>
+  <Operation Download="AsUSB.br" Memory="UserROM"/>
+  <Operation Download="sys_lib.br" Memory="UserROM"/>
+  <Operation Download="FileIO.br" Memory="UserROM"/>
+  <Operation Download="DataObj.br" Memory="UserROM"/>
+  <Operation Download="astime.br" Memory="UserROM"/>
+  <Operation Download="MpBase.br" Memory="UserROM"/>
+  <Operation Download="MpFile.br" Memory="UserROM"/>
+  <Operation Download="MpAlarmX.br" Memory="UserROM"/>
+  <Operation Restart="warm"/>
+  <Operation Download="udbdef.br" Memory="UserROM"/>
+  <Operation Download="TCData.br" Memory="SystemROM"/>
+  <Operation Download="iomap.br" Memory="UserROM"/>
+  <Operation Download="ashwac.br" Memory="UserROM"/>
+  <Operation Download="Role.br" Memory="UserROM"/>
+  <Operation Download="User.br" Memory="UserROM"/>
+  <Operation Download="Config_1.br" Memory="UserROM"/>
+  <Operation Download="Config.br" Memory="UserROM"/>
+  <Operation Download="CfgAlarm.br" Memory="UserROM"/>
+  <Operation Download="PickupRT.br" Memory="UserROM"/>
+  <Operation Download="operator.br" Memory="UserROM"/>
+  <Operation Download="standard.br" Memory="UserROM"/>
+  <Operation Download="asstring.br" Memory="UserROM"/>
+  <Operation Download="AsIORTI.br" Memory="UserROM"/>
+  <Operation Download="AsBrMath.br" Memory="UserROM"/>
+  <Operation Download="AsIecCon.br" Memory="UserROM"/>
+  <Operation Download="ArCan.br" Memory="UserROM"/>
+  <Operation Download="dvframe.br" Memory="UserROM"/>
+  <Operation Download="DRV_mbus.br" Memory="UserROM"/>
+  <Operation Download="J1939.br" Memory="UserROM"/>
+  <Operation Download="MbusRTU.br" Memory="UserROM"/>
+  <Operation Download="Common.br" Memory="UserROM"/>
+  <Operation Download="IoCore.br" Memory="UserROM"/>
+  <Operation Download="brsystem.br" Memory="UserROM"/>
+  <Operation Download="AsZip.br" Memory="UserROM"/>
+  <Operation Download="Counter.br" Memory="UserROM"/>
+  <Operation Download="AsARCfg.br" Memory="UserROM"/>
+  <Operation Download="CAN_Lib.br" Memory="UserROM"/>
+  <Operation Download="AsIOAcc.br" Memory="UserROM"/>
+  <Operation Download="AsMbTCP.br" Memory="UserROM"/>
+  <Operation Download="SK_Std.br" Memory="UserROM"/>
+  <Operation Download="DObj_EsmMb.br" Memory="UserROM"/>
+  <Operation Download="LECM_Rx.br" Memory="UserROM"/>
+  <Operation Download="LECM_Tx.br" Memory="UserROM"/>
+  <Operation Download="CMM_Rx.br" Memory="UserROM"/>
+  <Operation Download="CMM_Tx.br" Memory="UserROM"/>
+  <Operation Download="EsmMbusM.br" Memory="UserROM"/>
+  <Operation Download="IcnAcmRx.br" Memory="UserROM"/>
+  <Operation Download="IoForce.br" Memory="UserROM"/>
+  <Operation Download="AdapterPre.br" Memory="UserROM"/>
+  <Operation Download="Pickup.br" Memory="UserROM"/>
+  <Operation Download="AdapterPos.br" Memory="UserROM"/>
+  <Operation Download="IcnAcmTx.br" Memory="UserROM"/>
+  <Operation Download="ECU_Logic.br" Memory="UserROM"/>
+  <Operation Download="FolderHand.br" Memory="UserROM"/>
+  <Operation Download="CfgFileHan.br" Memory="UserROM"/>
+  <Operation Download="checkParam.br" Memory="UserROM"/>
+  <Operation Download="Modbus.br" Memory="UserROM"/>
+  <Operation Download="SetFileHan.br" Memory="UserROM"/>
+  <Operation Download="HmiCommSt.br" Memory="UserROM"/>
+  <Operation Download="AcpMod.br" Memory="UserROM"/>
+  <Operation Download="zipArchive.br" Memory="UserROM"/>
+  <Operation Download="chRunHr.br" Memory="UserROM"/>
+  <Operation Download="IoHwStatus.br" Memory="UserROM"/>
+  <Operation Download="IoBinding.br" Memory="UserROM"/>
+  <Operation Download="IDInfoImpo.br" Memory="UserROM"/>
+  <Operation Download="ScaleFileH.br" Memory="UserROM"/>
+  <Operation Download="chkSn.br" Memory="UserROM"/>
+  <Operation Download="SetPlcTime.br" Memory="UserROM"/>
+  <Operation Download="IpSetting.br" Memory="UserROM"/>
+  <Operation Download="AlarmHandl.br" Memory="UserROM"/>
+</Transfer>

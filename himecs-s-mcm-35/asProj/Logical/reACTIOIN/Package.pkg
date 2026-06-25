@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.5.113 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">gPickup.typ</Object>
+    <Object Type="File">gPickup.var</Object>
+    <Object Type="Program" Language="ReAction" Description="reAction task to measure the period between 2 rising edges on the digital input">PickupRT</Object>
+    <Object Type="Program" Language="IEC">Pickup</Object>
+  </Objects>
+</Package>

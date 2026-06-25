@@ -1,0 +1,64 @@
+(********************************************************************
+ * Package : IOFramework
+ * Task    : AdapterPre
+ * File    : AdapterPre.var
+ * Purpose : Local variables for input-side IO Adapter task
+ ********************************************************************)
+(* Task control *)
+VAR
+	AdapterPreEnable : BOOL := TRUE;
+	AdapterPreReady : BOOL := FALSE;
+	AdapterPreError : BOOL := FALSE;
+	AdapterPreRun : BOOL := FALSE;
+END_VAR
+(* Loop variables *)
+VAR
+	PointIndex : UINT;
+	PointLimit : UINT;
+	ModuleIndex : UINT;
+	ChannelIndex : UINT;
+END_VAR
+(* Working variables from binding entry *)
+VAR
+	Source : IO_SOURCE_enum;
+	Domain : IO_DOMAIN_enum;
+	Family : IO_FAMILY_enum;
+	Direction : IO_DIR_enum;
+	SignalType : UINT;
+	ActiveMin : REAL;
+	ActiveMax : REAL;
+	RawValue : INT;
+	EngValue : REAL;
+	BoolValue : BOOL;
+END_VAR
+(* Source and diagnostic working variables *)
+VAR
+	PublishIoMon : BOOL;
+	PublishLegacyMeta : BOOL;
+	ForceEnable : BOOL;
+	HilsEnable : BOOL;
+	OtsEnable : BOOL;
+	DomainEnabled : BOOL;
+	ModuleFail : BOOL;
+	SensorFail : BOOL;
+	WireBreak : BOOL;
+	StatusInput01 : USINT;
+	StatusInput02 : USINT;
+	StatusCode : USINT;
+END_VAR
+(* Analog conversion working variables*)
+VAR
+	RawMin : INT;
+	RawMax : INT;
+	AnalogMin : REAL;
+	AnalogMax : REAL;
+	AnalogValue : REAL;
+	AnalogRangeOk : BOOL;
+	AnalogRange : IoAnalogRange_typ;
+END_VAR
+(* Local counters *)
+VAR
+	PreUpdateCounter : UDINT;
+	PreSkipCounter : UDINT;
+	PreErrorCounter : UDINT;
+END_VAR

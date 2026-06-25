@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Cpu xmlns="http://br-automation.co.at/AS/Cpu">
+  <Objects>
+    <Object Type="File" Description="Software configuration">Cpu.sw</Object>
+    <Object Type="File" Description="Permanent variables">Cpu.per</Object>
+    <Object Type="File" Description="I/O mapping">IoMap.iom</Object>
+    <Object Type="File" Description="Variable mapping">PvMap.vvm</Object>
+    <Object Type="Package">Connectivity</Object>
+    <Object Type="Package">TextSystem</Object>
+    <Object Type="Package">UnitSystem</Object>
+    <Object Type="Package">AccessAndSecurity</Object>
+    <Object Type="Package">mappServices</Object>
+    <Object Type="Package">mappView</Object>
+  </Objects>
+  <Configuration ModuleId="X20CP3687X">
+    <AutomationRuntime Version="S4.93" />
+    <Build GccVersion="4.1.2" />
+    <DefaultTargetMemory Tasks="UserROM" />
+    <Safety SafetyRelease="0.0" />
+    <Transfer AddToUserPart="True" AdditionalUserDir="D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\COSMO files" AllowDowngrade="False" AllowInitialTransfer="True" AllowPartitioning="True" ExecuteInitExitProgram="True" ForceInitialTransfer="False" IdentificationTypeValue="64" IgnoreVersion="True" KeepNonVolatileMemory="False" ModuleSystemForPip="" PreserveVariableValues="False" ProjectConsistent="True" RebootDuringTransfer="False" SavedOfflineInstallationFolder="" SavedPipDestinationFolder="D:\HiMECS_S\himecs-s-mcm\USB File" SavedRuntimeUtilityCenterPackagePath="" TargetIdentificationType="ByStationNumber" TryToBootInRunMode="False" UserFilesIgnoreDifference="False" />
+  </Configuration>
+</Cpu>

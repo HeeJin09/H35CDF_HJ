@@ -1,0 +1,198 @@
+(*+++++ Network No1. Discrete period measurement +++++*)
+(******************************************************************************
+Discrete period measurement ; This function diagram can be used to measure the period between 2 rising edges on the digital input.
+*******************************************************************************)
+VAR
+	Filter : rtiPar; (*Filter times for rising and falling edges can be set together.*)
+	Input_0 : rtiDin; (*Input pickup signal and output timestamp of negative input edge*)
+	Delay_0 : rtiDelay;
+	DLatch_0 : rtiLatch;
+	DLatch_1 : rtiLatch;
+	Sub_0 : rtiSub;
+	Period : rtiRes; (*Result of the period between 2 rising edges on the digital input*)
+	Comp_1 : rtiComp;
+	Delay_1 : rtiDelay;
+	Latch_1 : rtiLatch;
+	Count_Run : rtiCount;
+	Run : rtiRes;
+	Par_ValidRPM : rtiPar;
+	Comp_ValidRPM : rtiComp;
+	ValidRPM : rtiRes;
+END_VAR
+(*+++++ Network No1. Circular Queue  +++++*)
+VAR
+	Par_Buffer1Size : rtiPar; (*Number of first buffer. max number is 8*)
+	Par_Buffer2Size : rtiPar; (*Number of second buffer. max number is 16*)
+	Comp_Buffer1 : rtiComp;
+	Comp_Buffer2 : rtiComp;
+	Count_Buffer1 : rtiCount;
+	Count_Buffer2 : rtiCount;
+	MComp_0 : rtiComp;
+	MComp_1 : rtiComp;
+	MComp_2 : rtiComp;
+	MComp_3 : rtiComp;
+	MComp_4 : rtiComp;
+	MComp_5 : rtiComp;
+	MComp_6 : rtiComp;
+	MComp_7 : rtiComp;
+	MComp_10 : rtiComp;
+	MComp_11 : rtiComp;
+	MComp_12 : rtiComp;
+	MComp_13 : rtiComp;
+	MComp_14 : rtiComp;
+	MComp_15 : rtiComp;
+	MComp_16 : rtiComp;
+	MComp_17 : rtiComp;
+	MComp_18 : rtiComp;
+	MComp_19 : rtiComp;
+	MComp_20 : rtiComp;
+	MComp_21 : rtiComp;
+	MComp_22 : rtiComp;
+	MComp_23 : rtiComp;
+	MComp_24 : rtiComp;
+	MComp_25 : rtiComp;
+	MDelay_0 : rtiDelay;
+	MDelay_1 : rtiDelay;
+	MDelay_2 : rtiDelay;
+	MDelay_3 : rtiDelay;
+	MDelay_4 : rtiDelay;
+	MDelay_5 : rtiDelay;
+	MDelay_6 : rtiDelay;
+	MDelay_7 : rtiDelay;
+	MDelay_10 : rtiDelay;
+	MDelay_11 : rtiDelay;
+	MDelay_12 : rtiDelay;
+	MDelay_13 : rtiDelay;
+	MDelay_14 : rtiDelay;
+	MDelay_15 : rtiDelay;
+	MDelay_16 : rtiDelay;
+	MDelay_17 : rtiDelay;
+	MDelay_18 : rtiDelay;
+	MDelay_19 : rtiDelay;
+	MDelay_20 : rtiDelay;
+	MDelay_21 : rtiDelay;
+	MDelay_22 : rtiDelay;
+	MDelay_23 : rtiDelay;
+	MDelay_24 : rtiDelay;
+	MDelay_25 : rtiDelay;
+	MLatch_0 : rtiLatch;
+	MLatch_1 : rtiLatch;
+	MLatch_2 : rtiLatch;
+	MLatch_3 : rtiLatch;
+	MLatch_4 : rtiLatch;
+	MLatch_5 : rtiLatch;
+	MLatch_6 : rtiLatch;
+	MLatch_7 : rtiLatch;
+	MLatch_10 : rtiLatch;
+	MLatch_11 : rtiLatch;
+	MLatch_12 : rtiLatch;
+	MLatch_13 : rtiLatch;
+	MLatch_14 : rtiLatch;
+	MLatch_15 : rtiLatch;
+	MLatch_16 : rtiLatch;
+	MLatch_17 : rtiLatch;
+	MLatch_18 : rtiLatch;
+	MLatch_19 : rtiLatch;
+	MLatch_20 : rtiLatch;
+	MLatch_21 : rtiLatch;
+	MLatch_22 : rtiLatch;
+	MLatch_23 : rtiLatch;
+	MLatch_24 : rtiLatch;
+	MLatch_25 : rtiLatch;
+	MAdd_0 : rtiAdd;
+	MAdd_1 : rtiAdd;
+	MAdd_2 : rtiAdd;
+	MAdd_3 : rtiAdd;
+	MAdd_4 : rtiAdd;
+	MAdd_5 : rtiAdd;
+	MAdd_6 : rtiAdd;
+	MAdd_7 : rtiAdd;
+	MAdd_10 : rtiAdd;
+	MAdd_11 : rtiAdd;
+	MAdd_12 : rtiAdd;
+	MAdd_13 : rtiAdd;
+	MAdd_14 : rtiAdd;
+	MAdd_15 : rtiAdd;
+	MAdd_16 : rtiAdd;
+	MAdd_17 : rtiAdd;
+	MAdd_18 : rtiAdd;
+	MAdd_19 : rtiAdd;
+	MAdd_20 : rtiAdd;
+	MAdd_21 : rtiAdd;
+	MAdd_22 : rtiAdd;
+	MAdd_23 : rtiAdd;
+	MAdd_24 : rtiAdd;
+	MAdd_25 : rtiAdd;
+	MMux_SelectBuffer2Size_1 : rtiMux;
+	MMux_SelectBuffer2Size_2 : rtiMux;
+	MMux_SelectBuffer2Size_3 : rtiMux;
+	MMux_SelectBuffer2Size_4 : rtiMux;
+	MByte2Bit_SelectBuffer2Size : rtiByte2Bit;
+	Or_SelectBuffer2Size : rtiOr;
+	Mux_SelectPeriodTotal : rtiMux;
+	Mux_SelectDivisor : rtiMux;
+	Shr_PeriodDivision : rtiShift; (*Divid sum of periods to 2^2, 2^4, 2^6 or 2^7 via user selection*)
+	AveragePeriod : rtiRes; (*Average period between 2 falling edges on the digital input (16, 32, 64 or 128 buffers)*)
+END_VAR
+(*+++++ Network No1. Simulation variables +++++*)
+VAR
+	SimFilter : DINT;
+	SimPar_Buffer1Size : DINT := 8;
+	SimPar_Buffer2Size : DINT := 8;
+	SimPeriod : DINT;
+	SimRun : DINT;
+	SimValidRPM : DINT;
+	SimAveragePeriod : DINT;
+END_VAR
+(*+++++ Network No2. Pulse generator +++++*)
+VAR
+	StartTP : rtiPar;
+	PeriodTP : rtiPar;
+	Xor_0 : rtiXor;
+	TP_0 : rtiTP;
+	Add_0 : rtiAdd;
+	TP_1 : rtiTP;
+	Dout_0 : rtiDout;
+END_VAR
+(*+++++ Network No2. Simulation Variables +++++*)
+VAR
+	SimStartTP : DINT;
+	SimPeriodTP : DINT := 1000;
+	SimDout_0 : BOOL;
+END_VAR
+(*+++++ Network No3. Direct Out +++++*)
+VAR
+	Input_1 : rtiDin;
+	Dout_1 : rtiDout;
+END_VAR
+(*+++++ Network No3. Simulation Variables +++++*)
+VAR
+	SimDout_1 : BOOL;
+END_VAR
+(*==================== Error range ====================*)
+VAR
+	OldPeriod : rtiLatch;
+	Delay_ValidPeriod : rtiDelay;
+	PeriodDiv2 : rtiShift;
+	PeriodDiv4 : rtiShift;
+	SetUURL : rtiAdd;
+	SetURL : rtiAdd;
+	SetLRL : rtiSub;
+	SetLLRL : rtiSub;
+	SetRangeUURL : rtiComp;
+	SetRangeURL : rtiComp;
+	SetRangeLRL : rtiComp;
+	SetRangeLLRL : rtiComp;
+	CountUURL : rtiCount;
+	CountURL : rtiCount;
+	CountLRL : rtiCount;
+	CountLLRL : rtiCount;
+	UURL : rtiRes;
+	URL : rtiRes;
+	LRL : rtiRes;
+	LLRL : rtiRes;
+	Delay_UURL : rtiDelay;
+	Delay_URL : rtiDelay;
+	Delay_LRL : rtiDelay;
+	Delay_LLRL : rtiDelay;
+END_VAR

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=4.5.5.113 SP?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="Package">Global</Object>
+    <Object Type="Package">BaseFrame</Object>
+    <Object Type="Package">Communication</Object>
+    <Object Type="Package">CheckComm</Object>
+    <Object Type="Package">TestProg</Object>
+    <Object Type="Package">setTime</Object>
+  </Objects>
+</Package>

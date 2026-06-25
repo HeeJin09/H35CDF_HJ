@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File" Description="Global data type for the LECM J1939 CAN">LECM.typ</Object>
+    <Object Type="File" Description="Global variables for the LECM J1939 CAN">LECM.var</Object>
+    <Object Type="File" Description="Global data type for the HiCMM J1939 CAN">CMM.typ</Object>
+    <Object Type="File" Description="Global variables for the HiCMM J1939 CAN">CMM.var</Object>
+    <Object Type="File" Description="Package Action for J1939 CAN System Init">CAN_GlobalActions.st</Object>
+    <Object Type="Program" Language="IEC">LECM_Rx</Object>
+    <Object Type="Program" Language="IEC">LECM_Tx</Object>
+    <Object Type="Program" Language="IEC">CMM_Rx</Object>
+    <Object Type="Program" Language="IEC">CMM_Tx</Object>
+  </Objects>
+</Package>

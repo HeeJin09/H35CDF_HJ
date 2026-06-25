@@ -1,0 +1,82 @@
+#ifndef _DEFAULT_757602046
+#define _DEFAULT_757602046
+#include <bur/plctypes.h>
+#include <bur/plc.h>
+
+#ifdef __cplusplus 
+extern "C" 
+{
+#endif
+	#include <operator.h>
+	#include <runtime.h>
+	#include <standard.h>
+	#include <asstring.h>
+	#include <AsIORTI.h>
+	#include <AsBrMath.h>
+	#include <MpBase.h>
+	#include <AsBrStr.h>
+	#include <astime.h>
+	#include <CAN_Lib.h>
+	#include <brsystem.h>
+	#include <sys_lib.h>
+	#include <AsIOAcc.h>
+	#include <FileIO.h>
+	#include <AsMbTCP.h>
+	#include <AsARCfg.h>
+	#include <AsUSB.h>
+	#include <AsZip.h>
+	#include <ArCan.h>
+	#include <dvframe.h>
+	#include <DataObj.h>
+	#include <AsIecCon.h>
+	#include <MpAlarmX.h>
+	#include <MpFile.h>
+	#include <DRV_mbus.h>
+	#include <SK_Std.h>
+	#include <J1939.h>
+	#include <IoCore.h>
+	#include <MbusRTU.h>
+	#include <Common.h>
+	#include <DW_Ascii.h>
+	#include <DW_MpError.h>
+	#include <DW_MpNet.h>
+	#include <Counter.h>
+#ifdef __cplusplus
+};
+#endif
+
+#include <mpcomponentsVAR.h>
+#include <globalTYP.h>
+#include <globalVAR.h>
+#include <global/io/processdata/gioVAR.h>
+#include <global/io/mappingdata/gmappingTYP.h>
+#include <global/io/mappingdata/gmappingVAR.h>
+#include <global/gengspecVAR.h>
+#include <global/gmiscellaneousVAR.h>
+#include <baseframe/icnintf/gicnintfTYP.h>
+#include <baseframe/icnintf/gicnintfVAR.h>
+#include <baseframe/ioctrl/giomonTYP.h>
+#include <baseframe/ioctrl/giomonVAR.h>
+#include <baseframe/ioctrl/gforceTYP.h>
+#include <baseframe/ioctrl/gforceVAR.h>
+#include <baseframe/parameters/gparamVAR.h>
+#include <communication/gcommVAR.h>
+#include <communication/can/lecmTYP.h>
+#include <communication/can/lecmVAR.h>
+#include <communication/can/cmmTYP.h>
+#include <communication/can/cmmVAR.h>
+#include <reactioin/gpickupTYP.h>
+#include <reactioin/gpickupVAR.h>
+#include <testprogram/var/gtestvarVAR.h>
+#include <testprogram/var/gtestvarsfVAR.h>
+#include <source/initsetting/deivcelink/gxdevlinkTYP.h>
+#include <source/initsetting/deivcelink/gxdevlinkVAR.h>
+#include <source/initsetting/settingparameter/gxsetparTYP.h>
+#include <source/initsetting/settingparameter/gxsetparVAR.h>
+#include <chkrunhour/gvarrunhrVAR.h>
+#include <chkrunhour/gtyperunhrTYP.h>
+#include <chksn/gsnparamVAR.h>
+#include <settime/gvarsetplctimeVAR.h>
+#include <ioframework/iohwinfoVAR.h>
+#include <ioframework/ioframeworkVAR.h>
+#endif

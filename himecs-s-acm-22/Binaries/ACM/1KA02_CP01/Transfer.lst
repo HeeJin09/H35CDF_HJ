@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio Version=3.0?>
+<Transfer xmlns="http://br-automation.co.at/AS/Transfer">
+  <OperatingSystem Version="S4.93"/>
+  <Hardware Target="SG4"/>
+  <Operation Delete="gCheckSCRC.br"/>
+  <Operation Delete="SetPlcTime.br"/>
+  <Operation Delete="MbRtuSlave.br"/>
+  <Operation Delete="MbTcpSlave.br"/>
+  <Operation Delete="ParFile.br"/>
+  <Operation Delete="IpSetting.br"/>
+  <Operation Delete="UsbDevLink.br"/>
+  <Operation Delete="CheckPl.br"/>
+  <Operation Delete="IDInfoImpo.br"/>
+  <Operation Delete="IoBinding.br"/>
+  <Operation Delete="AcmIcnTx.br"/>
+  <Operation Delete="IoHwStatus.br"/>
+  <Operation Delete="AdapterPre.br"/>
+  <Operation Delete="AdapterPos.br"/>
+  <Operation Delete="IoForce.br"/>
+  <Operation Delete="AcmIcnRx.br"/>
+  <Operation Delete="DW_MpError.br"/>
+  <Operation Delete="DW_Ascii.br"/>
+  <Operation Delete="DRV_mbus.br"/>
+  <Operation Delete="DW_MpNet.br"/>
+  <Operation Delete="AsUSB.br"/>
+  <Operation Delete="FileIO.br"/>
+  <Operation Delete="IoCore.br"/>
+  <Operation Delete="Common.br"/>
+  <Operation Delete="AsIecCon.br"/>
+  <Operation Delete="astime.br"/>
+  <Operation Delete="AsARCfg.br"/>
+  <Operation Delete="dvframe.br"/>
+  <Operation Delete="DataObj.br"/>
+  <Operation Download="ashwd.br" Memory="SystemROM"/>
+  <Operation Download="asfw.br" Memory="SystemROM"/>
+  <Operation Download="arconfig.br" Memory="SystemROM"/>
+  <Operation Download="sysconf.br" Memory="SystemROM"/>
+  <Operation Restart="warm"/>
+  <Operation Download="TCData.br" Memory="SystemROM"/>
+  <Operation Download="udbdef.br" Memory="UserROM"/>
+  <Operation Download="iomap.br" Memory="UserROM"/>
+  <Operation Download="ashwac.br" Memory="UserROM"/>
+  <Operation Download="Role.br" Memory="UserROM"/>
+  <Operation Download="User.br" Memory="UserROM"/>
+  <Operation Download="runtime.br" Memory="UserROM"/>
+  <Operation Download="standard.br" Memory="UserROM"/>
+  <Operation Download="AsBrStr.br" Memory="UserROM"/>
+  <Operation Download="asstring.br" Memory="UserROM"/>
+  <Operation Download="DataObj.br" Memory="UserROM"/>
+  <Operation Download="dvframe.br" Memory="UserROM"/>
+  <Operation Download="AsARCfg.br" Memory="UserROM"/>
+  <Operation Download="astime.br" Memory="UserROM"/>
+  <Operation Download="AsIecCon.br" Memory="UserROM"/>
+  <Operation Download="Common.br" Memory="UserROM"/>
+  <Operation Download="IoCore.br" Memory="UserROM"/>
+  <Operation Download="FileIO.br" Memory="UserROM"/>
+  <Operation Download="AsUSB.br" Memory="UserROM"/>
+  <Operation Download="DW_MpNet.br" Memory="UserROM"/>
+  <Operation Download="DRV_mbus.br" Memory="UserROM"/>
+  <Operation Download="DW_Ascii.br" Memory="UserROM"/>
+  <Operation Download="DW_MpError.br" Memory="UserROM"/>
+  <Operation Download="MASTER.br" Memory="UserROM"/>
+  <Operation Download="datamod.br" Memory="UserROM"/>
+  <Operation Download="AcmIcnRx.br" Memory="UserROM"/>
+  <Operation Download="IoForce.br" Memory="UserROM"/>
+  <Operation Download="AdapterPos.br" Memory="UserROM"/>
+  <Operation Download="AdapterPre.br" Memory="UserROM"/>
+  <Operation Download="IoHwStatus.br" Memory="UserROM"/>
+  <Operation Download="AcmIcnTx.br" Memory="UserROM"/>
+  <Operation Download="IoBinding.br" Memory="UserROM"/>
+  <Operation Download="IDInfoImpo.br" Memory="UserROM"/>
+  <Operation Download="CheckPl.br" Memory="UserROM"/>
+  <Operation Download="UsbDevLink.br" Memory="UserROM"/>
+  <Operation Download="IpSetting.br" Memory="UserROM"/>
+  <Operation Download="ParFile.br" Memory="UserROM"/>
+  <Operation Download="MbTcpSlave.br" Memory="UserROM"/>
+  <Operation Download="MbRtuSlave.br" Memory="UserROM"/>
+  <Operation Download="SetPlcTime.br" Memory="UserROM"/>
+  <Operation Download="gCheckSCRC.br" Memory="UserROM"/>
+</Transfer>

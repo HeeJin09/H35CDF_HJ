@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PIPCONFIG>
+	<InstallationSettings>
+		<ForceInitialInstallation>0</ForceInitialInstallation>
+		<AllowInitialInstallation>1</AllowInitialInstallation>
+		<IgnoreVersion>1</IgnoreVersion>
+		<AllowPartitioning>0</AllowPartitioning>
+		<Reboot>0</Reboot>
+		<CiR>0</CiR>
+		<KeepPvValues>0</KeepPvValues>
+		<ExecuteEI>1</ExecuteEI>
+		<ConsistentInstallation>1</ConsistentInstallation>
+	</InstallationSettings>
+	<!--Warning: Do not edit beyond this line-->
+	<Info>
+		<ConfigId>HiMECS_S_AcmBasicStr</ConfigId>
+		<CompatibleCpuCode></CompatibleCpuCode>
+		<OrderNo>X20CP1382</OrderNo>
+		<ArType>AR Embedded</ArType>
+		<ConfigVersion>1.1.10</ConfigVersion>
+		<PartitionInfos>
+			<Part1>33554432</Part1>
+			<Part2>65037904</Part2>
+			<Part3>15815860</Part3>
+		</PartitionInfos>
+	</Info>
+	<Commands>
+		<processTrsfm srcPath="artransfer.br" />
+	</Commands>
+</PIPCONFIG>

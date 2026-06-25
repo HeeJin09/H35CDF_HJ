@@ -1,0 +1,43 @@
+(********************************************************************
+ * Copyright: COPYRIGHT (C) B&R, KOREA
+ ********************************************************************
+ * File: zipArchive.var
+ * Author: Seungchel Seo 
+ * Created: February 26, 2022
+ ********************************************************************
+ * Local variables of program zipArchive
+ ********************************************************************)
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*File handling*)
+VAR
+	Handling : FileHandling_typ := (0); (*Handlingdata for this fileio example*)
+	Error : UINT; (*return value from FileIoGetSysError()*)
+	Counter : UINT; (*Conuter for list file*)
+	ReadData : fiDIR_READ_EX_DATA; (*data-structure for command bDirRead*)
+	memsetstatus : UDINT; (*Address of the byte following the initialized bytes in the destination memory*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*Directory handling*)
+VAR
+	DirCreate_0 : DirCreate; (*The DirCreate FBK is used to create directories*)
+	DirDeleteEx_0 : DirDeleteEx; (*The DirDeleteEx FBK can be used to delete a directory*)
+END_VAR
+(*-----------------------------------------------------------------------------------------------------------------------------------------*)
+(*zipArchive*)
+VAR
+	StartZipArchive : BOOL; (*Start command of zipArchive*)
+	zipArchive_0 : zipArchive; (*Group several files together and to compress the result*)
+	ArchiveFile : STRING[80]; (*Gun zip file name*)
+	sStep : DINT; (*Step variable (255 = error step)*)
+	idxTargetFile : UDINT(TREND..TOTAL_TARGET_FILE) ; (*Array Index of target file*)
+	idxTargetFileList : UDINT; (*Array index of TargetFileName (Trend, Configuration, Setting)*)
+	idxDirFileList : UDINT; (*Array index of archive directory*)
+	TotalNumFile : UINT; (*Total file number on archive directory*)
+	TargetFileName : ARRAY[0..2] OF STRING[40]; (*Target files name to compress*)
+	TimeoutCount : UINT; (*Timeout counter*)
+	ErrorText : STRING[80]; (*Error text of state machine*)
+	old_zipArchive_file_name : STRING[32]; (*Previous zipArchive file name*)
+END_VAR
+VAR CONSTANT
+	MAX_NUM_ARCHIVE_FILE : UINT := 350; (*Max number of zipArchive files*)
+END_VAR

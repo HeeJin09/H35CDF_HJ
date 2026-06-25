@@ -1,0 +1,15 @@
+VAR RETAIN
+	usiTestRetain : USINT;
+END_VAR
+(*//*)
+VAR
+	abPmaxIn : ARRAY[0..9] OF LREAL;
+	abPmaxSwOut : ARRAY[0..9] OF LREAL;
+END_VAR
+(*
+//*)
+VAR
+	dTestCpara2036 : LREAL;
+	FB_TON_CLICK_POS : ARRAY[0..2] OF TON;
+	FB_TON_CLICK_NEG : ARRAY[0..2] OF TON;
+END_VAR

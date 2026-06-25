@@ -1,0 +1,54 @@
+VAR
+	Mod_Step : INT;
+	Modbus_TEST_ON : BOOL;
+	Modbus_TEST_FAIL : BOOL;
+	Modbus_TEST_Address : INT;
+	AcmMod : ARRAY[0..499] OF INT;
+	abAcmPowerLinkStatus : ARRAY[0..1] OF BOOL;
+	Modbus_inputST : ARRAY[0..2999] OF BOOL;
+END_VAR
+(**)
+VAR
+	stAcmVer1 : STRING[2];
+	stAcmVer2 : STRING[2];
+	stAcmVer3 : STRING[2];
+	stAcmVer4 : STRING[2];
+END_VAR
+(**)
+VAR
+	iAcmVer : ARRAY[0..3] OF INT;
+	Modbus_input : ARRAY[0..1999] OF INT;
+END_VAR
+(*
+//*)
+VAR
+	iAcmCpuTemp : INT;
+	iAcmCoolingPlateTemp : INT;
+END_VAR
+(*
+//*)
+VAR
+	udiAcmSn : UDINT;
+	uiAcmModId : UINT;
+	iMcmCpuTemp : INT;
+	iEsmCpuTemp : INT;
+END_VAR
+(*//SCR communication data*)
+VAR
+	iScrStatusInput : ARRAY[0..19] OF INT;
+	SCR_hold11_1 : ARRAY[0..19] OF INT;
+	SCR_hold11 : ARRAY[0..19] OF INT;
+END_VAR
+(*//IP_ADDRESS*)
+VAR
+	IP_ACM_IF2_DATA : ARRAY[0..8] OF STRING[2];
+	IP_ACM_IF3_DATA : ARRAY[0..8] OF STRING[2];
+	IP_ACM_IF3 : ARRAY[0..7] OF INT;
+	IP_ACM_IF2 : ARRAY[0..7] OF INT;
+	uiSCRCnt : UDINT;
+	uiSCRCnt_1 : UDINT;
+	PAST_SCR_1 : INT;
+	PAST_SCR : INT;
+	bSCRCommFlag : BOOL;
+	bSCRCommFlag_1 : BOOL;
+END_VAR

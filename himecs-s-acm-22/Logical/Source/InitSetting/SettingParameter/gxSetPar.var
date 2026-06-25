@@ -1,0 +1,30 @@
+(*
+// Global variable for IP setting*)
+VAR
+	gMpNetIp1 : gMpNetIp_typ := (0); (*// for IF2*)
+	gMpNetIp2 : gMpNetIp_typ := (0); (*// for IF3*)
+END_VAR
+(*
+// Global variable for parmeter setting file handling*)
+VAR
+	gParFile : gParFile_typ;
+END_VAR
+(*
+// Global constant variable for parameter setting file handling*)
+VAR CONSTANT
+	MAX_FILE_DATA_SIZE : UINT := 700;
+	MAX_FILE_DATA_SIZE_MINUS_ONE : UINT := MAX_FILE_DATA_SIZE-1;
+	NUM_PAR_REAL_DATA : USINT := 40;
+	NUM_PAR_REAL_DATA_MINUS_ONE : USINT := NUM_PAR_REAL_DATA-1;
+END_VAR
+(*
+// Global variable to save setting variables*)
+VAR
+	gstrHtSd : gtypVarSet;
+	gstrOverSpeedLimit : gtypVarSet;
+	gstrOverSpeedTestLimit : gtypVarSet;
+	gastrLoSd_X : gtypVarArrSet;
+	gastrLoSd_Y : gtypVarArrSet;
+	gastrLoSdTmp_X : ARRAY[0..4] OF STRING[16];
+	gastrLoSdTmp_Y : ARRAY[0..4] OF STRING[16];
+END_VAR

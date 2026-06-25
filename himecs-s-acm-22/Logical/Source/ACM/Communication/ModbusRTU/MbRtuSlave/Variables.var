@@ -1,0 +1,62 @@
+(*
+
+// Modbus RTU comm function block*)
+VAR
+	FB_MB_Open : MBSOpen; (*0 is not used. 1 ~ 9*)
+	FB_MB_Slave : MBSlave;
+	FB_MB_Close : MBSClose;
+	FB_MB_Open2 : MBSOpen; (*0 is not used. 1 ~ 9*)
+	FB_MB_Slave2 : MBSlave;
+	FB_MB_Close2 : MBSClose;
+END_VAR
+(*
+// Modbus RTU for Slave1*)
+VAR
+	nMbSlaveState : MbSlave_enum;
+	nCommIdent : UDINT;
+	nMbSlaveErrStatus : UINT;
+	bMbSlaveErrReset : BOOL;
+	nTimeCount : USINT;
+END_VAR
+(*
+// Modbus RTU for Slave1*)
+VAR
+	nMbSlaveState2 : MbSlave_enum;
+	nCommIdent2 : UDINT;
+	nMbSlaveErrStatus2 : UINT;
+	bMbSlaveErrReset2 : BOOL;
+	nTimeCount2 : USINT;
+END_VAR
+(*
+// Index counter*)
+VAR
+	uiCnt : UINT;
+END_VAR
+VAR CONSTANT
+	MAX_LEN_DESC_INPUT : UINT := 3000;
+	MAX_LEN_INPUT_REGISTER : UINT := 2000;
+END_VAR
+(*
+// Serial configuration*)
+VAR
+	usiMbusRtuSlaveId : USINT;
+	usiMbusRtuBaud : USINT;
+	usiMbusRtuDb : USINT;
+	usiMbusRtuSb : USINT;
+	usiMbusRtuParity : USINT;
+	usiSerialMode : USINT;
+END_VAR
+(**)
+VAR
+	sMbusRtuConfig : STRING[80];
+	sMbusRtuConfigAddr : UDINT;
+END_VAR
+VAR CONSTANT
+	sFixedWord1 : STRING[80] := '/PHY=RS485 /PA=';
+	sFixedWord2 : STRING[80] := ' /DB=';
+	sFixedWord3 : STRING[80] := ' /SB=';
+	sFixedWord4 : STRING[80] := ' /BD=';
+END_VAR
+VAR
+	sTempString : STRING[80];
+END_VAR

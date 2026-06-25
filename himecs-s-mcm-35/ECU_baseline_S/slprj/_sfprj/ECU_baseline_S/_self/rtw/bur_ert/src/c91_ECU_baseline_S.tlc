@@ -1,0 +1,361 @@
+%implements "chartSource" "C"
+%function ChartConfig(block, system) void
+  %createrecord chartConfiguration { ...
+          executeAtInitialization  0 ...
+  }
+  %return chartConfiguration
+%endfunction
+%function ChartDataMap(block, system) void
+  %createrecord ChartDataElements {\
+    NumChartData   49 \
+    ChartDataDefaults {\
+      RecordType   "ChartData"\
+      Dimensions   []\
+      IsTestPoint  0\
+    }\
+    ChartData {\
+      Name         "is_ALTER_MP_TEST_SEL_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ALTER_MP_TEST_SEL_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ALTER_RESET_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ALTER_RESET_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_1_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_1_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_1_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_1_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_2_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_2_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_2_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_2_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_3_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_3_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_3_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_3_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_4_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_4_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_4_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_4_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_5_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_5_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_5_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_5_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_6_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_6_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_6_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_6_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_7_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_7_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_7_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_7_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_8_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_8_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_8_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_8_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_9_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_9_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_9_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_9_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GT_EX_TEMP_10_L1"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_10_L1"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_10_L1.GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO_0"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "GT_SOC_EX_TEMP_L1_GRU_.GT_EX_TEMP_10_L1.GRU.CKECK.PRO_0"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ALTER_MP_TEST_GRU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ALTER_MP_TEST_GRU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ALTER_MP_TEST_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "ALTER_MP_TEST_GRU.ALTER_MP_TEST_BLK.ALTER_MP_TEST_PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "sfEvent"\
+      Description  "ActiveChartEvent"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_active_c91_ECU_baseline_S"\
+      Description  "StateIsActive"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i1"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i2"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i3"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i4"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i5"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i6"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i7"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i8"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i9"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i10"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i11"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i12"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i13"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+  }
+  %return ChartDataElements
+%endfunction

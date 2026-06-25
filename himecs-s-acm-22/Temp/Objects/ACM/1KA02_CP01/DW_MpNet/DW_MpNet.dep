@@ -1,0 +1,10 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNet.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNet.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpNet/DW_MpNetState.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/AsARCfg/AsARCfg.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/standard/standard.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/asstring/asstring.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsARCfg/AsARCfg.var
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_Ascii/DW_Ascii.var
+$(AS_PROJECT_PATH)/Logical/Libraries/DongwooKwon/DW_MpError/DW_MpError.var
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var

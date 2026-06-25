@@ -1,0 +1,11 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.fun
+$(AS_PROJECT_PATH)/Logical/Libraries/AsBrStr/AsBrStr.fun
+$(AS_PROJECT_PATH)/Logical/FileSystem/IDInfoImport/IDInfoImport.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.var
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var
+$(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/IDInfoImport/IDInfoImport.typ
+$(AS_PROJECT_PATH)/Logical/FileSystem/FileSystem.var
+$(AS_PROJECT_PATH)/Logical/IOFramework/IoFramework.var
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.typ

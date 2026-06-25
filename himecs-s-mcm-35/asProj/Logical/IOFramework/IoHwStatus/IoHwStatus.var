@@ -1,0 +1,18 @@
+(********************************************************************
+ * Task    : IoHwStatus
+ * File    : IoHwStatus.var
+ * Purpose : Local variables for MCM module-level hardware status
+ ********************************************************************)
+VAR
+    IoHwStatusEnable : BOOL := TRUE;
+    IoHwStatusReady  : BOOL := FALSE;
+    IoHwStatusRun    : BOOL := FALSE;
+    IoHwStatusError  : BOOL := FALSE;
+
+    ModuleIndex : UINT;
+    ModuleFail  : BOOL;
+
+    HwStatusUpdateCounter : UDINT;
+    HwStatusErrorCounter  : UDINT;
+    HwStatusModuleFailCount : UDINT;
+END_VAR

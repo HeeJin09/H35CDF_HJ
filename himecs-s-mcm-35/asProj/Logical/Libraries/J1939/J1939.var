@@ -1,0 +1,30 @@
+(*================================================================================
+ J1939.var
+================================================================================
+ Description:
+   Global variables and constants used by the J1939 stack.
+
+ Contents:
+   - PGN definitions
+   - Scaling factors
+   - Global configuration references
+
+ Notes:
+   - These variables are shared across Tx/Rx modules
+   - Should remain lightweight and deterministic
+
+================================================================================*)
+(* Source Address Definitions *)
+VAR CONSTANT
+	SA_LECM_MIN : USINT := 16#65; (*101d, LECM Starting Node Address (LECM#1) *)
+	SA_LECM_MAX : USINT := 16#69; (*105d, LECM Ending Node Address (LECM#5) *)
+	SA_RTCDC : USINT := 16#65; (*101d, RTCDC Module Source Address *)
+	SA_KMM : USINT := 16#66; (*102d, KMM Module Source Address *)
+	SA_CMM : USINT := 16#6A; (*106d, CMM: Source Address *)
+END_VAR
+(*KMM PGNs*)
+VAR CONSTANT
+	PGN_KNOCK_AUX_STATUS : UDINT := 16#FC95; (*64661d, Knock/AUX Status *)
+	PGN_KMM_KNOCK_INFO_START : UDINT := 16#F03A; (*61498d, Knock Information1 PGN*)
+	PGN_KMM_KNOCK_INFO_END : UDINT := 16#F043; (*61507d, Knock Information10 PGN*)
+END_VAR

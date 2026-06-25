@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Parameters>
+  <Connection>
+    <DeviceParameters>/IF=tcpip /LOPO=11159 /SA=1</DeviceParameters>
+    <ConnectionParameters>/COMT=2500 /AM=* /DAIP=172.16.9.101 /REPO=11159 /ANSL=1 /PT=11169</ConnectionParameters>
+  </Connection>
+  <AsProject>
+    <ApjFullFileName>D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\asProj\HiMECS_S_Mcm.apj</ApjFullFileName>
+    <ProjectName>HiMECS_S_Mcm</ProjectName>
+    <ActiveConfigurationName>HiMECS_S_Mcm1x</ActiveConfigurationName>
+    <LicenseDataFolder>D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\asProj\Temp\Objects\HiMECS_S_Mcm1x\2KA01_CP01</LicenseDataFolder>
+  </AsProject>
+  <General>
+    <DeleteParameterFile>false</DeleteParameterFile>
+  </General>
+</Parameters>

@@ -1,0 +1,9 @@
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.fun
+$(AS_PROJECT_PATH)/Logical/FileSystem/SetFileHandling/SetFileHandling.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/SetFileHandling/SetFileHandling.typ
+$(AS_PROJECT_PATH)/Logical/Global.var
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.var
+$(AS_PROJECT_PATH)/Logical/Libraries/runtime/runtime.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/FileSystem.var
+$(AS_PROJECT_PATH)/Logical/FileSystem/FileSystem.typ
+$(AS_PROJECT_PATH)/Logical/Libraries/FileIO/FileIO.typ
