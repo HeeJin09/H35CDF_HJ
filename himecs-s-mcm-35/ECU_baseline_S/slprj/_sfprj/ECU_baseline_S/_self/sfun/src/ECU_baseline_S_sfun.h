@@ -27,7 +27,7 @@
 #define rtNaNF                         ((real32_T)mxGetNaN())
 #define rtIsNaN(X)                     ((int)mxIsNaN(X))
 #define rtIsInf(X)                     ((int)mxIsInf(X))
-#include "slcc_interface_QAl7lwekdsjF7siSPUjnnC.h"
+#include "slcc_interface_vR35E9EUY4DoxbW6NTV10F.h"
 #include "sl_sfcn_cov/sl_sfcn_cov_bridge.h"
 
 /* Forward Declarations */

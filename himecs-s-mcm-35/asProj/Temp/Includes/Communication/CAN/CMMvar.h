@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_20_
-#define _BUR_1782344778_20_
+#ifndef _BUR_1782804238_20_
+#define _BUR_1782804238_20_
 
 #include <bur/plctypes.h>
 
@@ -54,5 +54,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Communication/CAN/CMM.var\\\" scope \\\"gl
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_20_ */
+#endif /* _BUR_1782804238_20_ */
 

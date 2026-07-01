@@ -15,7 +15,7 @@
 #define	DO_DEGASING_VALVE_2        							7
 #define	DO_MCM_FAN_START                                    8 // 2020.06.09 �߰�(�赿��)
 #define	DO_CONTROL_AIR_VALVE        						9 //chs (����) 2020.6.18 D0 -> DO -> 2022.09.07 DO_CONTROL_AIR_VALVE ����
-#define	DO_MCM_RSVD_01_11        							10
+#define	DO_DVT_VALVE_3          							10 // khs 26.06.24
 #define	DO_MCM_RSVD_01_12        							11
 #define	DO_MCM_RSVD_01_13        							12
 #define	DO_MCM_RSVD_01_14        							13
@@ -154,7 +154,7 @@
 #define	AI_LO_PILOT_PUMP_PR                     12 // LO pressure, pilot FO HP pump inlet
 #define AI_MCP_RSVD_02_06                       13
 #define AI_DVT_CON_AIR_PR_2                     14 // khs 26.05.21 AI_MCP_RSVD_02_07 --> AI_DVT_CON_AIR_PR_2
-#define AI_MCP_RSVD_02_08						15
+#define AI_DVT_CON_AIR_PR_3						15 // khs 26.06.24 e-DVT
 
 // MCP RTD (2KA14)
 #define	AI_CA_TEMP_ENG                          16

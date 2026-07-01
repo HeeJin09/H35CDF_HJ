@@ -432,7 +432,7 @@ static void mdl_setup_runtime_resources_c45_ECU_baseline_S
     &chartInstance->c45_mlFcnLineNumber, &chartInstance->c45_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c45_covrtInstance, 19U, 1U,
-    32U, 1938U);
+    32U, 1939U);
   covrtChartInitFcn(chartInstance->c45_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c45_covrtInstance, 0U, 4U, false, false,
                     false, 0U, &c45_decisionTxtStartIdx, &c45_decisionTxtEndIdx);
@@ -2041,18 +2041,18 @@ const char* sf_c45_ECU_baseline_S_get_post_codegen_info(void)
     "IF5ZAOdb4F91H4tQp1MLRKocZRuKuQsqAuh4tC+VHgIq+Xof5x4H8OniqU1KBNC36fRd8GinPoH",
     "4BicV3cSaAbn177U/1a4noC5d9r4h8GHK3+96rv5hKnfhObWAfvvXYcELiaPXT95u0EevWjNOjx",
     "0JrU3ntrf3vn83deQFIGH767+IksnYTSf77763VZ6/j7N28v3nn2hvhzf1kktpAGcfpWgnoEFeF",
-    "ecaRRdGoUoS6DWzgSSaDvoAl0Er2ITnuYpcVJ65R9ce1u8c5/1z5be/avTYwvoH1wtcWTPvP4CV",
-    "+8l2lny7FsmMtnNN06o1q0UiEW0Z1DsDk+bQp5ctgWRE+KHKOCYoO+gdvOqUVdx5MnYKx7PH9o0",
-    "l0dCxd3n/HS5zbOG6aq1NC7nHjyivMEl7uVevz/c6D3ODHeYxwPEkfHPborId8Tn2x7H9Ukwpy+",
-    "opryvF0B19vHxVjv/u8esP/NeV6/dbu9PruS6Y7F7oj844PyVzOKOgD/2Uf6+0rrb8Gjq+6Q/sb",
-    "vkf76xfURn/xkenpmrpDMD6a3sOtRSjoav+oDoqew8hpUP1HOzyXzxexcJhOJL32I42HHJuEOx8",
-    "Nu+2CSfz5fTOVnlEw6In/xkOiv275o87DHTDa74/rb5+O/r53/dHT8P/PovkA7o7+rfdZZ4vcoT",
-    "u7qkN8uNDc/HYnf1Yj7b0Hl9fY9kleUeOFsmk/PgL23zmkM23rilyHtuHn+U8Zg7v2x9sJLSYaN",
-    "VU7dv5s0s2ct+f/IjSKLYN79fzD3Yx8CDRDHlinTzWX+/MSpiYH2Nf4PEgs6qg==",
+    "ecaRRdGoUoS6DWzgSSaDvoBfhPo1OepilxUnrlH1x7W7xzn/XPlt79q9NjC+gfXC1xZM+8/gJX7",
+    "yXaWfLsWyYy2c03TqjWrRSIRbRnUOwOT5tCnly2BZET4oco4Jig76B286pRV3HkydgrHs8f2jSX",
+    "R0LF3ef8dLnNs4bpqrU0LucePKK8wSXu5V6/P9zoPc4Md5jHA8SR8c9uish3xOfbHsf1STCnL6i",
+    "mvK8XQHX28fFWO/+7x6w/815Xr91u70+u5LpjsXuiPzjg/JXM4o6AP/ZR/r7SutvwaOr7pD+xu+",
+    "R/vrF9RGf/GR6emaukMwPprew61FKOhq/6gOip7DyGlQ/Uc7PJfPF7FwmE4kvfYjjYccm4Q7Hw2",
+    "77YJJ/Pl9M5WeUTDoif/GQ6K/bvmjzsMdMNrvj+tvn47+vnf90dPw/8+i+QDujv6t91lni9yhO7",
+    "uqQ3y40Nz8did/ViPtvQeX19j2SV5R44WyaT8+AvbfOaQzbeuKXIe24ef5TxmDu/bH2wktJho1V",
+    "Tt2/mzSzZy35/8iNIotg3v1/MPdjHwINEMeWKdPNZf78xKmJgfY1/g/wNDqo",
     ""
   };
 
-  static char newstr [3065] = "";
+  static char newstr [3061] = "";
   newstr[0] = '\0';
   for (i = 0; i < 42; i++) {
     strcat(newstr, encStrCodegen[i]);

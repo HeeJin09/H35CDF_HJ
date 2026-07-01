@@ -140,7 +140,7 @@ static void mdl_setup_runtime_resources_c89_ECU_baseline_S
     &chartInstance->c89_mlFcnLineNumber, &chartInstance->c89_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c89_covrtInstance, 1U, 0U, 1U,
-    1969U);
+    1970U);
   covrtChartInitFcn(chartInstance->c89_covrtInstance, 0U, false, false, false);
   covrtStateInitFcn(chartInstance->c89_covrtInstance, 0U, 0U, false, false,
                     false, 0U, &c89_decisionTxtStartIdx, &c89_decisionTxtEndIdx);

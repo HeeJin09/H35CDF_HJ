@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_32_
-#define _BUR_1782344778_32_
+#ifndef _BUR_1782804238_32_
+#define _BUR_1782804238_32_
 
 #include <bur/plctypes.h>
 
@@ -29,5 +29,5 @@ __asm__(".ascii \"iecfile \\\"Logical/chkRunHour/gTypeRunHr.typ\\\" scope \\\"gl
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_32_ */
+#endif /* _BUR_1782804238_32_ */
 

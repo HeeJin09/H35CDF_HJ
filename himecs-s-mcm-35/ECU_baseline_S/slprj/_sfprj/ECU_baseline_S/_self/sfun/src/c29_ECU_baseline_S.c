@@ -139,7 +139,7 @@ static void mdl_setup_runtime_resources_c29_ECU_baseline_S
     &chartInstance->c29_mlFcnLineNumber, &chartInstance->c29_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c29_covrtInstance, 2U, 0U, 1U,
-    1932U);
+    1933U);
   covrtChartInitFcn(chartInstance->c29_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c29_covrtInstance, 0U, 1U, false, false,
                     false, 0U, &c29_decisionTxtStartIdx, &c29_decisionTxtEndIdx);
@@ -191,7 +191,7 @@ static void sf_gateway_c29_ECU_baseline_S(SFc29_ECU_baseline_SInstanceStruct
     chartInstance->c29_JITTransitionAnimation[0U] = 1U;
     chartInstance->c29_is_active_INIT_MPC_LOGIC_PARA = 1U;
     sECU_baseline_SLocalData.m_m_STEP[0] = true;
-    FUNC_LOOKUPTABLE_INIT_QAl7lwekdsjF7siSPUjnnC();
+    FUNC_LOOKUPTABLE_INIT_vR35E9EUY4DoxbW6NTV10F();
     sECU_baseline_SLocalData.m_m_OP_MODE = (uint16_T)STOPPED;
     sECU_baseline_SLocalData.m_m_MODE = (uint16_T)DIESEL;
     sECU_baseline_SLocalData.m_m_STEP_MODE = (uint16_T)DIESEL;

@@ -234,7 +234,7 @@ static void mdl_setup_runtime_resources_c39_ECU_baseline_S
     &chartInstance->c39_mlFcnLineNumber, &chartInstance->c39_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c39_covrtInstance, 4U, 0U, 2U,
-    1939U);
+    1940U);
   covrtChartInitFcn(chartInstance->c39_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c39_covrtInstance, 0U, 2U, false, false,
                     false, 0U, &c39_decisionTxtStartIdx, &c39_decisionTxtEndIdx);
@@ -924,7 +924,7 @@ static void init_simulink_io_address(SFc39_ECU_baseline_SInstanceStruct
   chartInstance->c39_dsmdiag_dSpChargeAirPr = (boolean_T)
     ssGetDSMBlockDiagnosticsEnabled_wrapper(chartInstance->S, 0,
     "dSpChargeAirPr");
-  get_CMEM_REF_CHARGE_AIR_PR_addr_QAl7lwekdsjF7siSPUjnnC
+  get_CMEM_REF_CHARGE_AIR_PR_addr_vR35E9EUY4DoxbW6NTV10F
     (&chartInstance->c39_CMEM_REF_CHARGE_AIR_PR);
 }
 

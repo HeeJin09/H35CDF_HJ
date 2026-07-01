@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S.h
  * Author: HHI
- * Last modified by: user1
+ * Last modified by: whj03
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Tue Jun 23 23:59:01 2026
- * Model Version: 9.855
+ * Last modified: Fri Jun 26 14:34:43 2026
+ * Model Version: 9.859
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)
@@ -2669,7 +2669,7 @@ typedef struct {
   uint32_T temporalCounter_i85_jay;    /* '<S374>/COMM_HW' */
   uint32_T temporalCounter_i86_h;      /* '<S374>/COMM_HW' */
   uint32_T temporalCounter_i87_af;     /* '<S374>/COMM_HW' */
-  uint32_T temporalCounter_i89_c;      /* '<S374>/COMM_HW' */
+  uint32_T temporalCounter_i88_o;      /* '<S374>/COMM_HW' */
   uint32_T temporalCounter_i1_g2;      /* '<S373>/CHARGE_AIR' */
   uint32_T temporalCounter_i2_az;      /* '<S373>/CHARGE_AIR' */
   uint32_T temporalCounter_i3_f;       /* '<S373>/CHARGE_AIR' */
@@ -4892,134 +4892,134 @@ typedef struct {
   uint8_T is_PRO_li;                   /* '<S374>/COMM_HW' */
   uint8_T is_ICP_A_2_CF;               /* '<S374>/COMM_HW' */
   uint8_T is_PRO_lh3;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCP_TO_LOP_F;             /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_jl1;                  /* '<S374>/COMM_HW' */
-  uint8_T is_CMM_MODULE_FAIL_GT;       /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_lb;                   /* '<S374>/COMM_HW' */
-  uint8_T is_CMM_MODULE_FAIL_AL;       /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_a1c;                  /* '<S374>/COMM_HW' */
-  uint8_T is_KMM_MODULE_FAIL_AL;       /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_iuj;                  /* '<S374>/COMM_HW' */
-  uint8_T is_KMM_MODULE_COM_FAIL_AL;   /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_na;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ANY_CB_OFF_MCP_AL;        /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_fa2;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ANY_CB_OFF_ACP_AL;        /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ox;                   /* '<S374>/COMM_HW' */
-  uint8_T is_STOP_DO_BY_ESM_AL;        /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_haj;                  /* '<S374>/COMM_HW' */
-  uint8_T is_GT_EGT_CYLPR_BOTH_FAIL_e; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_doi;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_A_MINOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_pap;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_B_MAJOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_en;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_C_MAJOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_b2;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_A_MAJOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_e5x;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_B_MINOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_avu;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ICP_C_MINOR;              /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_dw;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA06_CS01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_pe;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA10_DI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_im4;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA14_DO01_MOD_F_GT;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_mwe;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA18_AI01_MOD_F_GT;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_mkv;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA22_AO03_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_it;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA07_CS02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ps;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA11_DI03_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_enz;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA19_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_j2m;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA23_AO04_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ia1;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA08_DIS01_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_nit;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA12_DI04_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_jyp;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA16_DO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ofd;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA20_AO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_b40;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA24_AO05_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_e0;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA09_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_bu4;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA13_DI05_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_isd;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA17_DO03_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_n3x;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA21_AO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_hqz;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA25_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_fax;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA04_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_db;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ACM_1KA05_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_fkf;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA04_CS01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_fxh;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA08_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_mmj;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA12_AO01_MOD_F_SD;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_p3k;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA16_RTD03_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_jv;                   /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_3KA04_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ocv;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA05_CS02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_awn;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA09_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_bjh;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA13_AO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_m0d;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA17_RTD04_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_b0i;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_3KA05_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ngt;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA06_SI01_MOD_F_SD;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_iiy;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA10_AI01_MOD_F_PT;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_cow;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA14_RTD01_MOD_F_GT; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_iom;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA18_RTD05_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_pl3;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_3KA06_RTD02_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_ifi;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA07_SI02_MOD_F_SD;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_lpyw;                 /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA11_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_m11d;                 /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_2KA15_RTD02_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_mwb;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_3KA03_AI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_jkl;                  /* '<S374>/COMM_HW' */
-  uint8_T is_MCM_4KA03_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_i2;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA03_AI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_bs;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA04_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_iyx;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA05_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_br;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA06_DIS01_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_gc;                   /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA07_DIS02_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_dhp;                  /* '<S374>/COMM_HW' */
-  uint8_T is_ESM_5KA08_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_m1s;                  /* '<S374>/COMM_HW' */
-  uint8_T is_PRO_irp;                  /* '<S374>/COMM_HW' */
   uint8_T is_ESM_w_LOP_RS485;          /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_jl1;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCP_TO_LOP_F;             /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_lb;                   /* '<S374>/COMM_HW' */
+  uint8_T is_CMM_MODULE_FAIL_GT;       /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_a1c;                  /* '<S374>/COMM_HW' */
+  uint8_T is_CMM_MODULE_FAIL_AL;       /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_iuj;                  /* '<S374>/COMM_HW' */
+  uint8_T is_KMM_MODULE_FAIL_AL;       /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_na;                   /* '<S374>/COMM_HW' */
+  uint8_T is_KMM_MODULE_COM_FAIL_AL;   /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_fa2;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ANY_CB_OFF_MCP_AL;        /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ox;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ANY_CB_OFF_ACP_AL;        /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_haj;                  /* '<S374>/COMM_HW' */
+  uint8_T is_STOP_DO_BY_ESM_AL;        /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_doi;                  /* '<S374>/COMM_HW' */
+  uint8_T is_GT_EGT_CYLPR_BOTH_FAIL_c; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_pap;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_A_MINOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_en;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_B_MAJOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_b2;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_C_MAJOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_e5x;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_A_MAJOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_avu;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_B_MINOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_dw;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ICP_C_MINOR;              /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_pe;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA06_CS01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_im4;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA10_DI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_mwe;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA14_DO01_MOD_F_GT;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_mkv;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA18_AI01_MOD_F_GT;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_it;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA22_AO03_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ps;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA07_CS02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_enz;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA11_DI03_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_j2m;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA19_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ia1;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA23_AO04_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_nit;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA08_DIS01_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_jyp;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA12_DI04_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ofd;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA16_DO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_b40;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA20_AO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_e0;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA24_AO05_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_bu4;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA09_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_isd;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA13_DI05_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_n3x;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA17_DO03_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_hqz;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA21_AO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_fax;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA25_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_db;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA04_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_fkf;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ACM_1KA05_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_fxh;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA04_CS01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_mmj;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA08_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_p3k;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA12_AO01_MOD_F_SD;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_jv;                   /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA16_RTD03_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ocv;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_3KA04_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_awn;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA05_CS02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_bjh;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA09_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_m0d;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA13_AO02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_b0i;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA17_RTD04_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ngt;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_3KA05_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_iiy;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA06_SI01_MOD_F_SD;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_cow;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA10_AI01_MOD_F_PT;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_iom;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA14_RTD01_MOD_F_GT; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_pl3;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA18_RTD05_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ifi;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_3KA06_RTD02_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_lpyw;                 /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA07_SI02_MOD_F_SD;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_m11d;                 /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA11_AI02_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_mwb;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_2KA15_RTD02_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_jkl;                  /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_3KA03_AI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_i2;                   /* '<S374>/COMM_HW' */
+  uint8_T is_MCM_4KA03_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_bs;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA03_AI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_iyx;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA04_DI01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_br;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA05_DO01_MOD_F_AL;  /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_gc;                   /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA06_DIS01_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_dhp;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA07_DIS02_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_m1s;                  /* '<S374>/COMM_HW' */
+  uint8_T is_ESM_5KA08_RTD01_MOD_F_AL; /* '<S374>/COMM_HW' */
+  uint8_T is_PRO_ey;                   /* '<S374>/COMM_HW' */
   uint8_T is_active_c38_ECU_baseline_S;/* '<S374>/COMM_HW' */
-  uint8_T temporalCounter_i88_o;       /* '<S374>/COMM_HW' */
+  uint8_T temporalCounter_i89_c;       /* '<S374>/COMM_HW' */
   uint8_T is_CA_TEMP_ENG_SF;           /* '<S373>/CHARGE_AIR' */
   uint8_T is_PRO_nda;                  /* '<S373>/CHARGE_AIR' */
   uint8_T is_CA_TEMP_ENG_H1;           /* '<S373>/CHARGE_AIR' */

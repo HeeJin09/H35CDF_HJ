@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_35_
-#define _BUR_1782344778_35_
+#ifndef _BUR_1782804238_35_
+#define _BUR_1782804238_35_
 
 #include <bur/plctypes.h>
 
@@ -33,5 +33,5 @@ __asm__(".ascii \"iecfile \\\"Logical/IOFramework/IoHwInfo.var\\\" scope \\\"glo
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_35_ */
+#endif /* _BUR_1782804238_35_ */
 

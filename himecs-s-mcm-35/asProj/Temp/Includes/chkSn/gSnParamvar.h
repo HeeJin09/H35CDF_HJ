@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_33_
-#define _BUR_1782344778_33_
+#ifndef _BUR_1782804238_33_
+#define _BUR_1782804238_33_
 
 #include <bur/plctypes.h>
 
@@ -31,5 +31,5 @@ __asm__(".ascii \"iecfile \\\"Logical/chkSn/gSnParam.var\\\" scope \\\"global\\\
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_33_ */
+#endif /* _BUR_1782804238_33_ */
 

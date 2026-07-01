@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_21_
-#define _BUR_1782344778_21_
+#ifndef _BUR_1782804238_21_
+#define _BUR_1782804238_21_
 
 #include <bur/plctypes.h>
 
@@ -32,5 +32,5 @@ __asm__(".ascii \"iecfile \\\"Logical/reACTIOIN/gPickup.typ\\\" scope \\\"global
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_21_ */
+#endif /* _BUR_1782804238_21_ */
 

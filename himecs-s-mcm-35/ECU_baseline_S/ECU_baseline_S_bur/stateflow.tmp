@@ -421,6 +421,8 @@ D_Work_ECU_baseline_S
 ,is_PRO
 ,is_ICP_A_2_CF
 ,is_PRO
+,is_ESM_w_LOP_RS485
+,is_PRO
 ,is_MCP_TO_LOP_F
 ,is_PRO
 ,is_CMM_MODULE_FAIL_GT
@@ -545,8 +547,6 @@ D_Work_ECU_baseline_S
 ,is_PRO
 ,is_ESM_5KA08_RTD01_MOD_F_AL
 ,is_PRO
-,is_PRO
-,is_ESM_w_LOP_RS485
 ,sfEvent
 ,is_active_c38_ECU_baseline_S
 ,temporalCounter_i1

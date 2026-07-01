@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S_private.h
  * Author: HHI
- * Last modified by: user1
+ * Last modified by: whj03
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Tue Jun 23 23:59:01 2026
- * Model Version: 9.855
+ * Last modified: Fri Jun 26 14:34:43 2026
+ * Model Version: 9.859
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)

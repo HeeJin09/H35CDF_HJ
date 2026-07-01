@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_29_
-#define _BUR_1782344778_29_
+#ifndef _BUR_1782804238_29_
+#define _BUR_1782804238_29_
 
 #include <bur/plctypes.h>
 
@@ -90,5 +90,5 @@ __asm__(".ascii \"iecdep \\\"Logical/Source/InitSetting/SettingParameter/gxSetPa
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_29_ */
+#endif /* _BUR_1782804238_29_ */
 

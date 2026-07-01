@@ -5553,7 +5553,12 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
     real_T refCmd = ref + corr;
 
     n = (num > 20) ? 20 : num; 
-    
+    DDEBUG[20] = select;
+	DDEBUG[21] = *(pSF+0) ;
+	DDEBUG[22] = egtdev ; 
+	DDEBUG[27] = *(pSF1+0) ;
+
+
     for(i = 0; i < n; i++)
     {
 		iselect = (unsigned int) select; 
@@ -5565,6 +5570,8 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 			if((iselect !=3) && *(pSF+i)==0 && cmm_cf == false && cmm_sf == true && *(pSF1+i)==0 && (fabs(ref1-*(pMeasured1+i)) >= egtdev)) 
 			{
 				devEGT[i]= 1;
+
+				
 			}
 			if(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true && (*(pMeasured+i) > 0) && devEGT[i]==0 && iselect != 4)
 			{
@@ -5583,11 +5590,13 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 				pid_eFIP_DOI_Cyl_Bal[i].calc(&pid_eFIP_DOI_Cyl_Bal[i]);
 					
 				*(pCylBal+i)=pid_eFIP_DOI_Cyl_Bal[i].Out;
+				if (i == 0 ) DDEBUG[23] = 1000;
+
 				
 			}
-			else if((!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true) && *(pSF1+i)==0 && iselect != 4) || (*(pSF1+i)==0 && iselect == 4))
+			else if((!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true && (*(pMeasured+i) > 0)) && *(pSF1+i)==0 && iselect != 4) || (*(pSF1+i)==0 && iselect == 4))
 			{
-				
+				// (*(pMeasured+i) > 0) 지우기
 				pid_eFIP_DOI_Cyl_Bal[i].Kp = kp1;
 				pid_eFIP_DOI_Cyl_Bal[i].Ki = ki1;
 				pid_eFIP_DOI_Cyl_Bal[i].Kd = 0;
@@ -5598,6 +5607,8 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 				
 				if(fabs(ref1-*(pMeasured1+i)) < (scatterband))	
 				{
+					if (i == 0 ) DDEBUG[23] = 2000;
+					
 				}
 				else
 				{															     			
@@ -5608,6 +5619,8 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 					pid_eFIP_DOI_Cyl_Bal[i].Fdb 		  = fdb; // feedback value
 				
 					pid_eFIP_DOI_Cyl_Bal[i].calc(&pid_eFIP_DOI_Cyl_Bal[i]);
+					if (i == 0 ) DDEBUG[23] = 3000;
+					
 		
 				}
 						
@@ -5615,8 +5628,17 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 			}
 			else if(!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true) && *(pSF1+i)!=0)
 			{
-				
+				if (i == 0 ) DDEBUG[23] = 4000;
+					
 			}
+			else {
+				if (i == 0 ) DDEBUG[23] = 5000;
+				DDEBUG[24] = *(pSF1+0);
+				DDEBUG[25] = *(pSF+0); 
+			}
+
+			DDEBUG[29] = devEGT[0] ; 
+		
 		}
     }
 }

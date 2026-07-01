@@ -18,6 +18,6 @@
     <Build GccVersion="4.1.2" />
     <DefaultTargetMemory Tasks="UserROM" />
     <Safety SafetyRelease="0.0" />
-    <Transfer AddToUserPart="True" AdditionalUserDir="D:\H35CDF\himecs-s-35_Ver3.6.20.T10beta\himecs-s-mcm-35\COSMO files" AllowDowngrade="False" AllowInitialTransfer="True" AllowPartitioning="True" ExecuteInitExitProgram="True" ForceInitialTransfer="False" IdentificationTypeValue="64" IgnoreVersion="True" KeepNonVolatileMemory="False" ModuleSystemForPip="" PreserveVariableValues="False" ProjectConsistent="True" RebootDuringTransfer="False" SavedOfflineInstallationFolder="" SavedPipDestinationFolder="D:\HiMECS_S\himecs-s-mcm\USB File" SavedRuntimeUtilityCenterPackagePath="" TargetIdentificationType="ByStationNumber" TryToBootInRunMode="False" UserFilesIgnoreDifference="False" />
+    <Transfer AddToUserPart="True" AdditionalUserDir="D:\H35CDF\himecs-s-mcm-35_hj\himecs-s-mcm-35\COSMO files" AllowDowngrade="False" AllowInitialTransfer="True" AllowPartitioning="True" ExecuteInitExitProgram="True" ForceInitialTransfer="False" IdentificationTypeValue="64" IgnoreVersion="True" KeepNonVolatileMemory="False" ModuleSystemForPip="" PreserveVariableValues="False" ProjectConsistent="True" RebootDuringTransfer="False" SavedOfflineInstallationFolder="" SavedPipDestinationFolder="D:\HiMECS_S\himecs-s-mcm\USB File" SavedRuntimeUtilityCenterPackagePath="" TargetIdentificationType="ByStationNumber" TryToBootInRunMode="False" UserFilesIgnoreDifference="False" />
   </Configuration>
 </Cpu>

@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782344778_12_
-#define _BUR_1782344778_12_
+#ifndef _BUR_1782804238_12_
+#define _BUR_1782804238_12_
 
 #include <bur/plctypes.h>
 
@@ -34,5 +34,5 @@ __asm__(".ascii \"iecfile \\\"Logical/BaseFrame/IOCtrl/gIoMon.var\\\" scope \\\"
 __asm__(".previous");
 
 
-#endif /* _BUR_1782344778_12_ */
+#endif /* _BUR_1782804238_12_ */
 

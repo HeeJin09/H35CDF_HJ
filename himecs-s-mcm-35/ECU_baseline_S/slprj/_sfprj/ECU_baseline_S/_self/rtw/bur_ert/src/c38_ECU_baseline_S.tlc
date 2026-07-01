@@ -364,6 +364,20 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_ESM_w_LOP_RS485"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "COMM_GRU.ESM_w_LOP_RS485"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "COMM_GRU.ESM_w_LOP_RS485.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "is_MCP_TO_LOP_F"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -1229,20 +1243,6 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "ESM_MODULE_FAIL_GRU.ESM_5KA08_RTD01_MOD_F_AL.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PRO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "COMM_GRU.ESM_w_LOP_RS485.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_ESM_w_LOP_RS485"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "COMM_GRU.ESM_w_LOP_RS485"\
       SrcLocation  ""\
     }\
     ChartData {\

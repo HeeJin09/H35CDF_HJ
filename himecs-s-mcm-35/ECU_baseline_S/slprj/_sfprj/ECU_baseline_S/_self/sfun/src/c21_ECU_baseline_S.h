@@ -209,7 +209,7 @@ typedef struct {
   uint8_T c21_is_active_COC_TARGET_OFFSET_DVT_D_PRO;
   uint8_T c21_is_active_DIESEL_TIMING_OFFSET_DVT_PRO;
   uint8_T c21_JITStateAnimation[289];
-  uint8_T c21_JITTransitionAnimation[897];
+  uint8_T c21_JITTransitionAnimation[889];
   int32_T c21_IsDebuggerActive;
   int32_T c21_IsSequenceViewerPresent;
   int32_T c21_SequenceViewerOptimization;
@@ -304,6 +304,7 @@ typedef struct {
   real_T (*c21_REF_DIESEL_TIMING_BAL_PARA)[13];
   real_T *c21_OUT_DIESEL_TIMING_OFFSET_DVT;
   real_T *c21_OUT_COC_TARGET_OFFSET_DVT_D;
+  real_T *c21_AI_ENGINE_SPEED;
   real_T (*c21_CPARA)[5000];
   boolean_T (*c21_CSF_EN)[600];
 } SFc21_ECU_baseline_SInstanceStruct;
