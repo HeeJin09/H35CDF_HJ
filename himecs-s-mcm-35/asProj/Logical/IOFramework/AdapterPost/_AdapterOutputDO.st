@@ -102,7 +102,14 @@ ACTION _AdapterOutputDO:
 
 	ELSIF Source = IO_SRC_OTS THEN
 
-		(* OTS output mapping hook. *)
+		CASE Domain OF
+			IO_DOMAIN_MCM:
+				gstrMcmIoOTS.astrMcm_Do[ModuleIndex].abValue[ChannelIndex] := BoolCommand;
+			IO_DOMAIN_ACM:
+				gstrAcmIoOTS.astrAcm_Do[ModuleIndex].abValue[ChannelIndex] := BoolCommand;
+			IO_DOMAIN_ESM:
+				gstrEsmIoOTS.astrEsm_Do[ModuleIndex].abValue[ChannelIndex] := BoolCommand;
+		END_CASE;
 
 	ELSE
 
@@ -145,6 +152,7 @@ ACTION _AdapterOutputDO:
 
 	IF (Source = IO_SRC_HILS) OR (Source = IO_SRC_OTS) THEN
 		ModuleFail := TRUE;
+		StatusDo := FALSE;
 	END_IF;
 
 	(********************************************************************

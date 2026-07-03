@@ -21,6 +21,12 @@ VAR
 	BitMask : UINT;
 	ModuleIndex : UINT;
 	ModuleFail : BOOL;
+	EsmMbusReconnectState : USINT;
+	EsmMbusReconnectFaultCounter : UINT;
+	EsmMbusReconnectOffCounter : UINT;
+	EsmMbusReconnectActive : BOOL;
+	EsmMbusReconnectDonePulse : BOOL;
+	EsmMbusReconnectCounter : UDINT;
 END_VAR
 (********************************************************************
  * Package : MCM / Global / IO / EsmModbusData
@@ -48,7 +54,22 @@ VAR CONSTANT
 	ESM_MBM_CMD_WRITE_HOLDING : USINT := 0;
 	ESM_MBM_CMD_READ_INPUT : USINT := 1;
 	ESM_MBM_CMD_COUNT : USINT := 2;
-	ESM_MBM_CMD_COUNT_MINUS1 : USINT := ESM_MBM_CMD_COUNT-1; (***************************************************************
+	ESM_MBM_CMD_COUNT_MINUS1 : USINT := ESM_MBM_CMD_COUNT-1;
+
+	(***************************************************************
+	 * Reconnection control
+	 * - Enable is reset for ESM_MBM_RECONNECT_OFF_CYCLES when the
+	 *   Modbus master remains in timeout/error state.
+	 * - The counter value assumes the EsmMbusM task is cyclically
+	 *   executed. Adjust it to the final task period if necessary.
+	 ***************************************************************)
+	ESM_MBM_RECONNECT_STATE_RUN : USINT := 0;
+	ESM_MBM_RECONNECT_STATE_DISABLE : USINT := 1;
+	ESM_MBM_RECONNECT_STATE_RESTART : USINT := 2;
+	ESM_MBM_RECONNECT_ERROR_LIMIT : UINT := 5;
+	ESM_MBM_RECONNECT_OFF_CYCLES : UINT := 50;
+
+	(***************************************************************
      * Holding register area, MCM master -> ESM slave
      * Slave accepts 3600..3619. Current map uses 3600..3609 and
      * reserves 3610..3619 for future expansion.

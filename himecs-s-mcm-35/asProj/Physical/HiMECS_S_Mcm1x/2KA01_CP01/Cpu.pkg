@@ -18,6 +18,7 @@
     <Build GccVersion="4.1.2" />
     <DefaultTargetMemory Tasks="UserROM" />
     <Safety SafetyRelease="0.0" />
-    <Transfer AddToUserPart="True" AdditionalUserDir="D:\H35CDF\himecs-s-mcm-35_hj\himecs-s-mcm-35\COSMO files" AllowDowngrade="False" AllowInitialTransfer="True" AllowPartitioning="True" ExecuteInitExitProgram="True" ForceInitialTransfer="False" IdentificationTypeValue="64" IgnoreVersion="True" KeepNonVolatileMemory="False" ModuleSystemForPip="" PreserveVariableValues="False" ProjectConsistent="True" RebootDuringTransfer="False" SavedOfflineInstallationFolder="" SavedPipDestinationFolder="D:\HiMECS_S\himecs-s-mcm\USB File" SavedRuntimeUtilityCenterPackagePath="" TargetIdentificationType="ByStationNumber" TryToBootInRunMode="False" UserFilesIgnoreDifference="False" />
+    <Transfer AddToUserPart="True" AdditionalUserDir="D:\HiMECS_S\himecs-s-mcm-35\COSMO files" AllowDowngrade="False" AllowInitialTransfer="True" AllowPartitioning="True" ExecuteInitExitProgram="True" ForceInitialTransfer="False" IdentificationTypeValue="64" IgnoreVersion="True" KeepNonVolatileMemory="False" ModuleSystemForPip="" PreserveVariableValues="False" ProjectConsistent="True" RebootDuringTransfer="False" SavedOfflineInstallationFolder="" SavedPipDestinationFolder="D:\HiMECS_S\himecs-s-mcm\USB File" SavedRuntimeUtilityCenterPackagePath="" TargetIdentificationType="ByStationNumber" TryToBootInRunMode="False" UserFilesIgnoreDifference="False" />
+    <OnlineConfiguration Name="X20CP3687X" DeviceType="TCPIP" DeviceParameters="/IF=tcpip /LOPO=11159 /SA=1" ConnectionParameters="/COMT=2500 /RT=1000 /AM=* /SDT=5 /DAIP=172.16.9.101 /REPO=11159 /ANSL=1 /PT=11169" Description="" />
   </Configuration>
 </Cpu>

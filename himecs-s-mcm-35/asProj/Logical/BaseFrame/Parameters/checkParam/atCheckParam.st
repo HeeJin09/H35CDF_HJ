@@ -29,12 +29,12 @@ ACTION atParamInit:
 	END_FOR;
 	
 	// Added / J.H. Kim. / 20.09.23.
-	abSf_En[402] := FALSE;	// P_GT_EGT_CYLPR_BO_SF
+	abSf_En[402] := TRUE;	// P_GT_EGT_CYLPR_BO_SF
 	
 	// Added / J.H. Kim. / 20.09.16.
-	abSf_En[403] := FALSE;	// P_AL_GAS_ADMISS_H1
+	abSf_En[403] := TRUE;	// P_AL_GAS_ADMISS_H1
 	
-	abSf_En[408] := FALSE;	// P_PT_PILOT_IN_DETRI_ERR
+	abSf_En[408] := TRUE;	// P_PT_PILOT_IN_DETRI_ERR
 	afSf_T[408] := 0.5;
 	
 	abSf_En[409] := TRUE;	// P_AL_INERT_LEAKTEST_FAIL1
@@ -57,7 +57,7 @@ ACTION atParamInit:
 	
 	abSf_En[420] := TRUE;	// P_AL_LO_ENG_PR_2_L2
 	
-	abSf_En[425] := FALSE;	// P_GT_GAS_ADMISS_SF
+	abSf_En[425] := TRUE;	// P_GT_GAS_ADMISS_SF
 	afSf_T[425] := 0.5;
 	
 	abSf_En[430] := TRUE;	// P_GT_EX_TEMP_L1 // Pilot injection test failed during start
@@ -470,6 +470,125 @@ ACTION atCheckMsg:
 	OR abMemGtCode[111] OR abMemGtCode[113] OR abMemGtCode[115] OR abMemGtCode[117] OR abMemGtCode[119]
 	OR abMemGtCode[121] OR abMemGtCode[123] OR abMemGtCode[125] OR abMemGtCode[127] OR abMemGtCode[129]
 	OR abMemGtCode[131] OR abMemGtCode[133] OR abMemGtCode[135] OR abMemGtCode[137] OR abMemGtCode[139];
+	
+	
+	//khs / e-fip, iVVT, eVVT
+	//hs start
+    
+	// intake VVT cable breakage
+	abMemMsgCode[183] := strLecmB_Rx.strEidStatus1_5.bGasOpenErrCyl1;	
+	abMemMsgCode[184] := strLecmB_Rx.strEidStatus1_5.bGasOpenErrCyl2;
+	abMemMsgCode[185] := strLecmB_Rx.strEidStatus1_5.bGasOpenErrCyl3;
+	abMemMsgCode[186] := strLecmB_Rx.strEidStatus1_5.bGasOpenErrCyl4;
+	abMemMsgCode[187] := strLecmB_Rx.strEidStatus1_5.bGasOpenErrCyl5;
+	abMemMsgCode[188] := strLecmB_Rx.strEidStatus6_10.bGasOpenErrCyl6;
+	abMemMsgCode[189] := strLecmB_Rx.strEidStatus6_10.bGasOpenErrCyl7;
+	abMemMsgCode[190] := strLecmB_Rx.strEidStatus6_10.bGasOpenErrCyl8;
+	abMemMsgCode[191] := strLecmB_Rx.strEidStatus6_10.bGasOpenErrCyl9;
+	abMemMsgCode[192] := strLecmB_Rx.strEidStatus6_10.bGasOpenErrCyl10;
+	
+	// intake VVT overcurrent
+	abMemMsgCode[203] := strLecmB_Rx.strEidStatus1_5.bGasShrtErrCyl1;
+	abMemMsgCode[204] := strLecmB_Rx.strEidStatus1_5.bGasShrtErrCyl2;
+	abMemMsgCode[205] := strLecmB_Rx.strEidStatus1_5.bGasShrtErrCyl3;
+	abMemMsgCode[206] := strLecmB_Rx.strEidStatus1_5.bGasShrtErrCyl4;
+	abMemMsgCode[207] := strLecmB_Rx.strEidStatus1_5.bGasShrtErrCyl5;
+	abMemMsgCode[208] := strLecmB_Rx.strEidStatus6_10.bGasShrtErrCyl6;
+	abMemMsgCode[209] := strLecmB_Rx.strEidStatus6_10.bGasShrtErrCyl7;
+	abMemMsgCode[210] := strLecmB_Rx.strEidStatus6_10.bGasShrtErrCyl8;
+	abMemMsgCode[211] := strLecmB_Rx.strEidStatus6_10.bGasShrtErrCyl9;
+	abMemMsgCode[212] := strLecmB_Rx.strEidStatus6_10.bGasShrtErrCyl10;
+    
+	// intake VVT boost, config err
+	abMemMsgCode[223] := strLecmB_Rx.strEidStatus1_5.bGasBstErrCyl1 OR strLecmB_Rx.strEidStatus1_5.bGasConfErrCyl1;
+	abMemMsgCode[224] := strLecmB_Rx.strEidStatus1_5.bGasBstErrCyl2 OR strLecmB_Rx.strEidStatus1_5.bGasConfErrCyl2;
+	abMemMsgCode[225] := strLecmB_Rx.strEidStatus1_5.bGasBstErrCyl3 OR strLecmB_Rx.strEidStatus1_5.bGasConfErrCyl3;
+	abMemMsgCode[226] := strLecmB_Rx.strEidStatus1_5.bGasBstErrCyl4 OR strLecmB_Rx.strEidStatus1_5.bGasConfErrCyl4;
+	abMemMsgCode[227] := strLecmB_Rx.strEidStatus1_5.bGasBstErrCyl5 OR strLecmB_Rx.strEidStatus1_5.bGasConfErrCyl5;
+	abMemMsgCode[228] := strLecmB_Rx.strEidStatus6_10.bGasBstErrCyl6 OR strLecmB_Rx.strEidStatus6_10.bGasConfErrCyl6;
+	abMemMsgCode[229] := strLecmB_Rx.strEidStatus6_10.bGasBstErrCyl7 OR strLecmB_Rx.strEidStatus6_10.bGasConfErrCyl7;
+	abMemMsgCode[230] := strLecmB_Rx.strEidStatus6_10.bGasBstErrCyl8 OR strLecmB_Rx.strEidStatus6_10.bGasConfErrCyl8;
+	abMemMsgCode[231] := strLecmB_Rx.strEidStatus6_10.bGasBstErrCyl9 OR strLecmB_Rx.strEidStatus6_10.bGasConfErrCyl9;
+	abMemMsgCode[232] := strLecmB_Rx.strEidStatus6_10.bGasBstErrCyl10 OR strLecmB_Rx.strEidStatus6_10.bGasConfErrCyl10;
+    
+    
+    
+	// e-FIP cable breakage
+	abMemMsgCode[123] := strLecmB_Rx.strEidStatus1_5.bPilotOpenErrCyl1;
+	abMemMsgCode[124] := strLecmB_Rx.strEidStatus1_5.bPilotOpenErrCyl2;
+	abMemMsgCode[125] := strLecmB_Rx.strEidStatus1_5.bPilotOpenErrCyl3;
+	abMemMsgCode[126] := strLecmB_Rx.strEidStatus1_5.bPilotOpenErrCyl4;
+	abMemMsgCode[127] := strLecmB_Rx.strEidStatus1_5.bPilotOpenErrCyl5;
+	abMemMsgCode[128] := strLecmB_Rx.strEidStatus6_10.bPilotOpenErrCyl6;
+	abMemMsgCode[129] := strLecmB_Rx.strEidStatus6_10.bPilotOpenErrCyl7;
+	abMemMsgCode[130] := strLecmB_Rx.strEidStatus6_10.bPilotOpenErrCyl8;
+	abMemMsgCode[131] := strLecmB_Rx.strEidStatus6_10.bPilotOpenErrCyl9;
+	abMemMsgCode[132] := strLecmB_Rx.strEidStatus6_10.bPilotOpenErrCyl10;
+    
+	// e-FIP overcurrent
+	abMemMsgCode[143] := strLecmB_Rx.strEidStatus1_5.bPilotShrtErrCyl1;
+	abMemMsgCode[144] := strLecmB_Rx.strEidStatus1_5.bPilotShrtErrCyl2;
+	abMemMsgCode[145] := strLecmB_Rx.strEidStatus1_5.bPilotShrtErrCyl3;
+	abMemMsgCode[146] := strLecmB_Rx.strEidStatus1_5.bPilotShrtErrCyl4;
+	abMemMsgCode[147] := strLecmB_Rx.strEidStatus1_5.bPilotShrtErrCyl5;
+	abMemMsgCode[148] := strLecmB_Rx.strEidStatus6_10.bPilotShrtErrCyl6;
+	abMemMsgCode[149] := strLecmB_Rx.strEidStatus6_10.bPilotShrtErrCyl7;
+	abMemMsgCode[150] := strLecmB_Rx.strEidStatus6_10.bPilotShrtErrCyl8;
+	abMemMsgCode[151] := strLecmB_Rx.strEidStatus6_10.bPilotShrtErrCyl9;
+	abMemMsgCode[152] := strLecmB_Rx.strEidStatus6_10.bPilotShrtErrCyl10;
+    
+	// e-FIP boost, config err
+	abMemMsgCode[163] := strLecmB_Rx.strEidStatus1_5.bPilotBstErrCyl1 OR strLecmB_Rx.strEidStatus1_5.bPilotConfErrCyl1;
+	abMemMsgCode[164] := strLecmB_Rx.strEidStatus1_5.bPilotBstErrCyl2 OR strLecmB_Rx.strEidStatus1_5.bPilotConfErrCyl2;
+	abMemMsgCode[165] := strLecmB_Rx.strEidStatus1_5.bPilotBstErrCyl3 OR strLecmB_Rx.strEidStatus1_5.bPilotConfErrCyl3;
+	abMemMsgCode[166] := strLecmB_Rx.strEidStatus1_5.bPilotBstErrCyl4 OR strLecmB_Rx.strEidStatus1_5.bPilotConfErrCyl4;
+	abMemMsgCode[167] := strLecmB_Rx.strEidStatus1_5.bPilotBstErrCyl5 OR strLecmB_Rx.strEidStatus1_5.bPilotConfErrCyl5;
+	abMemMsgCode[168] := strLecmB_Rx.strEidStatus6_10.bPilotBstErrCyl6 OR strLecmB_Rx.strEidStatus6_10.bPilotConfErrCyl6;
+	abMemMsgCode[169] := strLecmB_Rx.strEidStatus6_10.bPilotBstErrCyl7 OR strLecmB_Rx.strEidStatus6_10.bPilotConfErrCyl7;
+	abMemMsgCode[170] := strLecmB_Rx.strEidStatus6_10.bPilotBstErrCyl8 OR strLecmB_Rx.strEidStatus6_10.bPilotConfErrCyl8;
+	abMemMsgCode[171] := strLecmB_Rx.strEidStatus6_10.bPilotBstErrCyl9 OR strLecmB_Rx.strEidStatus6_10.bPilotConfErrCyl9;
+	abMemMsgCode[172] := strLecmB_Rx.strEidStatus6_10.bPilotBstErrCyl10 OR strLecmB_Rx.strEidStatus6_10.bPilotConfErrCyl10;
+	
+	
+	
+	// exhaust VVT cable breakage
+	abMemMsgCode[243] := strLecmC_Rx.strEidStatus1_5.bGasOpenErrCyl1;
+	abMemMsgCode[244] := strLecmC_Rx.strEidStatus1_5.bGasOpenErrCyl2;
+	abMemMsgCode[245] := strLecmC_Rx.strEidStatus1_5.bGasOpenErrCyl3;
+	abMemMsgCode[246] := strLecmC_Rx.strEidStatus1_5.bGasOpenErrCyl4;
+	abMemMsgCode[247] := strLecmC_Rx.strEidStatus1_5.bGasOpenErrCyl5;
+	abMemMsgCode[248] := strLecmC_Rx.strEidStatus6_10.bGasOpenErrCyl6;
+	abMemMsgCode[249] := strLecmC_Rx.strEidStatus6_10.bGasOpenErrCyl7;
+	abMemMsgCode[250] := strLecmC_Rx.strEidStatus6_10.bGasOpenErrCyl8;
+	abMemMsgCode[251] := strLecmC_Rx.strEidStatus6_10.bGasOpenErrCyl9;
+	abMemMsgCode[252] := strLecmC_Rx.strEidStatus6_10.bGasOpenErrCyl10;
+	
+	// exhaust VVT overcurrent
+	abMemMsgCode[263] := strLecmC_Rx.strEidStatus1_5.bGasShrtErrCyl1;
+	abMemMsgCode[264] := strLecmC_Rx.strEidStatus1_5.bGasShrtErrCyl2;
+	abMemMsgCode[265] := strLecmC_Rx.strEidStatus1_5.bGasShrtErrCyl3;
+	abMemMsgCode[266] := strLecmC_Rx.strEidStatus1_5.bGasShrtErrCyl4;
+	abMemMsgCode[267] := strLecmC_Rx.strEidStatus1_5.bGasShrtErrCyl5;
+	abMemMsgCode[268] := strLecmC_Rx.strEidStatus6_10.bGasShrtErrCyl6;
+	abMemMsgCode[269] := strLecmC_Rx.strEidStatus6_10.bGasShrtErrCyl7;
+	abMemMsgCode[270] := strLecmC_Rx.strEidStatus6_10.bGasShrtErrCyl8;
+	abMemMsgCode[271] := strLecmC_Rx.strEidStatus6_10.bGasShrtErrCyl9;
+	abMemMsgCode[272] := strLecmC_Rx.strEidStatus6_10.bGasShrtErrCyl10;
+	
+	// exhaust VVT boost, config err
+	abMemMsgCode[283] := strLecmC_Rx.strEidStatus1_5.bGasBstErrCyl1 OR strLecmC_Rx.strEidStatus1_5.bGasConfErrCyl1;
+	abMemMsgCode[284] := strLecmC_Rx.strEidStatus1_5.bGasBstErrCyl2 OR strLecmC_Rx.strEidStatus1_5.bGasConfErrCyl2;
+	abMemMsgCode[285] := strLecmC_Rx.strEidStatus1_5.bGasBstErrCyl3 OR strLecmC_Rx.strEidStatus1_5.bGasConfErrCyl3;
+	abMemMsgCode[286] := strLecmC_Rx.strEidStatus1_5.bGasBstErrCyl4 OR strLecmC_Rx.strEidStatus1_5.bGasConfErrCyl4;
+	abMemMsgCode[287] := strLecmC_Rx.strEidStatus1_5.bGasBstErrCyl5 OR strLecmC_Rx.strEidStatus1_5.bGasConfErrCyl5;
+	abMemMsgCode[288] := strLecmC_Rx.strEidStatus6_10.bGasBstErrCyl6 OR strLecmC_Rx.strEidStatus6_10.bGasConfErrCyl6;
+	abMemMsgCode[289] := strLecmC_Rx.strEidStatus6_10.bGasBstErrCyl7 OR strLecmC_Rx.strEidStatus6_10.bGasConfErrCyl7;
+	abMemMsgCode[290] := strLecmC_Rx.strEidStatus6_10.bGasBstErrCyl8 OR strLecmC_Rx.strEidStatus6_10.bGasConfErrCyl8;
+	abMemMsgCode[291] := strLecmC_Rx.strEidStatus6_10.bGasBstErrCyl9 OR strLecmC_Rx.strEidStatus6_10.bGasConfErrCyl9;
+	abMemMsgCode[292] := strLecmC_Rx.strEidStatus6_10.bGasBstErrCyl10 OR strLecmC_Rx.strEidStatus6_10.bGasConfErrCyl10;
+	
+	//hs end
+
 	
 END_ACTION
 

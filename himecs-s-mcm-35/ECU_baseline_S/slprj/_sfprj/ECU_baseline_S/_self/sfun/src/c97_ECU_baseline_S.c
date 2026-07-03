@@ -115,6 +115,9 @@ extern void utFree(void*);
 #define c97_IN_PREHEATER_START         (3U)
 #define c97_IN_INIT_LOAD_DVT_OFF       (1U)
 #define c97_IN_START_LOAD_DVT_OFF      (2U)
+#define c97_IN_DELAY3                  (2U)
+#define c97_IN_DVT_3_DIESEL            (3U)
+#define c97_IN_DVT_3_GAS               (3U)
 #define CALL_EVENT                     (-1)
 #define c97_IN_NO_ACTIVE_CHILD         ((uint8_T)0U)
 #define c97_event_Timer                (0)
@@ -351,6 +354,7 @@ static void c97_b_M4x6(SFc97_ECU_baseline_SInstanceStruct *chartInstance);
 static void c97_b_M4x7(SFc97_ECU_baseline_SInstanceStruct *chartInstance);
 static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
   *chartInstance);
+static void c97_DVT_3_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance);
 static void c97_broadcast_Timer_c97_ECU_baseline_S
   (SFc97_ECU_baseline_SInstanceStruct *chartInstance);
 static void c97_TVT(SFc97_ECU_baseline_SInstanceStruct *chartInstance, real_T
@@ -418,6 +422,18 @@ static void initialize_c97_ECU_baseline_S(SFc97_ECU_baseline_SInstanceStruct
   _sfTime_ = sf_get_time(chartInstance->S);
   chartInstance->c97_doSetSimStateSideEffects = 0U;
   chartInstance->c97_setSimStateSideEffectsInfo = NULL;
+  chartInstance->c97_is_active_DVT_3_GRU = 0U;
+  chartInstance->c97_is_DVT_3_GRU = c97_IN_NO_ACTIVE_CHILD;
+  chartInstance->c97_is_active_DVT_3_DIESEL_PRO = 0U;
+  chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+  chartInstance->c97_temporalCounter_i8 = 0U;
+  chartInstance->c97_temporalCounter_i8 = 0U;
+  chartInstance->c97_temporalCounter_i8 = 0U;
+  chartInstance->c97_is_active_DVT_3_GAS_PRO = 0U;
+  chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+  chartInstance->c97_temporalCounter_i9 = 0U;
+  chartInstance->c97_temporalCounter_i9 = 0U;
+  chartInstance->c97_temporalCounter_i9 = 0U;
   chartInstance->c97_is_active_DVT_GRU = 0U;
   chartInstance->c97_is_DVT_GRU = c97_IN_NO_ACTIVE_CHILD;
   chartInstance->c97_is_MSS_GAS_SEL = c97_IN_NO_ACTIVE_CHILD;
@@ -592,15 +608,15 @@ static void initialize_c97_ECU_baseline_S(SFc97_ECU_baseline_SInstanceStruct
   chartInstance->c97_DVT_MODE = 0.0;
   chartInstance->c97_U_TICK50 = 50U;
   chartInstance->c97_DVT_DELAY = 0.0;
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 654U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 655U,
                     chartInstance->c97_MEM_DVT_LOAD);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 653U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 654U,
                     chartInstance->c97_MEM_DVT_HYS);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 653U,
                     chartInstance->c97_DVT_MODE);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 655U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 656U, (real_T)
                     chartInstance->c97_U_TICK50);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 652U,
                     chartInstance->c97_DVT_DELAY);
   c97_initialize_debuginfo_c97_ECU_baseline_S(chartInstance);
 }
@@ -644,6 +660,12 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_veb_postfixPredicateTree[9] = { 0, 1, -2, 2, -3, 3, 4,
     -2, -3 };
 
+  static const int32_T c97_agb_postfixPredicateTree[8] = { 0, 1, -3, 2, 3, -2,
+    -3, -1 };
+
+  static const int32_T c97_yfb_postfixPredicateTree[7] = { 0, 1, -3, 2, 3, -2,
+    -3 };
+
   static const int32_T c97_mfb_postfixPredicateTree[5] = { 0, 1, 2, -2, -3 };
 
   static const int32_T c97_bfb_postfixPredicateTree[4] = { 0, 1, -2, -1 };
@@ -685,6 +707,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_beb_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_bg_postfixPredicateTree[3] = { 0, 1, -3 };
+
+  static const int32_T c97_bgb_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_bh_postfixPredicateTree[3] = { 0, 1, -3 };
 
@@ -778,6 +802,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_fbb_postfixPredicateTree[3] = { 0, 1, -3 };
 
+  static const int32_T c97_fgb_postfixPredicateTree[3] = { 0, 1, -3 };
+
   static const int32_T c97_fh_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_fj_postfixPredicateTree[3] = { 0, 1, -3 };
@@ -800,6 +826,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_gfb_postfixPredicateTree[3] = { 0, 1, -3 };
 
+  static const int32_T c97_ggb_postfixPredicateTree[3] = { 0, 1, -3 };
+
   static const int32_T c97_gl_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_go_postfixPredicateTree[3] = { 0, 1, -3 };
@@ -813,6 +841,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_heb_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_hfb_postfixPredicateTree[3] = { 0, 1, -2 };
+
+  static const int32_T c97_hgb_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_hh_postfixPredicateTree[3] = { 0, 1, -3 };
 
@@ -862,6 +892,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_lfb_postfixPredicateTree[3] = { 0, 1, -3 };
 
+  static const int32_T c97_lgb_postfixPredicateTree[3] = { 0, 1, -3 };
+
   static const int32_T c97_lj_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_lq_postfixPredicateTree[3] = { 0, 1, -3 };
@@ -871,6 +903,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_md_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_mg_postfixPredicateTree[3] = { 0, 1, -3 };
+
+  static const int32_T c97_mgb_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c97_mj_postfixPredicateTree[3] = { 0, 1, -3 };
 
@@ -1097,6 +1131,22 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_ar_relopTxtEndIdx[2] = { 25, 44 };
 
   static const int32_T c97_ar_relopTxtStartIdx[2] = { 2, 30 };
+
+  static const int32_T c97_bab_relationalopEps[2] = { -1, 0 };
+
+  static const int32_T c97_bab_relationalopType[2] = { 0, 0 };
+
+  static const int32_T c97_bab_relopTxtEndIdx[2] = { 23, 45 };
+
+  static const int32_T c97_bab_relopTxtStartIdx[2] = { 1, 29 };
+
+  static const int32_T c97_cab_relationalopEps[2] = { -1, 0 };
+
+  static const int32_T c97_cab_relationalopType[2] = { 0, 0 };
+
+  static const int32_T c97_cab_relopTxtEndIdx[2] = { 25, 47 };
+
+  static const int32_T c97_cab_relopTxtStartIdx[2] = { 3, 31 };
 
   static const int32_T c97_cfb_postfixPredicateTree[2] = { 0, -1 };
 
@@ -2190,6 +2240,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_cg_relopTxtStartIdx[1] = { 2 };
 
+  static const int32_T c97_cgb_postfixPredicateTree[1] = { 0 };
+
   static const int32_T c97_ch_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_ch_relationalopEps[1] = { -1 };
@@ -2362,6 +2414,14 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_dab_postfixPredicateTree[1] = { 0 };
 
+  static const int32_T c97_dab_relationalopEps[1] = { -1 };
+
+  static const int32_T c97_dab_relationalopType[1] = { 3 };
+
+  static const int32_T c97_dab_relopTxtEndIdx[1] = { 73 };
+
+  static const int32_T c97_dab_relopTxtStartIdx[1] = { 1 };
+
   static const int32_T c97_db_relationalopEps[1] = { -1 };
 
   static const int32_T c97_db_relationalopType[1] = { 1 };
@@ -2425,6 +2485,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_dg_relopTxtEndIdx[1] = { 17 };
 
   static const int32_T c97_dg_relopTxtStartIdx[1] = { 2 };
+
+  static const int32_T c97_dgb_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_dh_relationalopEps[1] = { -1 };
 
@@ -2594,6 +2656,14 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_eab_postfixPredicateTree[1] = { 0 };
 
+  static const int32_T c97_eab_relationalopEps[1] = { -1 };
+
+  static const int32_T c97_eab_relationalopType[1] = { 5 };
+
+  static const int32_T c97_eab_relopTxtEndIdx[1] = { 43 };
+
+  static const int32_T c97_eab_relopTxtStartIdx[1] = { 2 };
+
   static const int32_T c97_eb_relationalopEps[1] = { -1 };
 
   static const int32_T c97_eb_relationalopType[1] = { 0 };
@@ -2659,6 +2729,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_eg_relopTxtEndIdx[1] = { 52 };
 
   static const int32_T c97_eg_relopTxtStartIdx[1] = { 3 };
+
+  static const int32_T c97_egb_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_eh_postfixPredicateTree[1] = { 0 };
 
@@ -2839,6 +2911,14 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_f_relopTxtStartIdx[1] = { 3 };
 
   static const int32_T c97_fab_postfixPredicateTree[1] = { 0 };
+
+  static const int32_T c97_fab_relationalopEps[1] = { -1 };
+
+  static const int32_T c97_fab_relationalopType[1] = { 3 };
+
+  static const int32_T c97_fab_relopTxtEndIdx[1] = { 70 };
+
+  static const int32_T c97_fab_relopTxtStartIdx[1] = { 1 };
 
   static const int32_T c97_fb_relationalopEps[1] = { -1 };
 
@@ -3081,6 +3161,14 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_g_relopTxtStartIdx[1] = { 3 };
 
   static const int32_T c97_gab_postfixPredicateTree[1] = { 0 };
+
+  static const int32_T c97_gab_relationalopEps[1] = { -1 };
+
+  static const int32_T c97_gab_relationalopType[1] = { 5 };
+
+  static const int32_T c97_gab_relopTxtEndIdx[1] = { 39 };
+
+  static const int32_T c97_gab_relopTxtStartIdx[1] = { 1 };
 
   static const int32_T c97_gb_relationalopEps[1] = { -1 };
 
@@ -3626,6 +3714,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const int32_T c97_ig_relopTxtStartIdx[1] = { 1 };
 
+  static const int32_T c97_igb_postfixPredicateTree[1] = { 0 };
+
   static const int32_T c97_ih_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_ih_relationalopEps[1] = { -1 };
@@ -3865,6 +3955,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_jg_relopTxtEndIdx[1] = { 50 };
 
   static const int32_T c97_jg_relopTxtStartIdx[1] = { 1 };
+
+  static const int32_T c97_jgb_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_jh_postfixPredicateTree[1] = { 0 };
 
@@ -4113,6 +4205,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const int32_T c97_kg_relopTxtEndIdx[1] = { 50 };
 
   static const int32_T c97_kg_relopTxtStartIdx[1] = { 1 };
+
+  static const int32_T c97_kgb_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c97_kh_postfixPredicateTree[1] = { 0 };
 
@@ -7224,6 +7318,14 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_web_transitionTxtStartIdx[5] = { 4U, 28U, 54U, 76U,
     96U };
 
+  static const uint32_T c97_agb_transitionTxtEndIdx[4] = { 25U, 47U, 69U, 87U };
+
+  static const uint32_T c97_agb_transitionTxtStartIdx[4] = { 3U, 31U, 53U, 73U };
+
+  static const uint32_T c97_yfb_transitionTxtEndIdx[4] = { 23U, 45U, 67U, 85U };
+
+  static const uint32_T c97_yfb_transitionTxtStartIdx[4] = { 1U, 29U, 51U, 71U };
+
   static const uint32_T c97_mfb_transitionTxtEndIdx[3] = { 41U, 64U, 84U };
 
   static const uint32_T c97_mfb_transitionTxtStartIdx[3] = { 1U, 46U, 68U };
@@ -7291,6 +7393,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_bg_transitionTxtEndIdx[2] = { 41U, 42U };
 
   static const uint32_T c97_bg_transitionTxtStartIdx[2] = { 36U, 0U };
+
+  static const uint32_T c97_bgb_transitionTxtEndIdx[2] = { 13U, 14U };
+
+  static const uint32_T c97_bgb_transitionTxtStartIdx[2] = { 8U, 0U };
 
   static const uint32_T c97_bh_transitionTxtEndIdx[2] = { 41U, 42U };
 
@@ -7444,6 +7550,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_fbb_transitionTxtStartIdx[2] = { 36U, 0U };
 
+  static const uint32_T c97_fgb_transitionTxtEndIdx[2] = { 41U, 42U };
+
+  static const uint32_T c97_fgb_transitionTxtStartIdx[2] = { 36U, 0U };
+
   static const uint32_T c97_fh_transitionTxtEndIdx[2] = { 41U, 42U };
 
   static const uint32_T c97_fh_transitionTxtStartIdx[2] = { 36U, 0U };
@@ -7488,6 +7598,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_gfb_transitionTxtStartIdx[2] = { 9U, 0U };
 
+  static const uint32_T c97_ggb_transitionTxtEndIdx[2] = { 41U, 42U };
+
+  static const uint32_T c97_ggb_transitionTxtStartIdx[2] = { 36U, 0U };
+
   static const uint32_T c97_gl_transitionTxtEndIdx[2] = { 22U, 39U };
 
   static const uint32_T c97_gl_transitionTxtStartIdx[2] = { 2U, 27U };
@@ -7515,6 +7629,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_hfb_transitionTxtEndIdx[2] = { 50U, 96U };
 
   static const uint32_T c97_hfb_transitionTxtStartIdx[2] = { 2U, 56U };
+
+  static const uint32_T c97_hgb_transitionTxtEndIdx[2] = { 13U, 14U };
+
+  static const uint32_T c97_hgb_transitionTxtStartIdx[2] = { 8U, 0U };
 
   static const uint32_T c97_hh_transitionTxtEndIdx[2] = { 41U, 42U };
 
@@ -7612,6 +7730,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_lfb_transitionTxtStartIdx[2] = { 10U, 0U };
 
+  static const uint32_T c97_lgb_transitionTxtEndIdx[2] = { 41U, 42U };
+
+  static const uint32_T c97_lgb_transitionTxtStartIdx[2] = { 36U, 0U };
+
   static const uint32_T c97_lj_transitionTxtEndIdx[2] = { 41U, 42U };
 
   static const uint32_T c97_lj_transitionTxtStartIdx[2] = { 36U, 0U };
@@ -7631,6 +7753,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_mg_transitionTxtEndIdx[2] = { 41U, 42U };
 
   static const uint32_T c97_mg_transitionTxtStartIdx[2] = { 36U, 0U };
+
+  static const uint32_T c97_mgb_transitionTxtEndIdx[2] = { 41U, 42U };
+
+  static const uint32_T c97_mgb_transitionTxtStartIdx[2] = { 36U, 0U };
 
   static const uint32_T c97_mj_transitionTxtEndIdx[2] = { 41U, 42U };
 
@@ -8168,6 +8294,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_cfb_transitionTxtStartIdx[1] = { 3U };
 
+  static const uint32_T c97_cgb_transitionTxtEndIdx[1] = { 10U };
+
+  static const uint32_T c97_cgb_transitionTxtStartIdx[1] = { 1U };
+
   static const uint32_T c97_ch_transitionTxtEndIdx[1] = { 22U };
 
   static const uint32_T c97_ch_transitionTxtStartIdx[1] = { 1U };
@@ -8256,6 +8386,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_dfb_transitionTxtStartIdx[1] = { 1U };
 
+  static const uint32_T c97_dgb_transitionTxtEndIdx[1] = { 73U };
+
+  static const uint32_T c97_dgb_transitionTxtStartIdx[1] = { 1U };
+
   static const uint32_T c97_di_transitionTxtEndIdx[1] = { 20U };
 
   static const uint32_T c97_di_transitionTxtStartIdx[1] = { 1U };
@@ -8339,6 +8473,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_eg_transitionTxtEndIdx[1] = { 20U };
 
   static const uint32_T c97_eg_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c97_egb_transitionTxtEndIdx[1] = { 43U };
+
+  static const uint32_T c97_egb_transitionTxtStartIdx[1] = { 2U };
 
   static const uint32_T c97_eh_transitionTxtEndIdx[1] = { 22U };
 
@@ -8700,6 +8838,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
 
   static const uint32_T c97_ig_transitionTxtStartIdx[1] = { 1U };
 
+  static const uint32_T c97_igb_transitionTxtEndIdx[1] = { 10U };
+
+  static const uint32_T c97_igb_transitionTxtStartIdx[1] = { 1U };
+
   static const uint32_T c97_ih_transitionTxtEndIdx[1] = { 22U };
 
   static const uint32_T c97_ih_transitionTxtStartIdx[1] = { 1U };
@@ -8795,6 +8937,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_jfb_transitionTxtEndIdx[1] = { 29U };
 
   static const uint32_T c97_jfb_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c97_jgb_transitionTxtEndIdx[1] = { 70U };
+
+  static const uint32_T c97_jgb_transitionTxtStartIdx[1] = { 1U };
 
   static const uint32_T c97_jh_transitionTxtEndIdx[1] = { 17U };
 
@@ -8911,6 +9057,10 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_kg_transitionTxtEndIdx[1] = { 28U };
 
   static const uint32_T c97_kg_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c97_kgb_transitionTxtEndIdx[1] = { 39U };
+
+  static const uint32_T c97_kgb_transitionTxtStartIdx[1] = { 1U };
 
   static const uint32_T c97_kh_transitionTxtEndIdx[1] = { 17U };
 
@@ -10312,6 +10462,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_ah_decisionTxtStartIdx = 0U;
   static const uint32_T c97_ai_decisionTxtEndIdx = 0U;
   static const uint32_T c97_ai_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_aj_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_aj_decisionTxtStartIdx = 0U;
   static const uint32_T c97_b_decisionTxtEndIdx = 0U;
   static const uint32_T c97_b_decisionTxtStartIdx = 0U;
   static const uint32_T c97_bb_decisionTxtEndIdx = 0U;
@@ -10330,6 +10482,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_bh_decisionTxtStartIdx = 0U;
   static const uint32_T c97_bi_decisionTxtEndIdx = 0U;
   static const uint32_T c97_bi_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_bj_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_bj_decisionTxtStartIdx = 0U;
   static const uint32_T c97_c_decisionTxtEndIdx = 0U;
   static const uint32_T c97_c_decisionTxtStartIdx = 0U;
   static const uint32_T c97_cb_decisionTxtEndIdx = 0U;
@@ -10600,6 +10754,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_qg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_qh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_qh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_qi_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_qi_decisionTxtStartIdx = 0U;
   static const uint32_T c97_r_decisionTxtEndIdx = 0U;
   static const uint32_T c97_r_decisionTxtStartIdx = 0U;
   static const uint32_T c97_rb_decisionTxtEndIdx = 0U;
@@ -10616,6 +10772,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_rg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_rh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_rh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_ri_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_ri_decisionTxtStartIdx = 0U;
   static const uint32_T c97_s_decisionTxtEndIdx = 0U;
   static const uint32_T c97_s_decisionTxtStartIdx = 0U;
   static const uint32_T c97_sb_decisionTxtEndIdx = 0U;
@@ -10632,6 +10790,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_sg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_sh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_sh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_si_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_si_decisionTxtStartIdx = 0U;
   static const uint32_T c97_t_decisionTxtEndIdx = 0U;
   static const uint32_T c97_t_decisionTxtStartIdx = 0U;
   static const uint32_T c97_tb_decisionTxtEndIdx = 0U;
@@ -10648,6 +10808,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_tg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_th_decisionTxtEndIdx = 0U;
   static const uint32_T c97_th_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_ti_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_ti_decisionTxtStartIdx = 0U;
   static const uint32_T c97_u_decisionTxtEndIdx = 0U;
   static const uint32_T c97_u_decisionTxtStartIdx = 0U;
   static const uint32_T c97_ub_decisionTxtEndIdx = 0U;
@@ -10664,6 +10826,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_ug_decisionTxtStartIdx = 0U;
   static const uint32_T c97_uh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_uh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_ui_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_ui_decisionTxtStartIdx = 0U;
   static const uint32_T c97_v_decisionTxtEndIdx = 0U;
   static const uint32_T c97_v_decisionTxtStartIdx = 0U;
   static const uint32_T c97_vb_decisionTxtEndIdx = 0U;
@@ -10680,6 +10844,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_vg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_vh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_vh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_vi_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_vi_decisionTxtStartIdx = 0U;
   static const uint32_T c97_w_decisionTxtEndIdx = 0U;
   static const uint32_T c97_w_decisionTxtStartIdx = 0U;
   static const uint32_T c97_wb_decisionTxtEndIdx = 0U;
@@ -10696,6 +10862,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_wg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_wh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_wh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_wi_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_wi_decisionTxtStartIdx = 0U;
   static const uint32_T c97_x_decisionTxtEndIdx = 0U;
   static const uint32_T c97_x_decisionTxtStartIdx = 0U;
   static const uint32_T c97_xb_decisionTxtEndIdx = 0U;
@@ -10712,6 +10880,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_xg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_xh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_xh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_xi_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_xi_decisionTxtStartIdx = 0U;
   static const uint32_T c97_y_decisionTxtEndIdx = 0U;
   static const uint32_T c97_y_decisionTxtStartIdx = 0U;
   static const uint32_T c97_yb_decisionTxtEndIdx = 0U;
@@ -10728,6 +10898,8 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   static const uint32_T c97_yg_decisionTxtStartIdx = 0U;
   static const uint32_T c97_yh_decisionTxtEndIdx = 0U;
   static const uint32_T c97_yh_decisionTxtStartIdx = 0U;
+  static const uint32_T c97_yi_decisionTxtEndIdx = 0U;
+  static const uint32_T c97_yi_decisionTxtStartIdx = 0U;
   setDebuggerFlag(chartInstance->S, true);
   setDataBrowseFcn(chartInstance->S, (void *)&c97_chart_data_browse_helper);
   chartInstance->c97_RuntimeVar = sfListenerCacheSimStruct(chartInstance->S);
@@ -10736,26 +10908,26 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
     &chartInstance->c97_IsSequenceViewerPresent, 0, 0,
     &chartInstance->c97_mlFcnLineNumber, &chartInstance->c97_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
-  covrtCreateStateflowInstanceData(chartInstance->c97_covrtInstance, 216U, 1U,
-    1027U, 1942U);
-  covrtChartInitFcn(chartInstance->c97_covrtInstance, 5U, false, false, false);
+  covrtCreateStateflowInstanceData(chartInstance->c97_covrtInstance, 227U, 1U,
+    1050U, 1951U);
+  covrtChartInitFcn(chartInstance->c97_covrtInstance, 6U, false, false, false);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 0U, 2U, true, false, false,
                     0U, &c97_decisionTxtStartIdx, &c97_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 1U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 1U, 2U, false, false,
                     false, 0U, &c97_b_decisionTxtStartIdx,
                     &c97_b_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 2U, 1U, false, false,
-                    false, 0U, &c97_c_decisionTxtStartIdx,
-                    &c97_c_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 2U, 3U, true, true, false,
+                    0U, &c97_c_decisionTxtStartIdx, &c97_c_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 3U, 0U, false, false,
                     false, 0U, &c97_d_decisionTxtStartIdx,
                     &c97_d_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 4U, 2U, true, false, false,
-                    0U, &c97_e_decisionTxtStartIdx, &c97_e_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 5U, 3U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 4U, 0U, false, false,
+                    false, 0U, &c97_e_decisionTxtStartIdx,
+                    &c97_e_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 5U, 0U, false, false,
                     false, 0U, &c97_f_decisionTxtStartIdx,
                     &c97_f_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 6U, 64U, true, true, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 6U, 3U, true, true, false,
                     0U, &c97_g_decisionTxtStartIdx, &c97_g_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 7U, 0U, false, false,
                     false, 0U, &c97_h_decisionTxtStartIdx,
@@ -10769,25 +10941,25 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 10U, 0U, false, false,
                     false, 0U, &c97_k_decisionTxtStartIdx,
                     &c97_k_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 11U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 11U, 2U, true, false,
                     false, 0U, &c97_l_decisionTxtStartIdx,
                     &c97_l_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 12U, 0U, false, false,
                     false, 0U, &c97_m_decisionTxtStartIdx,
                     &c97_m_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 13U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 13U, 1U, false, false,
                     false, 0U, &c97_n_decisionTxtStartIdx,
                     &c97_n_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 14U, 0U, false, false,
                     false, 0U, &c97_o_decisionTxtStartIdx,
                     &c97_o_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 15U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 15U, 2U, true, false,
                     false, 0U, &c97_p_decisionTxtStartIdx,
                     &c97_p_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 16U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 16U, 3U, false, false,
                     false, 0U, &c97_q_decisionTxtStartIdx,
                     &c97_q_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 17U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 17U, 64U, true, true,
                     false, 0U, &c97_r_decisionTxtStartIdx,
                     &c97_r_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 18U, 0U, false, false,
@@ -10949,7 +11121,7 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 70U, 0U, false, false,
                     false, 0U, &c97_uc_decisionTxtStartIdx,
                     &c97_uc_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 71U, 64U, true, true,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 71U, 0U, false, false,
                     false, 0U, &c97_vc_decisionTxtStartIdx,
                     &c97_vc_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 72U, 0U, false, false,
@@ -10982,7 +11154,7 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 81U, 0U, false, false,
                     false, 0U, &c97_gd_decisionTxtStartIdx,
                     &c97_gd_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 82U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 82U, 64U, true, true,
                     false, 0U, &c97_hd_decisionTxtStartIdx,
                     &c97_hd_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 83U, 0U, false, false,
@@ -11144,7 +11316,7 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 135U, 0U, false, false,
                     false, 0U, &c97_kf_decisionTxtStartIdx,
                     &c97_kf_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 136U, 64U, true, true,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 136U, 0U, false, false,
                     false, 0U, &c97_lf_decisionTxtStartIdx,
                     &c97_lf_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 137U, 0U, false, false,
@@ -11177,7 +11349,7 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 146U, 0U, false, false,
                     false, 0U, &c97_vf_decisionTxtStartIdx,
                     &c97_vf_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 147U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 147U, 64U, true, true,
                     false, 0U, &c97_wf_decisionTxtStartIdx,
                     &c97_wf_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 148U, 0U, false, false,
@@ -11342,25 +11514,25 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 201U, 0U, false, false,
                     false, 0U, &c97_bi_decisionTxtStartIdx,
                     &c97_bi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 202U, 2U, true, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 202U, 0U, false, false,
                     false, 0U, &c97_ci_decisionTxtStartIdx,
                     &c97_ci_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 203U, 0U, false, false,
                     false, 0U, &c97_di_decisionTxtStartIdx,
                     &c97_di_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 204U, 1U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 204U, 0U, false, false,
                     false, 0U, &c97_ei_decisionTxtStartIdx,
                     &c97_ei_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 205U, 0U, false, false,
                     false, 0U, &c97_fi_decisionTxtStartIdx,
                     &c97_fi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 206U, 2U, true, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 206U, 0U, false, false,
                     false, 0U, &c97_gi_decisionTxtStartIdx,
                     &c97_gi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 207U, 1U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 207U, 0U, false, false,
                     false, 0U, &c97_hi_decisionTxtStartIdx,
                     &c97_hi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 208U, 3U, true, true,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 208U, 0U, false, false,
                     false, 0U, &c97_ii_decisionTxtStartIdx,
                     &c97_ii_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 209U, 0U, false, false,
@@ -11375,15 +11547,48 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 212U, 0U, false, false,
                     false, 0U, &c97_mi_decisionTxtStartIdx,
                     &c97_mi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 213U, 1U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 213U, 2U, true, false,
                     false, 0U, &c97_ni_decisionTxtStartIdx,
                     &c97_ni_decisionTxtEndIdx);
   covrtStateInitFcn(chartInstance->c97_covrtInstance, 214U, 0U, false, false,
                     false, 0U, &c97_oi_decisionTxtStartIdx,
                     &c97_oi_decisionTxtEndIdx);
-  covrtStateInitFcn(chartInstance->c97_covrtInstance, 215U, 0U, false, false,
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 215U, 1U, false, false,
                     false, 0U, &c97_pi_decisionTxtStartIdx,
                     &c97_pi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 216U, 0U, false, false,
+                    false, 0U, &c97_qi_decisionTxtStartIdx,
+                    &c97_qi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 217U, 2U, true, false,
+                    false, 0U, &c97_ri_decisionTxtStartIdx,
+                    &c97_ri_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 218U, 1U, false, false,
+                    false, 0U, &c97_si_decisionTxtStartIdx,
+                    &c97_si_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 219U, 3U, true, true,
+                    false, 0U, &c97_ti_decisionTxtStartIdx,
+                    &c97_ti_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 220U, 0U, false, false,
+                    false, 0U, &c97_ui_decisionTxtStartIdx,
+                    &c97_ui_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 221U, 0U, false, false,
+                    false, 0U, &c97_vi_decisionTxtStartIdx,
+                    &c97_vi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 222U, 0U, false, false,
+                    false, 0U, &c97_wi_decisionTxtStartIdx,
+                    &c97_wi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 223U, 0U, false, false,
+                    false, 0U, &c97_xi_decisionTxtStartIdx,
+                    &c97_xi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 224U, 1U, false, false,
+                    false, 0U, &c97_yi_decisionTxtStartIdx,
+                    &c97_yi_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 225U, 0U, false, false,
+                    false, 0U, &c97_aj_decisionTxtStartIdx,
+                    &c97_aj_decisionTxtEndIdx);
+  covrtStateInitFcn(chartInstance->c97_covrtInstance, 226U, 0U, false, false,
+                    false, 0U, &c97_bj_decisionTxtStartIdx,
+                    &c97_bj_decisionTxtEndIdx);
   covrtTransInitFcn(chartInstance->c97_covrtInstance, 42U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c97_covrtInstance, 44U, 5,
@@ -16090,6 +16295,84 @@ static void mdl_setup_runtime_resources_c97_ECU_baseline_S
                     NULL);
   covrtTransInitFcn(chartInstance->c97_covrtInstance, 1017U, 0, NULL, NULL, 0U,
                     NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1027U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1028U, 4,
+                    c97_yfb_transitionTxtStartIdx, c97_yfb_transitionTxtEndIdx,
+                    7U, c97_yfb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1028U, 2,
+    c97_bab_relopTxtStartIdx, c97_bab_relopTxtEndIdx, c97_bab_relationalopEps,
+    c97_bab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1029U, 4,
+                    c97_agb_transitionTxtStartIdx, c97_agb_transitionTxtEndIdx,
+                    8U, c97_agb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1029U, 2,
+    c97_cab_relopTxtStartIdx, c97_cab_relopTxtEndIdx, c97_cab_relationalopEps,
+    c97_cab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1030U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1031U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1032U, 2,
+                    c97_bgb_transitionTxtStartIdx, c97_bgb_transitionTxtEndIdx,
+                    3U, c97_bgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1033U, 1,
+                    c97_cgb_transitionTxtStartIdx, c97_cgb_transitionTxtEndIdx,
+                    1U, c97_cgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1034U, 1,
+                    c97_dgb_transitionTxtStartIdx, c97_dgb_transitionTxtEndIdx,
+                    1U, c97_dgb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1034U, 1,
+    c97_dab_relopTxtStartIdx, c97_dab_relopTxtEndIdx, c97_dab_relationalopEps,
+    c97_dab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1035U, 1,
+                    c97_egb_transitionTxtStartIdx, c97_egb_transitionTxtEndIdx,
+                    1U, c97_egb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1035U, 1,
+    c97_eab_relopTxtStartIdx, c97_eab_relopTxtEndIdx, c97_eab_relationalopEps,
+    c97_eab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1036U, 2,
+                    c97_fgb_transitionTxtStartIdx, c97_fgb_transitionTxtEndIdx,
+                    3U, c97_fgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1037U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1038U, 2,
+                    c97_ggb_transitionTxtStartIdx, c97_ggb_transitionTxtEndIdx,
+                    3U, c97_ggb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1039U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1040U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1041U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1042U, 2,
+                    c97_hgb_transitionTxtStartIdx, c97_hgb_transitionTxtEndIdx,
+                    3U, c97_hgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1043U, 1,
+                    c97_igb_transitionTxtStartIdx, c97_igb_transitionTxtEndIdx,
+                    1U, c97_igb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1044U, 1,
+                    c97_jgb_transitionTxtStartIdx, c97_jgb_transitionTxtEndIdx,
+                    1U, c97_jgb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1044U, 1,
+    c97_fab_relopTxtStartIdx, c97_fab_relopTxtEndIdx, c97_fab_relationalopEps,
+    c97_fab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1045U, 1,
+                    c97_kgb_transitionTxtStartIdx, c97_kgb_transitionTxtEndIdx,
+                    1U, c97_kgb_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c97_covrtInstance, 1045U, 1,
+    c97_gab_relopTxtStartIdx, c97_gab_relopTxtEndIdx, c97_gab_relationalopEps,
+    c97_gab_relationalopType);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1046U, 2,
+                    c97_lgb_transitionTxtStartIdx, c97_lgb_transitionTxtEndIdx,
+                    3U, c97_lgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1047U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1048U, 2,
+                    c97_mgb_transitionTxtStartIdx, c97_mgb_transitionTxtEndIdx,
+                    3U, c97_mgb_postfixPredicateTree);
+  covrtTransInitFcn(chartInstance->c97_covrtInstance, 1049U, 0, NULL, NULL, 0U,
+                    NULL);
 }
 
 static void mdl_cleanup_runtime_resources_c97_ECU_baseline_S
@@ -17003,6 +17286,42 @@ static void c97_set_sim_state_side_effects_c97_ECU_baseline_S
         (sf_mex_sub(chartInstance->c97_setSimStateSideEffectsInfo,
                     "setSimStateSideEffectsInfo", 1, 216) == 0.0)) {
       chartInstance->c97_temporalCounter_i7 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DELAY1) && (sf_mex_sub
+         (chartInstance->c97_setSimStateSideEffectsInfo,
+          "setSimStateSideEffectsInfo", 1, 220) == 0.0)) {
+      chartInstance->c97_temporalCounter_i9 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DELAY2) && (sf_mex_sub
+         (chartInstance->c97_setSimStateSideEffectsInfo,
+          "setSimStateSideEffectsInfo", 1, 221) == 0.0)) {
+      chartInstance->c97_temporalCounter_i9 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DVT_3_GAS) && (sf_mex_sub
+         (chartInstance->c97_setSimStateSideEffectsInfo,
+          "setSimStateSideEffectsInfo", 1, 222) == 0.0)) {
+      chartInstance->c97_temporalCounter_i9 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DELAY1) && (sf_mex_sub
+         (chartInstance->c97_setSimStateSideEffectsInfo,
+          "setSimStateSideEffectsInfo", 1, 224) == 0.0)) {
+      chartInstance->c97_temporalCounter_i8 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DELAY3) && (sf_mex_sub
+         (chartInstance->c97_setSimStateSideEffectsInfo,
+          "setSimStateSideEffectsInfo", 1, 225) == 0.0)) {
+      chartInstance->c97_temporalCounter_i8 = 0U;
+    }
+
+    if ((chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DVT_3_DIESEL) &&
+        (sf_mex_sub(chartInstance->c97_setSimStateSideEffectsInfo,
+                    "setSimStateSideEffectsInfo", 1, 226) == 0.0)) {
+      chartInstance->c97_temporalCounter_i8 = 0U;
     }
 
     chartInstance->c97_doSetSimStateSideEffects = 0U;
@@ -18040,10 +18359,33 @@ static void sf_gateway_c97_ECU_baseline_S(SFc97_ECU_baseline_SInstanceStruct
   chartInstance->c97_JITTransitionAnimation[1024] = 0U;
   chartInstance->c97_JITTransitionAnimation[1025] = 0U;
   chartInstance->c97_JITTransitionAnimation[1026] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1027] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1028] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1029] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1030] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1031] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1032] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1033] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1034] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1035] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1036] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1037] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1038] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1039] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1040] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1041] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1042] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1043] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1044] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1045] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1046] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1047] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1048] = 0U;
+  chartInstance->c97_JITTransitionAnimation[1049] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 657U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 658U,
                     *chartInstance->c97_IN_DVT);
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 656U,
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 657U,
                     *chartInstance->c97_AI_ENGINE_SPEED);
   if (chartInstance->c97_temporalCounter_i1 < MAX_uint32_T) {
     chartInstance->c97_temporalCounter_i1++;
@@ -18075,6 +18417,14 @@ static void sf_gateway_c97_ECU_baseline_S(SFc97_ECU_baseline_SInstanceStruct
   if (chartInstance->c97_temporalCounter_i7 < 1U) {
     chartInstance->c97_temporalCounter_i7 = (uint8_T)((uint32_T)
       chartInstance->c97_temporalCounter_i7 + 1U);
+  }
+
+  if (chartInstance->c97_temporalCounter_i8 < MAX_uint32_T) {
+    chartInstance->c97_temporalCounter_i8++;
+  }
+
+  if (chartInstance->c97_temporalCounter_i9 < MAX_uint32_T) {
+    chartInstance->c97_temporalCounter_i9++;
   }
 
   c97_broadcast_Timer_c97_ECU_baseline_S(chartInstance);
@@ -18521,6 +18871,28 @@ static void c97_update_jit_animation_c97_ECU_baseline_S
     (chartInstance->c97_is_LOAD_DVT_OFF_PRO == c97_IN_INIT_LOAD_DVT_OFF);
   chartInstance->c97_JITStateAnimation[214U] = (uint8_T)
     (chartInstance->c97_is_START_LOAD_DVT_OFF == c97_b_IN_INIT);
+  chartInstance->c97_JITStateAnimation[215U] = (uint8_T)
+    (chartInstance->c97_is_active_DVT_3_GRU == 1U);
+  chartInstance->c97_JITStateAnimation[216U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_GRU == c97_IN_INIT);
+  chartInstance->c97_JITStateAnimation[217U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_GRU == c97_IN_CHECK);
+  chartInstance->c97_JITStateAnimation[218U] = (uint8_T)
+    (chartInstance->c97_is_active_DVT_3_DIESEL_PRO == 1U);
+  chartInstance->c97_JITStateAnimation[219U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DVT_3_DIESEL);
+  chartInstance->c97_JITStateAnimation[220U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DELAY1);
+  chartInstance->c97_JITStateAnimation[221U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_DIESEL_PRO == c97_IN_DELAY3);
+  chartInstance->c97_JITStateAnimation[222U] = (uint8_T)
+    (chartInstance->c97_is_active_DVT_3_GAS_PRO == 1U);
+  chartInstance->c97_JITStateAnimation[223U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DVT_3_GAS);
+  chartInstance->c97_JITStateAnimation[224U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DELAY1);
+  chartInstance->c97_JITStateAnimation[225U] = (uint8_T)
+    (chartInstance->c97_is_DVT_3_GAS_PRO == c97_IN_DELAY2);
 }
 
 static void c97_do_animation_call_c97_ECU_baseline_S
@@ -18551,13 +18923,21 @@ static const mxArray *get_sim_state_c97_ECU_baseline_S
   const mxArray *c97_i_y = NULL;
   const mxArray *c97_ib_y = NULL;
   const mxArray *c97_j_y = NULL;
+  const mxArray *c97_jb_y = NULL;
   const mxArray *c97_k_y = NULL;
+  const mxArray *c97_kb_y = NULL;
   const mxArray *c97_l_y = NULL;
+  const mxArray *c97_lb_y = NULL;
   const mxArray *c97_m_y = NULL;
+  const mxArray *c97_mb_y = NULL;
   const mxArray *c97_n_y = NULL;
+  const mxArray *c97_nb_y = NULL;
   const mxArray *c97_o_y = NULL;
+  const mxArray *c97_ob_y = NULL;
   const mxArray *c97_p_y = NULL;
+  const mxArray *c97_pb_y = NULL;
   const mxArray *c97_q_y = NULL;
+  const mxArray *c97_qb_y = NULL;
   const mxArray *c97_r_y = NULL;
   const mxArray *c97_s_y = NULL;
   const mxArray *c97_st;
@@ -18571,7 +18951,7 @@ static const mxArray *get_sim_state_c97_ECU_baseline_S
   c97_st = NULL;
   c97_st = NULL;
   c97_y = NULL;
-  sf_mex_assign(&c97_y, sf_mex_createcellmatrix(33, 1), false);
+  sf_mex_assign(&c97_y, sf_mex_createcellmatrix(41, 1), false);
   c97_b_y = NULL;
   sf_mex_assign(&c97_b_y, sf_mex_create("y", &chartInstance->c97_DVT_DELAY, 0,
     0U, 0U, 0U, 0), false);
@@ -18635,76 +19015,108 @@ static const mxArray *get_sim_state_c97_ECU_baseline_S
   sf_mex_setcell(c97_y, 14, c97_p_y);
   c97_q_y = NULL;
   sf_mex_assign(&c97_q_y, sf_mex_create("y",
-    &chartInstance->c97_is_PREHEATER_GRU, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_active_DVT_3_GRU, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 15, c97_q_y);
   c97_r_y = NULL;
   sf_mex_assign(&c97_r_y, sf_mex_create("y",
-    &chartInstance->c97_is_PRE_LUB_PUMP_START_PRO, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_active_DVT_3_DIESEL_PRO, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 16, c97_r_y);
   c97_s_y = NULL;
   sf_mex_assign(&c97_s_y, sf_mex_create("y",
-    &chartInstance->c97_is_PREHEATER_PRO, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_active_DVT_3_GAS_PRO, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 17, c97_s_y);
   c97_t_y = NULL;
-  sf_mex_assign(&c97_t_y, sf_mex_create("y", &chartInstance->c97_is_MSS_GAS_SEL,
-    7, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_t_y, sf_mex_create("y",
+    &chartInstance->c97_is_PREHEATER_GRU, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 18, c97_t_y);
   c97_u_y = NULL;
-  sf_mex_assign(&c97_u_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GRU, 7,
-    0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_u_y, sf_mex_create("y",
+    &chartInstance->c97_is_PRE_LUB_PUMP_START_PRO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 19, c97_u_y);
   c97_v_y = NULL;
-  sf_mex_assign(&c97_v_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GRU_M4,
-    7, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_v_y, sf_mex_create("y",
+    &chartInstance->c97_is_PREHEATER_PRO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 20, c97_v_y);
   c97_w_y = NULL;
-  sf_mex_assign(&c97_w_y, sf_mex_create("y", &chartInstance->c97_is_DVT_DIESEL,
+  sf_mex_assign(&c97_w_y, sf_mex_create("y", &chartInstance->c97_is_MSS_GAS_SEL,
     7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 21, c97_w_y);
   c97_x_y = NULL;
-  sf_mex_assign(&c97_x_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GAS, 7,
+  sf_mex_assign(&c97_x_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GRU, 7,
     0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 22, c97_x_y);
   c97_y_y = NULL;
-  sf_mex_assign(&c97_y_y, sf_mex_create("y", &chartInstance->c97_is_DVT_MSS, 7,
-    0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_y_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GRU_M4,
+    7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 23, c97_y_y);
   c97_ab_y = NULL;
-  sf_mex_assign(&c97_ab_y, sf_mex_create("y",
-    &chartInstance->c97_is_START_LOAD_DVT_OFF, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_ab_y, sf_mex_create("y", &chartInstance->c97_is_DVT_DIESEL,
+    7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 24, c97_ab_y);
   c97_bb_y = NULL;
-  sf_mex_assign(&c97_bb_y, sf_mex_create("y",
-    &chartInstance->c97_is_LOAD_DVT_OFF_PRO, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_bb_y, sf_mex_create("y", &chartInstance->c97_is_DVT_GAS, 7,
+    0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 25, c97_bb_y);
   c97_cb_y = NULL;
-  sf_mex_assign(&c97_cb_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i6, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_cb_y, sf_mex_create("y", &chartInstance->c97_is_DVT_MSS, 7,
+    0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 26, c97_cb_y);
   c97_db_y = NULL;
   sf_mex_assign(&c97_db_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i5, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_START_LOAD_DVT_OFF, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 27, c97_db_y);
   c97_eb_y = NULL;
   sf_mex_assign(&c97_eb_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i4, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_LOAD_DVT_OFF_PRO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 28, c97_eb_y);
   c97_fb_y = NULL;
-  sf_mex_assign(&c97_fb_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i7, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c97_fb_y, sf_mex_create("y", &chartInstance->c97_is_DVT_3_GRU,
+    7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 29, c97_fb_y);
   c97_gb_y = NULL;
   sf_mex_assign(&c97_gb_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i1, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_DVT_3_DIESEL_PRO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 30, c97_gb_y);
   c97_hb_y = NULL;
   sf_mex_assign(&c97_hb_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i2, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_is_DVT_3_GAS_PRO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 31, c97_hb_y);
   c97_ib_y = NULL;
   sf_mex_assign(&c97_ib_y, sf_mex_create("y",
-    &chartInstance->c97_temporalCounter_i3, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c97_temporalCounter_i6, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c97_y, 32, c97_ib_y);
+  c97_jb_y = NULL;
+  sf_mex_assign(&c97_jb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i5, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 33, c97_jb_y);
+  c97_kb_y = NULL;
+  sf_mex_assign(&c97_kb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i4, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 34, c97_kb_y);
+  c97_lb_y = NULL;
+  sf_mex_assign(&c97_lb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i7, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 35, c97_lb_y);
+  c97_mb_y = NULL;
+  sf_mex_assign(&c97_mb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i8, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 36, c97_mb_y);
+  c97_nb_y = NULL;
+  sf_mex_assign(&c97_nb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i9, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 37, c97_nb_y);
+  c97_ob_y = NULL;
+  sf_mex_assign(&c97_ob_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i1, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 38, c97_ob_y);
+  c97_pb_y = NULL;
+  sf_mex_assign(&c97_pb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i2, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 39, c97_pb_y);
+  c97_qb_y = NULL;
+  sf_mex_assign(&c97_qb_y, sf_mex_create("y",
+    &chartInstance->c97_temporalCounter_i3, 7, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c97_y, 40, c97_qb_y);
   sf_mex_assign(&c97_st, c97_y, false);
   return c97_st;
 }
@@ -18750,47 +19162,65 @@ static void set_sim_state_c97_ECU_baseline_S(SFc97_ECU_baseline_SInstanceStruct 
   chartInstance->c97_is_active_LOAD_DVT_OFF_PRO = c97_e_emlrt_marshallIn
     (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 14)),
      "is_active_LOAD_DVT_OFF_PRO");
-  chartInstance->c97_is_PREHEATER_GRU = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 15)), "is_PREHEATER_GRU");
-  chartInstance->c97_is_PRE_LUB_PUMP_START_PRO = c97_g_emlrt_marshallIn
+  chartInstance->c97_is_active_DVT_3_GRU = c97_e_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 15)), "is_active_DVT_3_GRU");
+  chartInstance->c97_is_active_DVT_3_DIESEL_PRO = c97_e_emlrt_marshallIn
     (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 16)),
+     "is_active_DVT_3_DIESEL_PRO");
+  chartInstance->c97_is_active_DVT_3_GAS_PRO = c97_e_emlrt_marshallIn
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 17)),
+     "is_active_DVT_3_GAS_PRO");
+  chartInstance->c97_is_PREHEATER_GRU = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 18)), "is_PREHEATER_GRU");
+  chartInstance->c97_is_PRE_LUB_PUMP_START_PRO = c97_g_emlrt_marshallIn
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 19)),
      "is_PRE_LUB_PUMP_START_PRO");
   chartInstance->c97_is_PREHEATER_PRO = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 17)), "is_PREHEATER_PRO");
+    sf_mex_dup(sf_mex_getcell(c97_u, 20)), "is_PREHEATER_PRO");
   chartInstance->c97_is_MSS_GAS_SEL = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 18)), "is_MSS_GAS_SEL");
+    sf_mex_dup(sf_mex_getcell(c97_u, 21)), "is_MSS_GAS_SEL");
   chartInstance->c97_is_DVT_GRU = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 19)), "is_DVT_GRU");
+    sf_mex_dup(sf_mex_getcell(c97_u, 22)), "is_DVT_GRU");
   chartInstance->c97_is_DVT_GRU_M4 = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 20)), "is_DVT_GRU_M4");
+    sf_mex_dup(sf_mex_getcell(c97_u, 23)), "is_DVT_GRU_M4");
   chartInstance->c97_is_DVT_DIESEL = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 21)), "is_DVT_DIESEL");
+    sf_mex_dup(sf_mex_getcell(c97_u, 24)), "is_DVT_DIESEL");
   chartInstance->c97_is_DVT_GAS = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 22)), "is_DVT_GAS");
+    sf_mex_dup(sf_mex_getcell(c97_u, 25)), "is_DVT_GAS");
   chartInstance->c97_is_DVT_MSS = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 23)), "is_DVT_MSS");
+    sf_mex_dup(sf_mex_getcell(c97_u, 26)), "is_DVT_MSS");
   chartInstance->c97_is_START_LOAD_DVT_OFF = c97_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 24)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c97_u, 27)),
      "is_START_LOAD_DVT_OFF");
   chartInstance->c97_is_LOAD_DVT_OFF_PRO = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 25)), "is_LOAD_DVT_OFF_PRO");
+    sf_mex_dup(sf_mex_getcell(c97_u, 28)), "is_LOAD_DVT_OFF_PRO");
+  chartInstance->c97_is_DVT_3_GRU = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 29)), "is_DVT_3_GRU");
+  chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 30)), "is_DVT_3_DIESEL_PRO");
+  chartInstance->c97_is_DVT_3_GAS_PRO = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 31)), "is_DVT_3_GAS_PRO");
   chartInstance->c97_temporalCounter_i6 = c97_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 26)), "temporalCounter_i6");
+    sf_mex_dup(sf_mex_getcell(c97_u, 32)), "temporalCounter_i6");
   chartInstance->c97_temporalCounter_i5 = c97_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 27)), "temporalCounter_i5");
+    sf_mex_dup(sf_mex_getcell(c97_u, 33)), "temporalCounter_i5");
   chartInstance->c97_temporalCounter_i4 = c97_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 28)), "temporalCounter_i4");
+    sf_mex_dup(sf_mex_getcell(c97_u, 34)), "temporalCounter_i4");
   chartInstance->c97_temporalCounter_i7 = c97_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 29)), "temporalCounter_i7");
+    sf_mex_dup(sf_mex_getcell(c97_u, 35)), "temporalCounter_i7");
+  chartInstance->c97_temporalCounter_i8 = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 36)), "temporalCounter_i8");
+  chartInstance->c97_temporalCounter_i9 = c97_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c97_u, 37)), "temporalCounter_i9");
   chartInstance->c97_temporalCounter_i1 = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 30)), "temporalCounter_i1");
+    sf_mex_dup(sf_mex_getcell(c97_u, 38)), "temporalCounter_i1");
   chartInstance->c97_temporalCounter_i2 = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 31)), "temporalCounter_i2");
+    sf_mex_dup(sf_mex_getcell(c97_u, 39)), "temporalCounter_i2");
   chartInstance->c97_temporalCounter_i3 = c97_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c97_u, 32)), "temporalCounter_i3");
+    sf_mex_dup(sf_mex_getcell(c97_u, 40)), "temporalCounter_i3");
   sf_mex_assign(&chartInstance->c97_setSimStateSideEffectsInfo,
                 c97_i_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell
-    (c97_u, 33)), "setSimStateSideEffectsInfo"), true);
+    (c97_u, 41)), "setSimStateSideEffectsInfo"), true);
   sf_mex_destroy(&c97_u);
   chartInstance->c97_doSetSimStateSideEffects = 1U;
   c97_update_jit_animation_c97_ECU_baseline_S(chartInstance);
@@ -18854,7 +19284,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
   c97_guard2 = false;
   switch (chartInstance->c97_is_DVT_GRU) {
    case c97_b_IN_INIT:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0, c97_b_IN_INIT);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 11, 0, c97_b_IN_INIT);
     c97_d = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 4505U, 3, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
     c97_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 33U, 0,
@@ -18904,7 +19334,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_MSS_GAS_SEL:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 11, 0,
                       c97_IN_MSS_GAS_SEL);
     c97_d1 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 4506U, 4, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
@@ -18951,9 +19381,9 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c97_is_DVT_GRU = c97_IN_NO_ACTIVE_CHILD;
       chartInstance->c97_is_DVT_GRU = c97_b_IN_INIT;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        4507U, 12, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
+        4507U, 12, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        4507U, 32, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+        4507U, 32, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 3014U, 1.0, 0.0);
       c97_j_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 23U,
@@ -18985,7 +19415,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c97_JITTransitionAnimation[27U] = 1U;
           c97_i = (int16_T)
             sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 3015U, 3, 3, 143U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
+            (chartInstance->S, 3015U, 3, 3, 144U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
           c97_f_out = covrtTransitionDecUpdateFcn
             (chartInstance->c97_covrtInstance, 5U, 24U, 0U, (!covrtCondUpdateFcn
               (chartInstance->c97_covrtInstance, 5U, 24U, 0, (boolean_T)
@@ -18998,13 +19428,13 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
             sECU_baseline_SLocalData.m_m_STEP[49] =
               (sECU_baseline_SLocalData.m_m_MSS_O != 0.0);
             chartInstance->c97_DVT_MODE = 2.0;
-            covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 652U,
+            covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 653U,
                               chartInstance->c97_DVT_MODE);
             c97_guard1 = true;
           } else {
             c97_i1 = (int16_T)
               sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-              (chartInstance->S, 3012U, 1, 3, 143U, (int32_T)DO_MSS_ACTIVE, 0,
+              (chartInstance->S, 3012U, 1, 3, 144U, (int32_T)DO_MSS_ACTIVE, 0,
                89)];
             c97_g_out = covrtTransitionDecUpdateFcn
               (chartInstance->c97_covrtInstance, 5U, 21U, 0U, covrtCondUpdateFcn
@@ -19018,7 +19448,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
               sECU_baseline_SLocalData.m_m_STEP[49] =
                 (sECU_baseline_SLocalData.m_m_G_O != 0.0);
               chartInstance->c97_DVT_MODE = 1.0;
-              covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 652U,
+              covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 653U,
                                 chartInstance->c97_DVT_MODE);
               c97_guard1 = true;
             } else {
@@ -19033,7 +19463,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 11, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_DVT_GRU = c97_IN_NO_ACTIVE_CHILD;
@@ -19060,7 +19490,7 @@ static void c97_DVT_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
       sECU_baseline_SLocalData.m_m_STEP[49] = (sECU_baseline_SLocalData.m_m_D_O
         != 0.0);
       chartInstance->c97_DVT_MODE = 0.0;
-      covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 652U,
+      covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 653U,
                         chartInstance->c97_DVT_MODE);
       chartInstance->c97_JITTransitionAnimation[31U] = 1U;
       c97_guard1 = true;
@@ -19093,7 +19523,7 @@ static void c97_DVT_GRU_M4(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
   boolean_T c97_temp;
   switch (chartInstance->c97_is_DVT_GRU_M4) {
    case c97_IN_CHECK:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 4, 0, c97_IN_CHECK);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 15, 0, c97_IN_CHECK);
     c97_d = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 15790U, 4, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
     c97_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 43U, 0,
@@ -19140,391 +19570,391 @@ static void c97_DVT_GRU_M4(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c97_is_active_DVT_GAS = 0U;
       switch (chartInstance->c97_is_DVT_DIESEL) {
        case c97_IN_DELAY1:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY13:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY13);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY14:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY14);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY15:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY15);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY16:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY16);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY17:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY17);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY18:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY18);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY19:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY19);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_10:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_10);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_13:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_13);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_16:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_16);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_21:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_21);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_23:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_23);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_25:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_25);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_30:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_30);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_32:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_32);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_35:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_35);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_5:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_5);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY1_8:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY1_8);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY20:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY20);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY21:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY21);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY22:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY22);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY23:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY23);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S11:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S11);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S12:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S12);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S13:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S13);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S14:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S14);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S15:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S15);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S16:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S16);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S17:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S17);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S18:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S18);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S19:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S19);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S2:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S2);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S20:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S20);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S21:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S21);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S22:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S22);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S23:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S23);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S24:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S24);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S25:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S25);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S26:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S26);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S27:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S27);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S28:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S28);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S29:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S29);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S4:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S4);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_DELAY_S5:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_DELAY_S5);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M1x1:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M1x1);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M1x2:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M1x2);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M1x3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M1x3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M1x4:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M1x4);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M2x1:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M2x1);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M2x2:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M2x2);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M2x3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M2x3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M2x4:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M2x4);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M3x1:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M3x1);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M3x2:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M3x2);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M3x3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M3x3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M3x4:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M3x4);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M4x1:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M4x1);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M4x2:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M4x2);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M4x3:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M4x3);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        case c97_IN_M4x4:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1,
                           c97_IN_M4x4);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
 
        default:
-        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1, 0);
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 1, 0);
         chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
         break;
       }
@@ -19533,9 +19963,9 @@ static void c97_DVT_GRU_M4(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c97_is_DVT_GRU_M4 = c97_IN_NO_ACTIVE_CHILD;
       chartInstance->c97_is_DVT_GRU_M4 = c97_IN_INIT;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15792U, 12, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
+        15792U, 12, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15792U, 32, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+        15792U, 32, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
     } else {
       c97_DVT_DIESEL(chartInstance);
       c97_DVT_GAS(chartInstance);
@@ -19544,7 +19974,7 @@ static void c97_DVT_GRU_M4(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_INIT:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 4, 0, c97_IN_INIT);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 15, 0, c97_IN_INIT);
     c97_d1 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 15791U, 3, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
     c97_b_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 44U, 0,
@@ -19605,7 +20035,7 @@ static void c97_DVT_GRU_M4(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 4, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 15, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_DVT_GRU_M4 = c97_IN_NO_ACTIVE_CHILD;
@@ -19629,139 +20059,151 @@ static void c97_DVT_DIESEL(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
   boolean_T c97_temp;
   switch (chartInstance->c97_is_DVT_DIESEL) {
    case c97_IN_DELAY1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_DELAY1);
     c97_DELAY1(chartInstance);
     break;
 
    case c97_IN_DELAY13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY13);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY13);
     c97_DELAY13(chartInstance);
     break;
 
    case c97_IN_DELAY14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY14);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY14);
     c97_DELAY14(chartInstance);
     break;
 
    case c97_IN_DELAY15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY15);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY15);
     c97_DELAY15(chartInstance);
     break;
 
    case c97_IN_DELAY16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY16);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY16);
     c97_DELAY16(chartInstance);
     break;
 
    case c97_IN_DELAY17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY17);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY17);
     c97_DELAY17(chartInstance);
     break;
 
    case c97_IN_DELAY18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY18);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY18);
     c97_DELAY18(chartInstance);
     break;
 
    case c97_IN_DELAY19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY19);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY19);
     c97_DELAY19(chartInstance);
     break;
 
    case c97_IN_DELAY1_10:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_10);
     c97_DELAY1_10(chartInstance);
     break;
 
    case c97_IN_DELAY1_13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_13);
     c97_DELAY1_13(chartInstance);
     break;
 
    case c97_IN_DELAY1_16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_16);
     c97_DELAY1_16(chartInstance);
     break;
 
    case c97_IN_DELAY1_21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_21);
     c97_DELAY1_21(chartInstance);
     break;
 
    case c97_IN_DELAY1_23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_23);
     c97_DELAY1_23(chartInstance);
     break;
 
    case c97_IN_DELAY1_25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_25);
     c97_DELAY1_25(chartInstance);
     break;
 
    case c97_IN_DELAY1_3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_3);
     c97_DELAY1_3(chartInstance);
     break;
 
    case c97_IN_DELAY1_30:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_30);
     c97_DELAY1_30(chartInstance);
     break;
 
    case c97_IN_DELAY1_32:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_32);
     c97_DELAY1_32(chartInstance);
     break;
 
    case c97_IN_DELAY1_35:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_35);
     c97_DELAY1_35(chartInstance);
     break;
 
    case c97_IN_DELAY1_5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_5);
     c97_DELAY1_5(chartInstance);
     break;
 
    case c97_IN_DELAY1_8:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY1_8);
     c97_DELAY1_8(chartInstance);
     break;
 
    case c97_IN_DELAY20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY20);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY20);
     c97_DELAY20(chartInstance);
     break;
 
    case c97_IN_DELAY21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY21);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY21);
     c97_DELAY21(chartInstance);
     break;
 
    case c97_IN_DELAY22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY22);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY22);
     c97_DELAY22(chartInstance);
     break;
 
    case c97_IN_DELAY23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY23);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY23);
     c97_DELAY23(chartInstance);
     break;
 
    case c97_IN_DELAY_S:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_DELAY_S);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
+                      c97_IN_DELAY_S);
     c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       53U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 53U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c97_covrtInstance, 5U,
@@ -19805,7 +20247,7 @@ static void c97_DVT_DIESEL(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S11:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S11);
     c97_b_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       55U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 55U, 0,
@@ -19850,7 +20292,7 @@ static void c97_DVT_DIESEL(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S12:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S12);
     c97_c_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       154U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 154U,
@@ -19895,213 +20337,213 @@ static void c97_DVT_DIESEL(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S13);
     c97_DELAY_S13(chartInstance);
     break;
 
    case c97_IN_DELAY_S14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S14);
     c97_DELAY_S14(chartInstance);
     break;
 
    case c97_IN_DELAY_S15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S15);
     c97_DELAY_S15(chartInstance);
     break;
 
    case c97_IN_DELAY_S16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S16);
     c97_DELAY_S16(chartInstance);
     break;
 
    case c97_IN_DELAY_S17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S17);
     c97_DELAY_S17(chartInstance);
     break;
 
    case c97_IN_DELAY_S18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S18);
     c97_DELAY_S18(chartInstance);
     break;
 
    case c97_IN_DELAY_S19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S19);
     c97_DELAY_S19(chartInstance);
     break;
 
    case c97_IN_DELAY_S2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S2);
     c97_DELAY_S2(chartInstance);
     break;
 
    case c97_IN_DELAY_S20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S20);
     c97_DELAY_S20(chartInstance);
     break;
 
    case c97_IN_DELAY_S21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S21);
     c97_DELAY_S21(chartInstance);
     break;
 
    case c97_IN_DELAY_S22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S22);
     c97_DELAY_S22(chartInstance);
     break;
 
    case c97_IN_DELAY_S23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S23);
     c97_DELAY_S23(chartInstance);
     break;
 
    case c97_IN_DELAY_S24:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S24);
     c97_DELAY_S24(chartInstance);
     break;
 
    case c97_IN_DELAY_S25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S25);
     c97_DELAY_S25(chartInstance);
     break;
 
    case c97_IN_DELAY_S26:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S26);
     c97_DELAY_S26(chartInstance);
     break;
 
    case c97_IN_DELAY_S27:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S27);
     c97_DELAY_S27(chartInstance);
     break;
 
    case c97_IN_DELAY_S28:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S28);
     c97_DELAY_S28(chartInstance);
     break;
 
    case c97_IN_DELAY_S29:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S29);
     c97_DELAY_S29(chartInstance);
     break;
 
    case c97_IN_DELAY_S3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S3);
     c97_DELAY_S3(chartInstance);
     break;
 
    case c97_IN_DELAY_S4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S4);
     c97_DELAY_S4(chartInstance);
     break;
 
    case c97_IN_DELAY_S5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0,
                       c97_IN_DELAY_S5);
     c97_DELAY_S5(chartInstance);
     break;
 
    case c97_IN_M1x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M1x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M1x1);
     c97_M1x1(chartInstance);
     break;
 
    case c97_IN_M1x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M1x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M1x2);
     c97_M1x2(chartInstance);
     break;
 
    case c97_IN_M1x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M1x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M1x3);
     c97_M1x3(chartInstance);
     break;
 
    case c97_IN_M1x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M1x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M1x4);
     c97_M1x4(chartInstance);
     break;
 
    case c97_IN_M2x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M2x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M2x1);
     c97_M2x1(chartInstance);
     break;
 
    case c97_IN_M2x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M2x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M2x2);
     c97_M2x2(chartInstance);
     break;
 
    case c97_IN_M2x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M2x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M2x3);
     c97_M2x3(chartInstance);
     break;
 
    case c97_IN_M2x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M2x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M2x4);
     c97_M2x4(chartInstance);
     break;
 
    case c97_IN_M3x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M3x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M3x1);
     c97_M3x1(chartInstance);
     break;
 
    case c97_IN_M3x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M3x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M3x2);
     c97_M3x2(chartInstance);
     break;
 
    case c97_IN_M3x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M3x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M3x3);
     c97_M3x3(chartInstance);
     break;
 
    case c97_IN_M3x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M3x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M3x4);
     c97_M3x4(chartInstance);
     break;
 
    case c97_IN_M4x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M4x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M4x1);
     c97_M4x1(chartInstance);
     break;
 
    case c97_IN_M4x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M4x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M4x2);
     c97_M4x2(chartInstance);
     break;
 
    case c97_IN_M4x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M4x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M4x3);
     c97_M4x3(chartInstance);
     break;
 
    case c97_IN_M4x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, c97_IN_M4x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, c97_IN_M4x4);
     c97_M4x4(chartInstance);
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 17, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_DVT_DIESEL = c97_IN_NO_ACTIVE_CHILD;
@@ -25165,374 +25607,374 @@ static void c97_exit_internal_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct
 {
   switch (chartInstance->c97_is_DVT_GAS) {
    case c97_IN_DELAY1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_DELAY1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_DELAY1);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY13);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY14);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY15);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY16);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY17);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY18);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY19);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_10:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_10);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_13);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_16);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_21);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_23);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_25);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_3);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_30:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_30);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_32:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_32);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_35:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_35);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_5);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_8:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY1_8);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY20);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY21);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY22);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY23);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S11:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S11);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S12:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S12);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S13);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S14);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S15);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S16);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S17);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S18);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S19);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S2);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S20);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S21);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S22);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S23);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S24:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S24);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S25);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S26:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S26);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S27:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S27);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S28:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S28);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S29:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S29);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S3);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S4);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1,
                       c97_IN_DELAY_S5);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M1x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M1x1);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M1x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M1x2);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M1x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M1x3);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M1x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M1x4);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M2x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_b_IN_M2x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_b_IN_M2x3);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M2x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_b_IN_M2x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_b_IN_M2x4);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M2x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M2x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M2x5);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M2x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M2x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M2x6);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M3x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_b_IN_M3x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_b_IN_M3x3);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M3x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_b_IN_M3x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_b_IN_M3x4);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M3x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M3x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M3x5);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M3x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M3x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M3x6);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M4x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_b_IN_M4x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_b_IN_M4x4);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M4x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M4x5);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M4x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M4x6);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x7:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, c97_IN_M4x7);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, c97_IN_M4x7);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 1, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 1, 0);
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
     break;
   }
@@ -25558,150 +26000,150 @@ static void c97_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
   boolean_T c97_temp;
   switch (chartInstance->c97_is_DVT_GAS) {
    case c97_IN_DELAY1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_DELAY1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_DELAY1);
     c97_b_DELAY1(chartInstance);
     break;
 
    case c97_IN_DELAY13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY13);
     c97_b_DELAY13(chartInstance);
     break;
 
    case c97_IN_DELAY14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY14);
     c97_b_DELAY14(chartInstance);
     break;
 
    case c97_IN_DELAY15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY15);
     c97_b_DELAY15(chartInstance);
     break;
 
    case c97_IN_DELAY16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY16);
     c97_b_DELAY16(chartInstance);
     break;
 
    case c97_IN_DELAY17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY17);
     c97_b_DELAY17(chartInstance);
     break;
 
    case c97_IN_DELAY18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY18);
     c97_b_DELAY18(chartInstance);
     break;
 
    case c97_IN_DELAY19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY19);
     c97_b_DELAY19(chartInstance);
     break;
 
    case c97_IN_DELAY1_10:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_10);
     c97_b_DELAY1_10(chartInstance);
     break;
 
    case c97_IN_DELAY1_13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_13);
     c97_b_DELAY1_13(chartInstance);
     break;
 
    case c97_IN_DELAY1_16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_16);
     c97_b_DELAY1_16(chartInstance);
     break;
 
    case c97_IN_DELAY1_21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_21);
     c97_b_DELAY1_21(chartInstance);
     break;
 
    case c97_IN_DELAY1_23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_23);
     c97_b_DELAY1_23(chartInstance);
     break;
 
    case c97_IN_DELAY1_25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_25);
     c97_b_DELAY1_25(chartInstance);
     break;
 
    case c97_IN_DELAY1_3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_3);
     c97_b_DELAY1_3(chartInstance);
     break;
 
    case c97_IN_DELAY1_30:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_30);
     c97_b_DELAY1_30(chartInstance);
     break;
 
    case c97_IN_DELAY1_32:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_32);
     c97_b_DELAY1_32(chartInstance);
     break;
 
    case c97_IN_DELAY1_35:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_35);
     c97_b_DELAY1_35(chartInstance);
     break;
 
    case c97_IN_DELAY1_5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_5);
     c97_b_DELAY1_5(chartInstance);
     break;
 
    case c97_IN_DELAY1_8:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY1_8);
     c97_b_DELAY1_8(chartInstance);
     break;
 
    case c97_IN_DELAY20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY20);
     c97_b_DELAY20(chartInstance);
     break;
 
    case c97_IN_DELAY21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY21);
     c97_b_DELAY21(chartInstance);
     break;
 
    case c97_IN_DELAY22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY22);
     c97_b_DELAY22(chartInstance);
     break;
 
    case c97_IN_DELAY23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY23);
     c97_b_DELAY23(chartInstance);
     break;
 
    case c97_IN_DELAY_S:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S);
     c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       627U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 627U,
@@ -25744,7 +26186,7 @@ static void c97_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S11:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S11);
     c97_b_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       630U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 630U,
@@ -25787,7 +26229,7 @@ static void c97_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S12:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S12);
     c97_c_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       375U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 375U,
@@ -25830,7 +26272,7 @@ static void c97_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S13);
     c97_d_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       380U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 380U,
@@ -25873,207 +26315,207 @@ static void c97_DVT_GAS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S14);
     c97_b_DELAY_S14(chartInstance);
     break;
 
    case c97_IN_DELAY_S15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S15);
     c97_b_DELAY_S15(chartInstance);
     break;
 
    case c97_IN_DELAY_S16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S16);
     c97_b_DELAY_S16(chartInstance);
     break;
 
    case c97_IN_DELAY_S17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S17);
     c97_b_DELAY_S17(chartInstance);
     break;
 
    case c97_IN_DELAY_S18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S18);
     c97_b_DELAY_S18(chartInstance);
     break;
 
    case c97_IN_DELAY_S19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S19);
     c97_b_DELAY_S19(chartInstance);
     break;
 
    case c97_IN_DELAY_S2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S2);
     c97_b_DELAY_S2(chartInstance);
     break;
 
    case c97_IN_DELAY_S20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S20);
     c97_b_DELAY_S20(chartInstance);
     break;
 
    case c97_IN_DELAY_S21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S21);
     c97_b_DELAY_S21(chartInstance);
     break;
 
    case c97_IN_DELAY_S22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S22);
     c97_b_DELAY_S22(chartInstance);
     break;
 
    case c97_IN_DELAY_S23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S23);
     c97_b_DELAY_S23(chartInstance);
     break;
 
    case c97_IN_DELAY_S24:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S24);
     c97_b_DELAY_S24(chartInstance);
     break;
 
    case c97_IN_DELAY_S25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S25);
     c97_b_DELAY_S25(chartInstance);
     break;
 
    case c97_IN_DELAY_S26:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S26);
     c97_b_DELAY_S26(chartInstance);
     break;
 
    case c97_IN_DELAY_S27:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S27);
     c97_b_DELAY_S27(chartInstance);
     break;
 
    case c97_IN_DELAY_S28:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S28);
     c97_b_DELAY_S28(chartInstance);
     break;
 
    case c97_IN_DELAY_S29:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S29);
     c97_b_DELAY_S29(chartInstance);
     break;
 
    case c97_IN_DELAY_S3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S3);
     c97_b_DELAY_S3(chartInstance);
     break;
 
    case c97_IN_DELAY_S4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S4);
     c97_b_DELAY_S4(chartInstance);
     break;
 
    case c97_IN_DELAY_S5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0,
                       c97_IN_DELAY_S5);
     c97_b_DELAY_S5(chartInstance);
     break;
 
    case c97_IN_M1x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M1x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M1x1);
     c97_b_M1x1(chartInstance);
     break;
 
    case c97_IN_M1x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M1x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M1x2);
     c97_b_M1x2(chartInstance);
     break;
 
    case c97_IN_M1x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M1x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M1x3);
     c97_b_M1x3(chartInstance);
     break;
 
    case c97_IN_M1x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M1x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M1x4);
     c97_b_M1x4(chartInstance);
     break;
 
    case c97_b_IN_M2x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_b_IN_M2x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_b_IN_M2x3);
     c97_b_M2x3(chartInstance);
     break;
 
    case c97_b_IN_M2x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_b_IN_M2x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_b_IN_M2x4);
     c97_b_M2x4(chartInstance);
     break;
 
    case c97_IN_M2x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M2x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M2x5);
     c97_M2x5(chartInstance);
     break;
 
    case c97_IN_M2x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M2x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M2x6);
     c97_M2x6(chartInstance);
     break;
 
    case c97_b_IN_M3x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_b_IN_M3x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_b_IN_M3x3);
     c97_b_M3x3(chartInstance);
     break;
 
    case c97_b_IN_M3x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_b_IN_M3x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_b_IN_M3x4);
     c97_b_M3x4(chartInstance);
     break;
 
    case c97_IN_M3x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M3x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M3x5);
     c97_M3x5(chartInstance);
     break;
 
    case c97_IN_M3x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M3x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M3x6);
     c97_M3x6(chartInstance);
     break;
 
    case c97_b_IN_M4x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_b_IN_M4x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_b_IN_M4x4);
     c97_b_M4x4(chartInstance);
     break;
 
    case c97_IN_M4x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M4x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M4x5);
     c97_M4x5(chartInstance);
     break;
 
    case c97_IN_M4x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M4x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M4x6);
     c97_M4x6(chartInstance);
     break;
 
    case c97_IN_M4x7:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, c97_IN_M4x7);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, c97_IN_M4x7);
     c97_M4x7(chartInstance);
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 71, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 82, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_DVT_GAS = c97_IN_NO_ACTIVE_CHILD;
@@ -30966,380 +31408,380 @@ static void c97_exit_internal_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct
 {
   switch (chartInstance->c97_is_DVT_MSS) {
    case c97_IN_DELAY1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY13);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY14);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY15);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY16);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY17);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY18);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY19);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_10:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_10);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_13);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_16);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_21);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_23);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_25);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_3);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_30:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_30);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_32:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_32);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_35:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_35);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_5);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY1_8:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY1_8);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY20);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY21);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY22);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY23);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S11:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S11);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S12:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S12);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S13);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S14);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S15);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S16);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S17);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S18);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S19);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S2);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S20);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S21);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S22);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S23);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S24:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S24);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S25);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S26:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S26);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S27:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S27);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S28:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S28);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S29:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S29);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S3);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S4);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_DELAY_S5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_IN_DELAY_S5);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M1x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M1x1);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M1x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M1x2);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M1x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M1x3);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M1x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M1x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M1x4);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M2x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_b_IN_M2x3);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M2x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_b_IN_M2x4);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M2x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M2x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M2x5);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M2x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M2x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M2x6);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M3x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_b_IN_M3x3);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M3x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_b_IN_M3x4);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M3x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M3x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M3x5);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M3x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M3x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M3x6);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_b_IN_M4x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1,
                       c97_b_IN_M4x4);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M4x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M4x5);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M4x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M4x6);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    case c97_IN_M4x7:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, c97_IN_M4x7);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, c97_IN_M4x7);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 1, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 1, 0);
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
     break;
   }
@@ -31365,151 +31807,151 @@ static void c97_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
   boolean_T c97_temp;
   switch (chartInstance->c97_is_DVT_MSS) {
    case c97_IN_DELAY1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1);
     c97_c_DELAY1(chartInstance);
     break;
 
    case c97_IN_DELAY13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY13);
     c97_c_DELAY13(chartInstance);
     break;
 
    case c97_IN_DELAY14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY14);
     c97_c_DELAY14(chartInstance);
     break;
 
    case c97_IN_DELAY15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY15);
     c97_c_DELAY15(chartInstance);
     break;
 
    case c97_IN_DELAY16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY16);
     c97_c_DELAY16(chartInstance);
     break;
 
    case c97_IN_DELAY17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY17);
     c97_c_DELAY17(chartInstance);
     break;
 
    case c97_IN_DELAY18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY18);
     c97_c_DELAY18(chartInstance);
     break;
 
    case c97_IN_DELAY19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY19);
     c97_c_DELAY19(chartInstance);
     break;
 
    case c97_IN_DELAY1_10:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_10);
     c97_c_DELAY1_10(chartInstance);
     break;
 
    case c97_IN_DELAY1_13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_13);
     c97_c_DELAY1_13(chartInstance);
     break;
 
    case c97_IN_DELAY1_16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_16);
     c97_c_DELAY1_16(chartInstance);
     break;
 
    case c97_IN_DELAY1_21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_21);
     c97_c_DELAY1_21(chartInstance);
     break;
 
    case c97_IN_DELAY1_23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_23);
     c97_c_DELAY1_23(chartInstance);
     break;
 
    case c97_IN_DELAY1_25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_25);
     c97_c_DELAY1_25(chartInstance);
     break;
 
    case c97_IN_DELAY1_3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_3);
     c97_c_DELAY1_3(chartInstance);
     break;
 
    case c97_IN_DELAY1_30:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_30);
     c97_c_DELAY1_30(chartInstance);
     break;
 
    case c97_IN_DELAY1_32:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_32);
     c97_c_DELAY1_32(chartInstance);
     break;
 
    case c97_IN_DELAY1_35:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_35);
     c97_c_DELAY1_35(chartInstance);
     break;
 
    case c97_IN_DELAY1_5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_5);
     c97_c_DELAY1_5(chartInstance);
     break;
 
    case c97_IN_DELAY1_8:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY1_8);
     c97_c_DELAY1_8(chartInstance);
     break;
 
    case c97_IN_DELAY20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY20);
     c97_c_DELAY20(chartInstance);
     break;
 
    case c97_IN_DELAY21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY21);
     c97_c_DELAY21(chartInstance);
     break;
 
    case c97_IN_DELAY22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY22);
     c97_c_DELAY22(chartInstance);
     break;
 
    case c97_IN_DELAY23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY23);
     c97_c_DELAY23(chartInstance);
     break;
 
    case c97_IN_DELAY_S:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S);
     c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       948U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 948U,
@@ -31553,7 +31995,7 @@ static void c97_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S11:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S11);
     c97_b_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       951U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 951U,
@@ -31597,7 +32039,7 @@ static void c97_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S12:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S12);
     c97_c_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       696U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 696U,
@@ -31641,7 +32083,7 @@ static void c97_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S13:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S13);
     c97_d_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       701U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 701U,
@@ -31685,212 +32127,212 @@ static void c97_DVT_MSS(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
     break;
 
    case c97_IN_DELAY_S14:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S14);
     c97_c_DELAY_S14(chartInstance);
     break;
 
    case c97_IN_DELAY_S15:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S15);
     c97_c_DELAY_S15(chartInstance);
     break;
 
    case c97_IN_DELAY_S16:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S16);
     c97_c_DELAY_S16(chartInstance);
     break;
 
    case c97_IN_DELAY_S17:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S17);
     c97_c_DELAY_S17(chartInstance);
     break;
 
    case c97_IN_DELAY_S18:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S18);
     c97_c_DELAY_S18(chartInstance);
     break;
 
    case c97_IN_DELAY_S19:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S19);
     c97_c_DELAY_S19(chartInstance);
     break;
 
    case c97_IN_DELAY_S2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S2);
     c97_c_DELAY_S2(chartInstance);
     break;
 
    case c97_IN_DELAY_S20:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S20);
     c97_c_DELAY_S20(chartInstance);
     break;
 
    case c97_IN_DELAY_S21:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S21);
     c97_c_DELAY_S21(chartInstance);
     break;
 
    case c97_IN_DELAY_S22:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S22);
     c97_c_DELAY_S22(chartInstance);
     break;
 
    case c97_IN_DELAY_S23:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S23);
     c97_c_DELAY_S23(chartInstance);
     break;
 
    case c97_IN_DELAY_S24:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S24);
     c97_c_DELAY_S24(chartInstance);
     break;
 
    case c97_IN_DELAY_S25:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S25);
     c97_c_DELAY_S25(chartInstance);
     break;
 
    case c97_IN_DELAY_S26:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S26);
     c97_c_DELAY_S26(chartInstance);
     break;
 
    case c97_IN_DELAY_S27:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S27);
     c97_c_DELAY_S27(chartInstance);
     break;
 
    case c97_IN_DELAY_S28:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S28);
     c97_c_DELAY_S28(chartInstance);
     break;
 
    case c97_IN_DELAY_S29:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S29);
     c97_c_DELAY_S29(chartInstance);
     break;
 
    case c97_IN_DELAY_S3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S3);
     c97_c_DELAY_S3(chartInstance);
     break;
 
    case c97_IN_DELAY_S4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S4);
     c97_c_DELAY_S4(chartInstance);
     break;
 
    case c97_IN_DELAY_S5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_IN_DELAY_S5);
     c97_c_DELAY_S5(chartInstance);
     break;
 
    case c97_IN_M1x1:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M1x1);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M1x1);
     c97_c_M1x1(chartInstance);
     break;
 
    case c97_IN_M1x2:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M1x2);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M1x2);
     c97_c_M1x2(chartInstance);
     break;
 
    case c97_IN_M1x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M1x3);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M1x3);
     c97_c_M1x3(chartInstance);
     break;
 
    case c97_IN_M1x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M1x4);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M1x4);
     c97_c_M1x4(chartInstance);
     break;
 
    case c97_b_IN_M2x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_b_IN_M2x3);
     c97_c_M2x3(chartInstance);
     break;
 
    case c97_b_IN_M2x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_b_IN_M2x4);
     c97_c_M2x4(chartInstance);
     break;
 
    case c97_IN_M2x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M2x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M2x5);
     c97_b_M2x5(chartInstance);
     break;
 
    case c97_IN_M2x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M2x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M2x6);
     c97_b_M2x6(chartInstance);
     break;
 
    case c97_b_IN_M3x3:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_b_IN_M3x3);
     c97_c_M3x3(chartInstance);
     break;
 
    case c97_b_IN_M3x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_b_IN_M3x4);
     c97_c_M3x4(chartInstance);
     break;
 
    case c97_IN_M3x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M3x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M3x5);
     c97_b_M3x5(chartInstance);
     break;
 
    case c97_IN_M3x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M3x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M3x6);
     c97_b_M3x6(chartInstance);
     break;
 
    case c97_b_IN_M4x4:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0,
                       c97_b_IN_M4x4);
     c97_c_M4x4(chartInstance);
     break;
 
    case c97_IN_M4x5:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M4x5);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M4x5);
     c97_b_M4x5(chartInstance);
     break;
 
    case c97_IN_M4x6:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M4x6);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M4x6);
     c97_b_M4x6(chartInstance);
     break;
 
    case c97_IN_M4x7:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, c97_IN_M4x7);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, c97_IN_M4x7);
     c97_b_M4x7(chartInstance);
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 136, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 147, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_DVT_MSS = c97_IN_NO_ACTIVE_CHILD;
@@ -36823,7 +37265,7 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
   c97_guard2 = false;
   switch (chartInstance->c97_is_LOAD_DVT_OFF_PRO) {
    case c97_IN_INIT_LOAD_DVT_OFF:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 202, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 213, 0,
                       c97_IN_INIT_LOAD_DVT_OFF);
     c97_d = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 18296U, 3, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
@@ -36875,7 +37317,7 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
     break;
 
    case c97_IN_START_LOAD_DVT_OFF:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 202, 0,
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 213, 0,
                       c97_IN_START_LOAD_DVT_OFF);
     c97_d1 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
       (chartInstance->S, 18297U, 4, 5, 0U, (int32_T)DEF_EN_DVT, 0, 4999)];
@@ -36952,7 +37394,7 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
           chartInstance->c97_JITTransitionAnimation[1015U] = 1U;
           c97_i1 = (int16_T)
             sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 18309U, 1, 3, 143U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
+            (chartInstance->S, 18309U, 1, 3, 144U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
           c97_h_out = covrtTransitionDecUpdateFcn
             (chartInstance->c97_covrtInstance, 5U, 1014U, 0U, covrtCondUpdateFcn
              (chartInstance->c97_covrtInstance, 5U, 1014U, 0, (boolean_T)
@@ -37008,7 +37450,7 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
     break;
 
    default:
-    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 202, 0, 0);
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 213, 0, 0);
 
     /* Unreachable state, for coverage only */
     chartInstance->c97_is_LOAD_DVT_OFF_PRO = c97_IN_NO_ACTIVE_CHILD;
@@ -37017,7 +37459,7 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
 
   if (c97_guard2) {
     c97_i = (int16_T)sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-      (chartInstance->S, 18312U, 3, 3, 143U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
+      (chartInstance->S, 18312U, 3, 3, 144U, (int32_T)DO_MSS_ACTIVE, 0, 89)];
     c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       1016U, 0U, (!covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       1016U, 0, (boolean_T)covrtRelationalopUpdateFcn
@@ -37070,6 +37512,458 @@ static void c97_LOAD_DVT_OFF_PRO(SFc97_ECU_baseline_SInstanceStruct
   }
 }
 
+static void c97_DVT_3_GRU(SFc97_ECU_baseline_SInstanceStruct *chartInstance)
+{
+  real_T c97_d;
+  real_T c97_d1;
+  real_T c97_d2;
+  real_T c97_d3;
+  real_T c97_d4;
+  real_T c97_d5;
+  uint32_T c97_u;
+  uint32_T c97_u1;
+  uint32_T c97_u2;
+  uint32_T c97_u3;
+  boolean_T c97_b_out;
+  boolean_T c97_b_temp;
+  boolean_T c97_c_out;
+  boolean_T c97_c_temp;
+  boolean_T c97_d_out;
+  boolean_T c97_d_temp;
+  boolean_T c97_e_out;
+  boolean_T c97_e_temp;
+  boolean_T c97_f_out;
+  boolean_T c97_f_temp;
+  boolean_T c97_g_out;
+  boolean_T c97_g_temp;
+  boolean_T c97_h_out;
+  boolean_T c97_h_temp;
+  boolean_T c97_i_out;
+  boolean_T c97_i_temp;
+  boolean_T c97_j_out;
+  boolean_T c97_j_temp;
+  boolean_T c97_k_out;
+  boolean_T c97_k_temp;
+  boolean_T c97_l_out;
+  boolean_T c97_l_temp;
+  boolean_T c97_m_out;
+  boolean_T c97_n_out;
+  boolean_T c97_out;
+  boolean_T c97_temp;
+  switch (chartInstance->c97_is_DVT_3_GRU) {
+   case c97_IN_CHECK:
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0, c97_IN_CHECK);
+    c97_d = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+      (chartInstance->S, 18337U, 3, 5, 0U, (int32_T)DEF_EN_DVT_3, 0, 4999)];
+    c97_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1029U, 0,
+      (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+      1029U, 0U, c97_d, 1.0, -1, 0U, c97_d == 1.0) != 0U);
+    if (c97_temp) {
+      c97_get_ENGINE_CTRL(chartInstance);
+      c97_get_ENGINE_CTRL(chartInstance);
+      c97_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1029U,
+        1, (boolean_T)covrtRelationalopUpdateFcn
+        (chartInstance->c97_covrtInstance, 5U, 1029U, 1U, (real_T)
+         *chartInstance->c97_ENGINE_CTRL_address, 1.0, 0, 0U, (int32_T)
+         *chartInstance->c97_ENGINE_CTRL_address) != 0U);
+    }
+
+    c97_c_temp = c97_temp;
+    if (c97_c_temp) {
+      c97_e_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+        1029U, 2, (sECU_baseline_SLocalData.m_m_OP_MODE == START) != 0U);
+      if (!c97_e_temp) {
+        c97_e_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1029U, 3, (sECU_baseline_SLocalData.m_m_OP_MODE == RUN) != 0U);
+      }
+
+      c97_c_temp = c97_e_temp;
+    }
+
+    c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+      1029U, 0U, (!c97_c_temp) != 0U);
+    if (c97_out) {
+      chartInstance->c97_JITTransitionAnimation[1029U] = 1U;
+      switch (chartInstance->c97_is_DVT_3_DIESEL_PRO) {
+       case c97_IN_DELAY1:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 1,
+                          c97_IN_DELAY1);
+        chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       case c97_IN_DELAY3:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 1,
+                          c97_IN_DELAY3);
+        chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       case c97_IN_DVT_3_DIESEL:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 1,
+                          c97_IN_DVT_3_DIESEL);
+        chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       default:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 1, 0);
+        chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+      }
+
+      chartInstance->c97_is_active_DVT_3_DIESEL_PRO = 0U;
+      switch (chartInstance->c97_is_DVT_3_GAS_PRO) {
+       case c97_IN_DELAY1:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+                          c97_IN_DELAY1);
+        chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       case c97_IN_DELAY2:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+                          c97_IN_DELAY2);
+        chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       case c97_IN_DVT_3_GAS:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1,
+                          c97_IN_DVT_3_GAS);
+        chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+
+       default:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 1, 0);
+        chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+      }
+
+      chartInstance->c97_is_active_DVT_3_GAS_PRO = 0U;
+      chartInstance->c97_is_DVT_3_GRU = c97_IN_NO_ACTIVE_CHILD;
+      chartInstance->c97_is_DVT_3_GRU = c97_IN_INIT;
+      sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
+        18338U, 12, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0, 89)] = false;
+    } else {
+      switch (chartInstance->c97_is_DVT_3_GAS_PRO) {
+       case c97_IN_DELAY1:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+                          c97_IN_DELAY1);
+        sf_temporal_value_range_check_min(chartInstance->S, 18371U, (real_T)
+          (uint32_T)((*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                     (chartInstance->S, 18371U, 0, 5, 0U, (int32_T)DEF_DVT_DELAY,
+                      0, 4999)] * TICK_100), 0.0);
+        c97_g_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1046U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_g_temp) {
+          c97_u = (uint32_T)((*chartInstance->c97_CPARA)
+                             [sf_eml_array_bounds_check(chartInstance->S, 18371U,
+            6, 5, 0U, (int32_T)DEF_DVT_DELAY, 0, 4999)] * TICK_100);
+          c97_g_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1046U, 1, (chartInstance->c97_temporalCounter_i9 >= c97_u) != 0U);
+        }
+
+        c97_c_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1046U, 0U, c97_g_temp != 0U);
+        if (c97_c_out) {
+          chartInstance->c97_JITTransitionAnimation[1046U] = 1U;
+          chartInstance->c97_JITTransitionAnimation[1047U] = 1U;
+          sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
+            (chartInstance->S, 18372U, 1, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0,
+             89)] = true;
+          chartInstance->c97_JITTransitionAnimation[1041U] = 1U;
+          chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+          chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_DVT_3_GAS;
+          chartInstance->c97_temporalCounter_i9 = 0U;
+        }
+        break;
+
+       case c97_IN_DELAY2:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+                          c97_IN_DELAY2);
+        sf_temporal_value_range_check_min(chartInstance->S, 18373U, (real_T)
+          (uint32_T)((*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                     (chartInstance->S, 18373U, 0, 5, 0U, (int32_T)DEF_DVT_DELAY,
+                      0, 4999)] * TICK_100), 0.0);
+        c97_h_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1048U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_h_temp) {
+          c97_u1 = (uint32_T)((*chartInstance->c97_CPARA)
+                              [sf_eml_array_bounds_check(chartInstance->S,
+            18373U, 6, 5, 0U, (int32_T)DEF_DVT_DELAY, 0, 4999)] * TICK_100);
+          c97_h_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1048U, 1, (chartInstance->c97_temporalCounter_i9 >= c97_u1) != 0U);
+        }
+
+        c97_d_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1048U, 0U, c97_h_temp != 0U);
+        if (c97_d_out) {
+          chartInstance->c97_JITTransitionAnimation[1048U] = 1U;
+          chartInstance->c97_JITTransitionAnimation[1049U] = 1U;
+          sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
+            (chartInstance->S, 18374U, 1, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0,
+             89)] = false;
+          chartInstance->c97_JITTransitionAnimation[1041U] = 1U;
+          chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+          chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_DVT_3_GAS;
+          chartInstance->c97_temporalCounter_i9 = 0U;
+        }
+        break;
+
+       case c97_IN_DVT_3_GAS:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0,
+                          c97_IN_DVT_3_GAS);
+        sf_temporal_value_range_check_min(chartInstance->S, 18367U, 1.0, 0.0);
+        c97_i_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1042U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_i_temp) {
+          c97_i_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1042U, 1, (chartInstance->c97_temporalCounter_i9 >= 1U) != 0U);
+        }
+
+        c97_e_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1042U, 0U, c97_i_temp != 0U);
+        if (c97_e_out) {
+          chartInstance->c97_JITTransitionAnimation[1042U] = 1U;
+          c97_f_out = covrtTransitionDecUpdateFcn
+            (chartInstance->c97_covrtInstance, 5U, 1043U, 0U, covrtCondUpdateFcn
+             (chartInstance->c97_covrtInstance, 5U, 1043U, 0,
+              (sECU_baseline_SLocalData.m_m_MODE == GAS) != 0U) != 0U);
+          if (c97_f_out) {
+            chartInstance->c97_JITTransitionAnimation[1043U] = 1U;
+            c97_d2 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+              (chartInstance->S, 18369U, 12, 5, 0U, (int32_T)
+               DEF_AI_DVT_3_GAS_LOAD, 0, 4999)] - (*chartInstance->c97_CPARA)
+              [sf_eml_array_bounds_check(chartInstance->S, 18369U, 41, 5, 0U,
+              (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)];
+            c97_j_out = covrtTransitionDecUpdateFcn
+              (chartInstance->c97_covrtInstance, 5U, 1044U, 0U,
+               covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1044U, 0,
+                                  (boolean_T)covrtRelationalopUpdateFcn
+                                  (chartInstance->c97_covrtInstance, 5U, 1044U,
+                 0U, sECU_baseline_SLocalData.m_m_LAI_LOAD, c97_d2, -1, 3U,
+                 sECU_baseline_SLocalData.m_m_LAI_LOAD <= c97_d2) != 0U) != 0U);
+            if (c97_j_out) {
+              chartInstance->c97_JITTransitionAnimation[1044U] = 1U;
+              chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+              chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_DELAY1;
+              chartInstance->c97_temporalCounter_i9 = 0U;
+            } else {
+              c97_d3 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                (chartInstance->S, 18370U, 11, 5, 0U, (int32_T)
+                 DEF_AI_DVT_3_GAS_LOAD, 0, 4999)];
+              c97_l_out = covrtTransitionDecUpdateFcn
+                (chartInstance->c97_covrtInstance, 5U, 1045U, 0U,
+                 covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1045U,
+                                    0, (boolean_T)covrtRelationalopUpdateFcn
+                                    (chartInstance->c97_covrtInstance, 5U, 1045U,
+                   0U, sECU_baseline_SLocalData.m_m_LAI_LOAD, c97_d3, -1, 5U,
+                   sECU_baseline_SLocalData.m_m_LAI_LOAD >= c97_d3) != 0U) != 0U);
+              if (c97_l_out) {
+                chartInstance->c97_JITTransitionAnimation[1045U] = 1U;
+                chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+                chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_DELAY2;
+                chartInstance->c97_temporalCounter_i9 = 0U;
+              }
+            }
+          }
+        }
+        break;
+
+       default:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 6, 0, 0);
+
+        /* Unreachable state, for coverage only */
+        chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+      }
+
+      switch (chartInstance->c97_is_DVT_3_DIESEL_PRO) {
+       case c97_IN_DELAY1:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 0,
+                          c97_IN_DELAY1);
+        sf_temporal_value_range_check_min(chartInstance->S, 18352U, (real_T)
+          (uint32_T)((*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                     (chartInstance->S, 18352U, 0, 5, 0U, (int32_T)DEF_DVT_DELAY,
+                      0, 4999)] * TICK_100), 0.0);
+        c97_j_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1036U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_j_temp) {
+          c97_u2 = (uint32_T)((*chartInstance->c97_CPARA)
+                              [sf_eml_array_bounds_check(chartInstance->S,
+            18352U, 6, 5, 0U, (int32_T)DEF_DVT_DELAY, 0, 4999)] * TICK_100);
+          c97_j_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1036U, 1, (chartInstance->c97_temporalCounter_i8 >= c97_u2) != 0U);
+        }
+
+        c97_g_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1036U, 0U, c97_j_temp != 0U);
+        if (c97_g_out) {
+          chartInstance->c97_JITTransitionAnimation[1036U] = 1U;
+          chartInstance->c97_JITTransitionAnimation[1037U] = 1U;
+          sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
+            (chartInstance->S, 18353U, 1, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0,
+             89)] = true;
+          chartInstance->c97_JITTransitionAnimation[1031U] = 1U;
+          chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+          chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_DVT_3_DIESEL;
+          chartInstance->c97_temporalCounter_i8 = 0U;
+        }
+        break;
+
+       case c97_IN_DELAY3:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 0,
+                          c97_IN_DELAY3);
+        sf_temporal_value_range_check_min(chartInstance->S, 18354U, (real_T)
+          (uint32_T)((*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                     (chartInstance->S, 18354U, 0, 5, 0U, (int32_T)DEF_DVT_DELAY,
+                      0, 4999)] * TICK_100), 0.0);
+        c97_k_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1038U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_k_temp) {
+          c97_u3 = (uint32_T)((*chartInstance->c97_CPARA)
+                              [sf_eml_array_bounds_check(chartInstance->S,
+            18354U, 6, 5, 0U, (int32_T)DEF_DVT_DELAY, 0, 4999)] * TICK_100);
+          c97_k_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1038U, 1, (chartInstance->c97_temporalCounter_i8 >= c97_u3) != 0U);
+        }
+
+        c97_h_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1038U, 0U, c97_k_temp != 0U);
+        if (c97_h_out) {
+          chartInstance->c97_JITTransitionAnimation[1038U] = 1U;
+          chartInstance->c97_JITTransitionAnimation[1039U] = 1U;
+          sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
+            (chartInstance->S, 18355U, 1, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0,
+             89)] = false;
+          chartInstance->c97_JITTransitionAnimation[1031U] = 1U;
+          chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+          chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_DVT_3_DIESEL;
+          chartInstance->c97_temporalCounter_i8 = 0U;
+        }
+        break;
+
+       case c97_IN_DVT_3_DIESEL:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 0,
+                          c97_IN_DVT_3_DIESEL);
+        sf_temporal_value_range_check_min(chartInstance->S, 18348U, 1.0, 0.0);
+        c97_l_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1032U, 0, (chartInstance->c97_sfEvent == c97_event_Timer) != 0U);
+        if (c97_l_temp) {
+          c97_l_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+            1032U, 1, (chartInstance->c97_temporalCounter_i8 >= 1U) != 0U);
+        }
+
+        c97_i_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
+          5U, 1032U, 0U, c97_l_temp != 0U);
+        if (c97_i_out) {
+          chartInstance->c97_JITTransitionAnimation[1032U] = 1U;
+          c97_k_out = covrtTransitionDecUpdateFcn
+            (chartInstance->c97_covrtInstance, 5U, 1033U, 0U, covrtCondUpdateFcn
+             (chartInstance->c97_covrtInstance, 5U, 1033U, 0,
+              (sECU_baseline_SLocalData.m_m_MODE != GAS) != 0U) != 0U);
+          if (c97_k_out) {
+            chartInstance->c97_JITTransitionAnimation[1033U] = 1U;
+            c97_d4 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+              (chartInstance->S, 18350U, 12, 5, 0U, (int32_T)
+               DEF_AI_DVT_3_DIESEL_LOAD, 0, 4999)] - (*chartInstance->c97_CPARA)
+              [sf_eml_array_bounds_check(chartInstance->S, 18350U, 44, 5, 0U,
+              (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)];
+            c97_m_out = covrtTransitionDecUpdateFcn
+              (chartInstance->c97_covrtInstance, 5U, 1034U, 0U,
+               covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1034U, 0,
+                                  (boolean_T)covrtRelationalopUpdateFcn
+                                  (chartInstance->c97_covrtInstance, 5U, 1034U,
+                 0U, sECU_baseline_SLocalData.m_m_LAI_LOAD, c97_d4, -1, 3U,
+                 sECU_baseline_SLocalData.m_m_LAI_LOAD <= c97_d4) != 0U) != 0U);
+            if (c97_m_out) {
+              chartInstance->c97_JITTransitionAnimation[1034U] = 1U;
+              chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+              chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_DELAY1;
+              chartInstance->c97_temporalCounter_i8 = 0U;
+            } else {
+              c97_d5 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+                (chartInstance->S, 18351U, 12, 5, 0U, (int32_T)
+                 DEF_AI_DVT_3_DIESEL_LOAD, 0, 4999)];
+              c97_n_out = covrtTransitionDecUpdateFcn
+                (chartInstance->c97_covrtInstance, 5U, 1035U, 0U,
+                 covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1035U,
+                                    0, (boolean_T)covrtRelationalopUpdateFcn
+                                    (chartInstance->c97_covrtInstance, 5U, 1035U,
+                   0U, sECU_baseline_SLocalData.m_m_LAI_LOAD, c97_d5, -1, 5U,
+                   sECU_baseline_SLocalData.m_m_LAI_LOAD >= c97_d5) != 0U) != 0U);
+              if (c97_n_out) {
+                chartInstance->c97_JITTransitionAnimation[1035U] = 1U;
+                chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+                chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_DELAY3;
+                chartInstance->c97_temporalCounter_i8 = 0U;
+              }
+            }
+          }
+        }
+        break;
+
+       default:
+        covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 2, 0, 0);
+
+        /* Unreachable state, for coverage only */
+        chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_NO_ACTIVE_CHILD;
+        break;
+      }
+    }
+    break;
+
+   case c97_IN_INIT:
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0, c97_IN_INIT);
+    c97_d1 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
+      (chartInstance->S, 18336U, 1, 5, 0U, (int32_T)DEF_EN_DVT_3, 0, 4999)];
+    c97_b_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 1028U,
+      0, (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c97_covrtInstance,
+      5U, 1028U, 0U, c97_d1, 1.0, -1, 0U, c97_d1 == 1.0) != 0U);
+    if (c97_b_temp) {
+      c97_get_ENGINE_CTRL(chartInstance);
+      c97_get_ENGINE_CTRL(chartInstance);
+      c97_b_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+        1028U, 1, (boolean_T)covrtRelationalopUpdateFcn
+        (chartInstance->c97_covrtInstance, 5U, 1028U, 1U, (real_T)
+         *chartInstance->c97_ENGINE_CTRL_address, 1.0, 0, 0U, (int32_T)
+         *chartInstance->c97_ENGINE_CTRL_address) != 0U);
+    }
+
+    c97_d_temp = c97_b_temp;
+    if (c97_d_temp) {
+      c97_f_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+        1028U, 2, (sECU_baseline_SLocalData.m_m_OP_MODE == START) != 0U);
+      if (!c97_f_temp) {
+        c97_f_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+          1028U, 3, (sECU_baseline_SLocalData.m_m_OP_MODE == RUN) != 0U);
+      }
+
+      c97_d_temp = c97_f_temp;
+    }
+
+    c97_b_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
+      1028U, 0U, c97_d_temp != 0U);
+    if (c97_b_out) {
+      chartInstance->c97_JITTransitionAnimation[1028U] = 1U;
+      chartInstance->c97_is_DVT_3_GRU = c97_IN_NO_ACTIVE_CHILD;
+      chartInstance->c97_is_DVT_3_GRU = c97_IN_CHECK;
+      chartInstance->c97_is_active_DVT_3_GAS_PRO = 1U;
+      chartInstance->c97_JITTransitionAnimation[1040U] = 1U;
+      chartInstance->c97_is_DVT_3_GAS_PRO = c97_IN_DVT_3_GAS;
+      chartInstance->c97_temporalCounter_i9 = 0U;
+      chartInstance->c97_is_active_DVT_3_DIESEL_PRO = 1U;
+      chartInstance->c97_JITTransitionAnimation[1030U] = 1U;
+      chartInstance->c97_is_DVT_3_DIESEL_PRO = c97_IN_DVT_3_DIESEL;
+      chartInstance->c97_temporalCounter_i8 = 0U;
+    }
+    break;
+
+   default:
+    covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 0, 0, 0);
+
+    /* Unreachable state, for coverage only */
+    chartInstance->c97_is_DVT_3_GRU = c97_IN_NO_ACTIVE_CHILD;
+    break;
+  }
+}
+
 const mxArray *sf_c97_ECU_baseline_S_get_eml_resolved_functions_info(void)
 {
   const mxArray *c97_nameCaptureInfo = NULL;
@@ -37118,27 +38012,32 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
     chartInstance->c97_JITTransitionAnimation[4U] = 1U;
     chartInstance->c97_is_PREHEATER_GRU = c97_IN_INIT;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      1829U, 10, 3, 143U, (int32_T)DO_START_TO_JACKET_COOLING_PREHEATER, 0, 89)]
+      1829U, 10, 3, 144U, (int32_T)DO_START_TO_JACKET_COOLING_PREHEATER, 0, 89)]
       = false;
     chartInstance->c97_is_active_DVT_GRU = 1U;
     chartInstance->c97_JITTransitionAnimation[32U] = 1U;
     chartInstance->c97_is_DVT_GRU = c97_b_IN_INIT;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      4507U, 12, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
+      4507U, 12, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      4507U, 32, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+      4507U, 32, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
     chartInstance->c97_is_active_DVT_GRU_M4 = 1U;
     chartInstance->c97_JITTransitionAnimation[42U] = 1U;
     chartInstance->c97_is_DVT_GRU_M4 = c97_IN_INIT;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      15792U, 12, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
+      15792U, 12, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      15792U, 32, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+      15792U, 32, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
     chartInstance->c97_is_active_LOAD_DVT_OFF_PRO = 1U;
     chartInstance->c97_JITTransitionAnimation[1009U] = 1U;
     chartInstance->c97_is_LOAD_DVT_OFF_PRO = c97_IN_INIT_LOAD_DVT_OFF;
     sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF = 0.0;
     sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF = 0.0;
+    chartInstance->c97_is_active_DVT_3_GRU = 1U;
+    chartInstance->c97_JITTransitionAnimation[1027U] = 1U;
+    chartInstance->c97_is_DVT_3_GRU = c97_IN_INIT;
+    sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
+      18338U, 12, 3, 144U, (int32_T)DO_DVT_VALVE_3, 0, 89)] = false;
   } else {
     sf_temporal_value_range_check_min(chartInstance->S, 1862U, 10.0, 0.0);
     c97_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 12U, 0,
@@ -37178,7 +38077,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
         chartInstance->c97_JITTransitionAnimation[17U] = 1U;
         chartInstance->c97_JITTransitionAnimation[19U] = 1U;
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          1872U, 1, 3, 143U, (int32_T)DO_START_TO_PRE_LO_PUMP, 0, 89)] = true;
+          1872U, 1, 3, 144U, (int32_T)DO_START_TO_PRE_LO_PUMP, 0, 89)] = true;
         sECU_baseline_SLocalData.m_m_STEP[48] = true;
         c97_guard1 = true;
       } else {
@@ -37207,7 +38106,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
           chartInstance->c97_JITTransitionAnimation[13U] = 1U;
           chartInstance->c97_JITTransitionAnimation[14U] = 1U;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1865U, 1, 3, 143U, (int32_T)
+            (chartInstance->S, 1865U, 1, 3, 144U, (int32_T)
              DO_START_TO_PRE_LO_PUMP, 0, 89)] = false;
           sECU_baseline_SLocalData.m_m_STEP[48] = false;
           c97_guard1 = true;
@@ -37224,7 +38123,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
 
     switch (chartInstance->c97_is_PREHEATER_GRU) {
      case c97_IN_CHECK:
-      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 206, 0,
+      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 217, 0,
                         c97_IN_CHECK);
       c97_d1 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
         (chartInstance->S, 1871U, 1, 5, 0U, (int32_T)DEF_EN_PREHEATER, 0, 4999)];
@@ -37237,25 +38136,25 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
         chartInstance->c97_JITTransitionAnimation[18U] = 1U;
         switch (chartInstance->c97_is_PREHEATER_PRO) {
          case c97_IN_DELAY1:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 1,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 1,
                             c97_IN_DELAY1);
           chartInstance->c97_is_PREHEATER_PRO = c97_IN_NO_ACTIVE_CHILD;
           break;
 
          case c97_IN_DELAY2:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 1,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 1,
                             c97_IN_DELAY2);
           chartInstance->c97_is_PREHEATER_PRO = c97_IN_NO_ACTIVE_CHILD;
           break;
 
          case c97_IN_PREHEATER_START:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 1,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 1,
                             c97_IN_PREHEATER_START);
           chartInstance->c97_is_PREHEATER_PRO = c97_IN_NO_ACTIVE_CHILD;
           break;
 
          default:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 1, 0);
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 1, 0);
           chartInstance->c97_is_PREHEATER_PRO = c97_IN_NO_ACTIVE_CHILD;
           break;
         }
@@ -37264,17 +38163,17 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
         chartInstance->c97_is_PREHEATER_GRU = c97_IN_NO_ACTIVE_CHILD;
         chartInstance->c97_is_PREHEATER_GRU = c97_IN_INIT;
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          1829U, 10, 3, 143U, (int32_T)DO_START_TO_JACKET_COOLING_PREHEATER, 0,
+          1829U, 10, 3, 144U, (int32_T)DO_START_TO_JACKET_COOLING_PREHEATER, 0,
           89)] = false;
       } else {
         switch (chartInstance->c97_is_PREHEATER_PRO) {
          case c97_IN_DELAY1:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 0,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 0,
                             c97_IN_DELAY1);
           chartInstance->c97_JITTransitionAnimation[6U] = 1U;
           chartInstance->c97_JITTransitionAnimation[3U] = 1U;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1845U, 1, 3, 143U, (int32_T)
+            (chartInstance->S, 1845U, 1, 3, 144U, (int32_T)
              DO_START_TO_JACKET_COOLING_PREHEATER, 0, 89)] = true;
           sECU_baseline_SLocalData.m_m_STEP[74] = true;
           chartInstance->c97_JITTransitionAnimation[7U] = 1U;
@@ -37284,12 +38183,12 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
           break;
 
          case c97_IN_DELAY2:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 0,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 0,
                             c97_IN_DELAY2);
           chartInstance->c97_JITTransitionAnimation[5U] = 1U;
           chartInstance->c97_JITTransitionAnimation[11U] = 1U;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1861U, 1, 3, 143U, (int32_T)
+            (chartInstance->S, 1861U, 1, 3, 144U, (int32_T)
              DO_START_TO_JACKET_COOLING_PREHEATER, 0, 89)] = false;
           sECU_baseline_SLocalData.m_m_STEP[74] = false;
           chartInstance->c97_JITTransitionAnimation[7U] = 1U;
@@ -37299,7 +38198,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
           break;
 
          case c97_IN_PREHEATER_START:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 0,
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 0,
                             c97_IN_PREHEATER_START);
           sf_temporal_value_range_check_min(chartInstance->S, 1840U, 10.0, 0.0);
           c97_c_temp = covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
@@ -37373,7 +38272,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
           break;
 
          default:
-          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 208, 0, 0);
+          covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 219, 0, 0);
 
           /* Unreachable state, for coverage only */
           chartInstance->c97_is_PREHEATER_PRO = c97_IN_NO_ACTIVE_CHILD;
@@ -37383,7 +38282,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
       break;
 
      case c97_IN_INIT:
-      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 206, 0,
+      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 217, 0,
                         c97_IN_INIT);
       c97_d2 = (*chartInstance->c97_CPARA)[sf_eml_array_bounds_check
         (chartInstance->S, 1856U, 1, 5, 0U, (int32_T)DEF_EN_PREHEATER, 0, 4999)];
@@ -37404,7 +38303,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
       break;
 
      default:
-      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 206, 0, 0);
+      covrtDecUpdateFcn(chartInstance->c97_covrtInstance, 4U, 217, 0, 0);
 
       /* Unreachable state, for coverage only */
       chartInstance->c97_is_PREHEATER_GRU = c97_IN_NO_ACTIVE_CHILD;
@@ -37414,6 +38313,7 @@ static void c97_broadcast_Timer_c97_ECU_baseline_S
     c97_DVT_GRU(chartInstance);
     c97_DVT_GRU_M4(chartInstance);
     c97_LOAD_DVT_OFF_PRO(chartInstance);
+    c97_DVT_3_GRU(chartInstance);
   }
 }
 
@@ -37423,7 +38323,7 @@ static void c97_TVT(SFc97_ECU_baseline_SInstanceStruct *chartInstance, real_T
   boolean_T c97_b_out;
   boolean_T c97_c_out;
   boolean_T c97_out;
-  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 658U, c97_in);
+  covrtSigUpdateFcn(chartInstance->c97_covrtInstance, 659U, c97_in);
   chartInstance->c97_JITTransitionAnimation[35U] = 1U;
   c97_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
     37U, 0U, covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 37U, 0,
@@ -37433,9 +38333,9 @@ static void c97_TVT(SFc97_ECU_baseline_SInstanceStruct *chartInstance, real_T
     chartInstance->c97_JITTransitionAnimation[37U] = 1U;
     chartInstance->c97_JITTransitionAnimation[38U] = 1U;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      10850U, 1, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
+      10850U, 1, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = false;
     sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-      10850U, 21, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+      10850U, 21, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
   } else {
     c97_b_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance, 5U,
       36U, 0U, covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U, 36U, 0,
@@ -37445,9 +38345,9 @@ static void c97_TVT(SFc97_ECU_baseline_SInstanceStruct *chartInstance, real_T
       chartInstance->c97_JITTransitionAnimation[36U] = 1U;
       chartInstance->c97_JITTransitionAnimation[39U] = 1U;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        10851U, 1, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = true;
+        10851U, 1, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = true;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        10851U, 21, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
+        10851U, 21, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = false;
     } else {
       c97_c_out = covrtTransitionDecUpdateFcn(chartInstance->c97_covrtInstance,
         5U, 41U, 0U, covrtCondUpdateFcn(chartInstance->c97_covrtInstance, 5U,
@@ -37458,9 +38358,9 @@ static void c97_TVT(SFc97_ECU_baseline_SInstanceStruct *chartInstance, real_T
         chartInstance->c97_JITTransitionAnimation[41U] = 1U;
         chartInstance->c97_JITTransitionAnimation[40U] = 1U;
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          10853U, 1, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)] = true;
+          10853U, 1, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)] = true;
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          10853U, 21, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = true;
+          10853U, 21, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)] = true;
       }
     }
   }
@@ -37816,10 +38716,10 @@ static void init_simulink_io_address(SFc97_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c97_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(253909323U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(2549405671U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(432765956U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2104199976U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(24097334U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(765997235U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3358733189U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2638581494U);
 }
 
 mxArray *sf_c97_ECU_baseline_S_third_party_uses_info(void)
@@ -37859,26 +38759,28 @@ static const mxArray *sf_get_sim_state_info_c97_ECU_baseline_S(void)
 
   mxArray *mxInfo = mxCreateStructMatrix(1, 1, 2, infoFields);
   mxArray *mxVarInfo = sf_mex_decode(
-    "eNrtmMtvE1cUxo8DjQIkUYCkISEtTkBlm9KEx4rrxhNiNVas2K7EamRSV4qUlxKD0t0sWbBA4pE"
-    "+QlvYILWlJRWP8AidQltAQkA2SCzY8BfwJzCP7zjjWyseMSNxZXmk0afv3Nf85tyZORqKJJJkHc"
-    "3WKfYS1VvaYJ115B4fwEessxvqxjcW41HrLHwzk7fjc7Njia8sncpNOj53fD4x9fW0M/9BWpu/v"
-    "sz8Ec/8mxB3jwYRZLzR9NgZLzzjN5YZv8kzvgU+/mVGj2vDsaOIN3v0ffHQwtL/xpfjaZB4GsCT"
-    "HIlrSnCcWvCVly0Sh+2TWlK3WYaOptXJy0l/PI0ST6OHZ3gkFleGZ9fKO++zrJ5JDHzR3xsORzQ"
-    "YB9ZPVeDokjhsPz6n58YK4yfy+tihA7o2kNWP5ebyE+NTeT0dXp4C8sUXnfFDFfjaJb72Er7UqD"
-    "akxTLaqH5kNKsG1zWXq1LeohJXVObSh7Of66lsMqWnM7HRjBUaUYLvSbh5s7DUyNviki+urRLX1"
-    "hIu+21o78Qwv7sBuV489cXVKnG1luPSk33KcL0Miyue0NLasCpcZmo1rH0YSyu0D8WzsLiSaZW4"
-    "jFervt73nRJXZwmXXUE5cCODg84rMUS+nlC+05XqwxaJr8XlK/lAK8Hj8/vcIfF0FHnKfJhJoXw"
-    "9CSlfodUbAXnmL/viaZZ4ml0e62Vhvwh15w2vBA/qjEo8myWezS5PSYGhBA/qi0o8TRJPUwmPW1"
-    "gowfMyME+xoFCBh+uJIPuNCwkVeLiOCMBTLCCU2G+v/NVFbRJPm8vjfoK85YMiXIZPru0S13aXq"
-    "2xBFA7XJ8Hy9fykL65tEpftC/nJmenZ3MTA9PGpQn5WH9/v2YeR9f9jR6T/2Bs8/3/zBZqeo7GC"
-    "979Rb4Xrqyu5vjrKnwh4X5cXA/7venO4avLaX0V5bbxQyyvnta+K8jpzuZZXzuuB6smr+Xq1llf"
-    "O66dreZivUyOvVyPr35de6b4YbH55Jpy66lfob67S7/CsV6B/oJ31KuJQWoKH0p/wULoGvQG9jn"
-    "b2N+GhtAwPpVvwULoND6U78Kx3ofegK9C/0N+EZ72P+N/wUOL4A8Sh9A8863/Qf6EPoY/Q/zG8p"
-    "bXnCc/Tvup5nsS2VSe/ZperRqurtAs+Cr/TVdGG+IcYtwMe/akdcW7HfCbGiU4ot3+McR2YB97k"
-    "frgugXkNqMB6Jq/L14nroY/QD97E/ALzC/CY6GfAE6/Pnu8LlHowHmpiXYN9N9qhJuLGbngo7al"
-    "9n4rP02fV8zyZp5H/H5DnM8j/Bfif4L/DfkA7ncO4Bfgf0Y/jrOgvzmL8t1B4gXUMngde8HrfQz"
-    "EfnYfnfrwuK9oN8JjwgtddhGJ+AU9Yx4AX7KGE+YyfMR4qcH/oIjy3Iy4Qp0vwUONS8OfpLci7l"
-    "CQ="
+    "eNrtmclrE1Ecx1/qQtW2VG3t4harCN7qridfbEYbbGhoEsHTEGuEgraljVJvc/TgQXCpS10vgnv"
+    "FXavjriBqLoKHXryIh4L6FziZ+f6mk2cwgzPgIyQwfPm+mffefOY78+aXhAUiUWZ8aoytsZWx6Y"
+    "ZWGlsFsz7T4APGtgJqtU+124PGljnQn861Dw50R3YZ2pvaa/rUvqFI7+4+c/wNbHL86QXGDzjGn"
+    "4F261PJvfTXqt+Z/bmj/9QC/Wc4+tfCh7cn1LDSEdqB9hqH/i8eNjz6R/9CPJUCTyV4op1hRQqO"
+    "Q8OucpklcOR8VImqOZb2HXF5cjnojqdK4Kly8HR0hsLS8Cwe++f7LKkmIm3b1rb6wxH0xoH5Y0U"
+    "4FggcOd8zqKa6Mz3702r3xvWq0pZUd6YG03t6etNq3L+cPPKFR8z+7UX4GgS+hjy+WJfSroQSSp"
+    "e6tSspB9dti6tYbkGBKyhyqR3JzWosGY2p8USoK2E0dUrB997f3AwsOXIbGXXFNVvgmp3HlVsNc"
+    "3ein+9dj1yfP7jiqhO46gpxqdE10nB98YsrHFHiSocsXHos69d9GIpLdB/yj35xReMycWnjWVfr"
+    "fbPA1ZzHlaugTLjOLVvMJVEevm/ucpsr8M39I7fV9sooxfrx3Y/cLC5rBZErN30i68N7GrmF4j6"
+    "+p1t8qRuLfV+pFbhqLa68glEKHpf1YpPA02TzFCgUfV0fW3ypFz3n5Vv965Fn6JIrnhqBp8biMV"
+    "5e5uNkVhxS8KDuLcYzU+CZafHkFbxS8KDeLcZTLfBU5/FYha4UPF8889gFrgw8VN96ud+osJWBh"
+    "+paDzx2QSvF/Tburm6oF3jqLR7rFeQsZyXh0sY91bEFC3QpuL5l//n3W9x/dmEuxf333VNOBQty"
+    "Kda9iayXOiivEPeHZ7m3nD4ddJXTHIEn5zPpvf19A6k9bX37ejPpAbVnnWP9C/z9/7yA8H/eFMf"
+    "/YOkM6xtk3Rnn7+etRc6vIu/8Klh6v8fren/E4+/+PzaVTK5rSyjXqjPlXCnXNSWUa/+lcq6U6/"
+    "rSyVX/mi3nSrlumMyhVpJc24tclynCdWmkSY06yvzeBdUmyjnbOW8snZz1n1a+7Bfy/lXO2c555"
+    "WQuQxVy5Hwz8Pfr0ipcF43M5Y/Wc3wFetVSdh2e9Br0BvaT3kQ7lI3CQ9kteCi7Db0LvYP95O/B"
+    "Q9l9eCh7AA9lD+Gh7BE86WPoE+gY9CmO1+FJn6P9GTyUUfsLtEPZS3jS19BX0DfQtzj+Hbyh5ec"
+    "Jz9Oq0nme+BxrvdQX4P1Yh3V0MXwQfj7W1Xq0z0O/RngczxrQTvsxno5+vBlK+xehXxPGgdfpOJ"
+    "wXx7galGM+neal88T5sIU4Dl7H+Bzjc/DoOE6DZzQ/ebouUNaC/lAd82rkl2A/VEe7thQeypaV3"
+    "0/287S6dJ4n/TDyP42cjyD/M/Dn4E/ifsB+dgz9huHP4jhqJ8Xx/Cj6n4DCc8yj0TjwnOY7BcV4"
+    "7Dg8HUfzkmK/Bh4dntO8I1CMz+EZ5tHgOXkow3jaefSHclwfdgGe9qOdo51dhIdqF70/T78BL8g"
+    "Gzg=="
     );
   mxArray *mxChecksum = mxCreateDoubleMatrix(1, 4, mxREAL);
   sf_c97_ECU_baseline_S_get_check_sum(&mxChecksum);
@@ -37889,7 +38791,7 @@ static const mxArray *sf_get_sim_state_info_c97_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sPUxTvc0DZDrz1mcEBHBcVE";
+  return "sGvOaKvFycVjacGyKIqWTMH";
 }
 
 static void sf_opaque_initialize_c97_ECU_baseline_S(void *chartInstanceVar)
@@ -37992,88 +38894,87 @@ static void mdlProcessParameters_c97_ECU_baseline_S(SimStruct *S)
 const char* sf_c97_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [76] = {
-    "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",
+  const char* encStrCodegen [75] = {
+    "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",
     ""
   };
 
-  static char newstr [5625] = "";
+  static char newstr [5525] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 76; i++) {
+  for (i = 0; i < 75; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -38084,10 +38985,10 @@ static void mdlSetWorkWidths_c97_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c97_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(1272262118U));
-  ssSetChecksum1(S,(3395287305U));
-  ssSetChecksum2(S,(3996868089U));
-  ssSetChecksum3(S,(1567769499U));
+  ssSetChecksum0(S,(4228586252U));
+  ssSetChecksum1(S,(3820817488U));
+  ssSetChecksum2(S,(4085064368U));
+  ssSetChecksum3(S,(3710933248U));
 }
 
 static void mdlRTW_c97_ECU_baseline_S(SimStruct *S)

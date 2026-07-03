@@ -3632,4 +3632,5 @@ VAR_CONFIG
 	::usiMcmNode AT %IB."2KA02_IF01".IF1.NodeNumber;
 	::bCanModule1Fail AT %IX."2KA03_CS01".ModuleOk;
 	::bCanModule2Fail AT %IX."2KA04_CS02".ModuleOk;
+	::adAcmAoIfParameterIcn AT %QO."epl_Acm".AcmAoIfParameter;
 END_VAR

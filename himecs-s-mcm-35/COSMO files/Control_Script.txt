@@ -1389,20 +1389,19 @@ Control: Dummy_Group_End
 			ID_Seq: 21360, 21402
 			ID_Seq: 21405, 21539
 			ID_Seq: 21540, 21559
-			//ID : 21618 //khs
+			ID : 21618 //khs
 			ID_Seq: 21560,21579
 			ID_Seq:	21592,21598
-			//ID: 21636	//khs
+			ID: 21636	//khs
 			
 			//khs 
 			ID: 21599
-			ID_Seq: 21600, 21791  // new MSG
 			ID_Seq: 21817, 21868  // new AL 
-			// ID_Seq: 21637, 21639  // new GT
+			ID_Seq: 21638, 21639  // new GT
 			ID_Seq: 21878, 21888  // new LL
 			ID_Seq: 21910, 21916  // new SD		
 
-		
+
 
 
 
@@ -1431,7 +1430,10 @@ Control: Dummy_Group_End
 			//ID_Seq:	21592,21596			
 
 			//khs
-			ID_Seq: 21600, 21791  // new MSG	
+			ID_Seq: 21600, 21617 //new MSG
+			ID_Seq: 21619, 21635 //new MSG
+			ID: 21637 // new MSG
+			ID_Seq: 21640, 21791  // new MSG	
 ////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////	Monitoring - 51 Page	////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////
@@ -1580,6 +1582,7 @@ Control: Dummy_Group_End
 				ID: 10298 //Heat release (HR) 10
 				ID_Seq: 1990,1999	//Pmax location 
 				ID: 3424 // simulation mode
+				ID: 2416 // SV43-3
 			// GAS PILOT Balancing
 
 				ID_Seq: 3548,3551
@@ -1601,7 +1604,8 @@ Control: Dummy_Group_End
 				ID_Seq: 23100, 23109 //HiCMM 26-06-08
 			
 			//DVT3
-				ID: 3595 //DVT3 26-06-23
+				ID: 2492//DVT3 26-06-23
+				ID: 2502 // khs 26.06.26 stop valve cable supervision
 Control_Fin
 
 
@@ -3705,9 +3709,6 @@ Control: Dummy_Group_Start
 		Control: 	Null_Control
 	Control : Text
 		Title: Diesel timing Balancing Controller
-		Control:	EditBox
-		Ment_Offset:	17,0
-		ID : 19056
 		Control:	CrossHair_Matrix1D 2x5
 			Ment_Offset:	20,0
 			ID_Current_Value:	3522
@@ -3723,6 +3724,7 @@ Control: Dummy_Group_Start
 			Control: 	Null_Control
 		Control:	EditBox
 			Ment_Offset:	17,0
+			ID : 19056
 			ID : 19057
 			Ment_Offset:	17,0
 			ID_Seq:  19058,19067
@@ -8162,18 +8164,16 @@ Control:	Dummy_Group_Start
 			Title:  ESM 5KA04 X2_RT8001 Digital Input (p125, 126)
 		Control:	LED_OnOff
 			ID_Seq: 18304, 18307
-		
+	
 		Control: Null_Control
 		Control:	Text
-			Title:  ESM 5KA05 X3_RT8001 Digital Output (p127)
-		Control:	Hybrid_LED_Button
-			ID_Seq: 18308,18311
-
-		Control: Null_Control
-		Control:	Text
-			Title:  ESM 5KA07 RTD01_AT2222 RTD (p129)
+			Title:  ESM 5KA08 RTD01_AT2222 RTD (p129)
 		Control:	List_Item
 			ID_Seq: 18312, 18313
+			
+		Control: Null_Control
+		Control: Null_Control
+		Control: Null_Control
 
 Control:	Dummy_Group_End
 

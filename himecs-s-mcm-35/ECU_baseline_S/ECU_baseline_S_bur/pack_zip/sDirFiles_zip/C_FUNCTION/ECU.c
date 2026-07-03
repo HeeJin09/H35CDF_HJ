@@ -5553,12 +5553,7 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
     real_T refCmd = ref + corr;
 
     n = (num > 20) ? 20 : num; 
-    DDEBUG[20] = select;
-	DDEBUG[21] = *(pSF+0) ;
-	DDEBUG[22] = egtdev ; 
-	DDEBUG[27] = *(pSF1+0) ;
-
-
+    
     for(i = 0; i < n; i++)
     {
 		iselect = (unsigned int) select; 
@@ -5570,8 +5565,6 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 			if((iselect !=3) && *(pSF+i)==0 && cmm_cf == false && cmm_sf == true && *(pSF1+i)==0 && (fabs(ref1-*(pMeasured1+i)) >= egtdev)) 
 			{
 				devEGT[i]= 1;
-
-				
 			}
 			if(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true && (*(pMeasured+i) > 0) && devEGT[i]==0 && iselect != 4)
 			{
@@ -5590,13 +5583,11 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 				pid_eFIP_DOI_Cyl_Bal[i].calc(&pid_eFIP_DOI_Cyl_Bal[i]);
 					
 				*(pCylBal+i)=pid_eFIP_DOI_Cyl_Bal[i].Out;
-				if (i == 0 ) DDEBUG[23] = 1000;
-
 				
 			}
-			else if((!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true && (*(pMeasured+i) > 0)) && *(pSF1+i)==0 && iselect != 4) || (*(pSF1+i)==0 && iselect == 4))
+			else if((!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true) && *(pSF1+i)==0 && iselect != 4) || (*(pSF1+i)==0 && iselect == 4))
 			{
-				// (*(pMeasured+i) > 0) 지우기
+				
 				pid_eFIP_DOI_Cyl_Bal[i].Kp = kp1;
 				pid_eFIP_DOI_Cyl_Bal[i].Ki = ki1;
 				pid_eFIP_DOI_Cyl_Bal[i].Kd = 0;
@@ -5607,8 +5598,6 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 				
 				if(fabs(ref1-*(pMeasured1+i)) < (scatterband))	
 				{
-					if (i == 0 ) DDEBUG[23] = 2000;
-					
 				}
 				else
 				{															     			
@@ -5619,8 +5608,6 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 					pid_eFIP_DOI_Cyl_Bal[i].Fdb 		  = fdb; // feedback value
 				
 					pid_eFIP_DOI_Cyl_Bal[i].calc(&pid_eFIP_DOI_Cyl_Bal[i]);
-					if (i == 0 ) DDEBUG[23] = 3000;
-					
 		
 				}
 						
@@ -5628,17 +5615,8 @@ void CYLBAL_EFIP_DOI_CTRL(real_T select, boolean_T *pSF, boolean_T cmm_cf, boole
 			}
 			else if(!(*(pSF+i)==0 && cmm_cf == false && cmm_sf == true) && *(pSF1+i)!=0)
 			{
-				if (i == 0 ) DDEBUG[23] = 4000;
-					
+				
 			}
-			else {
-				if (i == 0 ) DDEBUG[23] = 5000;
-				DDEBUG[24] = *(pSF1+0);
-				DDEBUG[25] = *(pSF+0); 
-			}
-
-			DDEBUG[29] = devEGT[0] ; 
-		
 		}
     }
 }
@@ -10173,4 +10151,31 @@ real_T CAD2MSLIMIT(real_T in, real_T sync, real_T speed, real_T ratedspeed, real
 	}
 	
 	return outDurationMs;
+}
+
+real_T GAS_TIMING_ADTC(real_T atdc) {
+    // 1. 이미지의 기본 매핑 규칙 적용
+    
+
+    // 2. 720도 주기성을 고려한 순환 처리 (0 ~ 720 범위로 먼저 변환)
+    atdc = fmod(atdc, 720.0);
+    if (atdc < 0) {
+        atdc += 720.0;
+    }
+
+    // 3. [0, 720) 범위를 [-360.00, +360.00) 범위로 이동
+    if (atdc >= 360.0) {
+        atdc -= 720.0;
+    }
+
+    // 4. 요구사항 반영: -360.00 미만 및 +359.75 초과 값에 대한 엄격한 제한
+    // 부동소수점 연산 오차나 경계값 입력 시 범위를 벗어나는 것을 원천 차단합니다.
+    if (atdc > 359.75) {
+        atdc = -360.00; // +359.75를 초과하는 즉시 하한선인 -360.00으로 순환 매핑
+    }
+    if (atdc < -360.00) {
+        atdc = 359.75;  // -360.00 미만으로 내려가는 즉시 상한선인 +359.75로 순환 매핑
+    }
+
+    return atdc;
 }

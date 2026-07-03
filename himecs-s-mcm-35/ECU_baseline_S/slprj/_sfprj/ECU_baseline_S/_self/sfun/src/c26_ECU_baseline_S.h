@@ -107,7 +107,6 @@ typedef struct {
   boolean_T (*c26_CSF_EN)[600];
   real_T (*c26_CSF_T)[600];
   real_T (*c26_CREF)[600];
-  real_T (*c26_CPARA)[5000];
 } SFc26_ECU_baseline_SInstanceStruct;
 
 #endif                                 /* typedef_SFc26_ECU_baseline_SInstanceStruct */

@@ -10,3 +10,5 @@ $(AS_PROJECT_PATH)/logical/chksn/gsnparam.var
 $(AS_PROJECT_PATH)/logical/settime/setplctime/variables.var
 $(AS_PROJECT_PATH)/logical/global/gmiscellaneous.var
 $(AS_PROJECT_PATH)/logical/ioframework/esmmbusm/esmmbusm.var
+$(AS_PROJECT_PATH)/logical/ioframework/esmmbusm/esmmbusm.typ
+$(AS_PROJECT_PATH)/logical/ioframework/esmmbusm/devesmmbus.fun

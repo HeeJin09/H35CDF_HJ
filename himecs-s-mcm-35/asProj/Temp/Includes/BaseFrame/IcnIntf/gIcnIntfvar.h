@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_10_
-#define _BUR_1782804238_10_
+#ifndef _BUR_1783052137_10_
+#define _BUR_1783052137_10_
 
 #include <bur/plctypes.h>
 
@@ -38,5 +38,5 @@ __asm__(".ascii \"iecfile \\\"Logical/BaseFrame/IcnIntf/gIcnIntf.var\\\" scope \
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_10_ */
+#endif /* _BUR_1783052137_10_ */
 

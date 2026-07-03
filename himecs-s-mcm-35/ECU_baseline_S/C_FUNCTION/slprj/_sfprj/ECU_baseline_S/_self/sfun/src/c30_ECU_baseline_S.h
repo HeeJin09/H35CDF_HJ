@@ -502,7 +502,7 @@ typedef struct {
   uint8_T c30_is_active_EFIP_DURATION_MAX;
   uint8_T c30_kd_is_active_PRO;
   uint8_T c30_JITStateAnimation[917];
-  uint8_T c30_JITTransitionAnimation[1023];
+  uint8_T c30_JITTransitionAnimation[1024];
   int32_T c30_IsDebuggerActive;
   int32_T c30_IsSequenceViewerPresent;
   int32_T c30_SequenceViewerOptimization;

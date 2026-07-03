@@ -808,6 +808,10 @@
 #define DEF_DIESEL_TIMING_CYL_BAL_COC_KI                    4216//49416 Diesel timing balancing CoC controller (I)
 #define DEF_OPTION_COC_TARGET_OFFSET_DVT_HYST_D 						4217//49417 Option : COC target offset control for DVT hysteresis
 #define DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE_D 							4218//49418 COC target offset control for DVT hysteresis zone
+#define DEF_AI_DVT_3_DIESEL_LOAD														4219//49419 ex-DVT active Max. load limit (Diesel) CHS 2026-0626
+#define DEF_AI_DVT_3_GAS_LOAD																4220//49420 ex-DVT active Max. load limit (Gas) CHS 2026-0626
+#define DEF_DIESEL_TIMING_OFFSET_DVT												4221//49421 Diesel timing offset while DVT on at diesel (BTDC)
+#define DEF_EN_DVT_3																				4222//49422 Enable ex-DVT control CHS 2026-0626
 
 
 #define DEF_DIESEL_TIMING_OFFSET_DVT												4221//49421 Diesel timing offset while DVT on at diesel (BTDC)

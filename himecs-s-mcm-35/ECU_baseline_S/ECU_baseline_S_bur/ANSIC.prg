@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?AutomationStudio Version=4.12.8.41?><Program xmlns="http://br-automation.co.at/AS/Program" Version="1.00.0">
+<?AutomationStudio Version=4.12.9.18?><Program xmlns="http://br-automation.co.at/AS/Program" Version="1.00.0">
    <Objects>
       <Object Type="File">ALARMDefine.h</Object>
       <Object Type="File">ECU.c</Object>

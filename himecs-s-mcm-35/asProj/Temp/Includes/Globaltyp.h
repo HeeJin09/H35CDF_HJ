@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_1_
-#define _BUR_1782804238_1_
+#ifndef _BUR_1783052137_1_
+#define _BUR_1783052137_1_
 
 #include <bur/plctypes.h>
 
@@ -115,5 +115,5 @@ __asm__(".ascii \"iecdep \\\"Logical/Libraries/IoCore/IoCore.var\\\" scope \\\"g
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_1_ */
+#endif /* _BUR_1783052137_1_ */
 

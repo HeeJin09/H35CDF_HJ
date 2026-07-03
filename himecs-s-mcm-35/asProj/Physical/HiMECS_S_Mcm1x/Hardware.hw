@@ -10240,9 +10240,9 @@
     <Parameter ID="ConfigVersion" Value="1.3.19" />
     <Parameter ID="UserPartitionSize" Value="14000" />
     <Parameter ID="AutomaticTransferOfUserfiles" Value="on" />
-    <Parameter ID="PermanentPvSize" Value="44" />
+    <Parameter ID="PermanentPvSize" Value="64" />
     <Parameter ID="RemanentGlobalPvSize" Value="65535" />
-    <Parameter ID="VolatileGlobalPvSize" Value="1310700" />
+    <Parameter ID="VolatileGlobalPvSize" Value="524287" />
     <Parameter ID="EnableUsbRemoteInstall" Value="1" />
     <Parameter ID="EnableCfRemoteInstall" Value="1" />
     <Parameter ID="SystemTick" Value="2000" />
@@ -10353,7 +10353,7 @@
     <Connection Connector="SL" TargetModule="X20BM11f" TargetConnector="SL1" />
     <Parameter ID="Supervision" Value="off" />
     <Parameter ID="InputFilter" Value="level 8" />
-    <Parameter ID="LowerLimit" Value="-2048" Description="Specifies the lower measurement limit (-8192 = 0mA for 4-20mA setting. -2048 = 3mA)" />
+    <Parameter ID="LowerLimit" Value="-8192" Description="Specifies the lower measurement limit (-8192 = 0mA for 4-20mA setting. -2048 = 3mA)" />
     <Parameter ID="ChannelType01" Value="4 to 20mA" />
     <Parameter ID="ChannelType02" Value="4 to 20mA" />
     <Parameter ID="ChannelType03" Value="4 to 20mA" />
@@ -10368,7 +10368,7 @@
     <Connection Connector="SL" TargetModule="X20BM11g" TargetConnector="SL1" />
     <Parameter ID="Supervision" Value="off" />
     <Parameter ID="InputFilter" Value="level 32" />
-    <Parameter ID="LowerLimit" Value="-2048" Description="Specifies the lower measurement limit (-8192 = 0mA for 4-20mA setting. -2048 = 3mA)" />
+    <Parameter ID="LowerLimit" Value="-8192" Description="Specifies the lower measurement limit (-8192 = 0mA for 4-20mA setting. -2048 = 3mA)" />
     <Parameter ID="ChannelType01" Value="4 to 20mA" />
     <Parameter ID="ChannelType02" Value="4 to 20mA" />
     <Parameter ID="ChannelType03" Value="4 to 20mA" />
@@ -10517,6 +10517,10 @@
   <Module Name="4KA04_CS01" Type="X20CS1030" Version="1.8.3.0">
     <Connection Connector="SS1" TargetModule="X20TB12" TargetConnector="SS" />
     <Connection Connector="SL" TargetModule="X20BM11" TargetConnector="SL1" />
+    <Connector Name="IF1">
+      <Parameter ID="Baudrate" Value="19200" />
+      <Parameter ID="DeviceType" Value="RS485" />
+    </Connector>
     <Parameter ID="Supervision" Value="off" />
   </Module>
   <Module Name="ModbusTcp_any" Type="ModbusTcp_any" Version="1.1.1.0">
@@ -10614,5 +10618,7 @@
     </Connection>
     <Parameter ID="RefConfiguration" Value="HiMECS_S_Acm2" />
     <Parameter ID="RefInterface" Value="1KA01_IF01.IF1" />
+    <Parameter ID="AdditionalNodeResponse1" Value="on" />
+    <Parameter ID="AddNodeID1" Value="5" />
   </Module>
 </Hardware>

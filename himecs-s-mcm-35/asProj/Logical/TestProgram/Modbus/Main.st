@@ -5,8 +5,8 @@ PROGRAM _INIT
 	
 	MCM_SW_VERSION[0] := ' 3';
 	MCM_SW_VERSION[1] := ' 6';
-	MCM_SW_VERSION[2] := '20';
-	MCM_SW_VERSION[3] := 'Ta';	// 260624 T10 beta added acm,esm, rs485 failure
+	MCM_SW_VERSION[2] := '21';
+	MCM_SW_VERSION[3] := 'T1b';	// 3.6.21.Test1 beta 260703
 	
 	IF_PARAMETER;
 	bModbusTask := FALSE;
@@ -594,7 +594,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input3[26]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[0] / 0.01); //30326
 	Modbus_input3[33]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[1] / 0.01); //30333
 	Modbus_input4[78]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[2] / 0.1); //30478
-	Modbus_input20[36]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[3] / 0.01); //32036
+	Modbus_input20[36]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[3] / 0.01); //32036 air by-pass feed back
 	Modbus_input20[37]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[4] / 0.01); //32037
 	Modbus_input20[38]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[5] / 0.01); //32038
 	Modbus_input20[39]				:=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[6] / 0.01); //32039
@@ -1356,6 +1356,9 @@ IF bModbusTask = TRUE THEN
 	Modbus_input44[72].7				:=	strLecmA_Rx.strEidStatusInfo.bB0_7_EidMajorAl; //34472
 	Modbus_input44[73]				:=	0; //34473
 	Modbus_input44[74]				:=	USINT_TO_INT(strLecmA_Rx.strEidStatusInfo.usiActiveEncoderSrc * 1); //34474
+	Modbus_input45[65]				:=	USINT_TO_INT(strLecmB_Rx.strEidStatusInfo.usiActiveEncoderSrc * 1); //34465 //khs 26.06.25
+	Modbus_input45[66]				:=	USINT_TO_INT(strLecmC_Rx.strEidStatusInfo.usiActiveEncoderSrc * 1); //34466 //khs 26.06.25
+		
 	Modbus_input44[75]				:=	UINT_TO_INT(strLecmA_Rx.strEidStatusInfo.uiAveragespeed * 1); //34475
 	Modbus_input44[76]				:=	USINT_TO_INT(strLecmA_Rx.strEidStatusInfo.usiSystemStatus * 1); //34476
 	Modbus_input44[77]				:=	USINT_TO_INT(strLecmA_Rx.strEidStatusInfo.usiPriCrankStatus * 1); //34477
@@ -1800,10 +1803,10 @@ IF bModbusTask = TRUE THEN
 	Modbus_input48[88]		:=  LREAL_TO_INT(gstrEsmIoMon.astrEsm_Ai[0].adAnalogVal[0] * 100);  //34888 5KA03 X1AI CH01
 	Modbus_input48[89]		:=  LREAL_TO_INT(gstrEsmIoMon.astrEsm_Ai[0].adAnalogVal[1] * 100);  //34889 5KA03 X1AI CH02
 
-	Modbus_input48[90].0	:=  gstrEsmIoMon.astrEsm_Di[1].abValue[0];  //34890 5KA04 X2DI CH01
-	Modbus_input48[90].1	:=  gstrEsmIoMon.astrEsm_Di[1].abValue[1];  //34890 5KA04 X2DI CH02
-	Modbus_input48[90].4	:=  gstrEsmIoMon.astrEsm_Di[1].abValue[4];  //34890 5KA04 X2DI CH05
-	Modbus_input48[90].5	:=  gstrEsmIoMon.astrEsm_Di[1].abValue[5];  //34890 5KA04 X2DI CH06
+	Modbus_input48[90].0	:=  gstrEsmIoMon.astrEsm_Di[0].abValue[0];  //34890 5KA04 X2DI CH01
+	Modbus_input48[90].1	:=  gstrEsmIoMon.astrEsm_Di[0].abValue[1];  //34890 5KA04 X2DI CH02
+	Modbus_input48[90].4	:=  gstrEsmIoMon.astrEsm_Di[0].abValue[2];  //34890 5KA04 X2DI CH05
+	Modbus_input48[90].5	:=  gstrEsmIoMon.astrEsm_Di[0].abValue[3]; //34890 5KA04 X2DI CH06
 
 	Modbus_input48[91]		:=  LREAL_TO_INT(gstrEsmIoMon.astrEsm_Rtd[0].adValue[0] * 10);  //34891 5KA07 RTD01 CH01
 	Modbus_input48[92]		:=  LREAL_TO_INT(gstrEsmIoMon.astrEsm_Rtd[0].adValue[1] * 10);  //34892 5KA07 RTD01 CH02
@@ -2954,9 +2957,6 @@ IF bModbusTask = TRUE THEN
 	Modbus_input34[85]				:=	REAL_TO_INT(IF_MONITOR[394]* 10);	//33485 Self modified Diesel injection set position 10
 	Modbus_input34[86]				:=	REAL_TO_INT(IF_MONITOR[395]* 100);	//33486 Diesel injection global timing offset (HFO) BTDC	
 		
-		
-	// 20260623 DVT 3
-	Modbus_input34[87]				:=	REAL_TO_INT(IF_MONITOR[396]* 100);	//33487 PT43-3 DVT control air pressure 3
 
 	// 260605 VVT monitor by BJE
 	Modbus_input34[91]				:=  REAL_TO_INT(IF_MONITOR[400]*10); //33491 in-VVT active timing(Diesel)
@@ -3057,134 +3057,134 @@ IF bModbusTask = TRUE THEN
 	Modbus_input35[86]				:=  REAL_TO_INT(IF_MONITOR[495]*10); //33586 in-VVT balancing Pcomp target(Gas)
 					   
 		//HiCMM & LECM RTDCD Pcomp
-	Modbus_input37[00] 				:= LREAL_TO_UINT(CmmRxData.Coc[0] * -100);      // 33700 Center of combustion 1
-	Modbus_input37[01] 				:= LREAL_TO_UINT(CmmRxData.Eoc[0] * -100);      // 33701 Duration of combustion 1
-	Modbus_input37[02] 				:= LREAL_TO_UINT(CmmRxData.Soc[0] * -100);      // 33702 Start of combustion 1
-	Modbus_input37[03] 				:= LREAL_TO_UINT(CmmRxData.Imep[0] * 100);     // 33703 IMEP 1
+	Modbus_input37[00] 				:= LREAL_TO_INT(CmmRxData.Coc[0] * -100);      // 33700 Center of combustion 1
+	Modbus_input37[01] 				:= LREAL_TO_INT(CmmRxData.Eoc[0] * -100);      // 33701 Duration of combustion 1
+	Modbus_input37[02] 				:= LREAL_TO_INT(CmmRxData.Soc[0] * -100);      // 33702 Start of combustion 1
+	Modbus_input37[03] 				:= LREAL_TO_INT(CmmRxData.Imep[0] * 100);     // 33703 IMEP 1
 
-	Modbus_input37[04]  			:= LREAL_TO_UINT(CmmRxData.Coc[1] * -100);      // 33704 Center of combustion 2
-	Modbus_input37[05]  			:= LREAL_TO_UINT(CmmRxData.Eoc[1] * -100);      // 33705 Duration of combustion 2
-	Modbus_input37[06]  			:= LREAL_TO_UINT(CmmRxData.Soc[1] * -100);      // 33706 Start of combustion 2
-	Modbus_input37[07]  			:= LREAL_TO_UINT(CmmRxData.Imep[1] * 100);     // 33707 IMEP 2
+	Modbus_input37[04]  			:= LREAL_TO_INT(CmmRxData.Coc[1] * -100);      // 33704 Center of combustion 2
+	Modbus_input37[05]  			:= LREAL_TO_INT(CmmRxData.Eoc[1] * -100);      // 33705 Duration of combustion 2
+		Modbus_input37[06]  			:= LREAL_TO_INT(CmmRxData.Soc[1] * -100);      // 33706 Start of combustion 2
+	Modbus_input37[07]  			:= LREAL_TO_INT(CmmRxData.Imep[1] * 100);     // 33707 IMEP 2
 
-	Modbus_input37[08] 				:= LREAL_TO_UINT(CmmRxData.Coc[2] * -100);      // 33708 Center of combustion 3
-	Modbus_input37[09] 				:= LREAL_TO_UINT(CmmRxData.Eoc[2] * -100);      // 33709 Duration of combustion 3
-	Modbus_input37[10]  			:= LREAL_TO_UINT(CmmRxData.Soc[2] * -100);      // 33710 Start of combustion 3
-	Modbus_input37[11]  			:= LREAL_TO_UINT(CmmRxData.Imep[2] * 100);     // 33711 IMEP 3
+	Modbus_input37[08] 				:= LREAL_TO_INT(CmmRxData.Coc[2] * -100);      // 33708 Center of combustion 3
+	Modbus_input37[09] 				:= LREAL_TO_INT(CmmRxData.Eoc[2] * -100);      // 33709 Duration of combustion 3
+	Modbus_input37[10]  			:= LREAL_TO_INT(CmmRxData.Soc[2] * -100);      // 33710 Start of combustion 3
+	Modbus_input37[11]  			:= LREAL_TO_INT(CmmRxData.Imep[2] * 100);     // 33711 IMEP 3
 
-	Modbus_input37[12] 				:= LREAL_TO_UINT(CmmRxData.Coc[3] * -100);      // 33712 Center of combustion 4
-	Modbus_input37[13] 				:= LREAL_TO_UINT(CmmRxData.Eoc[3] * -100);      // 33713 Duration of combustion 4
-	Modbus_input37[14]  			:= LREAL_TO_UINT(CmmRxData.Soc[3] * -100);      // 33714 Start of combustion 4
-	Modbus_input37[15]  			:= LREAL_TO_UINT(CmmRxData.Imep[3] * 100);     // 33715 IMEP 4
+	Modbus_input37[12] 				:= LREAL_TO_INT(CmmRxData.Coc[3] * -100);      // 33712 Center of combustion 4
+	Modbus_input37[13] 				:= LREAL_TO_INT(CmmRxData.Eoc[3] * -100);      // 33713 Duration of combustion 4
+	Modbus_input37[14]  			:= LREAL_TO_INT(CmmRxData.Soc[3] * -100);      // 33714 Start of combustion 4
+	Modbus_input37[15]  			:= LREAL_TO_INT(CmmRxData.Imep[3] * 100);     // 33715 IMEP 4
 
-	Modbus_input37[16] 				:= LREAL_TO_UINT(CmmRxData.Coc[4] * -100);      // 33716 Center of combustion 5
-	Modbus_input37[17] 				:= LREAL_TO_UINT(CmmRxData.Eoc[4] * -100);      // 33717 Duration of combustion 5
-	Modbus_input37[18]  			:= LREAL_TO_UINT(CmmRxData.Soc[4] * -100);      // 33718 Start of combustion 5
-	Modbus_input37[19]  			:= LREAL_TO_UINT(CmmRxData.Imep[4] * 100);     // 33719 IMEP 5
+	Modbus_input37[16] 				:= LREAL_TO_INT(CmmRxData.Coc[4] * -100);      // 33716 Center of combustion 5
+	Modbus_input37[17] 				:= LREAL_TO_INT(CmmRxData.Eoc[4] * -100);      // 33717 Duration of combustion 5
+	Modbus_input37[18]  			:= LREAL_TO_INT(CmmRxData.Soc[4] * -100);      // 33718 Start of combustion 5
+	Modbus_input37[19]  			:= LREAL_TO_INT(CmmRxData.Imep[4] * 100);     // 33719 IMEP 5
 
-	Modbus_input37[20]  			:= LREAL_TO_UINT(CmmRxData.Coc[5] * -100);      // 33720 Center of combustion 6
-	Modbus_input37[21]  			:= LREAL_TO_UINT(CmmRxData.Eoc[5] * -100);      // 33721 Duration of combustion 6
-	Modbus_input37[22]  			:= LREAL_TO_UINT(CmmRxData.Soc[5] * -100);      // 33722 Start of combustion 6
-	Modbus_input37[23]  			:= LREAL_TO_UINT(CmmRxData.Imep[5] * 100);     // 33723 IMEP 6
+	Modbus_input37[20]  			:= LREAL_TO_INT(CmmRxData.Coc[5] * -100);      // 33720 Center of combustion 6
+	Modbus_input37[21]  			:= LREAL_TO_INT(CmmRxData.Eoc[5] * -100);      // 33721 Duration of combustion 6
+	Modbus_input37[22]  			:= LREAL_TO_INT(CmmRxData.Soc[5] * -100);      // 33722 Start of combustion 6
+	Modbus_input37[23]  			:= LREAL_TO_INT(CmmRxData.Imep[5] * 100);     // 33723 IMEP 6
 
-	Modbus_input37[24]  			:= LREAL_TO_UINT(CmmRxData.Coc[6] * -100);      // 33724 Center of combustion 7
-	Modbus_input37[25]  			:= LREAL_TO_UINT(CmmRxData.Eoc[6] * -100);      // 33725 Duration of combustion 7
-	Modbus_input37[26]  			:= LREAL_TO_UINT(CmmRxData.Soc[6] * -100);      // 33726 Start of combustion 7
-	Modbus_input37[27]  			:= LREAL_TO_UINT(CmmRxData.Imep[6] * 100);     // 33727 IMEP 7
+	Modbus_input37[24]  			:= LREAL_TO_INT(CmmRxData.Coc[6] * -100);      // 33724 Center of combustion 7
+	Modbus_input37[25]  			:= LREAL_TO_INT(CmmRxData.Eoc[6] * -100);      // 33725 Duration of combustion 7
+	Modbus_input37[26]  			:= LREAL_TO_INT(CmmRxData.Soc[6] * -100);      // 33726 Start of combustion 7
+	Modbus_input37[27]  			:= LREAL_TO_INT(CmmRxData.Imep[6] * 100);     // 33727 IMEP 7
 
-	Modbus_input37[28]  			:= LREAL_TO_UINT(CmmRxData.Coc[7] * -100);      // 33728 Center of combustion 8
-	Modbus_input37[29]  			:= LREAL_TO_UINT(CmmRxData.Eoc[7] * -100);      // 33729 Duration of combustion 8
-	Modbus_input37[30]  			:= LREAL_TO_UINT(CmmRxData.Soc[7] * -100);      // 33730 Start of combustion 8
-	Modbus_input37[31]  			:= LREAL_TO_UINT(CmmRxData.Imep[7] * 100);     // 33731 IMEP 8
+	Modbus_input37[28]  			:= LREAL_TO_INT(CmmRxData.Coc[7] * -100);      // 33728 Center of combustion 8
+	Modbus_input37[29]  			:= LREAL_TO_INT(CmmRxData.Eoc[7] * -100);      // 33729 Duration of combustion 8
+	Modbus_input37[30]  			:= LREAL_TO_INT(CmmRxData.Soc[7] * -100);      // 33730 Start of combustion 8
+	Modbus_input37[31]  			:= LREAL_TO_INT(CmmRxData.Imep[7] * 100);     // 33731 IMEP 8
 
-	Modbus_input37[32]  			:= LREAL_TO_UINT(CmmRxData.Coc[8] * -100);      // 33732 Center of combustion 9
-	Modbus_input37[33]  			:= LREAL_TO_UINT(CmmRxData.Eoc[8] * -100);      // 33733 Duration of combustion 9
-	Modbus_input37[34]  			:= LREAL_TO_UINT(CmmRxData.Soc[8] * -100);      // 33734 Start of combustion 9
-	Modbus_input37[35]  			:= LREAL_TO_UINT(CmmRxData.Imep[8] * 100);     // 33735 IMEP 9
+	Modbus_input37[32]  			:= LREAL_TO_INT(CmmRxData.Coc[8] * -100);      // 33732 Center of combustion 9
+	Modbus_input37[33]  			:= LREAL_TO_INT(CmmRxData.Eoc[8] * -100);      // 33733 Duration of combustion 9
+	Modbus_input37[34]  			:= LREAL_TO_INT(CmmRxData.Soc[8] * -100);      // 33734 Start of combustion 9
+	Modbus_input37[35]  			:= LREAL_TO_INT(CmmRxData.Imep[8] * 100);     // 33735 IMEP 9
 
-	Modbus_input37[36]  			:= LREAL_TO_UINT(CmmRxData.Coc[9] * -100);      // 33736 Center of combustion 10
-	Modbus_input37[37]  			:= LREAL_TO_UINT(CmmRxData.Eoc[9] * -100);      // 33737 Duration of combustion 10
-	Modbus_input37[38]  			:= LREAL_TO_UINT(CmmRxData.Soc[9] * -100);      // 33738 Start of combustion 10
-	Modbus_input37[39]  			:= LREAL_TO_UINT(CmmRxData.Imep[9] * 100);     // 33739 IMEP 10
+	Modbus_input37[36]  			:= LREAL_TO_INT(CmmRxData.Coc[9] * -100);      // 33736 Center of combustion 10
+	Modbus_input37[37]  			:= LREAL_TO_INT(CmmRxData.Eoc[9] * -100);      // 33737 Duration of combustion 10
+	Modbus_input37[38]  			:= LREAL_TO_INT(CmmRxData.Soc[9] * -100);      // 33738 Start of combustion 10
+	Modbus_input37[39]  			:= LREAL_TO_INT(CmmRxData.Imep[9] * 100);     // 33739 IMEP 10
 
-	Modbus_input37[40]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[0] * 10);  // 33740 PT24-1
-	Modbus_input37[41]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[1] * 10);  // 33741 PT24-2
-	Modbus_input37[42]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[2] * 10);  // 33742 PT24-3
-	Modbus_input37[43]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[3] * 10);  // 33743 PT24-4
-	Modbus_input37[44]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[4] * 10);  // 33744 PT24-5
-	Modbus_input37[45]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[5] * 10);  // 33745 PT24-6
-	Modbus_input37[46]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[6] * 10);  // 33746 PT24-7
-	Modbus_input37[47]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[7] * 10);  // 33747 PT24-8
-	Modbus_input37[48]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[8] * 10);  // 33748 PT24-9
-	Modbus_input37[49]  			:= LREAL_TO_UINT(CmmRxData.PeakPressure[9] * 10);  // 33749 PT24-10
+	Modbus_input37[40]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[0] * 10);  // 33740 PT24-1
+	Modbus_input37[41]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[1] * 10);  // 33741 PT24-2
+	Modbus_input37[42]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[2] * 10);  // 33742 PT24-3
+	Modbus_input37[43]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[3] * 10);  // 33743 PT24-4
+	Modbus_input37[44]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[4] * 10);  // 33744 PT24-5
+	Modbus_input37[45]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[5] * 10);  // 33745 PT24-6
+	Modbus_input37[46]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[6] * 10);  // 33746 PT24-7
+	Modbus_input37[47]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[7] * 10);  // 33747 PT24-8
+	Modbus_input37[48]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[8] * 10);  // 33748 PT24-9
+	Modbus_input37[49]  			:= LREAL_TO_INT(CmmRxData.PeakPressure[9] * 10);  // 33749 PT24-10
 
-	Modbus_input37[50]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[0]); //33750 Knock signal intensity (CP) 1 (HiCMM)
-	Modbus_input37[51]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[1]);
-	Modbus_input37[52]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[2]);
-	Modbus_input37[53]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[3]);
-	Modbus_input37[54]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[4]);
-	Modbus_input37[55]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[5]);
-	Modbus_input37[56]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[6]);
-	Modbus_input37[57]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[7]);
-	Modbus_input37[58]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[8]);
-	Modbus_input37[59]  			:= LREAL_TO_UINT(CmmRxData.KnockLevel[9]);	
+	Modbus_input37[50]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[0]); //33750 Knock signal intensity (CP) 1 (HiCMM)
+	Modbus_input37[51]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[1]);
+	Modbus_input37[52]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[2]);
+	Modbus_input37[53]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[3]);
+	Modbus_input37[54]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[4]);
+	Modbus_input37[55]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[5]);
+	Modbus_input37[56]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[6]);
+	Modbus_input37[57]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[7]);
+	Modbus_input37[58]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[8]);
+	Modbus_input37[59]  			:= LREAL_TO_INT(CmmRxData.KnockLevel[9]);	
 
-	Modbus_input37[60]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[0] * 1000);//33760 Heat Release (HR) #01 (HiCMM)
-	Modbus_input37[61]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[1] * 1000);
-	Modbus_input37[62]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[2] * 1000);
-	Modbus_input37[63]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[3] * 1000);
-	Modbus_input37[64]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[4] * 1000);
-	Modbus_input37[65]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[5] * 1000);
-	Modbus_input37[66]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[6] * 1000);
-	Modbus_input37[67]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[7] * 1000);
-	Modbus_input37[68]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[8] * 1000);
-	Modbus_input37[69]  			:= LREAL_TO_UINT(CmmRxData.HeatRelease[9] * 1000);
+	Modbus_input37[60]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[0] * 1000);//33760 Heat Release (HR) #01 (HiCMM)
+	Modbus_input37[61]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[1] * 1000);
+	Modbus_input37[62]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[2] * 1000);
+	Modbus_input37[63]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[3] * 1000);
+	Modbus_input37[64]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[4] * 1000);
+	Modbus_input37[65]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[5] * 1000);
+	Modbus_input37[66]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[6] * 1000);
+	Modbus_input37[67]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[7] * 1000);
+	Modbus_input37[68]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[8] * 1000);
+	Modbus_input37[69]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[9] * 1000);
 
-	Modbus_input37[70]  			:= LREAL_TO_UINT(CmmRxData.Pcomp[0] * 100);//33770 Compression Pressure (Pcomp) 1 (HiCMM)
-	Modbus_input37[71]	   		 	:= LREAL_TO_UINT(CmmRxData.Pcomp[1] * 100);
-	Modbus_input37[72]  			:= LREAL_TO_UINT(CmmRxData.Pcomp[2] * 100);
-	Modbus_input37[73]  			:= LREAL_TO_UINT(CmmRxData.Pcomp[3] * 100);
-	Modbus_input37[74]				:= LREAL_TO_UINT(CmmRxData.Pcomp[4] * 100);
-	Modbus_input37[75]  			:= LREAL_TO_UINT(CmmRxData.Pcomp[5] * 100);
-	Modbus_input37[76]	  		  	:= LREAL_TO_UINT(CmmRxData.Pcomp[6] * 100);
-	Modbus_input37[77]  			:= LREAL_TO_UINT(CmmRxData.Pcomp[7] * 100);
-	Modbus_input37[78]				:= LREAL_TO_UINT(CmmRxData.Pcomp[8] * 100);
-	Modbus_input37[79]				:= LREAL_TO_UINT(CmmRxData.Pcomp[9] * 100);
+	Modbus_input37[70]  			:= LREAL_TO_INT(CmmRxData.Pcomp[0] * 100);//33770 Compression Pressure (Pcomp) 1 (HiCMM)
+	Modbus_input37[71]	   		 	:= LREAL_TO_INT(CmmRxData.Pcomp[1] * 100);
+	Modbus_input37[72]  			:= LREAL_TO_INT(CmmRxData.Pcomp[2] * 100);
+	Modbus_input37[73]  			:= LREAL_TO_INT(CmmRxData.Pcomp[3] * 100);
+	Modbus_input37[74]				:= LREAL_TO_INT(CmmRxData.Pcomp[4] * 100);
+	Modbus_input37[75]  			:= LREAL_TO_INT(CmmRxData.Pcomp[5] * 100);
+	Modbus_input37[76]	  		  	:= LREAL_TO_INT(CmmRxData.Pcomp[6] * 100);
+	Modbus_input37[77]  			:= LREAL_TO_INT(CmmRxData.Pcomp[7] * 100);
+	Modbus_input37[78]				:= LREAL_TO_INT(CmmRxData.Pcomp[8] * 100);
+	Modbus_input37[79]				:= LREAL_TO_INT(CmmRxData.Pcomp[9] * 100);
 
-	Modbus_input37[80]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[0]);//33780 Combustion Cycle Counter 1 (HiCMM)
-	Modbus_input37[81]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[1]);
-	Modbus_input37[82]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[2]);
-	Modbus_input37[83]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[3]);
-	Modbus_input37[84]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[4]);
-	Modbus_input37[85]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[5]);
-	Modbus_input37[86]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[6]);
-	Modbus_input37[87]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[7]);
-	Modbus_input37[88]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[8]);
-	Modbus_input37[89]				:= LREAL_TO_UINT(CmmRxData.CombCycleCounter[9]);
+	Modbus_input37[80]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[0]);//33780 Combustion Cycle Counter 1 (HiCMM)
+	Modbus_input37[81]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[1]);
+	Modbus_input37[82]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[2]);
+	Modbus_input37[83]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[3]);
+	Modbus_input37[84]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[4]);
+	Modbus_input37[85]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[5]);
+	Modbus_input37[86]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[6]);
+	Modbus_input37[87]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[7]);
+	Modbus_input37[88]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[8]);
+	Modbus_input37[89]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[9]);
 	
 	(*	
-	Modbus_input37[90]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[0]);//33790 Pressure Sensor Preliminary FMI  #01(CAN 5bit) (HiCMM)
-	Modbus_input37[91]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[1]);
-	Modbus_input37[92]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[2]);
-	Modbus_input37[93]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[3]);
-	Modbus_input37[94]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[4]);
-	Modbus_input37[95]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[5]);
-	Modbus_input37[96]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[6]);
-	Modbus_input37[97]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[7]);
-	Modbus_input37[98]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[8]);
-	Modbus_input37[99]				:= LREAL_TO_UINT(CmmRxData.adRtcdcFmi[9]);
+	Modbus_input37[90]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[0]);//33790 Pressure Sensor Preliminary FMI  #01(CAN 5bit) (HiCMM)
+	Modbus_input37[91]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[1]);
+	Modbus_input37[92]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[2]);
+	Modbus_input37[93]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[3]);
+	Modbus_input37[94]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[4]);
+	Modbus_input37[95]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[5]);
+	Modbus_input37[96]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[6]);
+	Modbus_input37[97]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[7]);
+	Modbus_input37[98]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[8]);
+	Modbus_input37[99]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[9]);
 	*)
 	
-	Modbus_input38[00]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[0]);//33800 Compression Pressure (Pcomp) 1 (RTCDC)
-	Modbus_input38[01]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[1]);
-	Modbus_input38[02]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[2]);
-	Modbus_input38[03]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[3]);
-	Modbus_input38[04]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[4]);
-	Modbus_input38[05]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[5]);
-	Modbus_input38[06]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[6]);
-	Modbus_input38[07]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[7]);
-	Modbus_input38[08]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[8]);
-	Modbus_input38[09]				:= LREAL_TO_UINT(strLecmB_Rx.ausiRtcdcKnockLevel[9]);
+	Modbus_input38[00]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[0]);//33800 Compression Pressure (Pcomp) 1 (RTCDC)
+	Modbus_input38[01]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[1]);
+	Modbus_input38[02]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[2]);
+	Modbus_input38[03]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[3]);
+	Modbus_input38[04]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[4]);
+	Modbus_input38[05]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[5]);
+	Modbus_input38[06]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[6]);
+	Modbus_input38[07]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[7]);
+	Modbus_input38[08]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[8]);
+	Modbus_input38[09]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[9]);
 		
 		
 		//Added. 22.11.16 Engine mode with mod/hfo 
@@ -3521,7 +3521,7 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST5[84]			:=	(abMemAlCode[76]); //10584
 		Modbus_inputST5[86]			:=	(abMemAlCode[77]); //10586
 		Modbus_inputST5[88]			:=	(abMemAlCode[78]); //10588
-		Modbus_inputST5[89]			:=	(abMemAlCode[79]); //10589
+	//	Modbus_inputST5[89]			:=	(abMemAlCode[79]); //10589
 		Modbus_inputST6[1]			:=	(abMemAlCode[80]); //10601
 		Modbus_inputST6[2]			:=	(abMemAlCode[81]); //10602
 		Modbus_inputST6[3]			:=	(abMemAlCode[82]); //10603
@@ -4747,7 +4747,6 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST18[47]			:=	(abMemSdCode[109]);//11847
 		Modbus_inputST18[48]			:=	(abMemSdCode[110]);//11848
 		Modbus_inputST18[49]			:=	(abMemSdCode[111]);//11849
-		
 		Modbus_inputST19[7]				:=	(abMemEsdCode[0]); //11907
 		Modbus_inputST19[10]			:=	(abMemEsdCode[1]); //11910
 		Modbus_inputST19[11]			:=	(abMemEsdCode[2]); //11911
@@ -5186,6 +5185,7 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST15[85]                    :=      abMemMsgCode[210]; //11585 Intake VVT injection overcurrent A8
 		Modbus_inputST15[86]                    :=      abMemMsgCode[211]; //11586 Intake VVT injection overcurrent A9
 		Modbus_inputST15[87]                    :=      abMemMsgCode[212]; //11587 Intake VVT injection overcurrent A10
+			
 		Modbus_inputST12[40]                    :=      abMemMsgCode[223]; //11240 Intake VVT injection config or boost error A1
 		Modbus_inputST12[41]                    :=      abMemMsgCode[224]; //11241 Intake VVT injection config or boost error A2
 		Modbus_inputST12[42]                    :=      abMemMsgCode[225]; //11242 Intake VVT injection config or boost error A3
@@ -5196,6 +5196,7 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST12[47]                    :=      abMemMsgCode[230]; //11247 Intake VVT injection config or boost error A8
 		Modbus_inputST12[48]                    :=      abMemMsgCode[231]; //11248 Intake VVT injection config or boost error A9
 		Modbus_inputST12[49]                    :=      abMemMsgCode[232]; //11249 Intake VVT injection config or boost error A10
+			
 		Modbus_inputST24[26]                    :=      abMemMsgCode[243]; //12426 Exhaust VVT Injection cable breakage A1
 		Modbus_inputST24[27]                    :=      abMemMsgCode[244]; //12427 Exhaust VVT Injection cable breakage A2
 		Modbus_inputST24[28]                    :=      abMemMsgCode[245]; //12428 Exhaust VVT Injection cable breakage A3
@@ -5216,6 +5217,7 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST24[53]                    :=      abMemMsgCode[270]; //12453 Exhaust VVT Injection overcurrent A8
 		Modbus_inputST24[54]                    :=      abMemMsgCode[271]; //12454 Exhaust VVT Injection overcurrent A9
 		Modbus_inputST24[55]                    :=      abMemMsgCode[272]; //12455 Exhaust VVT Injection overcurrent A10
+		
 		Modbus_inputST13[51]                    :=      abMemMsgCode[283]; //11351 Exhaust VVT Injection config or boost error A1
 		Modbus_inputST13[52]                    :=      abMemMsgCode[284]; //11352 Exhaust VVT Injection config or boost error A2
 		Modbus_inputST13[53]                    :=      abMemMsgCode[285]; //11353 Exhaust VVT Injection config or boost error A3
@@ -5226,7 +5228,9 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST13[58]                    :=      abMemMsgCode[290]; //11358 Exhaust VVT Injection config or boost error A8
 		Modbus_inputST13[59]                    :=      abMemMsgCode[291]; //11359 Exhaust VVT Injection config or boost error A9
 		Modbus_inputST13[60]                    :=      abMemMsgCode[292]; //11360 Exhaust VVT Injection config or boost error A10
+			
 		Modbus_inputST9[53]                     :=      abMemAlCode[660]; //10953 PT43-2 DVT2 position mismatch
+			
 		Modbus_inputST24[67]                    :=      abMemAlCode[700]; //12467 Detrimental Error Exhaust VVT Injection A1
 		Modbus_inputST24[68]                    :=      abMemAlCode[701]; //12468 Detrimental Error Exhaust VVT Injection A2
 		Modbus_inputST24[69]                    :=      abMemAlCode[702]; //12469 Detrimental Error Exhaust VVT Injection A3
@@ -5247,43 +5251,59 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST24[13]                    :=      abMemAlCode[717]; //12413 Detrimental Error Intake VVT Injection A8
 		Modbus_inputST24[14]                    :=      abMemAlCode[718]; //12414 Detrimental Error Intake VVT Injection A9
 		Modbus_inputST24[15]                    :=      abMemAlCode[719]; //12415 Detrimental Error Intake VVT Injection A10
+			
 		Modbus_inputST5[2]                      :=      abMemAlCode[692]; //10502 ICM #2 Primary CAN failure
 		Modbus_inputST5[3]                      :=      abMemAlCode[693]; //10503 ICM #2 Secondary CAN failure
 		Modbus_inputST5[4]                      :=      abMemAlCode[720]; //10504 ICM #3 Primary CAN failure
 		Modbus_inputST5[5]                      :=      abMemAlCode[721]; //10505 ICM #3 Secondary CAN failure
+			
 		Modbus_inputST16[26]                    :=      abMemAlCode[722]; //11626 HiCMM Primary CAN failure
 		Modbus_inputST16[27]                    :=      abMemAlCode[723]; //11627 HiCMM Secondary CAN failure
+			
 		Modbus_inputST5[27]                     :=      abMemAlCode[653]; //10527 ICM #2 minor alarm
+			
 		Modbus_inputST16[29]                    :=      abMemAlCode[724]; //11629 ICM #3 major alarm
+			
 		Modbus_inputST5[28]                     :=      abMemAlCode[725]; //10528 ICM #3 minor alarm
-		Modbus_inputST25[94]                    :=      abMemAlCode[726]; //12594 ACP module failure -1KA03 X1
+			
+		Modbus_inputST25[94]                    :=      abMemAlCode[726]; //12594 ESM module failure -5KA08 RTD01
 		Modbus_inputST25[95]                    :=      abMemAlCode[727]; //12595 ACP module failure -1KA04 X2
 		Modbus_inputST25[96]                    :=      abMemAlCode[728]; //12596 ACP module failure -1KA05 X3
 		Modbus_inputST25[97]                    :=      abMemAlCode[729]; //12597 Safety unit module failure - 5KA03 X1
 		Modbus_inputST25[98]                    :=      abMemAlCode[730]; //12598 Safety unit module failure - 5KA04 X2
 		Modbus_inputST25[99]                    :=      abMemAlCode[731]; //12599 Safety unit module failure - 5KA05 X3
+			
 		Modbus_inputST7[14]                     :=      abMemAlCode[687]; //10714 SE121-2 Engine speed & position 1 sensor failure
 		Modbus_inputST7[15]                     :=      abMemAlCode[688]; //10715 SE122-2 Engine speed & position 2 sensor failure
 		Modbus_inputST7[16]                     :=      abMemAlCode[732]; //10716 SE121-3 Engine speed & position 1 sensor failure
 		Modbus_inputST7[17]                     :=      abMemAlCode[733]; //10717 SE122-3 Engine speed & position 2 sensor failure
 		Modbus_inputST7[18]                     :=      abMemAlCode[734]; //10718 HiCMM Engine speed & position 1 sensor failure
 		Modbus_inputST7[19]                     :=      abMemAlCode[735]; //10719 HiCMM Engine speed & position 2 sensor failure
+			
 		Modbus_inputST11[28]                    :=      abMemAlCode[736]; //11128 SE121-2 Engine speed & position 1 sensor failure in high load
 		Modbus_inputST11[29]                    :=      abMemAlCode[737]; //11129 SE122-2 Engine speed & position 2 sensor failure in high load
 		Modbus_inputST11[30]                    :=      abMemAlCode[738]; //11130 SE121-3 Engine speed & position 1 sensor failure in high load
 		Modbus_inputST11[31]                    :=      abMemAlCode[739]; //11131 SE122-3 Engine speed & position 2 sensor failure in high load
+			
 		Modbus_inputST26[63]                    :=      abMemAlCode[740]; //12663 MCP to LOP communication one link failure (LOP IF2-MCM X2)
+			
 		Modbus_inputST8[98]                     :=      abMemAlCode[741]; //10898 ESM to LOP Communication failure
+			
 		Modbus_inputST20[63]                    :=      abMemAlCode[744]; //12063 Main injection duration MAX reached
+			
 		Modbus_inputST7[57]                     :=      abMemAlCode[742]; //10757 PT44 Jet air pressure engine inlet sensor failure
 		Modbus_inputST7[58]                     :=      abMemAlCode[743]; //10758 PT44 Jet air pressure engine inlet low
-		Modbus_inputST7[58]                     :=      abMemAlCode[657]; //10758 Safety module has stopped the engine
-		Modbus_inputST7[58]                     :=      abMemAlCode[745]; //10758 Inert gas leakage test failed
+		Modbus_inputST5[89]                     :=      abMemAlCode[657]; //10589 Safety module has stopped the engine
+		Modbus_inputST8[19]                     :=      abMemAlCode[745]; //10819 Inert gas leakage test failed
+			
 		Modbus_inputST24[5]                     :=      abMemGtCode[472]; //12405 Detrimental Error Intake VVT Injection detected for multi cylinder
+		
 		Modbus_inputST4[79]                     :=      abMemGtCode[473]; //10479 Gas trip from local (safety unit)
+			
 		Modbus_inputST15[57]                    :=      abMemGtCode[474]; //11557 SE11 Engine speed Limit low
 
 		Modbus_inputST24[4]                     :=      abMemLlCode[6]; //12404 Detrimental Error Intake VVT Injection detected for multi cylinder
+			
 		Modbus_inputST19[19]                    :=      abMemLlCode[7]; //11919 Detrimental Error Main Injector A1
 		Modbus_inputST19[20]                    :=      abMemLlCode[8]; //11920 Detrimental Error Main Injector A2
 		Modbus_inputST19[21]                    :=      abMemLlCode[9]; //11921 Detrimental Error Main Injector A3
@@ -5293,14 +5313,23 @@ IF bModbusTask = TRUE THEN
 		Modbus_inputST19[25]                    :=      abMemLlCode[13]; //11925 Detrimental Error Main Injector A7
 		Modbus_inputST19[26]                    :=      abMemLlCode[14]; //11926 Detrimental Error Main Injector A8
 		Modbus_inputST19[27]                    :=      abMemLlCode[15]; //11927 Detrimental Error Main Injector A9
-		Modbus_inputST19[28]                    :=      abMemLlCode[16]; //11928 Detrimental Error Main Injector A10	
+		Modbus_inputST19[28]                    :=      abMemLlCode[16]; //11928 Detrimental Error Main Injector A10
+			
 		Modbus_inputST24[66]                    :=      abMemSdCode[126]; //12466 Detrimental Error Exhaust VVT Injection detected for multi cylinder
+			
 		Modbus_inputST19[39]                    :=      abMemSdCode[127]; //11939 Detrimental Error Main Injector detected for multi cylinder
+			
 		Modbus_inputST16[25]                    :=      abMemSdCode[128]; //11625 ICM #2 Primary&Secondary CAN failure
+			
 		Modbus_inputST16[30]                    :=      abMemSdCode[130]; //11630 ICM #3 Primary&Secondary CAN failure
+			
 		Modbus_inputST16[28]                    :=      abMemSdCode[129]; //11628 ICM #2 major alarm
+		
 		Modbus_inputST16[21]                    :=      abMemSdCode[131]; //11621 SE12x-2 Engine speed & position 1,2 both sensor failure
+		
 		Modbus_inputST16[24]                    :=      abMemSdCode[132]; //11624 SE12x-3 Engine speed & position 1,2 both sensor failure
+			
+		Modbus_inputST20[57]                    :=      abMemLlCode[5]; //12057 DVT2 position mismatch
 			
 	END_IF;
 	
@@ -5428,6 +5457,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input16[7].8				:=	Modbus_inputST16[91]		;	 //31607
 	Modbus_input16[7].9				:=	Modbus_inputST4[63]		;	 // 31607
 	Modbus_input16[7].10				:=	Modbus_inputST4[64]		;	 // 31607
+
 	Modbus_input16[40].0				:=  	Modbus_inputST4[80]		;	 //31640 
 	Modbus_input16[40].1				:=	Modbus_inputST4[81]		;	 //31640 
 	Modbus_input16[40].2				:=	Modbus_inputST4[82]		;	 //31640 
@@ -5507,7 +5537,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input16[44].12				:=	Modbus_inputST5[84]		;	 //31644 
 	Modbus_input16[44].13				:=	Modbus_inputST5[86]		;	 //31644 
 	Modbus_input16[44].14				:=	Modbus_inputST5[88]		;	 //31644 
-	Modbus_input16[44].15				:=	Modbus_inputST5[89]		;	 //31644 
+	//Modbus_input16[44].15				:=	Modbus_inputST5[89]		;	 //31644 
 	Modbus_input16[45].0				:=	Modbus_inputST6[1]		;	 //31645 
 	Modbus_input16[45].1				:=	Modbus_inputST6[2]		;	 //31645 
 	Modbus_input16[45].2				:=	Modbus_inputST6[3]		;	 //31645 
@@ -6045,10 +6075,10 @@ IF bModbusTask = TRUE THEN
 	Modbus_input16[78].6				:=	Modbus_inputST24[1]		;	 //31678**
 	Modbus_input16[78].7				:=	Modbus_inputST5[25]		;	 //31678**
 	Modbus_input16[78].8				:=	Modbus_inputST5[26]		;	 //31678**
-	
 	Modbus_input16[78].9				:=	(abMemAlCode[610]); //31678**		;	 //31678**
 	Modbus_input16[78].10				:=	(abMemAlCode[611]); //31678**		;	 //31678**
-	//Modbus_input16[78].11				:=  	(abMemAlCode[654]); // 31678		;	 // 31678
+		//Modbus_input16[78].11				:=  	(abMemAlCode[654]); // 31678		;	 // 31678
+
 	Modbus_input17[0].0				:=	Modbus_inputST6[55]		;	 //31700 
 	Modbus_input17[0].1				:=	Modbus_inputST10[57]		;	 //31700 
 	Modbus_input17[0].2				:=	Modbus_inputST10[60]		;	 //31700 
@@ -6380,12 +6410,15 @@ IF bModbusTask = TRUE THEN
 	Modbus_input17[20].9				:= 	Modbus_inputST15[54]		;	 //31720
 	Modbus_input17[20].10				:= 	Modbus_inputST15[51]		;	 //31720 
 	Modbus_input17[20].11				:= 	Modbus_inputST15[53]		;	 //31720
-	
+
 	Modbus_input17[30].0				:=	Modbus_inputST20[58]		;	 //31730 
 	Modbus_input17[30].1				:=	Modbus_inputST20[59]		;	 //31730 
 	Modbus_input17[30].2				:=	Modbus_inputST20[60]		;	 //31730 
 	Modbus_input17[30].3				:=	Modbus_inputST20[61]		;	 //31730 
 	Modbus_input17[30].4				:=	Modbus_inputST20[62]		;	 //31730 
+
+
+
 	Modbus_input17[32].0				:=	Modbus_inputST21[1]		;	 //31732 
 	Modbus_input17[32].1				:=	Modbus_inputST21[2]		;	 //31732 
 	Modbus_input17[32].2				:=	Modbus_inputST21[15]		;	 //31732 
@@ -6669,16 +6702,17 @@ IF bModbusTask = TRUE THEN
 	Modbus_input17[67].8				:=	Modbus_inputST18[49]		;	 //31767
 
 	Modbus_input17[67].10				:=	Modbus_inputST20[27]		;	 //31767
-	Modbus_input17[90]			 		:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[0]*100)	;
-	Modbus_input17[91]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[1]*100)	;
-	Modbus_input17[92]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[2]*100)	;
-	Modbus_input17[93]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[3]*100)	;
-	Modbus_input17[94]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[4]*100)	;
-	Modbus_input17[95]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[5]*100)	;
-	Modbus_input17[96]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[6]*100)	;
-	Modbus_input17[97]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[7]*100)	;
-	Modbus_input17[98]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[8]*100)	;
-	Modbus_input17[99]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[9]*100)	;	
+	
+	Modbus_input17[90]			 		:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[0]*100)	; // 31790 Pmax location ATDC 1
+	Modbus_input17[91]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[1]*100)	; // 31791 Pmax location ATDC 2
+	Modbus_input17[92]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[2]*100)	; // 31792 Pmax location ATDC 3
+	Modbus_input17[93]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[3]*100)	; // 31793 Pmax location ATDC 4
+	Modbus_input17[94]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[4]*100)	; // 31794 Pmax location ATDC 5
+	Modbus_input17[95]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[5]*100)	; // 31795 Pmax location ATDC 6
+	Modbus_input17[96]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[6]*100)	; // 31796 Pmax location ATDC 7
+	Modbus_input17[97]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[7]*100)	; // 31797 Pmax location ATDC 8
+	Modbus_input17[98]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[8]*100)	; // 31798 Pmax location ATDC 9
+	Modbus_input17[99]					:=	LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[9]*100)	; // 31799 Pmax location ATDC 10
 		
 	//khs 26.06.16
 	Modbus_input16[8].0                             := Modbus_inputST18[50]; // 11850 Main fuel open coil A1
@@ -6801,7 +6835,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input16[80].10                           := Modbus_inputST5[27]; // 10527 ICM #2 minor alarm
 	Modbus_input16[80].11                           := Modbus_inputST16[29]; // 11629 ICM #3 major alarm
 	Modbus_input16[80].12                           := Modbus_inputST5[28]; // 10528 ICM #3 minor alarm
-	Modbus_input16[80].13                           := Modbus_inputST25[94]; // 12594 ACP module failure -1KA03 X1
+	Modbus_input16[80].13                           := Modbus_inputST25[94]; // 12594 ESM module failure -5KA08 RTD01
 	Modbus_input16[80].14                           := Modbus_inputST25[95]; // 12595 ACP module failure -1KA04 X2
 	Modbus_input16[80].15                           := Modbus_inputST25[96]; // 12596 ACP module failure -1KA05 X3
 	Modbus_input16[81].0                            := Modbus_inputST25[97]; // 12597 Safety unit module failure - 5KA03 X1
@@ -6822,8 +6856,8 @@ IF bModbusTask = TRUE THEN
 	Modbus_input16[81].15                           := Modbus_inputST20[63]; // 12063 Main injection duration MAX reached
 	Modbus_input16[82].0                            := Modbus_inputST7[57]; // 10757 PT44 Jet air pressure engine inlet sensor failure
 	Modbus_input16[82].1                            := Modbus_inputST7[58]; // 10758 PT44 Jet air pressure engine inlet low
-	Modbus_input16[82].2                            := Modbus_inputST7[58]; // 10758 Safety module has stopped the engine
-	Modbus_input16[82].3                            := Modbus_inputST7[58]; // 10758 Inert gas leakage test failed
+	Modbus_input16[82].2                            := Modbus_inputST5[89]; // 10589 Safety module has stopped the engine
+	Modbus_input16[82].3                            := Modbus_inputST8[19]; // 10819 Inert gas leakage test failed
 	Modbus_input17[20].12                           := Modbus_inputST24[5]; // 12405 Detrimental Error Intake VVT Injection detected for multi cylinder
 	Modbus_input17[20].13                           := Modbus_inputST4[79]; // 10479 Gas trip from local (safety unit)
 	Modbus_input17[20].14                           := Modbus_inputST15[57]; // 11557 SE11 Engine speed Limit low
@@ -6845,7 +6879,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input17[67].15                           := Modbus_inputST16[28]; // 11628 ICM #2 major alarm
 	Modbus_input17[68].0                            := Modbus_inputST16[21]; // 11621 SE12x-2 Engine speed & position 1,2 both sensor failure
 	Modbus_input17[68].1                            := Modbus_inputST16[24]; // 11624 SE12x-3 Engine speed & position 1,2 both sensor failure
-		
+	Modbus_input17[30].5                            := Modbus_inputST20[57]; // 12057 DVT2 position	
 		
 	//ADD Ver 1_0_29	
 	IF_OPERATION_MODE_TEST				:= Modbus_whold50[32].0  	:= (Modbus_hold50[32].0 OR Modbus_hold50_2[32].0); 
@@ -7444,12 +7478,14 @@ IF bModbusTask = TRUE THEN
 
 			gAcmIoForce.astrAcm_Ao[4].adForceCurrVal[0]		:=  INT_TO_LREAL(Modbus_hold50_2[97]) * 0.01;  //45097 1KA24 AO05 CH01
 			gAcmIoForce.astrAcm_Ao[4].adForceCurrVal[1]		:=  INT_TO_LREAL(Modbus_hold50_2[98]) * 0.01;  //45098 1KA24 AO05 CH02
-
-			gEsmIoForce.astrEsm_Do[0].abForceValue[2]		:=  Modbus_hold50_2[99].2;  //45099 5KA05 X3DO CH03
-			gEsmIoForce.astrEsm_Do[0].abForceValue[3]		:=  Modbus_hold50_2[99].3;  //45099 5KA05 X3DO CH04
-			gEsmIoForce.astrEsm_Do[0].abForceValue[6]		:=  Modbus_hold50_2[99].6;  //45099 5KA05 X3DO CH07
-			gEsmIoForce.astrEsm_Do[0].abForceValue[7]		:=  Modbus_hold50_2[99].7;  //45099 5KA05 X3DO CH08
 			
+			(* 2026.06.24 we cannot force values of esm. no communication variable.
+			gEsmIoForce.astrEsm_Do[0].abForceValue[0]		:=  Modbus_hold50_2[99].2;  //45099 5KA05 X3DO CH03
+			gEsmIoForce.astrEsm_Do[0].abForceValue[1]		:=  Modbus_hold50_2[99].3;  //45099 5KA05 X3DO CH04
+			gEsmIoForce.astrEsm_Do[0].abForceValue[2]		:=  Modbus_hold50_2[99].6;  //45099 5KA05 X3DO CH07
+			gEsmIoForce.astrEsm_Do[0].abForceValue[3]		:=  Modbus_hold50_2[99].7;  //45099 5KA05 X3DO CH08
+			*)
+				
 			bTestModeFinish 								:= 	TRUE;
 
 			END_IF
@@ -10339,6 +10375,27 @@ IF bModbusTask = TRUE THEN
 	END_IF;
 	
 	
+		
+		
+		IF (bSimMode = 1) THEN
+			dActualLoadPcnt := bSimLoad;
+		ELSE
+			dActualLoadPcnt := gstrAcmIo.astrAcm_Ai[1].adValue[3]/IF_PARAMETER[402]*100.0;
+			//dActualLoadPcnt := gstrAcmIo.astrAcm_Ai[1].adValue[3];///IF_PARAMETER[402]*100.0;
+		END_IF;
+	
+		dActualLoadKwRawData := gstrAcmIo.astrAcm_Ai[1].adValue[3];//*IF_PARAMETER[402]*100.0;;
+	
+		IF dActualLoadPcnt <= 0.0 THEN
+			dActualLoadPcnt := 0.0;
+		END_IF;
+	
+		//	dActualLoadKw := dActualLoadKwRawData;
+		IF dActualLoadKwRawData <= 0.0 THEN
+			dActualLoadKw := 0.0;
+		ELSE
+			dActualLoadKw := dActualLoadKwRawData;
+		END_IF;	
 END_IF;
 		
 END_PROGRAM

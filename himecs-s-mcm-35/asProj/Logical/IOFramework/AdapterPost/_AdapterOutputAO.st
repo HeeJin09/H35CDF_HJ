@@ -127,12 +127,17 @@ ACTION _AdapterOutputAO:
 
 	ELSIF Source = IO_SRC_OTS THEN
 
-		(* OTS output mapping hook. *)
-		IF AnalogRangeOk AND (ActiveMax <> ActiveMin) THEN
-			AnalogValue := AnalogMin + ((EngCommand - ActiveMin) * (AnalogMax - AnalogMin) / (ActiveMax - ActiveMin));
-		ELSE
+		CASE Domain OF
+			IO_DOMAIN_MCM:
+				gstrMcmIoOTS.astrMcm_Ao[ModuleIndex].adValue[ChannelIndex] := REAL_TO_LREAL(EngCommand);
+			IO_DOMAIN_ACM:
+				gstrAcmIoOTS.astrAcm_Ao[ModuleIndex].adValue[ChannelIndex] := REAL_TO_LREAL(EngCommand);
+			IO_DOMAIN_ESM:
+				(* Reserved *)
+		END_CASE;
+
+		RawCommand := 0;
 			AnalogValue := 0.0;
-		END_IF;
 
 	ELSE
 
@@ -198,6 +203,9 @@ ACTION _AdapterOutputAO:
 
 	IF (Source = IO_SRC_HILS) OR (Source = IO_SRC_OTS) THEN
 		ModuleFail := TRUE;
+		StatusOpenLine := FALSE;
+		StatusConvTempErr := FALSE;
+		StatusModPwrErr := FALSE;
 	END_IF;
 
 	AoDriverFail := StatusOpenLine OR StatusConvTempErr OR StatusModPwrErr;

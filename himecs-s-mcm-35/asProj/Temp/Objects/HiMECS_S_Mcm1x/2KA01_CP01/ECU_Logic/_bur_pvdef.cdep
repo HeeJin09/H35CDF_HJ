@@ -26,11 +26,11 @@ $(AS_TEMP_PATH)/includes/arcan.h
 $(AS_TEMP_PATH)/includes/dvframe.h
 $(AS_TEMP_PATH)/includes/dataobj.h
 $(AS_TEMP_PATH)/includes/asieccon.h
-$(AS_TEMP_PATH)/includes/mpalarmx.h
-$(AS_TEMP_PATH)/includes/astime.h
-$(AS_TEMP_PATH)/includes/mpbase.h
 $(AS_TEMP_PATH)/includes/mpfile.h
 $(AS_TEMP_PATH)/includes/fileio.h
+$(AS_TEMP_PATH)/includes/mpbase.h
+$(AS_TEMP_PATH)/includes/mpalarmx.h
+$(AS_TEMP_PATH)/includes/astime.h
 $(AS_TEMP_PATH)/includes/drv_mbus.h
 $(AS_TEMP_PATH)/includes/sk_std.h
 $(AS_TEMP_PATH)/includes/standard.h

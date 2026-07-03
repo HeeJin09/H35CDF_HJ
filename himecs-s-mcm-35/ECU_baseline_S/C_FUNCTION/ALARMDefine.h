@@ -2263,8 +2263,8 @@
 #define	LR_PMAX_18_H4							62									
 #define	LR_PMAX_19_H4							63									
 #define	LR_PMAX_20_H4							64									
-#define	LR_RSVD_65							65									
-#define	LR_RSVD_66							66									
+#define	LR_LO_ENG_PR_1_L3						65	//khs 26.06.26 LR_RSVD_65 --> LR_LO_ENG_PR_1_L3								
+#define	LR_LO_ENG_PR_2_L3						66	//khs 26.06.26 LR_RSVD_66 --> LR_LO_ENG_PR_2_L3										
 #define	LR_DI_CONFI_1							67	// LR_RSVD_67 -> LR_DI_CONFI_1								
 #define	LR_DI_CONFI_2							68	// LR_RSVD_68 -> LR_DI_CONFI_2								
 #define	LR_DI_CONFI_3							69	// LR_RSVD_69 -> LR_DI_CONFI_3								
@@ -2374,8 +2374,8 @@
 #define	LR_RSVD_171							171	// LR_HT_TEMP_JACKET_OUT_2_H2 -> RSVD								
 																	
 // marked in RED in the excel file																	
-#define	LR_LO_ENG_PR_1_L3							172									
-#define	LR_LO_ENG_PR_2_L3							173									
+#define	LR_RSVD_172							172	//khs 26.06.26 LR_LO_ENG_PR_1_L3 --> LR_RSVD_172								
+#define	LR_RSVD_173							173	//khs 26.06.26 LR_LO_ENG_PR_2_L3 --> LR_RSVD_173						
 #define	LR_RSVD_174							174	// LR_HT_JACKET_PR_L2 -> LR_RSVD_174								
 //																	
 																	

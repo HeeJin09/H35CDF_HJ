@@ -12,7 +12,7 @@ END_VAR
 (*
 //*)
 VAR
-	AcmMod : ARRAY[0..499] OF INT;
+	AcmMod : ARRAY[0..744] OF INT;
 	ACM_SW_MIDDLE : ARRAY[0..1] OF INT;
 	ACM_SW_MIDDLE_STRING_3 : STRING[3];
 	ACM_SW_MIDDLE_STRING_4 : STRING[4];
@@ -25,6 +25,21 @@ VAR
 	Active_OTS : BOOL;
 	adCpara_2047_2049 : ARRAY[0..2] OF LREAL;
 	adIfParam2047_2049 : ARRAY[0..2] OF LREAL;
+END_VAR
+(* * Purpose : MCM -> ACM iCN parameter buffer for ACM AO dynamic range.
+ *
+ * Mapping rule:
+ * - Map this ARRAY to a MCM -> ACM POWERLINK/iCN process data channel.
+ * - ACM must declare the same variable and map it to the corresponding
+ *   receive channel.
+ * - Total size: 20 REAL = 80 bytes.
+ *
+ * Index rule:
+ * - Flat channel = ModuleIndex * MAX_ACM_AO_CHANNELS + ChannelIndex
+ * - [Flat channel * 2]     = active engineering min
+ * - [Flat channel * 2 + 1] = active engineering max*)
+VAR
+	adAcmAoIfParameterIcn : ARRAY[0..19] OF REAL;
 END_VAR
 VAR RETAIN
 	afRef : ARRAY[0..699] OF REAL;

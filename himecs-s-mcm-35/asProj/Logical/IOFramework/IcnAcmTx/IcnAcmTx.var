@@ -9,30 +9,45 @@
  * - It transmits final output commands after AdapterPost.
  * - It must run after AdapterPost.
  ********************************************************************)
-
 (* Task control *)
 VAR
-    IcnAcmTxEnable          : BOOL := TRUE;
-    IcnAcmTxReady           : BOOL := FALSE;
-    IcnAcmTxError           : BOOL := FALSE;
-    IcnAcmTxRun             : BOOL := FALSE;
-    IcnAcmTxPhysicalEnabled : BOOL := FALSE;
+	IcnAcmTxEnable : BOOL := TRUE;
+	IcnAcmTxReady : BOOL := FALSE;
+	IcnAcmTxError : BOOL := FALSE;
+	IcnAcmTxRun : BOOL := FALSE;
+	IcnAcmTxPhysicalEnabled : BOOL := FALSE;
 END_VAR
-
 (* Loop variables *)
 VAR
-    ModuleIndex  : UINT;
-    ChannelIndex : UINT;
+	PointIndex : UINT;
+	PointLimit : UINT;
+	ModuleIndex : UINT;
+	ChannelIndex : UINT;
 END_VAR
-
 (* Diagnostic counters *)
 VAR
-    TxCycleCounter : UDINT;
-    TxSkipCounter  : UDINT;
-    TxInhibitCount : UDINT;
+	TxCycleCounter : UDINT;
+	TxSkipCounter : UDINT;
+	TxInhibitCount : UDINT;
 END_VAR
-
 (* Bit packer instances for outgoing packed BOOL arrays *)
 VAR
-    AcmDoValuePacker : ARRAY[0..MAX_ACM_DO_MODULE_MINUS1] OF fbBitManiPackUi;
+	AcmDoValuePacker : ARRAY[0..MAX_ACM_DO_MODULE_MINUS1] OF fbBitManiPackUi;
+END_VAR
+(* ACM AO dynamic range transfer working variables *)
+VAR
+	ParamMinID : UINT;
+	ParamMaxID : UINT;
+	ParamMinIndex : UINT;
+	ParamMaxIndex : UINT;
+	AcmAoChannelFlatIndex : UINT;
+	AcmAoParamIndex : UINT;
+	AcmAoRangeMinValue : REAL;
+	AcmAoRangeMaxValue : REAL;
+	TcSpeedMinValue : REAL;
+	TcSpeedMaxValue : REAL;
+END_VAR
+VAR CONSTANT
+	IO_IF_PARAMETER_OFFSET : UINT := 0; (* Future offset support. Current IDInfo uses direct IF_PARAMETER[] index. *)
+	IO_IF_PARAMETER_MAX_INDEX : UINT := 5000;
 END_VAR

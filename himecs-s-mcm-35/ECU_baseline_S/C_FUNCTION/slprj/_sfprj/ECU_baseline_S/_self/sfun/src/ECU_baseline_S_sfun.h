@@ -27,7 +27,7 @@
 #define rtNaNF                         ((real32_T)mxGetNaN())
 #define rtIsNaN(X)                     ((int)mxIsNaN(X))
 #define rtIsInf(X)                     ((int)mxIsInf(X))
-#include "slcc_interface_QAl7lwekdsjF7siSPUjnnC.h"
+#include "slcc_interface_vR35E9EUY4DoxbW6NTV10F.h"
 #include "sl_sfcn_cov/sl_sfcn_cov_bridge.h"
 
 /* Forward Declarations */
@@ -39,13 +39,13 @@
 typedef struct {
   real_T m_m_LAI[120];
   boolean_T m_m_LDI[140];
-  boolean_T m_m_LMEM_AL_CODE[700];
+  boolean_T m_m_LMEM_AL_CODE[800];
   boolean_T m_m_LMEM_ESD_CODE[30];
   boolean_T m_m_LMEM_GT_CODE[500];
-  boolean_T m_m_LMEM_LL_CODE[10];
+  boolean_T m_m_LMEM_LL_CODE[20];
   boolean_T m_m_LMEM_LR_CODE[200];
   boolean_T m_m_LMEM_PT_CODE[130];
-  boolean_T m_m_LMEM_SD_CODE[140];
+  boolean_T m_m_LMEM_SD_CODE[150];
   boolean_T m_m_LDO[90];
   boolean_T m_m_STEP_CNT_PICKUP_M;
   boolean_T m_m_STEP_DEGASING;
@@ -332,7 +332,7 @@ typedef struct {
   boolean_T m_m_LMSG_FAIL_CYCLICSLOWTURNING;
   boolean_T m_m_LMEM_ENGINE_STOPPED_BY_ESM;
   boolean_T m_m_LWB[10];
-  boolean_T m_m_LDI_ESM[6];
+  boolean_T m_m_LDI_ESM[8];
   boolean_T m_m_LDO_ESM[2];
   real_T m_m_LAI_ESM[4];
   boolean_T m_m_LESM_CF;
@@ -687,6 +687,7 @@ typedef struct {
   real_T m_m_LDIESEL_TIMING_OFFSET_DVT;
   real_T m_m_LCOC_TARGET_OFFSET_DVT_D;
   int8_T m_m_LLSELECT_CV50_TO_EFIP;
+  boolean_T m_m_LMEM_RS485_FAIL;
 } SFECU_baseline_SLocalData;
 
 #endif                                 /* typedef_SFECU_baseline_SLocalData */

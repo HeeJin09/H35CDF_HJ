@@ -18,8 +18,8 @@
  *      EsmMbusM::CmdReq[0]
  *      EsmMbusM::CmdReq[1]
  * - DataObj data PVs are simple global register arrays:
- *      EsmMbusHoldingReg[]
- *      EsmMbusInputReg[]
+ *      EsmMbusM::EsmMbusHoldingReg[]
+ *      EsmMbusM::EsmMbusInputReg[]
  * - Deep legacy structures such as gstrEsmIoIcn are connected in
  *   local pack/unpack actions, not directly in the DataObject.
  ********************************************************************)
@@ -46,6 +46,13 @@ PROGRAM _INIT
 
     ErrorReset := FALSE;
 
+    EsmMbusReconnectState := ESM_MBM_RECONNECT_STATE_RUN;
+    EsmMbusReconnectFaultCounter := 0;
+    EsmMbusReconnectOffCounter := 0;
+    EsmMbusReconnectActive := FALSE;
+    EsmMbusReconnectDonePulse := FALSE;
+    EsmMbusReconnectCounter := 0;
+
 END_PROGRAM
 
 
@@ -55,7 +62,16 @@ PROGRAM _CYCLIC
      * Build the Holding Register image before the Modbus master
      * scheduler triggers the write command.
      ***************************************************************)
-    _MbmPackHoldingRegisters;
+	_MbmPackHoldingRegisters;
+
+    (***************************************************************
+     * Reconnection control.
+     * If the Modbus master remains in timeout/error state, only the
+     * EsmMbus Enable input is reset for a short period. This has been
+     * verified to reopen/reconnect the MCM <-> ESM Modbus RTU link
+     * without requiring a PLC reboot after program download.
+     ***************************************************************)
+    _MbmReconnectControl;
 
     (***************************************************************
      * Device wrapper call. It opens the DRV_mbus master with the
@@ -86,19 +102,7 @@ PROGRAM _CYCLIC
      ***************************************************************)
     IF EsmMbus.Status.CommTimeout OR NOT EsmMbus.Status.Valid THEN
         _MbmSetEsmMappingFail;
-	END_IF;
-	
-	
-	
-	(* abSerialLinkSt  : Modbus RTU RS485 / remote IO network status *)
-	
-	// ESM
-	IF Active_OTS THEN
-		abSerialLinkSt	:= 1;
-	ELSE	
-		abSerialLinkSt	:= bEsmSerialLink	:= EsmMbusStat.Online;
-	END_IF
-	
+    END_IF;
 
 END_PROGRAM
 

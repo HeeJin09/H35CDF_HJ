@@ -1,13 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <?AutomationStudio FileVersion="4.9"?>
 <State Top="0" Left="0" Width="0" Height="0" WindowState="Normal" xmlns="http://br-automation.co.at/AS/State">
-  <TextEdit ID="D:\HiMECS_S\himecs-s-mcm-35\asProj\Logical\IOFramework\EsmMbusM\EsmMbusM.st" CaretLine="97" CaretColumn="17" FirstVisibleLine="55">
-    <Bookmarks />
-  </TextEdit>
-  <TextEdit ID="D:\HiMECS_S\himecs-s-mcm-35\asProj\Logical\IOFramework\IoHwStatus\_UpdateCommStatus.st" CaretLine="45" CaretColumn="1" FirstVisibleLine="23">
-    <Bookmarks />
-  </TextEdit>
-  <TextEdit ID="D:\HiMECS_S\himecs-s-mcm-35\asProj\Logical\IOFramework\IoHwStatus\_UpdateModuleFailure.st" CaretLine="84" CaretColumn="9" FirstVisibleLine="45">
+  <TextEdit ID="D:\backup\asProj\Logical\TestProgram\Modbus\Main.st" CaretLine="16" CaretColumn="2" FirstVisibleLine="1">
     <Bookmarks />
   </TextEdit>
 </State>

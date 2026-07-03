@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S_data.c
  * Author: HHI
- * Last modified by: whj03
+ * Last modified by: eunb5
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Fri Jun 26 14:34:43 2026
- * Model Version: 9.859
+ * Last modified: Fri Jul 03 09:21:39 2026
+ * Model Version: 9.913
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)
@@ -61,6 +61,8 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0.85,
   0.85,
   0.85,
+  0.0,
+  0.0,
   0.1,
   0.0,
   1.0,
@@ -74,10 +76,10 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   1.0,
   1.0,
   1.0,
+  1.0,
   0.0,
   0.0,
   0.1,
-  2U,
   true,
   1.0,
   0.0,
@@ -107,14 +109,22 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   -1.0,
   0.0,
   -1.0,
-  1.0,
-  0.0,
+
+  { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
   -1.0,
   1.0,
   0.0,
+  -1.0,
+  0.0,
+  1.0,
+  0.0,
+
+  { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
+  -1.0,
   1.0,
   0.0,
   -1.0,
+  0.0,
   1.0,
   0.0,
 
@@ -1313,7 +1323,7 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0U,
   0U,
 
-  /* Start of '<S256>/Cylinder 9' */
+  /* Start of '<S258>/Cylinder 9' */
   {
     { 300.0, 476.9 },
 
@@ -1321,9 +1331,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 9' */
+  /* End of '<S258>/Cylinder 9' */
 
-  /* Start of '<S256>/Cylinder 8' */
+  /* Start of '<S258>/Cylinder 8' */
   {
     { 300.0, 476.9 },
 
@@ -1331,9 +1341,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 8' */
+  /* End of '<S258>/Cylinder 8' */
 
-  /* Start of '<S256>/Cylinder 7' */
+  /* Start of '<S258>/Cylinder 7' */
   {
     { 300.0, 476.9 },
 
@@ -1341,9 +1351,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 7' */
+  /* End of '<S258>/Cylinder 7' */
 
-  /* Start of '<S256>/Cylinder 6' */
+  /* Start of '<S258>/Cylinder 6' */
   {
     { 300.0, 476.9 },
 
@@ -1351,13 +1361,13 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 6' */
+  /* End of '<S258>/Cylinder 6' */
 
-  /* Start of '<S256>/Cylinder 10' */
+  /* Start of '<S258>/Cylinder 10' */
   {
     { 300.0, 476.9 },
 
     { 1.0, 25.52 }
   }
-  /* End of '<S256>/Cylinder 10' */
+  /* End of '<S258>/Cylinder 10' */
 };

@@ -40,9 +40,10 @@ VAR
 	    abMainBearingEnable : ARRAY0..11 OF BOOL:= [12(0)]; (**)
 	    bDiInitDone : BOOL := 0; (**)
 	    abIcmCCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
-	    abIcmDCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    CmmLinkSpeedFailed : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
 	    abIcmCSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
 	    abIcmDSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    abSerialLinkSt : BOOL := 0; (**)
 	END_VAR
 VAR RETAIN
     IF_OUT_IMEP_MATRIX_GAIN_SAVED : ARRAY[0..9] OF REAL:= [10(0)]; (**)

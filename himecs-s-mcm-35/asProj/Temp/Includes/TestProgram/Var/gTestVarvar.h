@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_25_
-#define _BUR_1782804238_25_
+#ifndef _BUR_1783052137_25_
+#define _BUR_1783052137_25_
 
 #include <bur/plctypes.h>
 
@@ -35,5 +35,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/standard/standard.fun\\\" scope 
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_25_ */
+#endif /* _BUR_1783052137_25_ */
 

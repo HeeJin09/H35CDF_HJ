@@ -7,7 +7,7 @@
 %endfunction
 %function ChartDataMap(block, system) void
   %createrecord ChartDataElements {\
-    NumChartData   105 \
+    NumChartData   111 \
     ChartDataDefaults {\
       RecordType   "ChartData"\
       Dimensions   []\
@@ -511,6 +511,34 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_JET_AIR_PR_SF_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "JET_AIR_PR_GRU.JET_AIR_PR_SF_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "JET_AIR_PR_GRU.JET_AIR_PR_SF_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_JET_AIR_PR_L1_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "JET_AIR_PR_GRU.JET_AIR_PR_L1_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "JET_AIR_PR_GRU.JET_AIR_PR_L1_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "sfEvent"\
       Description  "ActiveChartEvent"\
       SFName       ""\
@@ -743,6 +771,20 @@
     }\
     ChartData {\
       Name         "temporalCounter_i32"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i33"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i34"\
       Description  "TemporalCounter"\
       SFName       ""\
       Path         ""\

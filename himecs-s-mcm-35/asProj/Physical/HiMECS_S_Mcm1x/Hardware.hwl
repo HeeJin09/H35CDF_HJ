@@ -2,13 +2,13 @@
 <?AutomationStudio FileVersion="4.9"?>
 <BR.AS.HardwareTopology>
   <TimeStamps>
-    <TimeStamp LogicalPath="HiMECS_S_Mcm1x.Hardware.hw" LastWriteTime="06/15/2026 20:45:25" />
+    <TimeStamp LogicalPath="HiMECS_S_Mcm1x.Hardware.hw" LastWriteTime="06/22/2026 11:40:39" />
   </TimeStamps>
   <Modules>
     <Module Name="epl_Acm" Type="epl_icn" X="510" Y="330" />
     <Module Name="ModbusTcp_any" Type="ModbusTcp_any" X="380" Y="434" />
     <Module Name="2KA01_CP01" Type="X20CP3687X" X="260" Y="71" />
-    <Module Name="2KA03_CS02" Type="X20IF2772" X="422" Y="71" />
+    <Module Name="2KA04_CS02" Type="X20IF2772" X="422" Y="71" />
     <Module Name="2KA03_CS01" Type="X20IF2772" X="397" Y="71" />
     <Module Name="2KA02_IF01" Type="X20IF1082-2" X="372" Y="71" />
     <Module Name="X20BM11b" Type="X20BM11" X="460" Y="71" />

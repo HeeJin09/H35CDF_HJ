@@ -17,3 +17,5 @@ $(AS_PROJECT_PATH)/Logical/Global/gMiscellaneous.var
 $(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gForce.typ
 $(AS_PROJECT_PATH)/Logical/BaseFrame/IOCtrl/gIoMon.typ
 $(AS_PROJECT_PATH)/Logical/Libraries/astime/astime.typ
+$(AS_PROJECT_PATH)/Logical/Global/IO/ProcessData/gIO.var
+$(AS_PROJECT_PATH)/Logical/Global.typ

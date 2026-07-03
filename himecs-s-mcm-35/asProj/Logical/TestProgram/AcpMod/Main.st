@@ -823,7 +823,7 @@ PROGRAM _CYCLIC
 	AcmMod[423].6	:=	(abMemAlCode[76]); //10584
 	AcmMod[423].7	:=	(abMemAlCode[77]); //10586
 	AcmMod[423].8	:=	(abMemAlCode[78]); //10588
-	AcmMod[423].9	:=	(abMemAlCode[79]); //10589
+//	AcmMod[423].9	:=	(abMemAlCode[79]); //10589
 	AcmMod[423].10	:=	(abMemAlCode[80]); //10601
 	AcmMod[423].11	:=	(abMemAlCode[81]); //10602
 	AcmMod[423].12	:=	(abMemAlCode[82]); //10603
@@ -2027,9 +2027,268 @@ PROGRAM _CYCLIC
 	AcmMod[497].13				:=	(abMemAlCode[698]);			//12400
 	AcmMod[497].14				:=	(abMemAlCode[697]);			//10533
 	
-	//	//Added 21.12.31 // CHECK 22.06.29 SAME LIST CHECK
-//	AcmMod[328]		:=	REAL_TO_INT(strLecmA_Rx.strRtd.fRtd01* 10); //30217
+	
+	// 2026.06.26 HJP
+	AcmMod[497].15                  :=      abMemMsgCode[123]; //11850 Main fuel open coil A1
+	
+	// AcmMod[498] and AcmMod[499] already used
+	
+	// ------------------------------------------
+	AcmMod[500].0                   :=      abMemMsgCode[124]; //11851 Main fuel open coil A2
+	AcmMod[500].1                   :=      abMemMsgCode[125]; //11852 Main fuel open coil A3
+	AcmMod[500].2                   :=      abMemMsgCode[126]; //11853 Main fuel open coil A4
+	AcmMod[500].3                   :=      abMemMsgCode[127]; //11854 Main fuel open coil A5
+	AcmMod[500].4                   :=      abMemMsgCode[128]; //11855 Main fuel open coil A6
+	AcmMod[500].5                   :=      abMemMsgCode[129]; //11856 Main fuel open coil A7
+	AcmMod[500].6                   :=      abMemMsgCode[130]; //11857 Main fuel open coil A8
+	AcmMod[500].7                   :=      abMemMsgCode[131]; //11858 Main fuel open coil A9
+	AcmMod[500].8                   :=      abMemMsgCode[132]; //11859 Main fuel open coil A10
 
+	AcmMod[500].9                   :=      abMemMsgCode[143]; //11870 Main fuel overcurrent A1
+	AcmMod[500].10                  :=      abMemMsgCode[144]; //11871 Main fuel overcurrent A2
+	AcmMod[500].11                  :=      abMemMsgCode[145]; //11872 Main fuel overcurrent A3
+	AcmMod[500].12                  :=      abMemMsgCode[146]; //11873 Main fuel overcurrent A4
+	AcmMod[500].13                  :=      abMemMsgCode[147]; //11874 Main fuel overcurrent A5
+	AcmMod[500].14                  :=      abMemMsgCode[148]; //11875 Main fuel overcurrent A6
+	AcmMod[500].15                  :=      abMemMsgCode[149]; //11876 Main fuel overcurrent A7
+	// ------------------------------------------
+	AcmMod[501].0                   :=      abMemMsgCode[150]; //11877 Main fuel overcurrent A8
+	AcmMod[501].1                   :=      abMemMsgCode[151]; //11878 Main fuel overcurrent A9
+	AcmMod[501].2                   :=      abMemMsgCode[152]; //11879 Main fuel overcurrent A10
+
+	AcmMod[501].3                   :=      abMemMsgCode[163]; //11651 Main fuel config or boost error A1
+	AcmMod[501].4                   :=      abMemMsgCode[164]; //11652 Main fuel config or boost error A2
+	AcmMod[501].5                   :=      abMemMsgCode[165]; //11653 Main fuel config or boost error A3
+	AcmMod[501].6                   :=      abMemMsgCode[166]; //11654 Main fuel config or boost error A4
+	AcmMod[501].7                   :=      abMemMsgCode[167]; //11655 Main fuel config or boost error A5
+	AcmMod[501].8                   :=      abMemMsgCode[168]; //11656 Main fuel config or boost error A6
+	AcmMod[501].9                   :=      abMemMsgCode[169]; //11657 Main fuel config or boost error A7
+	AcmMod[501].10                  :=      abMemMsgCode[170]; //11658 Main fuel config or boost error A8
+	AcmMod[501].11                  :=      abMemMsgCode[171]; //11659 Main fuel config or boost error A9
+	AcmMod[501].12                  :=      abMemMsgCode[172]; //11660 Main fuel config or boost error A10
+
+	AcmMod[501].13                  :=      abMemMsgCode[183]; //11558 Intake VVT injection cable breakage A1
+	AcmMod[501].14                  :=      abMemMsgCode[184]; //11559 Intake VVT injection cable breakage A2
+	AcmMod[501].15                  :=      abMemMsgCode[185]; //11560 Intake VVT injection cable breakage A3
+	// ------------------------------------------
+	AcmMod[502].0                   :=      abMemMsgCode[186]; //11561 Intake VVT injection cable breakage A4
+	AcmMod[502].1                   :=      abMemMsgCode[187]; //11562 Intake VVT injection cable breakage A5
+	AcmMod[502].2                   :=      abMemMsgCode[188]; //11563 Intake VVT injection cable breakage A6
+	AcmMod[502].3                   :=      abMemMsgCode[189]; //11564 Intake VVT injection cable breakage A7
+	AcmMod[502].4                   :=      abMemMsgCode[190]; //11565 Intake VVT injection cable breakage A8
+	AcmMod[502].5                   :=      abMemMsgCode[191]; //11566 Intake VVT injection cable breakage A9
+	AcmMod[502].6                   :=      abMemMsgCode[192]; //11567 Intake VVT injection cable breakage A10
+
+	AcmMod[502].7                   :=      abMemMsgCode[203]; //11578 Intake VVT injection overcurrent A1
+	AcmMod[502].8                   :=      abMemMsgCode[204]; //11579 Intake VVT injection overcurrent A2
+	AcmMod[502].9                   :=      abMemMsgCode[205]; //11580 Intake VVT injection overcurrent A3
+	AcmMod[502].10                  :=      abMemMsgCode[206]; //11581 Intake VVT injection overcurrent A4
+	AcmMod[502].11                  :=      abMemMsgCode[207]; //11582 Intake VVT injection overcurrent A5
+	AcmMod[502].12                  :=      abMemMsgCode[208]; //11583 Intake VVT injection overcurrent A6
+	AcmMod[502].13                  :=      abMemMsgCode[209]; //11584 Intake VVT injection overcurrent A7
+	AcmMod[502].14                  :=      abMemMsgCode[210]; //11585 Intake VVT injection overcurrent A8
+	AcmMod[502].15                  :=      abMemMsgCode[211]; //11586 Intake VVT injection overcurrent A9
+	// ------------------------------------------
+	AcmMod[503].0                   :=      abMemMsgCode[212]; //11587 Intake VVT injection overcurrent A10
+
+	AcmMod[503].1                   :=      abMemMsgCode[223]; //11240 Intake VVT injection config or boost error A1
+	AcmMod[503].2                   :=      abMemMsgCode[224]; //11241 Intake VVT injection config or boost error A2
+	AcmMod[503].3                   :=      abMemMsgCode[225]; //11242 Intake VVT injection config or boost error A3
+	AcmMod[503].4                   :=      abMemMsgCode[226]; //11243 Intake VVT injection config or boost error A4
+	AcmMod[503].5                   :=      abMemMsgCode[227]; //11244 Intake VVT injection config or boost error A5
+	AcmMod[503].6                   :=      abMemMsgCode[228]; //11245 Intake VVT injection config or boost error A6
+	AcmMod[503].7                   :=      abMemMsgCode[229]; //11246 Intake VVT injection config or boost error A7
+	AcmMod[503].8                   :=      abMemMsgCode[230]; //11247 Intake VVT injection config or boost error A8
+	AcmMod[503].9                   :=      abMemMsgCode[231]; //11248 Intake VVT injection config or boost error A9
+	AcmMod[503].10                  :=      abMemMsgCode[232]; //11249 Intake VVT injection config or boost error A10
+
+	AcmMod[503].11                  :=      abMemMsgCode[243]; //12426 Exhaust VVT Injection cable breakage A1
+	AcmMod[503].12                  :=      abMemMsgCode[244]; //12427 Exhaust VVT Injection cable breakage A2
+	AcmMod[503].13                  :=      abMemMsgCode[245]; //12428 Exhaust VVT Injection cable breakage A3
+	AcmMod[503].14                  :=      abMemMsgCode[246]; //12429 Exhaust VVT Injection cable breakage A4
+	AcmMod[503].15                  :=      abMemMsgCode[247]; //12430 Exhaust VVT Injection cable breakage A5
+	// ------------------------------------------
+	AcmMod[504].0                   :=      abMemMsgCode[248]; //12431 Exhaust VVT Injection cable breakage A6
+	AcmMod[504].1                   :=      abMemMsgCode[249]; //12432 Exhaust VVT Injection cable breakage A7
+	AcmMod[504].2                   :=      abMemMsgCode[250]; //12433 Exhaust VVT Injection cable breakage A8
+	AcmMod[504].3                   :=      abMemMsgCode[251]; //12434 Exhaust VVT Injection cable breakage A9
+	AcmMod[504].4                   :=      abMemMsgCode[252]; //12435 Exhaust VVT Injection cable breakage A10
+
+	AcmMod[504].5                   :=      abMemMsgCode[263]; //12446 Exhaust VVT Injection overcurrent A1
+	AcmMod[504].6                   :=      abMemMsgCode[264]; //12447 Exhaust VVT Injection overcurrent A2
+	AcmMod[504].7                   :=      abMemMsgCode[265]; //12448 Exhaust VVT Injection overcurrent A3
+	AcmMod[504].8                   :=      abMemMsgCode[266]; //12449 Exhaust VVT Injection overcurrent A4
+	AcmMod[504].9                   :=      abMemMsgCode[267]; //12450 Exhaust VVT Injection overcurrent A5
+	AcmMod[504].10                  :=      abMemMsgCode[268]; //12451 Exhaust VVT Injection overcurrent A6
+	AcmMod[504].11                  :=      abMemMsgCode[269]; //12452 Exhaust VVT Injection overcurrent A7
+	AcmMod[504].12                  :=      abMemMsgCode[270]; //12453 Exhaust VVT Injection overcurrent A8
+	AcmMod[504].13                  :=      abMemMsgCode[271]; //12454 Exhaust VVT Injection overcurrent A9
+	AcmMod[504].14                  :=      abMemMsgCode[272]; //12455 Exhaust VVT Injection overcurrent A10
+	AcmMod[504].15                  :=      abMemMsgCode[283]; //11351 Exhaust VVT Injection config or boost error A1
+	
+	// ------------------------------------------
+	AcmMod[505].0                   :=      abMemMsgCode[284]; //11352 Exhaust VVT Injection config or boost error A2
+	AcmMod[505].1                   :=      abMemMsgCode[285]; //11353 Exhaust VVT Injection config or boost error A3
+	AcmMod[505].2                   :=      abMemMsgCode[286]; //11354 Exhaust VVT Injection config or boost error A4
+	AcmMod[505].3                   :=      abMemMsgCode[287]; //11355 Exhaust VVT Injection config or boost error A5
+	AcmMod[505].4                   :=      abMemMsgCode[288]; //11356 Exhaust VVT Injection config or boost error A6
+	AcmMod[505].5                   :=      abMemMsgCode[289]; //11357 Exhaust VVT Injection config or boost error A7
+	AcmMod[505].6                   :=      abMemMsgCode[290]; //11358 Exhaust VVT Injection config or boost error A8
+	AcmMod[505].7                   :=      abMemMsgCode[291]; //11359 Exhaust VVT Injection config or boost error A9
+	AcmMod[505].8                   :=      abMemMsgCode[292]; //11360 Exhaust VVT Injection config or boost error A10
+
+	AcmMod[505].9                   :=      abMemAlCode[660]; //10953 PT43-2 DVT2 position mismatch
+	AcmMod[505].10                  :=      abMemAlCode[700]; //12467 Detrimental Error Exhaust VVT Injection A1
+	AcmMod[505].11                  :=      abMemAlCode[701]; //12468 Detrimental Error Exhaust VVT Injection A2
+	AcmMod[505].12                  :=      abMemAlCode[702]; //12469 Detrimental Error Exhaust VVT Injection A3
+	AcmMod[505].13                  :=      abMemAlCode[703]; //12470 Detrimental Error Exhaust VVT Injection A4
+	AcmMod[505].14                  :=      abMemAlCode[704]; //12471 Detrimental Error Exhaust VVT Injection A5
+	AcmMod[505].15                  :=      abMemAlCode[705]; //12472 Detrimental Error Exhaust VVT Injection A6
+	// ------------------------------------------
+	AcmMod[506].0                   :=      abMemAlCode[706]; //12473 Detrimental Error Exhaust VVT Injection A7
+	AcmMod[506].1                   :=      abMemAlCode[707]; //12474 Detrimental Error Exhaust VVT Injection A8
+	AcmMod[506].2                   :=      abMemAlCode[708]; //12475 Detrimental Error Exhaust VVT Injection A9
+	AcmMod[506].3                   :=      abMemAlCode[709]; //12476 Detrimental Error Exhaust VVT Injection A10
+	AcmMod[506].4                   :=      abMemAlCode[710]; //12406 Detrimental Error Intake VVT Injection A1
+	AcmMod[506].5                   :=      abMemAlCode[711]; //12407 Detrimental Error Intake VVT Injection A2
+	AcmMod[506].6                   :=      abMemAlCode[712]; //12408 Detrimental Error Intake VVT Injection A3
+	AcmMod[506].7                   :=      abMemAlCode[713]; //12409 Detrimental Error Intake VVT Injection A4
+	AcmMod[506].8                   :=      abMemAlCode[714]; //12410 Detrimental Error Intake VVT Injection A5
+	AcmMod[506].9                   :=      abMemAlCode[715]; //12411 Detrimental Error Intake VVT Injection A6
+	AcmMod[506].10                  :=      abMemAlCode[716]; //12412 Detrimental Error Intake VVT Injection A7
+	AcmMod[506].11                  :=      abMemAlCode[717]; //12413 Detrimental Error Intake VVT Injection A8
+	AcmMod[506].12                  :=      abMemAlCode[718]; //12414 Detrimental Error Intake VVT Injection A9
+	AcmMod[506].13                  :=      abMemAlCode[719]; //12415 Detrimental Error Intake VVT Injection A10
+	AcmMod[506].14                  :=      abMemAlCode[692]; //10502 ICM #2 Primary CAN failure
+	AcmMod[506].15                  :=      abMemAlCode[693]; //10503 ICM #2 Secondary CAN failure
+	// ------------------------------------------
+	AcmMod[507].0                   :=      abMemAlCode[720]; //10504 ICM #3 Primary CAN failure
+	AcmMod[507].1                   :=      abMemAlCode[721]; //10505 ICM #3 Secondary CAN failure
+	AcmMod[507].2                   :=      abMemAlCode[722]; //11626 HiCMM Primary CAN failure
+	AcmMod[507].3                   :=      abMemAlCode[723]; //11627 HiCMM Secondary CAN failure
+	AcmMod[507].4                   :=      abMemAlCode[653]; //10527 ICM #2 minor alarm
+	AcmMod[507].5                   :=      abMemAlCode[724]; //11629 ICM #3 major alarm
+	AcmMod[507].6                   :=      abMemAlCode[725]; //10528 ICM #3 minor alarm
+	AcmMod[507].7                   :=      abMemAlCode[726]; //12594 ACP module failure -1KA03 X1
+	AcmMod[507].8                   :=      abMemAlCode[727]; //12595 ACP module failure -1KA04 X2
+	AcmMod[507].9                   :=      abMemAlCode[728]; //12596 ACP module failure -1KA05 X3
+	AcmMod[507].10                  :=      abMemAlCode[729]; //12597 Safety unit module failure - 5KA03 X1
+	AcmMod[507].11                  :=      abMemAlCode[730]; //12598 Safety unit module failure - 5KA04 X2
+	AcmMod[507].12                  :=      abMemAlCode[731]; //12599 Safety unit module failure - 5KA05 X3
+	AcmMod[507].13                  :=      abMemAlCode[687]; //10714 SE121-2 Engine speed & position 1 sensor failure
+	AcmMod[507].14                  :=      abMemAlCode[688]; //10715 SE122-2 Engine speed & position 2 sensor failure
+	AcmMod[507].15                  :=      abMemAlCode[732]; //10716 SE121-3 Engine speed & position 1 sensor failure
+	// ------------------------------------------
+	AcmMod[508].0                   :=      abMemAlCode[733]; //10717 SE122-3 Engine speed & position 2 sensor failure
+	AcmMod[508].1                   :=      abMemAlCode[734]; //10718 HiCMM Engine speed & position 1 sensor failure
+	AcmMod[508].2                   :=      abMemAlCode[735]; //10719 HiCMM Engine speed & position 2 sensor failure
+	AcmMod[508].3                   :=      abMemAlCode[736]; //11128 SE121-2 Engine speed & position 1 sensor failure in high load
+	AcmMod[508].4                   :=      abMemAlCode[737]; //11129 SE122-2 Engine speed & position 2 sensor failure in high load
+	AcmMod[508].5                   :=      abMemAlCode[738]; //11130 SE121-3 Engine speed & position 1 sensor failure in high load
+	AcmMod[508].6                   :=      abMemAlCode[739]; //11131 SE122-3 Engine speed & position 2 sensor failure in high load
+	AcmMod[508].7                   :=      abMemAlCode[740]; //12663 MCP to LOP communication one link failure
+	AcmMod[508].8                   :=      abMemAlCode[741]; //10898 ESM to LOP Communication failure
+	AcmMod[508].9                   :=      abMemAlCode[744]; //12063 Main injection duration MAX reached
+	AcmMod[508].10                  :=      abMemAlCode[742]; //10757 PT44 Jet air pressure engine inlet sensor failure
+	AcmMod[508].11                  :=      abMemAlCode[743]; //10758 PT44 Jet air pressure engine inlet low
+	AcmMod[508].12                  :=      abMemAlCode[657]; //10589 Safety module has stopped the engine
+	AcmMod[508].13                  :=      abMemAlCode[745]; //10819 Inert gas leakage test failed
+	AcmMod[508].14                  :=      abMemGtCode[472]; //12405 Detrimental Error Intake VVT Injection detected for multi cylinder
+	AcmMod[508].15                  :=      abMemGtCode[473]; //10479 Gas trip from local (safety unit)
+
+	AcmMod[509].0                   :=      abMemGtCode[474]; //11557 SE11 Engine speed Limit low
+	AcmMod[509].1                   :=      abMemLlCode[6];   //12404 Detrimental Error Intake VVT Injection detected for multi cylinder
+	AcmMod[509].2                   :=      abMemLlCode[7];   //11919 Detrimental Error Main Injector A1
+	AcmMod[509].3                   :=      abMemLlCode[8];   //11920 Detrimental Error Main Injector A2
+	AcmMod[509].4                   :=      abMemLlCode[9];   //11921 Detrimental Error Main Injector A3
+	AcmMod[509].5                   :=      abMemLlCode[10];  //11922 Detrimental Error Main Injector A4
+	AcmMod[509].6                   :=      abMemLlCode[11];  //11923 Detrimental Error Main Injector A5
+	AcmMod[509].7                   :=      abMemLlCode[12];  //11924 Detrimental Error Main Injector A6
+	AcmMod[509].8                   :=      abMemLlCode[13];  //11925 Detrimental Error Main Injector A7
+	AcmMod[509].9                   :=      abMemLlCode[14];  //11926 Detrimental Error Main Injector A8
+	AcmMod[509].10                  :=      abMemLlCode[15];  //11927 Detrimental Error Main Injector A9
+	AcmMod[509].11                  :=      abMemLlCode[16];  //11928 Detrimental Error Main Injector A10
+	AcmMod[509].12                  :=      abMemSdCode[126]; //12466 Detrimental Error Exhaust VVT Injection detected for multi cylinder
+	AcmMod[509].13                  :=      abMemSdCode[127]; //11939 Detrimental Error Main Injector detected for multi cylinder
+	AcmMod[509].14                  :=      abMemSdCode[128]; //11625 ICM #2 Primary&Secondary CAN failure
+	AcmMod[509].15                  :=      abMemSdCode[130]; //11630 ICM #3 Primary&Secondary CAN failure
+	
+	AcmMod[510].0                   :=      abMemSdCode[129]; //11628 ICM #2 major alarm
+	AcmMod[510].1                   :=      abMemSdCode[131]; //11621 SE12x-2 Engine speed & position 1,2 both sensor failure
+	AcmMod[510].2                   :=      abMemSdCode[132]; //11624 SE12x-3 Engine speed & position 1,2 both sensor failure
+	AcmMod[510].3                   :=      abMemLlCode[5];   //12057 DVT2 position mismatch
+	//	AcmMod[328]                 :=      REAL_TO_INT(strLecmA_Rx.strRtd.fRtd01* 10); //30217
+	
+	// ------------------------------------------
+	AcmMod[511] := REAL_TO_INT(IF_PILOT_FO_PR_RELIEF_VAVLE_SET / 0.01); // 31000 CV32-2 Pilot FO pressure Relief valve set value
+	AcmMod[512] := LREAL_TO_INT(strLecmA_Rx.adRtcdcPPLoc[0]*100)	; //31790 Pmax location (ATDC) 1
+	AcmMod[513] := LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[1].adValue[7] / 0.01); // 32032 PT43-3 ex-DVT control air pressure 3
+	AcmMod[514] := REAL_TO_INT(IF_MONITOR[376] * 100); // 33467 Diesel injection global duration
+	AcmMod[515] := REAL_TO_INT(IF_MONITOR[319] * 100); // 33410 Diesel injection global timing BTDC
+
+	// ------------------------------------------
+	AcmMod[516] := REAL_TO_INT(IF_MONITOR[327] * 100); // 33418 Diesel injection duration offset 1
+	AcmMod[517] := REAL_TO_INT(IF_MONITOR[328] * 100); // 33419 Diesel injection duration offset 2
+	AcmMod[518] := REAL_TO_INT(IF_MONITOR[329] * 100); // 33420 Diesel injection duration offset 3
+	AcmMod[519] := REAL_TO_INT(IF_MONITOR[330] * 100); // 33421 Diesel injection duration offset 4
+	AcmMod[520] := REAL_TO_INT(IF_MONITOR[331] * 100); // 33422 Diesel injection duration offset 5
+	AcmMod[521] := REAL_TO_INT(IF_MONITOR[332] * 100); // 33423 Diesel injection duration offset 6
+	AcmMod[522] := REAL_TO_INT(IF_MONITOR[333] * 100); // 33424 Diesel injection duration offset 7
+	AcmMod[523] := REAL_TO_INT(IF_MONITOR[334] * 100); // 33425 Diesel injection duration offset 8
+	AcmMod[524] := REAL_TO_INT(IF_MONITOR[335] * 100); // 33426 Diesel injection duration offset 9
+	AcmMod[525] := REAL_TO_INT(IF_MONITOR[336] * 100); // 33427 Diesel injection duration offset 10
+
+	// ------------------------------------------
+	AcmMod[526] := REAL_TO_INT(IF_MONITOR[337] * 100); // 33428 Diesel injection timing offset 1
+	AcmMod[527] := REAL_TO_INT(IF_MONITOR[338] * 100); // 33429 Diesel injection timing offset 2
+	AcmMod[528] := REAL_TO_INT(IF_MONITOR[339] * 100); // 33430 Diesel injection timing offset 3
+	AcmMod[529] := REAL_TO_INT(IF_MONITOR[340] * 100); // 33431 Diesel injection timing offset 4
+	AcmMod[530] := REAL_TO_INT(IF_MONITOR[341] * 100); // 33432 Diesel injection timing offset 5
+	AcmMod[531] := REAL_TO_INT(IF_MONITOR[342] * 100); // 33433 Diesel injection timing offset 6
+	AcmMod[532] := REAL_TO_INT(IF_MONITOR[343] * 100); // 33434 Diesel injection timing offset 7
+	AcmMod[533] := REAL_TO_INT(IF_MONITOR[344] * 100); // 33435 Diesel injection timing offset 8
+	AcmMod[534] := REAL_TO_INT(IF_MONITOR[345] * 100); // 33436 Diesel injection timing offset 9
+	AcmMod[535] := REAL_TO_INT(IF_MONITOR[346] * 100); // 33437 Diesel injection timing offset 10
+
+	// ------------------------------------------
+	AcmMod[536] :=	LREAL_TO_INT(gstrMcmIoMon.astrMcm_Ai[3].adValue[3] / 0.01); //32036 air by-pass feed back
+	AcmMod[537] := REAL_TO_INT(IF_MONITOR[414] * 10); // 33505 in-VVT close timing
+	AcmMod[538] := REAL_TO_INT(IF_MONITOR[415] * 10); // 33506 in-VVT general duration
+	// ------------------------------------------
+	AcmMod[539] := REAL_TO_INT(IF_MONITOR[428] * 10); // 33519 in-VVT offset 1
+	AcmMod[540] := REAL_TO_INT(IF_MONITOR[429] * 10); // 33520 in-VVT offset 2
+	AcmMod[541] := REAL_TO_INT(IF_MONITOR[430] * 10); // 33521 in-VVT offset 3
+	AcmMod[542] := REAL_TO_INT(IF_MONITOR[431] * 10); // 33522 in-VVT offset 4
+	AcmMod[543] := REAL_TO_INT(IF_MONITOR[432] * 10); // 33523 in-VVT offset 5
+	AcmMod[544] := REAL_TO_INT(IF_MONITOR[433] * 10); // 33524 in-VVT offset 6
+	AcmMod[545] := REAL_TO_INT(IF_MONITOR[434] * 10); // 33525 in-VVT offset 7
+	AcmMod[546] := REAL_TO_INT(IF_MONITOR[435] * 10); // 33526 in-VVT offset 8
+	AcmMod[547] := REAL_TO_INT(IF_MONITOR[436] * 10); // 33527 in-VVT offset 9
+	AcmMod[548] := REAL_TO_INT(IF_MONITOR[437] * 10); // 33528 in-VVT offset 10
+	// ------------------------------------------
+	AcmMod[549] := REAL_TO_INT(IF_MONITOR[448] * 10); // 33539 Pcomp 1
+	AcmMod[550] := REAL_TO_INT(IF_MONITOR[449] * 10); // 33540 Pcomp 2
+	AcmMod[551] := REAL_TO_INT(IF_MONITOR[450] * 10); // 33541 Pcomp 3
+	AcmMod[552] := REAL_TO_INT(IF_MONITOR[451] * 10); // 33542 Pcomp 4
+	AcmMod[553] := REAL_TO_INT(IF_MONITOR[452] * 10); // 33543 Pcomp 5
+	AcmMod[554] := REAL_TO_INT(IF_MONITOR[453] * 10); // 33544 Pcomp 6
+	AcmMod[555] := REAL_TO_INT(IF_MONITOR[454] * 10); // 33545 Pcomp 7
+	AcmMod[556] := REAL_TO_INT(IF_MONITOR[455] * 10); // 33546 Pcomp 8
+	AcmMod[557] := REAL_TO_INT(IF_MONITOR[456] * 10); // 33547 Pcomp 9
+	AcmMod[558] := REAL_TO_INT(IF_MONITOR[457] * 10); // 33548 Pcomp 10
+	// ------------------------------------------
+	AcmMod[559] := REAL_TO_INT(IF_MONITOR[472] * 10); // 33563 ex-VVT close timing
+	AcmMod[560] := REAL_TO_INT(IF_MONITOR[473] * 10); // 33564 ex-VVT general duration
+	AcmMod[561] := REAL_TO_INT(IF_MONITOR[474] * 10); // 33565 ex-VVT offset 1
+	AcmMod[562] := REAL_TO_INT(IF_MONITOR[475] * 10); // 33566 ex-VVT offset 2
+	AcmMod[563] := REAL_TO_INT(IF_MONITOR[476] * 10); // 33567 ex-VVT offset 3
+	AcmMod[564] := REAL_TO_INT(IF_MONITOR[477] * 10); // 33568 ex-VVT offset 4
+	AcmMod[565] := REAL_TO_INT(IF_MONITOR[478] * 10); // 33569 ex-VVT offset 5
+	AcmMod[566] := REAL_TO_INT(IF_MONITOR[479] * 10); // 33570 ex-VVT offset 6
+	AcmMod[567] := REAL_TO_INT(IF_MONITOR[480] * 10); // 33571 ex-VVT offset 7
+	AcmMod[568] := REAL_TO_INT(IF_MONITOR[481] * 10); // 33572 ex-VVT offset 8
+	AcmMod[569] := REAL_TO_INT(IF_MONITOR[482] * 10); // 33573 ex-VVT offset 9
+	AcmMod[570] := REAL_TO_INT(IF_MONITOR[483] * 10); // 33574 ex-VVT offset 10
 END_PROGRAM
 
 PROGRAM _EXIT

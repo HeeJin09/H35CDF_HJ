@@ -24,6 +24,10 @@ ACTION _AdapterInputAI:
 	StatusInput01 := 0;
 	StatusInput02 := 0;
 	SensorFail := FALSE;
+	AiSpecialScaling := FALSE;
+	ZeroLoadCurrentMa := 0.0;
+	LoadKwAt20mA := 0.0;
+	ActualKw := 0.0;
 
 	(********************************************************************
 	* 1. Read force enable and engineering force value.
@@ -73,7 +77,14 @@ ACTION _AdapterInputAI:
 
 	ELSIF OtsEnable THEN
 		Source := IO_SRC_OTS;
-		(* OTS mapping hook. *)
+		CASE Domain OF
+			IO_DOMAIN_MCM:
+				EngValue := LREAL_TO_REAL(gstrMcmIoOTS.astrMcm_Ai[ModuleIndex].adValue[ChannelIndex]);
+			IO_DOMAIN_ACM:
+				EngValue := LREAL_TO_REAL(gstrAcmIoOTS.astrAcm_Ai[ModuleIndex].adValue[ChannelIndex]);
+			IO_DOMAIN_ESM:
+				EngValue := LREAL_TO_REAL(gstrEsmIoOTS.astrEsm_Ai[ModuleIndex].adValue[ChannelIndex]);
+		END_CASE;
 
 	ELSE
 		Source := IO_SRC_PHYSICAL;
@@ -113,14 +124,21 @@ ACTION _AdapterInputAI:
 				EngMin   := AnalogMin,
 				EngMax   := AnalogMax
 			));
-		ELSE
-			EngValue := INT_TO_REAL(RawValue);
-			AnalogValue := 0.0;
-			IoAdapter.Status.AiErrorCount := IoAdapter.Status.AiErrorCount + 1;
-			IoAdapter.Status.Diag.ScalingErrorCount := IoAdapter.Status.Diag.ScalingErrorCount + 1;
-		END_IF;
+			ELSE
+				EngValue := INT_TO_REAL(RawValue);
+				AnalogValue := 0.0;
+				IoAdapter.Status.AiErrorCount := IoAdapter.Status.AiErrorCount + 1;
+				IoAdapter.Status.Diag.ScalingErrorCount := IoAdapter.Status.Diag.ScalingErrorCount + 1;
+			END_IF;
+	
+			(********************************************************************
+			* 2-1. Physical-only special AI handling.
+			*      This is intentionally placed after raw-to-electric conversion
+		*      and before clamping/publishing.
+		********************************************************************)
+		_AdapterInputAIDeadBand;
+		_AdapterInputAISpecialScaling;
 	END_IF;
-
 	(********************************************************************
 	* 3. Calculate adAnalogVal[] for non-physical sources.
 	********************************************************************)
@@ -141,6 +159,11 @@ ACTION _AdapterInputAI:
 		ELSE
 			AnalogValue := 0.0;
 		END_IF;
+	END_IF;
+
+	IF Source = IO_SRC_OTS THEN
+		RawValue := 0;
+		AnalogValue := 0.0;
 	END_IF;
 
 	(********************************************************************
@@ -182,6 +205,8 @@ ACTION _AdapterInputAI:
 
 	IF (Source = IO_SRC_HILS) OR (Source = IO_SRC_OTS) THEN
 		ModuleFail := TRUE;
+		StatusInput01 := 0;
+		StatusInput02 := 0;
 	END_IF;
 
 	SensorFail := IO_DecodeAiSensorFail(
@@ -205,6 +230,14 @@ ACTION _AdapterInputAI:
 			gstrMcmIo.astrMcm_Ai[ModuleIndex].aiCodeVal[ChannelIndex] := gstrMcmIoMon.astrMcm_Ai[ModuleIndex].aiCodeVal[ChannelIndex];
 			gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := REAL_TO_LREAL(AnalogValue);
 			gstrMcmIo.astrMcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex];
+
+			IF IoAdapter.Cfg.PublishLegacyMeta THEN
+				gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValueMin[ChannelIndex] := REAL_TO_LREAL(ActiveMin);
+				gstrMcmIo.astrMcm_Ai[ModuleIndex].adValueMin[ChannelIndex] := gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValueMin[ChannelIndex];
+				gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValueMax[ChannelIndex] := REAL_TO_LREAL(ActiveMax);
+				gstrMcmIo.astrMcm_Ai[ModuleIndex].adValueMax[ChannelIndex] := gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValueMax[ChannelIndex];
+			END_IF;
+
 			gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValue[ChannelIndex] := REAL_TO_LREAL(EngValue);
 			gstrMcmIo.astrMcm_Ai[ModuleIndex].adValue[ChannelIndex] := gstrMcmIoMon.astrMcm_Ai[ModuleIndex].adValue[ChannelIndex];
 
@@ -219,6 +252,17 @@ ACTION _AdapterInputAI:
 			gstrAcmIo.astrAcm_Ai[ModuleIndex].aiCodeVal[ChannelIndex] := gstrAcmIoMon.astrAcm_Ai[ModuleIndex].aiCodeVal[ChannelIndex];
 			gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := REAL_TO_LREAL(AnalogValue);
 			gstrAcmIo.astrAcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adAnalogVal[ChannelIndex];
+
+			IF IoAdapter.Cfg.PublishLegacyMeta THEN
+				gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValueMin[ChannelIndex] := REAL_TO_LREAL(ActiveMin);
+				gstrAcmIo.astrAcm_Ai[ModuleIndex].adValueMin[ChannelIndex] := gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValueMin[ChannelIndex];
+				gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValueMax[ChannelIndex] := REAL_TO_LREAL(ActiveMax);
+				gstrAcmIo.astrAcm_Ai[ModuleIndex].adValueMax[ChannelIndex] := gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValueMax[ChannelIndex];
+				IF AiSpecialScaling THEN
+					gstrAcmIo.astrAcm_Ai[ModuleIndex].adConfigVal1[ChannelIndex] := REAL_TO_LREAL(ZeroLoadCurrentMa);
+				END_IF;
+			END_IF;
+
 			gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValue[ChannelIndex] := REAL_TO_LREAL(EngValue);
 			gstrAcmIo.astrAcm_Ai[ModuleIndex].adValue[ChannelIndex] := gstrAcmIoMon.astrAcm_Ai[ModuleIndex].adValue[ChannelIndex];
 
@@ -233,6 +277,14 @@ ACTION _AdapterInputAI:
 			gstrEsmIo.astrEsm_Ai[ModuleIndex].aiCodeVal[ChannelIndex] := gstrEsmIoMon.astrEsm_Ai[ModuleIndex].aiCodeVal[ChannelIndex];
 			gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := REAL_TO_LREAL(AnalogValue);
 			gstrEsmIo.astrEsm_Ai[ModuleIndex].adAnalogVal[ChannelIndex] := gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adAnalogVal[ChannelIndex];
+
+			IF IoAdapter.Cfg.PublishLegacyMeta THEN
+				gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValueMin[ChannelIndex] := REAL_TO_LREAL(ActiveMin);
+				gstrEsmIo.astrEsm_Ai[ModuleIndex].adValueMin[ChannelIndex] := gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValueMin[ChannelIndex];
+				gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValueMax[ChannelIndex] := REAL_TO_LREAL(ActiveMax);
+				gstrEsmIo.astrEsm_Ai[ModuleIndex].adValueMax[ChannelIndex] := gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValueMax[ChannelIndex];
+			END_IF;
+
 			gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValue[ChannelIndex] := REAL_TO_LREAL(EngValue);
 			gstrEsmIo.astrEsm_Ai[ModuleIndex].adValue[ChannelIndex] := gstrEsmIoMon.astrEsm_Ai[ModuleIndex].adValue[ChannelIndex];
 	END_CASE;
@@ -275,4 +327,111 @@ ACTION _AdapterInputAI:
 		IoAdapter.Status.Diag.PhysicalSelectedCount := IoAdapter.Status.Diag.PhysicalSelectedCount + 1;
 	END_IF;
 	
+END_ACTION
+
+(********************************************************************
+ * Purpose : Apply physical-only AI special scaling exceptions
+ ********************************************************************)
+ACTION _AdapterInputAISpecialScaling:
+
+	(********************************************************************
+	 * Actual Load / Load Demand kW scaling.
+	 *
+	 * This is enabled only for these IDInfo special points:
+	 *   PointID 321 = Actual Load signal
+	 *   PointID 324 = Load demand signal
+	 *
+	 * ParameterMinID = 0 kW current IF_PARAMETER index [mA]
+	 * ParameterMaxID = Load kW at 20 mA IF_PARAMETER index [kW]
+	 *
+	 * ParameterID / rated power is intentionally not used anymore because
+	 * the output unit is kW, not rated-load percent.
+	 ********************************************************************)
+	IF (Source = IO_SRC_PHYSICAL)
+		AND AnalogRangeOk
+		AND ((IoBind.Entry[PointIndex].PointID = IO_ID_ACTUAL_LOAD_SIGNAL)
+		OR (IoBind.Entry[PointIndex].PointID = IO_ID_LOAD_DEMAND_SIGNAL)) THEN
+
+		ParamMinID := IoBind.Entry[PointIndex].ParameterMinID;
+		ParamMaxID := IoBind.Entry[PointIndex].ParameterMaxID;
+
+		IF (ParamMinID <> 0)
+			AND (ParamMaxID <> 0)
+			AND (ParamMinID >= IO_IF_PARAMETER_OFFSET)
+			AND (ParamMaxID >= IO_IF_PARAMETER_OFFSET) THEN
+
+			ParamMinIndex := ParamMinID - IO_IF_PARAMETER_OFFSET;
+			ParamMaxIndex := ParamMaxID - IO_IF_PARAMETER_OFFSET;
+
+			IF (ParamMinIndex <= IO_IF_PARAMETER_MAX_INDEX)
+				AND (ParamMaxIndex <= IO_IF_PARAMETER_MAX_INDEX) THEN
+
+				ZeroLoadCurrentMa := IF_PARAMETER[ParamMinIndex];
+				LoadKwAt20mA := IF_PARAMETER[ParamMaxIndex];
+
+				IF LoadKwAt20mA <= 0.0 THEN
+					IF ActiveMax > 0.0 THEN
+						LoadKwAt20mA := ActiveMax;
+					ELSE
+						LoadKwAt20mA := 1.0;
+					END_IF;
+					IoAdapter.Status.Diag.ScalingErrorCount := IoAdapter.Status.Diag.ScalingErrorCount + 1;
+				END_IF;
+
+				IF (ZeroLoadCurrentMa < AnalogMin) OR (ZeroLoadCurrentMa >= AnalogMax) THEN
+					ZeroLoadCurrentMa := AnalogMin;
+					IoAdapter.Status.Diag.ScalingErrorCount := IoAdapter.Status.Diag.ScalingErrorCount + 1;
+				END_IF;
+
+				IF (AnalogMax - ZeroLoadCurrentMa) > IO_ACTUAL_LOAD_MIN_SPAN THEN
+					ActualKw :=
+					(AnalogValue - ZeroLoadCurrentMa)
+					* LoadKwAt20mA
+					/ (AnalogMax - ZeroLoadCurrentMa);
+
+					EngValue := ActualKw;
+					ActiveMin := 0.0;
+					ActiveMax := LoadKwAt20mA;
+					AiSpecialScaling := TRUE;
+				ELSE
+					IoAdapter.Status.AiErrorCount := IoAdapter.Status.AiErrorCount + 1;
+					IoAdapter.Status.Diag.ScalingErrorCount := IoAdapter.Status.Diag.ScalingErrorCount + 1;
+				END_IF;
+
+			END_IF;
+
+		END_IF;
+
+	END_IF;
+
+END_ACTION
+
+(********************************************************************
+ * Purpose : Apply physical-only AI deadband exceptions
+ ********************************************************************)
+ACTION _AdapterInputAIDeadBand:
+
+	(********************************************************************
+	 * Gas flow, IDInfo PointID 315.
+	 *
+	 * This deadband is applied to the electric value only for the
+	 * physical source. Force / HiLS / OTS values are already engineering
+	 * values and must not be modified here.
+	 *
+	 * The base electric value is taken from the signal type:
+	 *   4..20 mA -> 4.0
+	 *   0..20 mA -> 0.0
+	 *   0..10 V  -> 0.0
+	 ********************************************************************)
+	IF (Source = IO_SRC_PHYSICAL)
+		AND AnalogRangeOk
+		AND (IoBind.Entry[PointIndex].PointID = IO_ID_GAS_FLOW_SIGNAL) THEN
+
+		IF AnalogValue < (AnalogMin + IO_GAS_FLOW_DEADBAND_ELECTRIC) THEN
+			AnalogValue := AnalogMin;
+			EngValue := ActiveMin;
+		END_IF;
+
+	END_IF;
+
 END_ACTION

@@ -8,5 +8,6 @@
     <File>_AdapterPost.st</File>
     <File>_AdapterOutputDO.st</File>
     <File>_AdapterOutputAO.st</File>
+    <File Reference="true">\Logical\IOFramework\_IOFramework.st</File>
   </Files>
 </Program>

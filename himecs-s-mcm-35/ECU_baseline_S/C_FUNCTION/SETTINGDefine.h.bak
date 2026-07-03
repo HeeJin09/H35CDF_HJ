@@ -794,18 +794,23 @@
 
 #define DEF_DIESEL_TIMING_BAL_CHANGEOVER                    4204//49404 Diesel timing balancing strategy at fuel change
 #define DEF_DIESEL_TIMING_BAL_RAMP_MAX                      4205//49405 Diesel timing balancing ramp rate MAX
-#define DEF_DIESEL_TIMING_EGT_DEV_MAX_LIM               4206//49406 Diesel timing balancing EGT dev. MAX for timing limitation
+#define DEF_DIESEL_TIMING_EGT_DEV_MAX_LIM               		4206//49406 Diesel timing balancing EGT dev. MAX for timing limitation
 
 #define DEF_DIESEL_TIMING_CYL_BAL_PMAX_KP                   4207//49407 Diesel timing balancing Pmax controller (P)
 #define DEF_DIESEL_TIMING_CYL_BAL_PMAX_KI                   4208//49408 Diesel timing balancing Pmax controller (I)
 #define DEF_DIESEL_TIMING_CYL_BAL_IMEP_KP                   4209//49409 Diesel timing balancing IMEP controller (P)
 #define DEF_DIESEL_TIMING_CYL_BAL_IMEP_KI                   4210//49410 Diesel timing balancing IMEP controller (I)
 #define DEF_DIESEL_TIMING_CYL_BAL_EGT_KP                    4211//49411 Diesel timing balancing EGT controller (P)
-#define DEF_DIESEL_TIMING_CYL_BAL_EGT_KI                   4212//49412 Diesel timing balancing EGT controller (I)
+#define DEF_DIESEL_TIMING_CYL_BAL_EGT_KI                   	4212//49412 Diesel timing balancing EGT controller (I)
 #define DEF_DIESEL_TIMING_CYL_BAL_EGT_SCATER_KP             4213//49413 Diesel timing balancing EGT (scatter band) controller (P)
 #define DEF_DIESEL_TIMING_CYL_BAL_EGT_SCATER_KI             4214//49414 Diesel timing balancing EGT (scatter band) controller (I)
 #define DEF_DIESEL_TIMING_CYL_BAL_COC_KP                    4215//49415 Diesel timing balancing CoC controller (P)
 #define DEF_DIESEL_TIMING_CYL_BAL_COC_KI                    4216//49416 Diesel timing balancing CoC controller (I)
+#define DEF_OPTION_COC_TARGET_OFFSET_DVT_HYST_D 						4217//49417 Option : COC target offset control for DVT hysteresis
+#define DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE_D 							4218//49418 COC target offset control for DVT hysteresis zone
+
+
+#define DEF_DIESEL_TIMING_OFFSET_DVT												4221//49421 Diesel timing offset while DVT on at diesel (BTDC)
 
 #define DEF_INJ_HFO_OFFSET                                  4249//49449 Diesel fuel injection duration offset for HFO start   
 #define DEF_EN_DIESEL_INJ_STARTER_DUR                       4250 //49450 Enable Diesel fuel injection starter duration adj.

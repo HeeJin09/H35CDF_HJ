@@ -1033,249 +1033,249 @@ static void initialize_c21_ECU_baseline_S(SFc21_ECU_baseline_SInstanceStruct
     *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D = 0.0;
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 666U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 667U,
                     chartInstance->c21_MEM_ICP_AVR_EX_TEMP);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 673U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 674U, (real_T)
                     chartInstance->c21_REF_PILOT_RETURN_STEP);
   for (c21_i20 = 0; c21_i20 < 4; c21_i20++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
                       chartInstance->c21_TIME_KNOCK_CYL_BAL[c21_i20]);
   }
 
   for (c21_i21 = 0; c21_i21 < 16; c21_i21++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 671U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 672U,
                       chartInstance->c21_REF_KNOCK_CYL_BAL[c21_i21]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                     chartInstance->c21_STEP_CYL_BAL_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 683U, (real_T)
                     chartInstance->c21_STEP_KNOCK_CTRL);
   for (c21_i22 = 0; c21_i22 < 16; c21_i22++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i22]);
   }
 
   for (c21_i23 = 0; c21_i23 < 16; c21_i23++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i23]);
   }
 
   for (c21_i24 = 0; c21_i24 < 16; c21_i24++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 666U,
                       chartInstance->c21_MEM_ICP_AO_PILOT_IN_DU_BAL[c21_i24]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
-                    chartInstance->c21_MEM_GT_KNOCK_GAS);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+                    chartInstance->c21_MEM_GT_KNOCK_GAS);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                     chartInstance->c21_MEM_GT_KNOCK_PILOT);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 667U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 668U, (real_T)
                     chartInstance->c21_MEM_XFER_FLAG);
   for (c21_i25 = 0; c21_i25 < 16; c21_i25++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 674U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
                       chartInstance->c21_REF_REDUCTION[c21_i25]);
   }
 
   for (c21_i26 = 0; c21_i26 < 16; c21_i26++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                       chartInstance->c21_REF_RETARD[c21_i26]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 658U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
                     chartInstance->c21_LICP_DI_LIGHT_K);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 657U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 658U,
                     chartInstance->c21_LICP_DI_HEAVY_K);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 672U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 673U,
                     chartInstance->c21_REF_LIGHT);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 671U,
                     chartInstance->c21_REF_HEAVY);
   for (c21_i27 = 0; c21_i27 < 10; c21_i27++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 683U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U, (real_T)
                       chartInstance->c21_TEMPDI_CYL_BAL_SF[c21_i27]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U,
                     chartInstance->c21_LSM2_AVR_REF);
   for (c21_i28 = 0; c21_i28 < 10; c21_i28++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
                       chartInstance->c21_SM2_AI_MEASURED[c21_i28]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U,
                     chartInstance->c21_STEP_COC_CYL_BAL_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                     chartInstance->c21_PILOT_GLO_STRATEGY);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                     chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
-                    chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
-                    chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 656U,
+                    chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
+                    chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 657U,
                     chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
                     chartInstance->c21_GAS_PILOT_GLO_BAL_Measured);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                     chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
   for (c21_i29 = 0; c21_i29 < 16; c21_i29++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i29]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 668U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
                     chartInstance->c21_PILOT_DOI_BAL_SOC_HYS);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
-                    chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
-                    chartInstance->c21_EFIP_DOI_STRATEGY);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
-                    chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
+                    chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+                    chartInstance->c21_EFIP_DOI_STRATEGY);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+                    chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                     chartInstance->c21_EFIP_TIMING_STRATEGY);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 739U, (real_T)
-                    chartInstance->c21_LOAD_CYL_BAL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 740U, (real_T)
-                    chartInstance->c21_LOAD_KNOCK);
+                    chartInstance->c21_LOAD_CYL_BAL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 741U, (real_T)
-                    chartInstance->c21_MAX_REDUCTION);
+                    chartInstance->c21_LOAD_KNOCK);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 742U, (real_T)
-                    chartInstance->c21_MAX_RETARD);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 754U, (real_T)
-                    chartInstance->c21_TIME_TIMING_RETARD);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 755U, (real_T)
-                    chartInstance->c21_TIME_TIMING_RETURN);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U, (real_T)
-                    chartInstance->c21_CORRECTION);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 737U, (real_T)
-                    chartInstance->c21_KNOCK_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 748U, (real_T)
-                    chartInstance->c21_REF_GAS_RETURN_STEP);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 749U, (real_T)
-                    chartInstance->c21_REF_REDUCTION_STEP);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 750U, (real_T)
-                    chartInstance->c21_REF_RETARD_STEP);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 752U, (real_T)
-                    chartInstance->c21_TIME_DURATION_REDUCTION);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 753U, (real_T)
-                    chartInstance->c21_TIME_DURATION_RETURN);
+                    chartInstance->c21_MAX_REDUCTION);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 743U, (real_T)
-                    chartInstance->c21_NUM_CYL_BAL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 738U, (real_T)
-                    chartInstance->c21_KNOCK_CYL);
+                    chartInstance->c21_MAX_RETARD);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 755U, (real_T)
+                    chartInstance->c21_TIME_TIMING_RETARD);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 756U, (real_T)
+                    chartInstance->c21_TIME_TIMING_RETURN);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 723U, (real_T)
-                    chartInstance->c21_CYL_BAL_CTRL);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 745U, (real_T)
-                    chartInstance->c21_PID_KI);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 746U, (real_T)
-                    chartInstance->c21_PID_KP);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 747U, (real_T)
-                    chartInstance->c21_PID_MAX_RATE);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 744U, (real_T)
-                    chartInstance->c21_PID_CYL_BAL_SET);
+                    chartInstance->c21_CORRECTION);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 738U, (real_T)
+                    chartInstance->c21_KNOCK_CTRL);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 749U, (real_T)
+                    chartInstance->c21_REF_GAS_RETURN_STEP);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 750U, (real_T)
+                    chartInstance->c21_REF_REDUCTION_STEP);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 751U, (real_T)
-                    chartInstance->c21_SELECT_KNOCK_CTRL);
+                    chartInstance->c21_REF_RETARD_STEP);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 753U, (real_T)
+                    chartInstance->c21_TIME_DURATION_REDUCTION);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 754U, (real_T)
+                    chartInstance->c21_TIME_DURATION_RETURN);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 744U, (real_T)
+                    chartInstance->c21_NUM_CYL_BAL);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 739U, (real_T)
+                    chartInstance->c21_KNOCK_CYL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 724U, (real_T)
-                    chartInstance->c21_ID_CYL_BAL_IDLE_LP1);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 736U, (real_T)
-                    chartInstance->c21_ID_XFER_TYPE);
+                    chartInstance->c21_CYL_BAL_CTRL);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 746U, (real_T)
+                    chartInstance->c21_PID_KI);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 747U, (real_T)
+                    chartInstance->c21_PID_KP);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 748U, (real_T)
+                    chartInstance->c21_PID_MAX_RATE);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 745U, (real_T)
+                    chartInstance->c21_PID_CYL_BAL_SET);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 752U, (real_T)
+                    chartInstance->c21_SELECT_KNOCK_CTRL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 725U, (real_T)
-                    chartInstance->c21_ID_CYL_BAL_LP1_LP2);
+                    chartInstance->c21_ID_CYL_BAL_IDLE_LP1);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 737U, (real_T)
+                    chartInstance->c21_ID_XFER_TYPE);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 726U, (real_T)
-                    chartInstance->c21_ID_CYL_BAL_LP2_LP3);
+                    chartInstance->c21_ID_CYL_BAL_LP1_LP2);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 727U, (real_T)
+                    chartInstance->c21_ID_CYL_BAL_LP2_LP3);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 728U, (real_T)
                     chartInstance->c21_ID_CYL_BAL_LP3_100);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 731U,
-                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP3_100);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 730U,
-                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP2_LP3);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 729U,
-                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP1_LP2);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 728U,
-                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_IDLE_LP1);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 732U,
-                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_IDLE_LP1);
+                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP3_100);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 731U,
+                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP2_LP3);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 730U,
+                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_LP1_LP2);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 729U,
+                    chartInstance->c21_ID_EFIP_DOI_CYL_BAL_IDLE_LP1);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 733U,
-                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_LP1_LP2);
+                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_IDLE_LP1);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 734U,
-                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_LP2_LP3);
+                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_LP1_LP2);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 735U,
+                    chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_LP2_LP3);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 736U,
                     chartInstance->c21_ID_EFIP_TIMING_CYL_BAL_LP3_100);
   for (c21_i30 = 0; c21_i30 < 10; c21_i30++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i30]);
   }
 
   for (c21_i31 = 0; c21_i31 < 10; c21_i31++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i31]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
                     *chartInstance->c21_OUT_LIMIT_PILOT_RAMP);
   for (c21_i32 = 0; c21_i32 < 33; c21_i32++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i32]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
                     *chartInstance->c21_ICP_AO_LOAD_SOGAV_DU);
   for (c21_i33 = 0; c21_i33 < 10; c21_i33++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i33]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
                     *chartInstance->c21_REF_LIMIT_DOI_BAL);
   for (c21_i34 = 0; c21_i34 < 10; c21_i34++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i34]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 709U,
                     *chartInstance->c21_KNOCK_COR);
   for (c21_i35 = 0; c21_i35 < 10; c21_i35++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 709U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 710U,
                       (*chartInstance->c21_ICP_AO_COC_CYL_BAL)[c21_i35]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 710U,
-                    *chartInstance->c21_REF_LIMIT_TIME_BAL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
-                    *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
+                    *chartInstance->c21_REF_LIMIT_TIME_BAL);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
-                    *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
+                    *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
+                    *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
                     *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT);
   for (c21_i36 = 0; c21_i36 < 10; c21_i36++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i36]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
                     *chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL);
   for (c21_i37 = 0; c21_i37 < 10; c21_i37++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i37]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
                     *chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL);
   for (c21_i38 = 0; c21_i38 < 11; c21_i38++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i38]);
   }
 
   for (c21_i39 = 0; c21_i39 < 13; c21_i39++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i39]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
-                    *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
   covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
+                    *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U,
                     *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D);
   c21_initialize_debuginfo_c21_ECU_baseline_S(chartInstance);
 }
@@ -1702,6 +1702,8 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   static const int32_T c21_gf_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c21_gg_postfixPredicateTree[3] = { 0, 1, -3 };
+
+  static const int32_T c21_gh_postfixPredicateTree[3] = { 0, 1, -2 };
 
   static const int32_T c21_gk_postfixPredicateTree[3] = { 0, 1, -3 };
 
@@ -2176,6 +2178,14 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   static const int32_T c21_bk_relopTxtStartIdx[2] = { 1, 22 };
 
   static const int32_T c21_cb_postfixPredicateTree[2] = { 0, -1 };
+
+  static const int32_T c21_cg_relationalopEps[2] = { -1, -1 };
+
+  static const int32_T c21_cg_relationalopType[2] = { 0, 0 };
+
+  static const int32_T c21_cg_relopTxtEndIdx[2] = { 30, 63 };
+
+  static const int32_T c21_cg_relopTxtStartIdx[2] = { 1, 34 };
 
   static const int32_T c21_ci_postfixPredicateTree[2] = { 0, -1 };
 
@@ -3029,14 +3039,6 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
 
   static const int32_T c21_cg_postfixPredicateTree[1] = { 0 };
 
-  static const int32_T c21_cg_relationalopEps[1] = { -1 };
-
-  static const int32_T c21_cg_relationalopType[1] = { 0 };
-
-  static const int32_T c21_cg_relopTxtEndIdx[1] = { 30 };
-
-  static const int32_T c21_cg_relopTxtStartIdx[1] = { 1 };
-
   static const int32_T c21_ch_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c21_ch_relationalopEps[1] = { -1 };
@@ -3410,8 +3412,6 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   static const int32_T c21_gg_relopTxtEndIdx[1] = { 80 };
 
   static const int32_T c21_gg_relopTxtStartIdx[1] = { 43 };
-
-  static const int32_T c21_gh_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c21_gh_relationalopEps[1] = { -1 };
 
@@ -5277,6 +5277,10 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
 
   static const uint32_T c21_gg_transitionTxtStartIdx[2] = { 1U, 23U };
 
+  static const uint32_T c21_gh_transitionTxtEndIdx[2] = { 30U, 63U };
+
+  static const uint32_T c21_gh_transitionTxtStartIdx[2] = { 1U, 34U };
+
   static const uint32_T c21_gk_transitionTxtEndIdx[2] = { 50U, 51U };
 
   static const uint32_T c21_gk_transitionTxtStartIdx[2] = { 45U, 0U };
@@ -6044,10 +6048,6 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   static const uint32_T c21_gc_transitionTxtEndIdx[1] = { 75U };
 
   static const uint32_T c21_gc_transitionTxtStartIdx[1] = { 1U };
-
-  static const uint32_T c21_gh_transitionTxtEndIdx[1] = { 30U };
-
-  static const uint32_T c21_gh_transitionTxtStartIdx[1] = { 1U };
 
   static const uint32_T c21_gi_transitionTxtEndIdx[1] = { 43U };
 
@@ -7216,7 +7216,7 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
     &chartInstance->c21_mlFcnLineNumber, &chartInstance->c21_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c21_covrtInstance, 289U, 1U,
-    889U, 2049U);
+    889U, 2058U);
   covrtChartInitFcn(chartInstance->c21_covrtInstance, 35U, false, false, false);
   covrtStateInitFcn(chartInstance->c21_covrtInstance, 0U, 2U, true, false, false,
                     0U, &c21_decisionTxtStartIdx, &c21_decisionTxtEndIdx);
@@ -9524,10 +9524,10 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   covrtRelationalopInitFcn(chartInstance->c21_covrtInstance, 733U, 1,
     c21_bg_relopTxtStartIdx, c21_bg_relopTxtEndIdx, c21_bg_relationalopEps,
     c21_bg_relationalopType);
-  covrtTransInitFcn(chartInstance->c21_covrtInstance, 732U, 1,
-                    c21_gh_transitionTxtStartIdx, c21_gh_transitionTxtEndIdx, 1U,
+  covrtTransInitFcn(chartInstance->c21_covrtInstance, 732U, 2,
+                    c21_gh_transitionTxtStartIdx, c21_gh_transitionTxtEndIdx, 3U,
                     c21_gh_postfixPredicateTree);
-  covrtRelationalopInitFcn(chartInstance->c21_covrtInstance, 732U, 1,
+  covrtRelationalopInitFcn(chartInstance->c21_covrtInstance, 732U, 2,
     c21_cg_relopTxtStartIdx, c21_cg_relopTxtEndIdx, c21_cg_relationalopEps,
     c21_cg_relationalopType);
   covrtTransInitFcn(chartInstance->c21_covrtInstance, 724U, 0, NULL, NULL, 0U,
@@ -9871,14 +9871,14 @@ static void mdl_setup_runtime_resources_c21_ECU_baseline_S
   covrtRelationalopInitFcn(chartInstance->c21_covrtInstance, 801U, 1,
     c21_mh_relopTxtStartIdx, c21_mh_relopTxtEndIdx, c21_mh_relationalopEps,
     c21_mh_relationalopType);
-  covrtTransInitFcn(chartInstance->c21_covrtInstance, 800U, 0, NULL, NULL, 0U,
-                    NULL);
   covrtTransInitFcn(chartInstance->c21_covrtInstance, 802U, 2,
                     c21_ui_transitionTxtStartIdx, c21_ui_transitionTxtEndIdx, 3U,
                     c21_ui_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c21_covrtInstance, 802U, 1,
     c21_nh_relopTxtStartIdx, c21_nh_relopTxtEndIdx, c21_nh_relationalopEps,
     c21_nh_relationalopType);
+  covrtTransInitFcn(chartInstance->c21_covrtInstance, 800U, 0, NULL, NULL, 0U,
+                    NULL);
   covrtTransInitFcn(chartInstance->c21_covrtInstance, 828U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c21_covrtInstance, 829U, 0, NULL, NULL, 0U,
@@ -12607,65 +12607,65 @@ static void sf_gateway_c21_ECU_baseline_S(SFc21_ECU_baseline_SInstanceStruct
   chartInstance->c21_JITTransitionAnimation[887] = 0U;
   chartInstance->c21_JITTransitionAnimation[888] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 699U,
-                    *chartInstance->c21_AI_ENGINE_SPEED);
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 698U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
                       (*chartInstance->c21_EFIP_TIMING_SM2_AI_CYL_BAL)[c21_i]);
   }
 
   for (c21_i1 = 0; c21_i1 < 7; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 697U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 699U,
                       (*chartInstance->c21_EFIP_TIMING_CYL_BAL_AY)[c21_i1]);
   }
 
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 696U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 698U,
                       (*chartInstance->c21_EFIP_DOI_SM2_AI_CYL_BAL)[c21_i2]);
   }
 
   for (c21_i3 = 0; c21_i3 < 7; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 695U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 697U,
                       (*chartInstance->c21_EFIP_DOI_CYL_BAL_AY)[c21_i3]);
   }
 
   for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 694U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 696U,
                       (*chartInstance->c21_ICP_AI_KNOCK_INTENSITY1)[c21_i4]);
   }
 
   for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 693U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 695U,
                       (*chartInstance->c21_ICP_AI_KNOCK_INTENSITY)[c21_i5]);
   }
 
   for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 692U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 694U,
                       (*chartInstance->c21_SM2_AI_COC)[c21_i6]);
   }
 
   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 691U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 693U,
                       (*chartInstance->c21_SM2_AI_SOC)[c21_i7]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 690U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 692U,
                     *chartInstance->c21_SOC_CYL_BAL_CORR);
   for (c21_i8 = 0; c21_i8 < 10; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 689U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 691U,
                       (*chartInstance->c21_SM2_AI_CYL_BAL)[c21_i8]);
   }
 
   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 688U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 690U, (real_T)
                       (*chartInstance->c21_DI_CYL_BAL_SF)[c21_i9]);
   }
 
   for (c21_i10 = 0; c21_i10 < 7; c21_i10++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 689U,
                       (*chartInstance->c21_CYL_BAL_AY)[c21_i10]);
   }
 
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 688U,
+                    *chartInstance->c21_AI_ENGINE_SPEED);
   if (chartInstance->c21_temporalCounter_i1 < 7U) {
     chartInstance->c21_temporalCounter_i1 = (uint8_T)((uint32_T)
       chartInstance->c21_temporalCounter_i1 + 1U);
@@ -14097,7 +14097,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
     c21_IN_INIT_GAS_PILOT_GLO_BAL_CTRL;
   INIT_PID_vR35E9EUY4DoxbW6NTV10F((uint8_T)GAS_PILOT_GLO_DU_BAL);
   *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
                     *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
   chartInstance->c21_is_active_parameter = 1U;
   chartInstance->c21_JITTransitionAnimation[580U] = 1U;
@@ -14107,16 +14107,16 @@ static void c21_enter_internal_c21_ECU_baseline_S
   chartInstance->c21_JITTransitionAnimation[498U] = 1U;
   chartInstance->c21_is_PILOT_GLO_BAL = c21_b_IN_INIT;
   chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                     chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
   chartInstance->c21_PILOT_GLO_STRATEGY = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                     chartInstance->c21_PILOT_GLO_STRATEGY);
   chartInstance->c21_is_active_CYL_BAL_GRU1 = 1U;
   chartInstance->c21_JITTransitionAnimation[588U] = 1U;
   chartInstance->c21_is_CYL_BAL_GRU1 = c21_IN_INIT;
   chartInstance->c21_STEP_CYL_BAL_CTRL = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                     chartInstance->c21_STEP_CYL_BAL_CTRL);
   chartInstance->c21_is_active_ID_CYL_BAL_BLK = 1U;
   chartInstance->c21_JITTransitionAnimation[657U] = 1U;
@@ -14131,7 +14131,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
     c21_IN_INIT_PMAX_TARGET_OFFSET_DVT;
   sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT = 0.0;
   *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
                     *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT);
   chartInstance->c21_is_active_COC_TARGET_OFFSET_DVT_PRO = 1U;
   chartInstance->c21_JITTransitionAnimation[682U] = 1U;
@@ -14139,7 +14139,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
     c21_IN_INIT_COC_TARGET_OFFSET_DVT;
   sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT = 0.0;
   *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
                     *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
   chartInstance->c21_is_active_SOC_COC_CYL_BAL_GRU = 1U;
   chartInstance->c21_JITTransitionAnimation[691U] = 1U;
@@ -14162,7 +14162,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
   chartInstance->c21_JITTransitionAnimation[799U] = 1U;
   chartInstance->c21_is_EFIP_DOI_CYL_BAL_GRU = c21_IN_INIT;
   chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                     chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
   chartInstance->c21_is_active_ID_CYL_BAL_BLK1 = 1U;
   chartInstance->c21_JITTransitionAnimation[872U] = 1U;
@@ -14181,7 +14181,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
   chartInstance->c21_JITTransitionAnimation[717U] = 1U;
   chartInstance->c21_is_EFIP_TIMING_CYL_BAL_GRU1 = c21_IN_INIT;
   chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                     chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
   chartInstance->c21_is_active_ID_CYL_BAL_BLK2 = 1U;
   chartInstance->c21_JITTransitionAnimation[780U] = 1U;
@@ -14192,7 +14192,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
     c21_IN_INIT_COC_TARGET_OFFSET_DVT_D;
   sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D = 0.0;
   *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U,
                     *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D);
   chartInstance->c21_is_active_DIESEL_TIMING_OFFSET_DVT_PRO = 1U;
   chartInstance->c21_JITTransitionAnimation[884U] = 1U;
@@ -14200,7 +14200,7 @@ static void c21_enter_internal_c21_ECU_baseline_S
     c21_IN_INIT_DIESEL_TIMING_OFFSET_DVT;
   sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT = 0.0;
   *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT = 0.0;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
                     *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
 }
 
@@ -14227,7 +14227,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 143, 5, 0U, (int32_T)
     DEF_KNOCK_LOAD, 0, 4999)];
   for (c21_i = 0; c21_i < 16; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 671U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 672U,
                       chartInstance->c21_REF_KNOCK_CYL_BAL[c21_i]);
   }
 
@@ -14236,19 +14236,19 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 552, 5, 0U, (int32_T)
     DEF_KNOCK_LATE_MAX, 0, 4999)];
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 671U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 672U,
                       chartInstance->c21_REF_KNOCK_CYL_BAL[c21_i1]);
   }
 
   chartInstance->c21_TIME_KNOCK_CYL_BAL[2] = 3.0;
   for (c21_i2 = 0; c21_i2 < 4; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
                       chartInstance->c21_TIME_KNOCK_CYL_BAL[c21_i2]);
   }
 
   chartInstance->c21_TIME_KNOCK_CYL_BAL[3] = 3.0;
   for (c21_i3 = 0; c21_i3 < 4; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
                       chartInstance->c21_TIME_KNOCK_CYL_BAL[c21_i3]);
   }
 
@@ -14256,7 +14256,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 975, 5, 0U, (int32_T)
     DEF_KNOCK_EARLY, 0, 4999)];
   for (c21_i4 = 0; c21_i4 < 16; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 671U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 672U,
                       chartInstance->c21_REF_KNOCK_CYL_BAL[c21_i4]);
   }
 
@@ -14264,7 +14264,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1071, 5, 0U, (int32_T)
     DEF_EN_CYL_BAL, 0, 4999)];
   for (c21_i5 = 0; c21_i5 < 33; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i5]);
   }
 
@@ -14275,7 +14275,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1262, 5, 0U, (int32_T)
     DEF_CYL_BAL_RAMP_MAX, 0, 4999)];
   for (c21_i6 = 0; c21_i6 < 33; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i6]);
   }
 
@@ -14283,7 +14283,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1365, 5, 0U, (int32_T)
     DEF_CYL_BAL_IMEP_KP, 0, 4999)];
   for (c21_i7 = 0; c21_i7 < 33; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i7]);
   }
 
@@ -14291,7 +14291,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1483, 5, 0U, (int32_T)
     DEF_CYL_BAL_IMEP_KI, 0, 4999)];
   for (c21_i8 = 0; c21_i8 < 33; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i8]);
   }
 
@@ -14299,7 +14299,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1602, 5, 0U, (int32_T)
     DEF_CYL_BAL_PMAX_KP, 0, 4999)];
   for (c21_i9 = 0; c21_i9 < 33; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i9]);
   }
 
@@ -14307,7 +14307,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1719, 5, 0U, (int32_T)
     DEF_CYL_BAL_PMAX_KI, 0, 4999)];
   for (c21_i10 = 0; c21_i10 < 33; c21_i10++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i10]);
   }
 
@@ -14315,7 +14315,7 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1837, 5, 0U, (int32_T)
     DEF_CYL_BAL_EGT_KP, 0, 4999)];
   for (c21_i11 = 0; c21_i11 < 33; c21_i11++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i11]);
   }
 
@@ -14323,19 +14323,19 @@ static void c21_enter_atomic_INIT_PAGE_8_12(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 1955, 5, 0U, (int32_T)
     DEF_CYL_BAL_EGT_KI, 0, 4999)];
   for (c21_i12 = 0; c21_i12 < 33; c21_i12++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                       (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i12]);
   }
 
   *chartInstance->c21_REF_LIMIT_DOI_BAL = (*chartInstance->c21_CPARA)
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 2162, 5, 0U, (int32_T)
     DEF_PILOT_DOI_BAL_RAMP_MAX, 0, 4999)];
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
                     *chartInstance->c21_REF_LIMIT_DOI_BAL);
   *chartInstance->c21_REF_LIMIT_TIME_BAL = (*chartInstance->c21_CPARA)
     [sf_eml_array_bounds_check(chartInstance->S, 3034U, 2218, 5, 0U, (int32_T)
     DEF_PILOT_TIME_RAMP_MAX, 0, 4999)];
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 710U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
                     *chartInstance->c21_REF_LIMIT_TIME_BAL);
   AMEMCOPY_vR35E9EUY4DoxbW6NTV10F
     (&sECU_baseline_SLocalData.m_m_LREF_CYL_BAL_PARA[0],
@@ -14519,61 +14519,61 @@ static void c21_enter_atomic_INIT_SOC_CYL_BAL_CTRL
   INIT_PID_vR35E9EUY4DoxbW6NTV10F((uint8_T)SOC_CYL_BAL);
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[0] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[1] = 0.0;
   for (c21_i1 = 0; c21_i1 < 10; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[2] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i2]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[3] = 0.0;
   for (c21_i3 = 0; c21_i3 < 10; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i3]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[4] = 0.0;
   for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i4]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[5] = 0.0;
   for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i5]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[6] = 0.0;
   for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i6]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[7] = 0.0;
   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i7]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[8] = 0.0;
   for (c21_i8 = 0; c21_i8 < 10; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i8]);
   }
 
   (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[9] = 0.0;
   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 707U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
                       (*chartInstance->c21_ICP_AO_SOC_CYL_BAL)[c21_i9]);
   }
 
@@ -14687,7 +14687,7 @@ static void c21_KNOCK_CTRL_PRO1(SFc21_ECU_baseline_SInstanceStruct
           chartInstance->c21_JITTransitionAnimation[21U] = 1U;
           chartInstance->c21_JITTransitionAnimation[22U] = 1U;
           chartInstance->c21_STEP_KNOCK_CTRL = true;
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U, (real_T)
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 683U, (real_T)
                             chartInstance->c21_STEP_KNOCK_CTRL);
           sECU_baseline_SLocalData.m_m_STEP[51] = true;
           chartInstance->c21_JITTransitionAnimation[15U] = 1U;
@@ -14785,7 +14785,7 @@ static void c21_KNOCK_CTRL_PRO1(SFc21_ECU_baseline_SInstanceStruct
     if (c21_guard2) {
       chartInstance->c21_JITTransitionAnimation[16U] = 1U;
       chartInstance->c21_STEP_KNOCK_CTRL = false;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 683U, (real_T)
                         chartInstance->c21_STEP_KNOCK_CTRL);
       sECU_baseline_SLocalData.m_m_STEP[51] = false;
       c21_guard1 = true;
@@ -15033,14 +15033,14 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i3 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -15069,14 +15069,14 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -15088,7 +15088,7 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13667U, 1, 12, 308U, (int32_T)GT_KNOCK_1, 0, 499)];
+      (chartInstance->S, 13667U, 1, 12, 309U, (int32_T)GT_KNOCK_1, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       215U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 215U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -15108,7 +15108,7 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13673U, 23, 12, 308U, (int32_T)GT_KNOCK_1, 0, 499)];
+          (chartInstance->S, 13673U, 23, 12, 309U, (int32_T)GT_KNOCK_1, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           217U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 217U, 1U, (real_T)c21_i1, 0.0,
@@ -15211,7 +15211,7 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13591U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 185U, 2, (boolean_T)
@@ -15235,10 +15235,10 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i3 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13596U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13596U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -15246,7 +15246,7 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -15273,14 +15273,14 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -15350,10 +15350,10 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13596U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -15361,7 +15361,7 @@ static void c21_KNOCK_CTRL_1(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -15703,7 +15703,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
             [sf_eml_array_bounds_check(chartInstance->S, 13604U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -15728,7 +15728,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
               [sf_eml_array_bounds_check(chartInstance->S, 13606U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -15779,7 +15779,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] +=
           chartInstance->c21_REF_RETARD[0];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -15787,7 +15787,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -15797,7 +15797,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -15805,7 +15805,7 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -15838,10 +15838,10 @@ static void c21_PILOT_INJECTION_TIMING_RETARD(SFc21_ECU_baseline_SInstanceStruct
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13568U, 37, 12, 308U, (int32_T)GT_KNOCK_1, 0, 499)] =
+        (chartInstance->S, 13568U, 37, 12, 309U, (int32_T)GT_KNOCK_1, 0, 499)] =
         true;
     }
   }
@@ -15926,7 +15926,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13546U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -15955,7 +15955,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] +=
             chartInstance->c21_REF_RETARD[0];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -15963,7 +15963,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -15973,7 +15973,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -15981,7 +15981,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -16039,7 +16039,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13573U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -16052,7 +16052,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] +=
               chartInstance->c21_REF_RETARD[0];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -16060,7 +16060,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -16070,7 +16070,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -16078,7 +16078,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -16104,7 +16104,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13573U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -16115,10 +16115,10 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13568U, 37, 12, 308U, (int32_T)GT_KNOCK_1, 0,
+                (chartInstance->S, 13568U, 37, 12, 309U, (int32_T)GT_KNOCK_1, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[189U] = 1U;
@@ -16129,7 +16129,7 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13573U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -16167,10 +16167,10 @@ static void c21_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13568U, 37, 12, 308U, (int32_T)GT_KNOCK_1, 0, 499)] =
+        (chartInstance->S, 13568U, 37, 12, 309U, (int32_T)GT_KNOCK_1, 0, 499)] =
         true;
     }
   }
@@ -16184,34 +16184,34 @@ static void c21_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[0] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[0] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[0] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[0] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13550U, 160, 12, 308U, (int32_T)GT_KNOCK_1, 0, 499)] =
+    (chartInstance->S, 13550U, 160, 12, 309U, (int32_T)GT_KNOCK_1, 0, 499)] =
     false;
 }
 
@@ -16275,14 +16275,14 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i13 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -16311,14 +16311,14 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -16330,7 +16330,7 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13943U, 1, 12, 308U, (int32_T)GT_KNOCK_3, 0, 499)];
+      (chartInstance->S, 13943U, 1, 12, 309U, (int32_T)GT_KNOCK_3, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       307U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 307U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -16350,7 +16350,7 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13968U, 22, 12, 308U, (int32_T)GT_KNOCK_3, 0, 499)];
+          (chartInstance->S, 13968U, 22, 12, 309U, (int32_T)GT_KNOCK_3, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           314U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 314U, 1U, (real_T)c21_i1, 0.0,
@@ -16453,7 +16453,7 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13864U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 283U, 2, (boolean_T)
@@ -16477,10 +16477,10 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i13 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13888U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13888U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -16488,7 +16488,7 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -16515,14 +16515,14 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -16592,10 +16592,10 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13888U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -16603,7 +16603,7 @@ static void c21_KNOCK_CTRL_3(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -16946,7 +16946,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13859U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -16971,7 +16971,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 13881U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -17022,7 +17022,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] +=
           chartInstance->c21_REF_RETARD[2];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -17030,7 +17030,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -17040,7 +17040,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -17048,7 +17048,7 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -17081,10 +17081,10 @@ static void c21_b_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_c_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13822U, 37, 12, 308U, (int32_T)GT_KNOCK_3, 0, 499)] =
+        (chartInstance->S, 13822U, 37, 12, 309U, (int32_T)GT_KNOCK_3, 0, 499)] =
         true;
     }
   }
@@ -17169,7 +17169,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13886U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -17198,7 +17198,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] +=
             chartInstance->c21_REF_RETARD[2];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -17206,7 +17206,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -17216,7 +17216,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -17224,7 +17224,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -17282,7 +17282,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13866U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -17296,7 +17296,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] +=
               chartInstance->c21_REF_RETARD[2];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -17304,7 +17304,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -17314,7 +17314,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -17322,7 +17322,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -17348,7 +17348,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13866U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -17359,10 +17359,10 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_c_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13822U, 37, 12, 308U, (int32_T)GT_KNOCK_3, 0,
+                (chartInstance->S, 13822U, 37, 12, 309U, (int32_T)GT_KNOCK_3, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[280U] = 1U;
@@ -17373,7 +17373,7 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13866U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -17412,10 +17412,10 @@ static void c21_b_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_c_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13822U, 37, 12, 308U, (int32_T)GT_KNOCK_3, 0, 499)] =
+        (chartInstance->S, 13822U, 37, 12, 309U, (int32_T)GT_KNOCK_3, 0, 499)] =
         true;
     }
   }
@@ -17429,34 +17429,34 @@ static void c21_b_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[2] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[2] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[2] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[2] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13832U, 160, 12, 308U, (int32_T)GT_KNOCK_3, 0, 499)] =
+    (chartInstance->S, 13832U, 160, 12, 309U, (int32_T)GT_KNOCK_3, 0, 499)] =
     false;
 }
 
@@ -17520,14 +17520,14 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i18 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -17556,14 +17556,14 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -17575,7 +17575,7 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 14084U, 1, 12, 308U, (int32_T)GT_KNOCK_4, 0, 499)];
+      (chartInstance->S, 14084U, 1, 12, 309U, (int32_T)GT_KNOCK_4, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       358U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 358U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -17595,7 +17595,7 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 14073U, 22, 12, 308U, (int32_T)GT_KNOCK_4, 0, 499)];
+          (chartInstance->S, 14073U, 22, 12, 309U, (int32_T)GT_KNOCK_4, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           355U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 355U, 1U, (real_T)c21_i1, 0.0,
@@ -17698,7 +17698,7 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 14014U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 344U, 2, (boolean_T)
@@ -17722,10 +17722,10 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i18 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 14006U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 14006U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -17733,7 +17733,7 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -17760,14 +17760,14 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -17837,10 +17837,10 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 14006U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -17848,7 +17848,7 @@ static void c21_KNOCK_CTRL_4(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -18169,7 +18169,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
           [sf_eml_array_bounds_check(chartInstance->S, 14018U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE, 0, 4999)];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i2]);
         }
 
@@ -18192,7 +18192,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13997U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
           for (c21_i4 = 0; c21_i4 < 16; c21_i4++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i4]);
           }
 
@@ -18266,7 +18266,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] +=
           chartInstance->c21_REF_RETARD[3];
         for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
         }
@@ -18274,7 +18274,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3];
         for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i7]);
         }
@@ -18284,7 +18284,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -18292,7 +18292,7 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -18326,10 +18326,10 @@ static void c21_c_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_d_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13972U, 37, 12, 308U, (int32_T)GT_KNOCK_4, 0, 499)] =
+        (chartInstance->S, 13972U, 37, 12, 309U, (int32_T)GT_KNOCK_4, 0, 499)] =
         true;
     }
   }
@@ -18414,7 +18414,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13999U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -18443,7 +18443,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] +=
             chartInstance->c21_REF_RETARD[3];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -18451,7 +18451,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -18461,7 +18461,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -18469,7 +18469,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -18527,7 +18527,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13977U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -18541,7 +18541,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] +=
               chartInstance->c21_REF_RETARD[3];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -18549,7 +18549,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -18559,7 +18559,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -18567,7 +18567,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -18593,7 +18593,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13977U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -18604,10 +18604,10 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_d_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13972U, 37, 12, 308U, (int32_T)GT_KNOCK_4, 0,
+                (chartInstance->S, 13972U, 37, 12, 309U, (int32_T)GT_KNOCK_4, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[328U] = 1U;
@@ -18618,7 +18618,7 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13977U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -18657,10 +18657,10 @@ static void c21_c_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_d_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13972U, 37, 12, 308U, (int32_T)GT_KNOCK_4, 0, 499)] =
+        (chartInstance->S, 13972U, 37, 12, 309U, (int32_T)GT_KNOCK_4, 0, 499)] =
         true;
     }
   }
@@ -18674,34 +18674,34 @@ static void c21_c_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[3] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[3] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[3] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[3] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13948U, 160, 12, 308U, (int32_T)GT_KNOCK_4, 0, 499)] =
+    (chartInstance->S, 13948U, 160, 12, 309U, (int32_T)GT_KNOCK_4, 0, 499)] =
     false;
 }
 
@@ -18765,14 +18765,14 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i20 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -18801,14 +18801,14 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -18820,7 +18820,7 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13191U, 1, 12, 308U, (int32_T)GT_KNOCK_5, 0, 499)];
+      (chartInstance->S, 13191U, 1, 12, 309U, (int32_T)GT_KNOCK_5, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       32U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 32U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -18840,7 +18840,7 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13203U, 22, 12, 308U, (int32_T)GT_KNOCK_5, 0, 499)];
+          (chartInstance->S, 13203U, 22, 12, 309U, (int32_T)GT_KNOCK_5, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           34U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 34U, 1U, (real_T)c21_i1, 0.0, 0,
@@ -18943,7 +18943,7 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 14123U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 368U, 2, (boolean_T)
@@ -18967,10 +18967,10 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i20 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 14156U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 14156U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -18978,7 +18978,7 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -19005,14 +19005,14 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -19082,10 +19082,10 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 14156U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -19093,7 +19093,7 @@ static void c21_KNOCK_CTRL_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -19436,7 +19436,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 14114U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -19461,7 +19461,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 14146U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -19512,7 +19512,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] +=
           chartInstance->c21_REF_RETARD[4];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -19520,7 +19520,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -19530,7 +19530,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -19538,7 +19538,7 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -19571,10 +19571,10 @@ static void c21_d_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_e_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14091U, 37, 12, 308U, (int32_T)GT_KNOCK_5, 0, 499)] =
+        (chartInstance->S, 14091U, 37, 12, 309U, (int32_T)GT_KNOCK_5, 0, 499)] =
         true;
     }
   }
@@ -19659,7 +19659,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 14135U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -19688,7 +19688,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] +=
             chartInstance->c21_REF_RETARD[4];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -19696,7 +19696,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -19706,7 +19706,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -19714,7 +19714,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -19772,7 +19772,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 14142U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -19786,7 +19786,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] +=
               chartInstance->c21_REF_RETARD[4];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -19794,7 +19794,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -19804,7 +19804,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -19812,7 +19812,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -19838,7 +19838,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14142U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -19849,10 +19849,10 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_e_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 14091U, 37, 12, 308U, (int32_T)GT_KNOCK_5, 0,
+                (chartInstance->S, 14091U, 37, 12, 309U, (int32_T)GT_KNOCK_5, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[376U] = 1U;
@@ -19863,7 +19863,7 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14142U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -19902,10 +19902,10 @@ static void c21_d_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_e_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14091U, 37, 12, 308U, (int32_T)GT_KNOCK_5, 0, 499)] =
+        (chartInstance->S, 14091U, 37, 12, 309U, (int32_T)GT_KNOCK_5, 0, 499)] =
         true;
     }
   }
@@ -19919,34 +19919,34 @@ static void c21_d_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[4] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[4] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[4] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[4] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 14080U, 160, 12, 308U, (int32_T)GT_KNOCK_5, 0, 499)] =
+    (chartInstance->S, 14080U, 160, 12, 309U, (int32_T)GT_KNOCK_5, 0, 499)] =
     false;
 }
 
@@ -20010,14 +20010,14 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i23 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -20046,14 +20046,14 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -20065,7 +20065,7 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13320U, 1, 12, 308U, (int32_T)GT_KNOCK_6, 0, 499)];
+      (chartInstance->S, 13320U, 1, 12, 309U, (int32_T)GT_KNOCK_6, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       78U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 78U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -20085,7 +20085,7 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13335U, 22, 12, 308U, (int32_T)GT_KNOCK_6, 0, 499)];
+          (chartInstance->S, 13335U, 22, 12, 309U, (int32_T)GT_KNOCK_6, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           80U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 80U, 1U, (real_T)c21_i1, 0.0, 0,
@@ -20188,7 +20188,7 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13280U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 69U, 2, (boolean_T)
@@ -20212,10 +20212,10 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i23 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13281U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13281U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -20223,7 +20223,7 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -20250,14 +20250,14 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -20327,10 +20327,10 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13281U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -20338,7 +20338,7 @@ static void c21_KNOCK_CTRL_6(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -20681,7 +20681,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13228U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -20706,7 +20706,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 13224U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -20757,7 +20757,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] +=
           chartInstance->c21_REF_RETARD[5];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -20765,7 +20765,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -20775,7 +20775,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -20783,7 +20783,7 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -20816,10 +20816,10 @@ static void c21_e_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_f_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13250U, 37, 12, 308U, (int32_T)GT_KNOCK_6, 0, 499)] =
+        (chartInstance->S, 13250U, 37, 12, 309U, (int32_T)GT_KNOCK_6, 0, 499)] =
         true;
     }
   }
@@ -20904,7 +20904,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13244U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -20933,7 +20933,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] +=
             chartInstance->c21_REF_RETARD[5];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -20941,7 +20941,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -20951,7 +20951,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -20959,7 +20959,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -21017,7 +21017,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13220U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -21031,7 +21031,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] +=
               chartInstance->c21_REF_RETARD[5];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -21039,7 +21039,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -21049,7 +21049,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -21057,7 +21057,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -21082,7 +21082,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13220U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -21093,10 +21093,10 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_f_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13250U, 37, 12, 308U, (int32_T)GT_KNOCK_6, 0,
+                (chartInstance->S, 13250U, 37, 12, 309U, (int32_T)GT_KNOCK_6, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[44U] = 1U;
@@ -21107,7 +21107,7 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13220U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -21146,10 +21146,10 @@ static void c21_e_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_f_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13250U, 37, 12, 308U, (int32_T)GT_KNOCK_6, 0, 499)] =
+        (chartInstance->S, 13250U, 37, 12, 309U, (int32_T)GT_KNOCK_6, 0, 499)] =
         true;
     }
   }
@@ -21163,34 +21163,34 @@ static void c21_e_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[5] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[5] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[5] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[5] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13186U, 160, 12, 308U, (int32_T)GT_KNOCK_6, 0, 499)] =
+    (chartInstance->S, 13186U, 160, 12, 309U, (int32_T)GT_KNOCK_6, 0, 499)] =
     false;
 }
 
@@ -21254,14 +21254,14 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i9 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -21290,14 +21290,14 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -21309,7 +21309,7 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13805U, 1, 12, 308U, (int32_T)GT_KNOCK_2, 0, 499)];
+      (chartInstance->S, 13805U, 1, 12, 309U, (int32_T)GT_KNOCK_2, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       262U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 262U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -21329,7 +21329,7 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13813U, 22, 12, 308U, (int32_T)GT_KNOCK_2, 0, 499)];
+          (chartInstance->S, 13813U, 22, 12, 309U, (int32_T)GT_KNOCK_2, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           265U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 265U, 1U, (real_T)c21_i1, 0.0,
@@ -21432,7 +21432,7 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13766U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 250U, 2, (boolean_T)
@@ -21456,10 +21456,10 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i9 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13740U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13740U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -21467,7 +21467,7 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -21494,14 +21494,14 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -21571,10 +21571,10 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13740U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -21582,7 +21582,7 @@ static void c21_KNOCK_CTRL_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -21925,7 +21925,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13711U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -21950,7 +21950,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 13737U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -22001,7 +22001,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] +=
           chartInstance->c21_REF_RETARD[1];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -22009,7 +22009,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -22019,7 +22019,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -22027,7 +22027,7 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -22060,10 +22060,10 @@ static void c21_f_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_b_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13705U, 37, 12, 308U, (int32_T)GT_KNOCK_2, 0, 499)] =
+        (chartInstance->S, 13705U, 37, 12, 309U, (int32_T)GT_KNOCK_2, 0, 499)] =
         true;
     }
   }
@@ -22148,7 +22148,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13729U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -22177,7 +22177,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] +=
             chartInstance->c21_REF_RETARD[1];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -22185,7 +22185,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -22195,7 +22195,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -22203,7 +22203,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -22261,7 +22261,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13736U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -22275,7 +22275,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] +=
               chartInstance->c21_REF_RETARD[1];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -22283,7 +22283,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -22293,7 +22293,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -22301,7 +22301,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -22327,7 +22327,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13736U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -22338,10 +22338,10 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_b_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13705U, 37, 12, 308U, (int32_T)GT_KNOCK_2, 0,
+                (chartInstance->S, 13705U, 37, 12, 309U, (int32_T)GT_KNOCK_2, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[229U] = 1U;
@@ -22352,7 +22352,7 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13736U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -22391,10 +22391,10 @@ static void c21_f_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_b_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13705U, 37, 12, 308U, (int32_T)GT_KNOCK_2, 0, 499)] =
+        (chartInstance->S, 13705U, 37, 12, 309U, (int32_T)GT_KNOCK_2, 0, 499)] =
         true;
     }
   }
@@ -22408,34 +22408,34 @@ static void c21_f_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[1] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[1] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[1] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[1] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13693U, 159, 12, 308U, (int32_T)GT_KNOCK_2, 0, 499)] =
+    (chartInstance->S, 13693U, 159, 12, 309U, (int32_T)GT_KNOCK_2, 0, 499)] =
     false;
 }
 
@@ -22499,14 +22499,14 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i24 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -22535,14 +22535,14 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -22554,7 +22554,7 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 13460U, 1, 12, 308U, (int32_T)GT_KNOCK_7, 0, 499)];
+      (chartInstance->S, 13460U, 1, 12, 309U, (int32_T)GT_KNOCK_7, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       124U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 124U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -22574,7 +22574,7 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 13461U, 22, 12, 308U, (int32_T)GT_KNOCK_7, 0, 499)];
+          (chartInstance->S, 13461U, 22, 12, 309U, (int32_T)GT_KNOCK_7, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           125U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 125U, 1U, (real_T)c21_i1, 0.0,
@@ -22677,7 +22677,7 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13419U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 114U, 2, (boolean_T)
@@ -22701,10 +22701,10 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i24 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13369U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13369U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -22712,7 +22712,7 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -22739,14 +22739,14 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -22816,10 +22816,10 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13369U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -22827,7 +22827,7 @@ static void c21_KNOCK_CTRL_7(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -23170,7 +23170,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13379U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -23195,7 +23195,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 13351U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -23246,7 +23246,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] +=
           chartInstance->c21_REF_RETARD[6];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -23254,7 +23254,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -23264,7 +23264,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -23272,7 +23272,7 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -23305,10 +23305,10 @@ static void c21_g_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_g_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13307U, 37, 12, 308U, (int32_T)GT_KNOCK_7, 0, 499)] =
+        (chartInstance->S, 13307U, 37, 12, 309U, (int32_T)GT_KNOCK_7, 0, 499)] =
         true;
     }
   }
@@ -23393,7 +23393,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13387U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -23422,7 +23422,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] +=
             chartInstance->c21_REF_RETARD[6];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -23430,7 +23430,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -23440,7 +23440,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -23448,7 +23448,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -23506,7 +23506,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13356U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -23520,7 +23520,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] +=
               chartInstance->c21_REF_RETARD[6];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -23528,7 +23528,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -23538,7 +23538,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -23546,7 +23546,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -23571,7 +23571,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13356U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -23582,10 +23582,10 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_g_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13307U, 37, 12, 308U, (int32_T)GT_KNOCK_7, 0,
+                (chartInstance->S, 13307U, 37, 12, 309U, (int32_T)GT_KNOCK_7, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[83U] = 1U;
@@ -23596,7 +23596,7 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13356U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -23635,10 +23635,10 @@ static void c21_g_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_g_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13307U, 37, 12, 308U, (int32_T)GT_KNOCK_7, 0, 499)] =
+        (chartInstance->S, 13307U, 37, 12, 309U, (int32_T)GT_KNOCK_7, 0, 499)] =
         true;
     }
   }
@@ -23652,34 +23652,34 @@ static void c21_g_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[6] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[6] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[6] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[6] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13348U, 159, 12, 308U, (int32_T)GT_KNOCK_7, 0, 499)] =
+    (chartInstance->S, 13348U, 159, 12, 309U, (int32_T)GT_KNOCK_7, 0, 499)] =
     false;
 }
 
@@ -23743,14 +23743,14 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i25 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -23779,14 +23779,14 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -23798,7 +23798,7 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 14226U, 1, 12, 308U, (int32_T)GT_KNOCK_8, 0, 499)];
+      (chartInstance->S, 14226U, 1, 12, 309U, (int32_T)GT_KNOCK_8, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       403U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 403U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -23818,7 +23818,7 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 14212U, 22, 12, 308U, (int32_T)GT_KNOCK_8, 0, 499)];
+          (chartInstance->S, 14212U, 22, 12, 309U, (int32_T)GT_KNOCK_8, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           399U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 399U, 1U, (real_T)c21_i1, 0.0,
@@ -23921,7 +23921,7 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 13533U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 162U, 2, (boolean_T)
@@ -23945,10 +23945,10 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i25 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 13522U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 13522U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -23956,7 +23956,7 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -23983,14 +23983,14 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -24060,10 +24060,10 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 13522U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -24071,7 +24071,7 @@ static void c21_KNOCK_CTRL_8(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -24414,7 +24414,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 13511U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -24439,7 +24439,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 13501U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -24490,7 +24490,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] +=
           chartInstance->c21_REF_RETARD[7];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -24498,7 +24498,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -24508,7 +24508,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -24516,7 +24516,7 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -24549,10 +24549,10 @@ static void c21_h_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_h_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13455U, 37, 12, 308U, (int32_T)GT_KNOCK_8, 0, 499)] =
+        (chartInstance->S, 13455U, 37, 12, 309U, (int32_T)GT_KNOCK_8, 0, 499)] =
         true;
     }
   }
@@ -24637,7 +24637,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 13506U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -24666,7 +24666,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] +=
             chartInstance->c21_REF_RETARD[7];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -24674,7 +24674,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -24684,7 +24684,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -24692,7 +24692,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -24750,7 +24750,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 13509U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -24764,7 +24764,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] +=
               chartInstance->c21_REF_RETARD[7];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -24772,7 +24772,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -24782,7 +24782,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -24790,7 +24790,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -24816,7 +24816,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13509U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -24827,10 +24827,10 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_h_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 13455U, 37, 12, 308U, (int32_T)GT_KNOCK_8, 0,
+                (chartInstance->S, 13455U, 37, 12, 309U, (int32_T)GT_KNOCK_8, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[141U] = 1U;
@@ -24841,7 +24841,7 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 13509U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -24880,10 +24880,10 @@ static void c21_h_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_h_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 13455U, 37, 12, 308U, (int32_T)GT_KNOCK_8, 0, 499)] =
+        (chartInstance->S, 13455U, 37, 12, 309U, (int32_T)GT_KNOCK_8, 0, 499)] =
         true;
     }
   }
@@ -24897,34 +24897,34 @@ static void c21_h_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[7] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[7] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[7] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[7] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 13446U, 159, 12, 308U, (int32_T)GT_KNOCK_8, 0, 499)] =
+    (chartInstance->S, 13446U, 159, 12, 309U, (int32_T)GT_KNOCK_8, 0, 499)] =
     false;
 }
 
@@ -24988,14 +24988,14 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i26 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -25024,14 +25024,14 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -25043,7 +25043,7 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 14376U, 1, 12, 308U, (int32_T)GT_KNOCK_9, 0, 499)];
+      (chartInstance->S, 14376U, 1, 12, 309U, (int32_T)GT_KNOCK_9, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       450U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 450U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -25063,7 +25063,7 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 14369U, 22, 12, 308U, (int32_T)GT_KNOCK_9, 0, 499)];
+          (chartInstance->S, 14369U, 22, 12, 309U, (int32_T)GT_KNOCK_9, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           447U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 447U, 1U, (real_T)c21_i1, 0.0,
@@ -25166,7 +25166,7 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 14338U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 443U, 2, (boolean_T)
@@ -25190,10 +25190,10 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i26 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 14325U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 14325U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -25201,7 +25201,7 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -25228,14 +25228,14 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -25305,10 +25305,10 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 14325U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -25316,7 +25316,7 @@ static void c21_KNOCK_CTRL_9(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -25659,7 +25659,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 14255U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -25684,7 +25684,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 14266U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -25735,7 +25735,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] +=
           chartInstance->c21_REF_RETARD[8];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -25743,7 +25743,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -25753,7 +25753,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -25761,7 +25761,7 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -25794,10 +25794,10 @@ static void c21_i_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_i_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14275U, 37, 12, 308U, (int32_T)GT_KNOCK_9, 0, 499)] =
+        (chartInstance->S, 14275U, 37, 12, 309U, (int32_T)GT_KNOCK_9, 0, 499)] =
         true;
     }
   }
@@ -25882,7 +25882,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 14293U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -25911,7 +25911,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] +=
             chartInstance->c21_REF_RETARD[8];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -25919,7 +25919,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -25929,7 +25929,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -25937,7 +25937,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -25995,7 +25995,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 14287U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -26009,7 +26009,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] +=
               chartInstance->c21_REF_RETARD[8];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -26017,7 +26017,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -26027,7 +26027,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -26035,7 +26035,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -26061,7 +26061,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14287U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -26072,10 +26072,10 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_i_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 14275U, 37, 12, 308U, (int32_T)GT_KNOCK_9, 0,
+                (chartInstance->S, 14275U, 37, 12, 309U, (int32_T)GT_KNOCK_9, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[420U] = 1U;
@@ -26086,7 +26086,7 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14287U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -26125,10 +26125,10 @@ static void c21_i_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_i_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14275U, 37, 12, 308U, (int32_T)GT_KNOCK_9, 0, 499)] =
+        (chartInstance->S, 14275U, 37, 12, 309U, (int32_T)GT_KNOCK_9, 0, 499)] =
         true;
     }
   }
@@ -26142,34 +26142,34 @@ static void c21_i_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[8] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[8] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 14251U, 159, 12, 308U, (int32_T)GT_KNOCK_9, 0, 499)] =
+    (chartInstance->S, 14251U, 159, 12, 309U, (int32_T)GT_KNOCK_9, 0, 499)] =
     false;
 }
 
@@ -26233,14 +26233,14 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_temporalCounter_i27 = 0U;
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] = 0.0;
       for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i4]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] = 0.0;
       for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
       }
@@ -26269,14 +26269,14 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     } else {
       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] = 0.0;
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                           [c21_i2]);
       }
 
       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] = 0.0;
       for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                           chartInstance->
                           c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
       }
@@ -26288,7 +26288,7 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       c21_IN_PILOT_INJECTION_TIMING);
     c21_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 14500U, 1, 12, 308U, (int32_T)GT_KNOCK_10, 0, 499)];
+      (chartInstance->S, 14500U, 1, 12, 309U, (int32_T)GT_KNOCK_10, 0, 499)];
     c21_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       496U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 496U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
@@ -26308,7 +26308,7 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       if (c21_d_temp) {
         c21_i1 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 14495U, 22, 12, 308U, (int32_T)GT_KNOCK_10, 0, 499)];
+          (chartInstance->S, 14495U, 22, 12, 309U, (int32_T)GT_KNOCK_10, 0, 499)];
         c21_d_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
           495U, 1, (boolean_T)covrtRelationalopUpdateFcn
           (chartInstance->c21_covrtInstance, 5U, 495U, 1U, (real_T)c21_i1, 0.0,
@@ -26411,7 +26411,7 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 if (c21_i_temp) {
                   c21_d = chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                     sf_array_bounds_check(chartInstance->S, 14432U, 100, 17,
-                    671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
+                    672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0,
                     15)];
                   c21_i_temp = covrtCondUpdateFcn
                     (chartInstance->c21_covrtInstance, 5U, 477U, 2, (boolean_T)
@@ -26435,10 +26435,10 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_temporalCounter_i27 = 0U;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] -=
                     chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
-                    sf_array_bounds_check(chartInstance->S, 14449U, 50, 17, 671U,
+                    sf_array_bounds_check(chartInstance->S, 14449U, 50, 17, 672U,
                     (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP, 0, 15)];
                   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i8]);
                   }
@@ -26446,7 +26446,7 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
                     chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
                   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i9]);
                   }
@@ -26473,14 +26473,14 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     c21_IN_NO_ACTIVE_CHILD;
                   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] = 0.0;
                   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                       [c21_i6]);
                   }
 
                   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] = 0.0;
                   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                       [c21_i7]);
                   }
@@ -26550,10 +26550,10 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8] -=
                         chartInstance->c21_REF_KNOCK_CYL_BAL[(uint16_T)
                         sf_array_bounds_check(chartInstance->S, 14449U, 50, 17,
-                        671U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
+                        672U, (int32_T)chartInstance->c21_REF_PILOT_RETURN_STEP,
                         0, 15)];
                       for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                           [c21_i10]);
                       }
@@ -26561,7 +26561,7 @@ static void c21_KNOCK_CTRL_10(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[8] =
                         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[8];
                       for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+                        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                           [c21_i11]);
                       }
@@ -26904,7 +26904,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
             [sf_eml_array_bounds_check(chartInstance->S, 14411U, 15, 5, 0U,
             (int32_T)DEF_KNOCK_LATE, 0, 4999)];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                               chartInstance->c21_REF_RETARD[c21_i5]);
           }
 
@@ -26929,7 +26929,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
               [sf_eml_array_bounds_check(chartInstance->S, 14413U, 15, 5, 0U,
               (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i7]);
             }
 
@@ -26980,7 +26980,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] +=
           chartInstance->c21_REF_RETARD[9];
         for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
         }
@@ -26988,7 +26988,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9];
         for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i6]);
         }
@@ -26998,7 +26998,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
         chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                             chartInstance->
                             c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i2]);
         }
@@ -27006,7 +27006,7 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
         (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
           chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
         for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                             [c21_i4]);
         }
@@ -27039,10 +27039,10 @@ static void c21_j_PILOT_INJECTION_TIMING_RETARD
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_j_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14399U, 37, 12, 308U, (int32_T)GT_KNOCK_10, 0, 499)] =
+        (chartInstance->S, 14399U, 37, 12, 309U, (int32_T)GT_KNOCK_10, 0, 499)] =
         true;
     }
   }
@@ -27127,7 +27127,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           [sf_eml_array_bounds_check(chartInstance->S, 14420U, 15, 5, 0U,
           (int32_T)DEF_KNOCK_LATE_HAVY, 0, 4999)];
         for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                             chartInstance->c21_REF_RETARD[c21_i1]);
         }
 
@@ -27156,7 +27156,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] +=
             chartInstance->c21_REF_RETARD[9];
           for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i8]);
           }
@@ -27164,7 +27164,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9];
           for (c21_i11 = 0; c21_i11 < 10; c21_i11++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i11]);
           }
@@ -27174,7 +27174,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                               chartInstance->
                               c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i5]);
           }
@@ -27182,7 +27182,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
           (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
             chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
           for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                               (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                               [c21_i9]);
           }
@@ -27240,7 +27240,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               [sf_eml_array_bounds_check(chartInstance->S, 14436U, 46, 5, 0U,
               (int32_T)DEF_KNOCK_LATE, 0, 4999)];
             for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                 chartInstance->c21_REF_RETARD[c21_i3]);
             }
 
@@ -27254,7 +27254,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] +=
               chartInstance->c21_REF_RETARD[9];
             for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i7]);
             }
@@ -27262,7 +27262,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
               chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9];
             for (c21_i10 = 0; c21_i10 < 10; c21_i10++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i10]);
             }
@@ -27272,7 +27272,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                                 chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET
                                 [c21_i2]);
             }
@@ -27280,7 +27280,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] =
               chartInstance->c21_REF_KNOCK_CYL_BAL[c21_const_MAX_RETARD];
             for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                                 (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)
                                 [c21_i4]);
             }
@@ -27306,7 +27306,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14436U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i12]);
               }
 
@@ -27317,10 +27317,10 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_j_is_PILOT_INJECTION_TIMING_RETARD =
                 c21_IN_ACTION;
               chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                                 chartInstance->c21_MEM_GT_KNOCK_PILOT);
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 14399U, 37, 12, 308U, (int32_T)GT_KNOCK_10, 0,
+                (chartInstance->S, 14399U, 37, 12, 309U, (int32_T)GT_KNOCK_10, 0,
                  499)] = true;
             } else {
               chartInstance->c21_JITTransitionAnimation[482U] = 1U;
@@ -27331,7 +27331,7 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 [sf_eml_array_bounds_check(chartInstance->S, 14436U, 46, 5, 0U,
                 (int32_T)DEF_KNOCK_LATE, 0, 4999)];
               for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 675U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
                                   chartInstance->c21_REF_RETARD[c21_i14]);
               }
 
@@ -27370,10 +27370,10 @@ static void c21_j_RETARD(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_j_is_PILOT_INJECTION_TIMING_RETARD = c21_IN_ACTION;
       chartInstance->c21_MEM_GT_KNOCK_PILOT = true;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 662U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U, (real_T)
                         chartInstance->c21_MEM_GT_KNOCK_PILOT);
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 14399U, 37, 12, 308U, (int32_T)GT_KNOCK_10, 0, 499)] =
+        (chartInstance->S, 14399U, 37, 12, 309U, (int32_T)GT_KNOCK_10, 0, 499)] =
         true;
     }
   }
@@ -27387,34 +27387,34 @@ static void c21_j_enter_atomic_lNIT(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i2;
   int32_T c21_i3;
   chartInstance->c21_MEM_GT = false;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 661U, (real_T)
                     chartInstance->c21_MEM_GT);
   (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[9] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 700U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
                       (*chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[c21_i]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[9] = 0.0;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 663U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_GAS_DU_OFFSET[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[9] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 701U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
                       (*chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET)[c21_i2]);
   }
 
   chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[9] = 0.0;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 664U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 665U,
                       chartInstance->c21_MEM_ICP_AO_KNOCK_PILOT_T_OFFSET[c21_i3]);
   }
 
   sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-    (chartInstance->S, 14377U, 159, 12, 308U, (int32_T)GT_KNOCK_10, 0, 499)] =
+    (chartInstance->S, 14377U, 159, 12, 309U, (int32_T)GT_KNOCK_10, 0, 499)] =
     false;
 }
 
@@ -27479,7 +27479,7 @@ static void c21_GAS_PILOT_GLO_BAL_CTRL_1(SFc21_ECU_baseline_SInstanceStruct
         (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         14835U, 307, 5, 0U, (int32_T)
         DEF_PILOT_FUEL_TARGET_GLO_BAL_DOI_OFFSET_MAX, 0, 4999)]);
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
                         *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
     }
     break;
@@ -27499,7 +27499,7 @@ static void c21_GAS_PILOT_GLO_BAL_CTRL_1(SFc21_ECU_baseline_SInstanceStruct
         c21_IN_INIT_GAS_PILOT_GLO_BAL_CTRL;
       INIT_PID_vR35E9EUY4DoxbW6NTV10F((uint8_T)GAS_PILOT_GLO_DU_BAL);
       *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
                         *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 14832U, 2.0, 0.0);
@@ -27548,7 +27548,7 @@ static void c21_GAS_PILOT_GLO_BAL_CTRL_1(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           14835U, 307, 5, 0U, (int32_T)
           DEF_PILOT_FUEL_TARGET_GLO_BAL_DOI_OFFSET_MAX, 0, 4999)]);
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 711U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
                           *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET);
       }
     }
@@ -27581,26 +27581,26 @@ static void c21_parameter(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_is_parameter = c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_parameter = c21_IN_def1;
       chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 1.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                         chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
       chartInstance->c21_GAS_PILOT_GLO_BAL_Measured =
         sECU_baseline_SLocalData.m_m_LSM2_AVR_PMAX;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
                         chartInstance->c21_GAS_PILOT_GLO_BAL_Measured);
       c21_get_PILOT_GLO_PMAX_TARGET(chartInstance);
       chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET =
         *chartInstance->c21_PILOT_GLO_PMAX_TARGET_address;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 656U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 657U,
                         chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET);
       chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14809U, 174, 5, 0U,
         (int32_T)DEF_PILOT_FUEL_TARGET_GLO_BAL_PMAX_TARGET_P, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 656U,
                         chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P);
       chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14809U, 251, 5, 0U,
         (int32_T)DEF_PILOT_FUEL_TARGET_GLO_BAL_PMAX_TARGET_I, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
                         chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I);
     } else {
       c21_b_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance,
@@ -27614,33 +27614,33 @@ static void c21_parameter(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_parameter = c21_IN_NO_ACTIVE_CHILD;
         chartInstance->c21_is_parameter = c21_IN_def2;
         chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 1.0;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                           chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
         chartInstance->c21_GAS_PILOT_GLO_BAL_Measured =
           sECU_baseline_SLocalData.m_m_LSM2_AVR_COC;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
                           chartInstance->c21_GAS_PILOT_GLO_BAL_Measured);
         c21_get_PILOT_GLO_COC_TARGET(chartInstance);
         chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET =
           *chartInstance->c21_PILOT_GLO_COC_TARGET_address;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 656U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 657U,
                           chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET);
         chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 14788U, 172, 5, 0U,
           (int32_T)DEF_PILOT_FUEL_TARGET_GLO_BAL_COC_TARGET_P, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 656U,
                           chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P);
         chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 14788U, 248, 5, 0U,
           (int32_T)DEF_PILOT_FUEL_TARGET_GLO_BAL_COC_TARGET_I, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 654U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 655U,
                           chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I);
       } else {
         chartInstance->c21_JITTransitionAnimation[550U] = 1U;
         chartInstance->c21_is_parameter = c21_IN_NO_ACTIVE_CHILD;
         chartInstance->c21_is_parameter = c21_IN_def3;
         chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 0.0;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                           chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
       }
     }
@@ -27703,43 +27703,43 @@ static void c21_enter_atomic_def(SFc21_ECU_baseline_SInstanceStruct
   int32_T c21_i9;
   chartInstance->c21_debug_G[0] = chartInstance->c21_PILOT_GLO_STRATEGY;
   for (c21_i = 0; c21_i < 16; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i]);
   }
 
   chartInstance->c21_debug_G[1] = chartInstance->c21_GAS_PILOT_GLO_BAL_Measured;
   for (c21_i1 = 0; c21_i1 < 16; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i1]);
   }
 
   chartInstance->c21_debug_G[2] = chartInstance->c21_GAS_PILOT_GLO_BAL_TARGET;
   for (c21_i2 = 0; c21_i2 < 16; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i2]);
   }
 
   chartInstance->c21_debug_G[3] = chartInstance->c21_GAS_PILOT_GLO_BAL_PI_P;
   for (c21_i3 = 0; c21_i3 < 16; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i3]);
   }
 
   chartInstance->c21_debug_G[4] = chartInstance->c21_GAS_PILOT_GLO_BAL_PI_I;
   for (c21_i4 = 0; c21_i4 < 16; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i4]);
   }
 
   chartInstance->c21_debug_G[5] = sECU_baseline_SLocalData.m_m_LSM2_AVR_COC;
   for (c21_i5 = 0; c21_i5 < 16; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i5]);
   }
 
   chartInstance->c21_debug_G[6] = sECU_baseline_SLocalData.m_m_LSM2_AVR_PMAX;
   for (c21_i6 = 0; c21_i6 < 16; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i6]);
   }
 
@@ -27747,7 +27747,7 @@ static void c21_enter_atomic_def(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 14787U, 263, 5, 0U, (int32_T)
     DEF_PILOT_FUEL_TARGET_GLO_BAL_COC_TARGET_P, 0, 4999)];
   for (c21_i7 = 0; c21_i7 < 16; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i7]);
   }
 
@@ -27755,7 +27755,7 @@ static void c21_enter_atomic_def(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 14787U, 327, 5, 0U, (int32_T)
     DEF_PILOT_FUEL_TARGET_GLO_BAL_COC_TARGET_I, 0, 4999)];
   for (c21_i8 = 0; c21_i8 < 16; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i8]);
   }
 
@@ -27763,7 +27763,7 @@ static void c21_enter_atomic_def(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 14787U, 391, 5, 0U, (int32_T)
     DEF_PILOT_FUEL_TARGET_GLO_BAL_PMAX_TARGET_P, 0, 4999)];
   for (c21_i9 = 0; c21_i9 < 16; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i9]);
   }
 
@@ -27771,37 +27771,37 @@ static void c21_enter_atomic_def(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 14787U, 458, 5, 0U, (int32_T)
     DEF_PILOT_FUEL_TARGET_GLO_BAL_PMAX_TARGET_I, 0, 4999)];
   for (c21_i10 = 0; c21_i10 < 16; c21_i10++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i10]);
   }
 
   chartInstance->c21_debug_G[11] = *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET;
   for (c21_i11 = 0; c21_i11 < 16; c21_i11++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i11]);
   }
 
   chartInstance->c21_debug_G[12] = chartInstance->c21_LSM2_AVR_REF;
   for (c21_i12 = 0; c21_i12 < 16; c21_i12++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i12]);
   }
 
   chartInstance->c21_debug_G[13] = sECU_baseline_SLocalData.m_m_LSM2_AVR_SOC;
   for (c21_i13 = 0; c21_i13 < 16; c21_i13++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i13]);
   }
 
   chartInstance->c21_debug_G[14] = 0.0;
   for (c21_i14 = 0; c21_i14 < 16; c21_i14++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i14]);
   }
 
   chartInstance->c21_debug_G[15] = 0.0;
   for (c21_i15 = 0; c21_i15 < 16; c21_i15++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 686U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 687U,
                       chartInstance->c21_debug_G[c21_i15]);
   }
 }
@@ -27880,10 +27880,10 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
     chartInstance->c21_is_PILOT_GLO_BAL = c21_IN_NO_ACTIVE_CHILD;
     chartInstance->c21_is_PILOT_GLO_BAL = c21_b_IN_INIT;
     chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 0.0;
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                       chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
     chartInstance->c21_PILOT_GLO_STRATEGY = 0.0;
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                       chartInstance->c21_PILOT_GLO_STRATEGY);
   } else {
     c21_guard1 = false;
@@ -27914,10 +27914,10 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
         chartInstance->c21_JITTransitionAnimation[576U] = 1U;
         chartInstance->c21_JITTransitionAnimation[552U] = 1U;
         chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 0.0;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                           chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
         chartInstance->c21_PILOT_GLO_STRATEGY = 0.0;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                           chartInstance->c21_PILOT_GLO_STRATEGY);
         chartInstance->c21_JITTransitionAnimation[560U] = 1U;
         c21_exit_internal_LOAD_GAS(chartInstance);
@@ -27965,7 +27965,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
               chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
                 [sf_eml_array_bounds_check(chartInstance->S, 14699U, 22, 5, 0U,
                 (int32_T)DEF_PILOT_FUEL_GLOBAL_DOI_BAL_IDLE_LP1, 0, 4999)];
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                                 chartInstance->c21_PILOT_GLO_STRATEGY);
               c21_guard1 = true;
             } else {
@@ -27998,7 +27998,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
                   (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                   (chartInstance->S, 14701U, 22, 5, 0U, (int32_T)
                    DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP1_LP2, 0, 4999)];
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                                   chartInstance->c21_PILOT_GLO_STRATEGY);
                 c21_guard1 = true;
               } else {
@@ -28032,7 +28032,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
                     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                     (chartInstance->S, 14686U, 22, 5, 0U, (int32_T)
                      DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP2_LP3, 0, 4999)];
-                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                                     chartInstance->c21_PILOT_GLO_STRATEGY);
                   c21_guard1 = true;
                 } else {
@@ -28055,7 +28055,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
                       (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                       (chartInstance->S, 14693U, 22, 5, 0U, (int32_T)
                        DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP3_100, 0, 4999)];
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                                       chartInstance->c21_PILOT_GLO_STRATEGY);
                     c21_guard1 = true;
                   }
@@ -28146,7 +28146,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
             chartInstance->c21_JITTransitionAnimation[564U] = 1U;
             chartInstance->c21_JITTransitionAnimation[567U] = 1U;
             chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 1.0;
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                               chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
             chartInstance->c21_is_PILOT_GLO_BAL_PRO = c21_IN_NO_ACTIVE_CHILD;
             chartInstance->c21_is_PILOT_GLO_BAL_PRO = c21_b_IN_LOAD_GAS;
@@ -28171,7 +28171,7 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
               chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
                 [sf_eml_array_bounds_check(chartInstance->S, 14802U, 22, 5, 0U,
                 (int32_T)DEF_PILOT_FUEL_GLOBAL_DOI_BAL_CHANGEOVER, 0, 4999)];
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                                 chartInstance->c21_PILOT_GLO_STRATEGY);
               chartInstance->c21_JITTransitionAnimation[560U] = 1U;
               c21_guard2 = true;
@@ -28254,10 +28254,10 @@ static void c21_PILOT_GLO_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct
     if (c21_guard3) {
       chartInstance->c21_JITTransitionAnimation[568U] = 1U;
       chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 682U,
                         chartInstance->c21_STEP_GAS_PILOT_GLO_BAL_CTRL);
       chartInstance->c21_PILOT_GLO_STRATEGY = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                         chartInstance->c21_PILOT_GLO_STRATEGY);
       c21_guard2 = true;
     }
@@ -28519,7 +28519,7 @@ static void c21_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14694U, 31, 5, 0U, (int32_T)
         DEF_PILOT_FUEL_GLOBAL_DOI_BAL_IDLE_LP1, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                         chartInstance->c21_PILOT_GLO_STRATEGY);
     }
     break;
@@ -28557,7 +28557,7 @@ static void c21_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 14705U, 33, 5, 0U,
           (int32_T)DEF_PILOT_FUEL_GLOBAL_DOI_BAL_IDLE_LP1, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                           chartInstance->c21_PILOT_GLO_STRATEGY);
       }
     }
@@ -28603,7 +28603,7 @@ static void c21_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 14706U, 31, 5, 0U,
           (int32_T)DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP1_LP2, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                           chartInstance->c21_PILOT_GLO_STRATEGY);
       }
     }
@@ -28647,7 +28647,7 @@ static void c21_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 14708U, 33, 5, 0U,
           (int32_T)DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP1_LP2, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                           chartInstance->c21_PILOT_GLO_STRATEGY);
       }
     }
@@ -28704,7 +28704,7 @@ static void c21_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14726U, 34, 5, 0U, (int32_T)
         DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP3_100, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                         chartInstance->c21_PILOT_GLO_STRATEGY);
     }
     break;
@@ -28886,7 +28886,7 @@ static void c21_DELAY3_2(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14684U, 34, 5, 0U, (int32_T)
         DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP2_LP3, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                         chartInstance->c21_PILOT_GLO_STRATEGY);
     }
   }
@@ -28933,7 +28933,7 @@ static void c21_DELAY3_5(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_PILOT_GLO_STRATEGY = (*chartInstance->c21_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 14723U, 34, 5, 0U, (int32_T)
         DEF_PILOT_FUEL_GLOBAL_DOI_BAL_LP2_LP3, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 670U,
                         chartInstance->c21_PILOT_GLO_STRATEGY);
     }
   }
@@ -29020,7 +29020,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     chartInstance->c21_is_CYL_BAL_GRU1 = c21_IN_NO_ACTIVE_CHILD;
     chartInstance->c21_is_CYL_BAL_GRU1 = c21_IN_INIT;
     chartInstance->c21_STEP_CYL_BAL_CTRL = false;
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                       chartInstance->c21_STEP_CYL_BAL_CTRL);
   } else {
     c21_guard1 = false;
@@ -29092,7 +29092,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c21_JITTransitionAnimation[603U] = 1U;
             chartInstance->c21_JITTransitionAnimation[605U] = 1U;
             chartInstance->c21_STEP_CYL_BAL_CTRL = true;
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                               chartInstance->c21_STEP_CYL_BAL_CTRL);
             chartInstance->c21_is_CYL_BAL_PRO = c21_IN_NO_ACTIVE_CHILD;
             chartInstance->c21_is_CYL_BAL_PRO = c21_IN_LOAD_GAS;
@@ -29115,10 +29115,10 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_JITTransitionAnimation[601U] = 1U;
               chartInstance->c21_JITTransitionAnimation[600U] = 1U;
               chartInstance->c21_STEP_CYL_BAL_CTRL = true;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                                 chartInstance->c21_STEP_CYL_BAL_CTRL);
               chartInstance->c21_TEMP_CYL_BAL_STRATEGY = 0.0;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                                 chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
               chartInstance->c21_JITTransitionAnimation[592U] = 1U;
               c21_guard1 = true;
@@ -29145,7 +29145,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_JITTransitionAnimation[604U] = 1U;
         chartInstance->c21_JITTransitionAnimation[602U] = 1U;
         chartInstance->c21_STEP_CYL_BAL_CTRL = false;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                           chartInstance->c21_STEP_CYL_BAL_CTRL);
         chartInstance->c21_JITTransitionAnimation[592U] = 1U;
         c21_b_exit_internal_LOAD_GAS(chartInstance);
@@ -29198,7 +29198,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_JITTransitionAnimation[610U] = 1U;
               chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
                 c21_const_ID_CYL_BAL_IDLE_LP1;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                                 chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
               c21_guard2 = true;
             } else {
@@ -29229,7 +29229,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                 chartInstance->c21_JITTransitionAnimation[613U] = 1U;
                 chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
                   c21_const_ID_CYL_BAL_LP1_LP2;
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                                   chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
                 c21_guard2 = true;
               } else {
@@ -29261,7 +29261,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                   chartInstance->c21_JITTransitionAnimation[615U] = 1U;
                   chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
                     c21_const_ID_CYL_BAL_LP2_LP3;
-                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                                     chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
                   c21_guard2 = true;
                 } else {
@@ -29282,7 +29282,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
                     chartInstance->c21_JITTransitionAnimation[617U] = 1U;
                     chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
                       DEF_CYL_BAL_LP3_100;
-                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+                    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                                       chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
                     c21_guard2 = true;
                   }
@@ -29377,7 +29377,7 @@ static void c21_CYL_BAL_PRO(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
     if (c21_guard3) {
       chartInstance->c21_JITTransitionAnimation[593U] = 1U;
       chartInstance->c21_STEP_CYL_BAL_CTRL = false;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 678U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U, (real_T)
                         chartInstance->c21_STEP_CYL_BAL_CTRL);
       c21_guard1 = true;
     }
@@ -29655,7 +29655,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_GAS = c21_IN_ACT_1_1;
         chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
           c21_const_ID_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                           chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
       }
     }
@@ -29696,7 +29696,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_GAS = c21_IN_ACT_2_1;
         chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
           c21_const_ID_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                           chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
       }
     }
@@ -29722,7 +29722,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_is_GAS = c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_GAS = c21_IN_ACT_3_1;
       chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)DEF_CYL_BAL_LP3_100;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                         chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
     }
     break;
@@ -29750,7 +29750,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_is_GAS = c21_IN_ACT_1;
       chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
         c21_const_ID_CYL_BAL_IDLE_LP1;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                         chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
     }
     break;
@@ -29792,7 +29792,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_GAS = c21_IN_ACT_2;
         chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
           c21_const_ID_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                           chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
       }
     }
@@ -29835,7 +29835,7 @@ static void c21_b_GAS(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_GAS = c21_IN_ACT_3;
         chartInstance->c21_TEMP_CYL_BAL_STRATEGY = (real_T)
           c21_const_ID_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 684U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 685U,
                           chartInstance->c21_TEMP_CYL_BAL_STRATEGY);
       }
     }
@@ -29981,7 +29981,7 @@ static void c21_ID_CYL_BAL_BLK(SFc21_ECU_baseline_SInstanceStruct *chartInstance
       [sf_eml_array_bounds_check(chartInstance->S, 15168U, 29, 5, 0U, (int32_T)
       DEF_XFER_TYPE, 0, 4999)];
     for (c21_i = 0; c21_i < 33; c21_i++) {
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                         (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i]);
     }
 
@@ -30002,7 +30002,7 @@ static void c21_ID_CYL_BAL_BLK(SFc21_ECU_baseline_SInstanceStruct *chartInstance
         [sf_eml_array_bounds_check(chartInstance->S, 15167U, 29, 5, 0U, (int32_T)
         DEF_CYL_BAL_IDLE_LP1, 0, 4999)];
       for (c21_i1 = 0; c21_i1 < 33; c21_i1++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                           (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i1]);
       }
 
@@ -30024,7 +30024,7 @@ static void c21_ID_CYL_BAL_BLK(SFc21_ECU_baseline_SInstanceStruct *chartInstance
           [sf_eml_array_bounds_check(chartInstance->S, 15159U, 29, 5, 0U,
           (int32_T)DEF_CYL_BAL_LP3_100, 0, 4999)];
         for (c21_i2 = 0; c21_i2 < 33; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                             (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i2]);
         }
 
@@ -30046,7 +30046,7 @@ static void c21_ID_CYL_BAL_BLK(SFc21_ECU_baseline_SInstanceStruct *chartInstance
             [sf_eml_array_bounds_check(chartInstance->S, 15166U, 29, 5, 0U,
             (int32_T)DEF_CYL_BAL_LP1_LP2, 0, 4999)];
           for (c21_i3 = 0; c21_i3 < 33; c21_i3++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                               (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i3]);
           }
 
@@ -30069,7 +30069,7 @@ static void c21_ID_CYL_BAL_BLK(SFc21_ECU_baseline_SInstanceStruct *chartInstance
               (chartInstance->S, 15165U, 29, 5, 0U, (int32_T)DEF_CYL_BAL_LP2_LP3,
                0, 4999)];
             for (c21_i4 = 0; c21_i4 < 33; c21_i4++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 704U,
                                 (*chartInstance->c21_REF_CYL_BAL_PARA)[c21_i4]);
             }
 
@@ -30263,61 +30263,61 @@ static void c21_enter_atomic_INIT_CYL_BAL_CTRL
   sECU_baseline_SLocalData.m_m_CTRL[c21_m_const_STEP_PID_CYL_BAL] = 0U;
   (*chartInstance->c21_ICP_AO_CYL_BAL)[0] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[1] = 0.0;
   for (c21_i1 = 0; c21_i1 < 10; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[2] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i2]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[3] = 0.0;
   for (c21_i3 = 0; c21_i3 < 10; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i3]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[4] = 0.0;
   for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i4]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[5] = 0.0;
   for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i5]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[6] = 0.0;
   for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i6]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[7] = 0.0;
   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i7]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[8] = 0.0;
   for (c21_i8 = 0; c21_i8 < 10; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i8]);
   }
 
   (*chartInstance->c21_ICP_AO_CYL_BAL)[9] = 0.0;
   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 705U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 706U,
                       (*chartInstance->c21_ICP_AO_CYL_BAL)[c21_i9]);
   }
 }
@@ -30470,7 +30470,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
       sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT =
         FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u,
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15205U, 78, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+        15205U, 78, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
         sECU_baseline_SLocalData.m_m_LAI_LOAD,
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF - (*chartInstance->c21_CPARA)
          [sf_eml_array_bounds_check(chartInstance->S, 15205U, 134, 5, 0U,
@@ -30487,7 +30487,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         [sf_eml_array_bounds_check(chartInstance->S, 15205U, 345, 5, 0U,
         (int32_T)DEF_PMAX_TARGET_OFFSET_DVT_HYST_ZONE, 0, 4999)],
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15205U, 403, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
+        15205U, 403, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
          (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15205U, 452, 5, 0U, (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)]) -
@@ -30504,7 +30504,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         (int32_T)DEF_PMAX_TARGET_OFFSET_TVT_HYST_ZONE, 0, 4999)]);
       *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT =
         sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
                         *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT);
     }
     break;
@@ -30596,7 +30596,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         c21_IN_INIT_PMAX_TARGET_OFFSET_DVT;
       sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT = 0.0;
       *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
                         *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 15214U, 1.0, 0.0);
@@ -30636,7 +30636,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT =
           FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u1,
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15205U, 78, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+          (chartInstance->S, 15205U, 78, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
           sECU_baseline_SLocalData.m_m_LAI_LOAD,
           (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF -
            (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
@@ -30653,7 +30653,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15205U, 345, 5, 0U, (int32_T)DEF_PMAX_TARGET_OFFSET_DVT_HYST_ZONE, 0,
           4999)], sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15205U, 403, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0,
+          (chartInstance->S, 15205U, 403, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0,
            89)], (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
                   (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                   (chartInstance->S, 15205U, 452, 5, 0U, (int32_T)
@@ -30672,7 +30672,7 @@ static void c21_PMAX_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
           4999)]);
         *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT =
           sECU_baseline_SLocalData.m_m_LPMAX_TARGET_OFFSET_DVT;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
                           *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT);
       }
     }
@@ -30835,7 +30835,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
       sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT =
         FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u,
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15218U, 73, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+        15218U, 73, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
         sECU_baseline_SLocalData.m_m_LAI_LOAD,
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF - (*chartInstance->c21_CPARA)
          [sf_eml_array_bounds_check(chartInstance->S, 15218U, 129, 5, 0U,
@@ -30852,7 +30852,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         [sf_eml_array_bounds_check(chartInstance->S, 15218U, 340, 5, 0U,
         (int32_T)DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE, 0, 4999)],
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15218U, 397, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
+        15218U, 397, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
          (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15218U, 446, 5, 0U, (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)]) -
@@ -30869,7 +30869,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         (int32_T)DEF_COC_TARGET_OFFSET_TVT_HYST_ZONE, 0, 4999)]);
       *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT =
         sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
                         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
     }
     break;
@@ -30960,7 +30960,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         c21_IN_INIT_COC_TARGET_OFFSET_DVT;
       sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT = 0.0;
       *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
                         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 15203U, 1.0, 0.0);
@@ -31000,7 +31000,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
         sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT =
           FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u1,
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15218U, 73, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+          (chartInstance->S, 15218U, 73, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
           sECU_baseline_SLocalData.m_m_LAI_LOAD,
           (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF -
            (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
@@ -31017,7 +31017,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15218U, 340, 5, 0U, (int32_T)DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE, 0,
           4999)], sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15218U, 397, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0,
+          (chartInstance->S, 15218U, 397, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0,
            89)], (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
                   (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                   (chartInstance->S, 15218U, 446, 5, 0U, (int32_T)
@@ -31036,7 +31036,7 @@ static void c21_COC_TARGET_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct
           4999)]);
         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT =
           sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 712U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 713U,
                           *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT);
       }
     }
@@ -31222,13 +31222,13 @@ static void c21_START(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
             }
 
             for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
                                 chartInstance->c21_SM2_AI_MEASURED[c21_i5]);
             }
 
             chartInstance->c21_LSM2_AVR_REF =
               sECU_baseline_SLocalData.m_m_LSM2_AVR_COC;
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U,
                               chartInstance->c21_LSM2_AVR_REF);
             c21_guard1 = true;
           } else {
@@ -31252,14 +31252,14 @@ static void c21_START(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               }
 
               for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
                                   chartInstance->c21_SM2_AI_MEASURED[c21_i7]);
               }
 
               c21_get_PILOT_GLO_COC_TARGET(chartInstance);
               chartInstance->c21_LSM2_AVR_REF =
                 *chartInstance->c21_PILOT_GLO_COC_TARGET_address;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U,
                                 chartInstance->c21_LSM2_AVR_REF);
               c21_guard1 = true;
             }
@@ -31337,7 +31337,7 @@ static void c21_START(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c21_JITTransitionAnimation[704U] = 1U;
               chartInstance->c21_JITTransitionAnimation[702U] = 1U;
               chartInstance->c21_PILOT_DOI_BAL_SOC_HYS = 1.0;
-              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 668U,
+              covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
                                 chartInstance->c21_PILOT_DOI_BAL_SOC_HYS);
               c21_guard3 = true;
             } else {
@@ -31420,17 +31420,17 @@ static void c21_START(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       }
 
       for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
                           chartInstance->c21_SM2_AI_MEASURED[c21_i2]);
       }
 
       c21_get_PILOT_INDI_SOC_TARGET(chartInstance);
       chartInstance->c21_LSM2_AVR_REF =
         *chartInstance->c21_PILOT_INDI_SOC_TARGET_address;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U,
                         chartInstance->c21_LSM2_AVR_REF);
       chartInstance->c21_PILOT_DOI_BAL_SOC_HYS = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 668U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 669U,
                         chartInstance->c21_PILOT_DOI_BAL_SOC_HYS);
       c21_guard2 = true;
     }
@@ -31444,13 +31444,13 @@ static void c21_START(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       }
 
       for (c21_i3 = 0; c21_i3 < 10; c21_i3++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 676U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 677U,
                           chartInstance->c21_SM2_AI_MEASURED[c21_i3]);
       }
 
       chartInstance->c21_LSM2_AVR_REF =
         sECU_baseline_SLocalData.m_m_LSM2_AVR_SOC;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 659U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 660U,
                         chartInstance->c21_LSM2_AVR_REF);
       c21_guard2 = true;
     }
@@ -31482,6 +31482,7 @@ static void c21_EFIP_DOI_CYL_BAL_CTRL_PRO2(SFc21_ECU_baseline_SInstanceStruct
   uint8_T c21_u1;
   boolean_T c21_b_covSaturation;
   boolean_T c21_b_out;
+  boolean_T c21_b_temp;
   boolean_T c21_c_out;
   boolean_T c21_covSaturation;
   boolean_T c21_out;
@@ -31547,17 +31548,17 @@ static void c21_EFIP_DOI_CYL_BAL_CTRL_PRO2(SFc21_ECU_baseline_SInstanceStruct
           15662U, 494, 5, 0U, (int32_T)DEF_DIESEL_DOI_EGT_DEV_MAX_LIM, 0, 4999)],
          *chartInstance->c21_EFIP_DOI_MIN_address,
          *chartInstance->c21_EFIP_DOI_MAX_address);
-      c21_d2 = trunc((*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[1]);
+      c21_d1 = trunc((*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[1]);
       c21_b_covSaturation = false;
-      if (c21_d2 < 128.0) {
-        if (c21_d2 >= -128.0) {
-          c21_i = (int8_T)c21_d2;
+      if (c21_d1 < 128.0) {
+        if (c21_d1 >= -128.0) {
+          c21_i = (int8_T)c21_d1;
         } else {
           c21_b_covSaturation = true;
           c21_i = MIN_int8_T;
           sf_data_saturate_error(chartInstance->S, 15662U, 588, 23);
         }
-      } else if (c21_d2 >= 128.0) {
+      } else if (c21_d1 >= 128.0) {
         c21_b_covSaturation = true;
         c21_i = MAX_int8_T;
         sf_data_saturate_error(chartInstance->S, 15662U, 588, 23);
@@ -31574,11 +31575,20 @@ static void c21_EFIP_DOI_CYL_BAL_CTRL_PRO2(SFc21_ECU_baseline_SInstanceStruct
    case c21_IN_START_EFIP_DOI_CYL_BAL_CTRL:
     covrtDecUpdateFcn(chartInstance->c21_covrtInstance, 4U, 40, 0,
                       c21_IN_START_EFIP_DOI_CYL_BAL_CTRL);
-    c21_b_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
-      732U, 0U, covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 732U, 0,
+    c21_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 732U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c21_covrtInstance, 5U,
       732U, 0U, chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL, 0.0, -1, 0U,
-      chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL == 0.0) != 0U) != 0U);
+      chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL == 0.0) != 0U);
+    if (!c21_temp) {
+      c21_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 732U,
+        1, (boolean_T)covrtRelationalopUpdateFcn
+        (chartInstance->c21_covrtInstance, 5U, 732U, 1U,
+         chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL, 2.0, -1, 0U,
+         chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL == 2.0) != 0U);
+    }
+
+    c21_b_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance, 5U,
+      732U, 0U, c21_temp != 0U);
     if (c21_b_out) {
       chartInstance->c21_JITTransitionAnimation[732U] = 1U;
       chartInstance->c21_is_EFIP_DOI_CYL_BAL_CTRL_PRO2 = c21_IN_NO_ACTIVE_CHILD;
@@ -31587,15 +31597,15 @@ static void c21_EFIP_DOI_CYL_BAL_CTRL_PRO2(SFc21_ECU_baseline_SInstanceStruct
       c21_enter_atomic_INIT_EFIP_DOI_CYL_BAL_CTRL(chartInstance);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 15665U, 2.0, 0.0);
-      c21_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 723U,
+      c21_b_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 723U,
         0, (chartInstance->c21_sfEvent == c21_event_Timer) != 0U);
-      if (c21_temp) {
-        c21_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U, 723U,
-          1, (chartInstance->c21_temporalCounter_i15 >= 2) != 0U);
+      if (c21_b_temp) {
+        c21_b_temp = covrtCondUpdateFcn(chartInstance->c21_covrtInstance, 5U,
+          723U, 1, (chartInstance->c21_temporalCounter_i15 >= 2) != 0U);
       }
 
       c21_c_out = covrtTransitionDecUpdateFcn(chartInstance->c21_covrtInstance,
-        5U, 723U, 0U, c21_temp != 0U);
+        5U, 723U, 0U, c21_b_temp != 0U);
       if (c21_c_out) {
         chartInstance->c21_JITTransitionAnimation[723U] = 1U;
         chartInstance->c21_JITTransitionAnimation[724U] = 1U;
@@ -31607,16 +31617,16 @@ static void c21_EFIP_DOI_CYL_BAL_CTRL_PRO2(SFc21_ECU_baseline_SInstanceStruct
         c21_get_EFIP_EGT_SCATTER(chartInstance);
         c21_get_EFIP_DOI_MIN(chartInstance);
         c21_get_EFIP_DOI_MAX(chartInstance);
-        c21_d1 = trunc((*chartInstance->c21_EFIP_DOI_CYL_BAL_AY)
+        c21_d2 = trunc((*chartInstance->c21_EFIP_DOI_CYL_BAL_AY)
                        [c21_const_NUM_CYL_BAL]);
-        if (c21_d1 < 256.0) {
-          if (c21_d1 >= 0.0) {
-            c21_u1 = (uint8_T)c21_d1;
+        if (c21_d2 < 256.0) {
+          if (c21_d2 >= 0.0) {
+            c21_u1 = (uint8_T)c21_d2;
           } else {
             c21_u1 = 0U;
             sf_data_saturate_error(chartInstance->S, 15662U, 132, 19);
           }
-        } else if (c21_d1 >= 256.0) {
+        } else if (c21_d2 >= 256.0) {
           c21_u1 = MAX_uint8_T;
           sf_data_saturate_error(chartInstance->S, 15662U, 132, 19);
         } else {
@@ -31691,65 +31701,64 @@ static void c21_enter_atomic_INIT_EFIP_DOI_CYL_BAL_CTRL
   INIT_PID_vR35E9EUY4DoxbW6NTV10F((uint8_T)EFIP_DOI_CYL_BAL);
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[0] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[1] = 0.0;
   for (c21_i1 = 0; c21_i1 < 10; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[2] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i2]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[3] = 0.0;
   for (c21_i3 = 0; c21_i3 < 10; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i3]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[4] = 0.0;
   for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i4]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[5] = 0.0;
   for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i5]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[6] = 0.0;
   for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i6]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[7] = 0.0;
   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i7]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[8] = 0.0;
   for (c21_i8 = 0; c21_i8 < 10; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i8]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[9] = 0.0;
   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 714U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
                       (*chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL)[c21_i9]);
   }
 
-  sECU_baseline_SLocalData.m_m_LEFIP_EFIP_DOI_STRATEGY = 0;
   sECU_baseline_SLocalData.m_m_LEFIP_EFIP_DOI_STRATEGY = 0;
 }
 
@@ -31770,7 +31779,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 42, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_BAL_MODE, 0, 4999)];
   for (c21_i = 0; c21_i < 11; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i]);
   }
 
@@ -31778,7 +31787,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 145, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_PMAX_KP, 0, 4999)];
   for (c21_i1 = 0; c21_i1 < 11; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i1]);
   }
 
@@ -31786,7 +31795,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 212, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_PMAX_KI, 0, 4999)];
   for (c21_i2 = 0; c21_i2 < 11; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i2]);
   }
 
@@ -31794,7 +31803,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 279, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_IMEP_KP, 0, 4999)];
   for (c21_i3 = 0; c21_i3 < 11; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i3]);
   }
 
@@ -31802,7 +31811,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 347, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_IMEP_KI, 0, 4999)];
   for (c21_i4 = 0; c21_i4 < 11; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i4]);
   }
 
@@ -31810,7 +31819,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 414, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_EGT_KP, 0, 4999)];
   for (c21_i5 = 0; c21_i5 < 11; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i5]);
   }
 
@@ -31818,7 +31827,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 480, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_EGT_KI, 0, 4999)];
   for (c21_i6 = 0; c21_i6 < 11; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i6]);
   }
 
@@ -31826,7 +31835,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 546, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_EGT_SCATER_KP, 0, 4999)];
   for (c21_i7 = 0; c21_i7 < 11; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i7]);
   }
 
@@ -31834,7 +31843,7 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 619, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_CYL_BAL_EGT_SCATER_KI, 0, 4999)];
   for (c21_i8 = 0; c21_i8 < 11; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i8]);
   }
 
@@ -31842,13 +31851,13 @@ static void c21_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     [sf_eml_array_bounds_check(chartInstance->S, 15936U, 694, 5, 0U, (int32_T)
     DEF_DIESEL_DOI_BAL_RAMP_MAX, 0, 4999)];
   for (c21_i9 = 0; c21_i9 < 11; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                       (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i9]);
   }
 
   *chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL =
     chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 715U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
                     *chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL);
 }
 
@@ -31926,7 +31935,7 @@ static void c21_EFIP_DOI_CYL_BAL_GRU(SFc21_ECU_baseline_SInstanceStruct
       chartInstance->c21_is_EFIP_DOI_CYL_BAL_GRU = c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_EFIP_DOI_CYL_BAL_GRU = c21_IN_INIT;
       chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                         chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
     } else {
       switch (chartInstance->c21_is_EFIP_DOI_CYL_BAL_PRO) {
@@ -31971,8 +31980,8 @@ static void c21_EFIP_DOI_CYL_BAL_GRU(SFc21_ECU_baseline_SInstanceStruct
           if (c21_e_out) {
             chartInstance->c21_JITTransitionAnimation[852U] = 1U;
             chartInstance->c21_JITTransitionAnimation[850U] = 1U;
-            chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 0.0;
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+            chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 2.0;
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                               chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
             chartInstance->c21_is_EFIP_DOI_CYL_BAL_PRO = c21_IN_NO_ACTIVE_CHILD;
             chartInstance->c21_is_EFIP_DOI_CYL_BAL_PRO =
@@ -32000,8 +32009,8 @@ static void c21_EFIP_DOI_CYL_BAL_GRU(SFc21_ECU_baseline_SInstanceStruct
           chartInstance->c21_JITTransitionAnimation[864U] = 1U;
           chartInstance->c21_JITTransitionAnimation[809U] = 1U;
           chartInstance->c21_JITTransitionAnimation[849U] = 1U;
-          chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 0.0;
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+          chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 2.0;
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                             chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
           c21_exit_internal_LOAD_EFIP_DOI(chartInstance);
           chartInstance->c21_is_EFIP_DOI_CYL_BAL_PRO = c21_IN_NO_ACTIVE_CHILD;
@@ -32057,10 +32066,10 @@ static void c21_EFIP_DOI_CYL_BAL_GRU(SFc21_ECU_baseline_SInstanceStruct
                 chartInstance->c21_JITTransitionAnimation[806U] = 1U;
                 chartInstance->c21_EFIP_DOI_STRATEGY =
                   c21_const_ID_EFIP_DOI_CYL_BAL_IDLE_LP1;
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                                   chartInstance->c21_EFIP_DOI_STRATEGY);
                 chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 1.0;
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                                   chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
                 c21_guard1 = true;
               } else {
@@ -32085,7 +32094,7 @@ static void c21_EFIP_DOI_CYL_BAL_GRU(SFc21_ECU_baseline_SInstanceStruct
                   chartInstance->c21_JITTransitionAnimation[802U] = 1U;
                   chartInstance->c21_JITTransitionAnimation[800U] = 1U;
                   chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL = 1.0;
-                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 679U,
+                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
                                     chartInstance->c21_STEP_EFIP_DOI_CYL_BAL_CTRL);
                   c21_guard1 = true;
                 }
@@ -32429,7 +32438,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_b_is_DIESEL = c21_IN_ACT_1_1;
         chartInstance->c21_EFIP_DOI_STRATEGY =
           c21_const_ID_EFIP_DOI_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                           chartInstance->c21_EFIP_DOI_STRATEGY);
       }
     }
@@ -32472,7 +32481,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_b_is_DIESEL = c21_IN_ACT_2_1;
         chartInstance->c21_EFIP_DOI_STRATEGY =
           c21_const_ID_EFIP_DOI_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                           chartInstance->c21_EFIP_DOI_STRATEGY);
       }
     }
@@ -32500,7 +32509,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_b_is_DIESEL = c21_IN_ACT_3_1;
       chartInstance->c21_EFIP_DOI_STRATEGY =
         c21_const_ID_EFIP_DOI_CYL_BAL_LP3_100;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                         chartInstance->c21_EFIP_DOI_STRATEGY);
     }
     break;
@@ -32529,7 +32538,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_b_is_DIESEL = c21_IN_ACT_1;
       chartInstance->c21_EFIP_DOI_STRATEGY =
         c21_const_ID_EFIP_DOI_CYL_BAL_IDLE_LP1;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                         chartInstance->c21_EFIP_DOI_STRATEGY);
     }
     break;
@@ -32573,7 +32582,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_b_is_DIESEL = c21_IN_ACT_2;
         chartInstance->c21_EFIP_DOI_STRATEGY =
           c21_const_ID_EFIP_DOI_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                           chartInstance->c21_EFIP_DOI_STRATEGY);
       }
     }
@@ -32618,7 +32627,7 @@ static void c21_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_b_is_DIESEL = c21_IN_ACT_3;
         chartInstance->c21_EFIP_DOI_STRATEGY =
           c21_const_ID_EFIP_DOI_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
                           chartInstance->c21_EFIP_DOI_STRATEGY);
       }
     }
@@ -32771,7 +32780,7 @@ static void c21_ID_CYL_BAL_BLK1(SFc21_ECU_baseline_SInstanceStruct
       (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
       15937U, 36, 5, 0U, (int32_T)DEF_DIESEL_DOI_BAL_IDLE_LP1, 0, 4999)];
     for (c21_i = 0; c21_i < 11; c21_i++) {
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                         (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i]);
     }
 
@@ -32792,7 +32801,7 @@ static void c21_ID_CYL_BAL_BLK1(SFc21_ECU_baseline_SInstanceStruct
         (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15944U, 36, 5, 0U, (int32_T)DEF_DIESEL_DOI_BAL_LP3_100, 0, 4999)];
       for (c21_i1 = 0; c21_i1 < 11; c21_i1++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                           (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i1]);
       }
 
@@ -32814,7 +32823,7 @@ static void c21_ID_CYL_BAL_BLK1(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15909U, 36, 5, 0U, (int32_T)DEF_DIESEL_DOI_BAL_LP1_LP2, 0, 4999)];
         for (c21_i2 = 0; c21_i2 < 11; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                             (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)[c21_i2]);
         }
 
@@ -32837,7 +32846,7 @@ static void c21_ID_CYL_BAL_BLK1(SFc21_ECU_baseline_SInstanceStruct
             (chartInstance->S, 15908U, 36, 5, 0U, (int32_T)
              DEF_DIESEL_DOI_BAL_LP2_LP3, 0, 4999)];
           for (c21_i3 = 0; c21_i3 < 11; c21_i3++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
                               (*chartInstance->c21_REF_DIESEL_DOI_BAL_PARA)
                               [c21_i3]);
           }
@@ -33088,61 +33097,61 @@ static void c21_enter_atomic_INIT_EFIP_TIMING_CYL_BAL_CTRL
   INIT_PID_vR35E9EUY4DoxbW6NTV10F((uint8_T)EFIP_TIMING_CYL_BAL);
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[0] = 0.0;
   for (c21_i = 0; c21_i < 10; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[1] = 0.0;
   for (c21_i1 = 0; c21_i1 < 10; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i1]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[2] = 0.0;
   for (c21_i2 = 0; c21_i2 < 10; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i2]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[3] = 0.0;
   for (c21_i3 = 0; c21_i3 < 10; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i3]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[4] = 0.0;
   for (c21_i4 = 0; c21_i4 < 10; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i4]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[5] = 0.0;
   for (c21_i5 = 0; c21_i5 < 10; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i5]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[6] = 0.0;
   for (c21_i6 = 0; c21_i6 < 10; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i6]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[7] = 0.0;
   for (c21_i7 = 0; c21_i7 < 10; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i7]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[8] = 0.0;
   for (c21_i8 = 0; c21_i8 < 10; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i8]);
   }
 
   (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[9] = 0.0;
   for (c21_i9 = 0; c21_i9 < 10; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 716U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
                       (*chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL)[c21_i9]);
   }
 
@@ -33168,7 +33177,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 45, 5, 0U, (int32_T)DEF_DIESEL_TIMING_BAL_MODE, 0, 4999)];
   for (c21_i = 0; c21_i < 13; c21_i++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i]);
   }
 
@@ -33176,7 +33185,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 154, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_PMAX_KP, 0, 4999)];
   for (c21_i1 = 0; c21_i1 < 13; c21_i1++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i1]);
   }
 
@@ -33184,7 +33193,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 227, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_PMAX_KI, 0, 4999)];
   for (c21_i2 = 0; c21_i2 < 13; c21_i2++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i2]);
   }
 
@@ -33192,7 +33201,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 300, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_IMEP_KP, 0, 4999)];
   for (c21_i3 = 0; c21_i3 < 13; c21_i3++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i3]);
   }
 
@@ -33200,7 +33209,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 374, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_IMEP_KI, 0, 4999)];
   for (c21_i4 = 0; c21_i4 < 13; c21_i4++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i4]);
   }
 
@@ -33208,7 +33217,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 447, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_EGT_KP, 0, 4999)];
   for (c21_i5 = 0; c21_i5 < 13; c21_i5++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i5]);
   }
 
@@ -33216,7 +33225,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 519, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_EGT_KI, 0, 4999)];
   for (c21_i6 = 0; c21_i6 < 13; c21_i6++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i6]);
   }
 
@@ -33225,7 +33234,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     15820U, 591, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_EGT_SCATER_KP, 0,
     4999)];
   for (c21_i7 = 0; c21_i7 < 13; c21_i7++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i7]);
   }
 
@@ -33234,7 +33243,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     15820U, 670, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_EGT_SCATER_KI, 0,
     4999)];
   for (c21_i8 = 0; c21_i8 < 13; c21_i8++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i8]);
   }
 
@@ -33242,7 +33251,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 750, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_COC_KP, 0, 4999)];
   for (c21_i9 = 0; c21_i9 < 13; c21_i9++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i9]);
   }
 
@@ -33250,7 +33259,7 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 823, 5, 0U, (int32_T)DEF_DIESEL_TIMING_CYL_BAL_COC_KI, 0, 4999)];
   for (c21_i10 = 0; c21_i10 < 13; c21_i10++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i10]);
   }
 
@@ -33258,13 +33267,13 @@ static void c21_b_enter_atomic_INIT_PAGE(SFc21_ECU_baseline_SInstanceStruct
     (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
     15820U, 898, 5, 0U, (int32_T)DEF_DIESEL_TIMING_BAL_RAMP_MAX, 0, 4999)];
   for (c21_i11 = 0; c21_i11 < 13; c21_i11++) {
-    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+    covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                       (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i11]);
   }
 
   *chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL =
     chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL;
-  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 717U,
+  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 718U,
                     *chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL);
 }
 
@@ -33342,7 +33351,7 @@ static void c21_EFIP_TIMING_CYL_BAL_GRU1(SFc21_ECU_baseline_SInstanceStruct
       chartInstance->c21_is_EFIP_TIMING_CYL_BAL_GRU1 = c21_IN_NO_ACTIVE_CHILD;
       chartInstance->c21_is_EFIP_TIMING_CYL_BAL_GRU1 = c21_IN_INIT;
       chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                         chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
     } else {
       switch (chartInstance->c21_is_EFIP_TIMING_CYL_BAL_PRO) {
@@ -33389,7 +33398,7 @@ static void c21_EFIP_TIMING_CYL_BAL_GRU1(SFc21_ECU_baseline_SInstanceStruct
             chartInstance->c21_JITTransitionAnimation[768U] = 1U;
             chartInstance->c21_JITTransitionAnimation[794U] = 1U;
             chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 0.0;
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                               chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
             chartInstance->c21_is_EFIP_TIMING_CYL_BAL_PRO =
               c21_IN_NO_ACTIVE_CHILD;
@@ -33419,7 +33428,7 @@ static void c21_EFIP_TIMING_CYL_BAL_GRU1(SFc21_ECU_baseline_SInstanceStruct
           chartInstance->c21_JITTransitionAnimation[771U] = 1U;
           chartInstance->c21_JITTransitionAnimation[789U] = 1U;
           chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 0.0;
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                             chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
           c21_exit_internal_LOAD_EFIP_TIMING(chartInstance);
           chartInstance->c21_is_EFIP_TIMING_CYL_BAL_PRO = c21_IN_NO_ACTIVE_CHILD;
@@ -33475,10 +33484,10 @@ static void c21_EFIP_TIMING_CYL_BAL_GRU1(SFc21_ECU_baseline_SInstanceStruct
                 chartInstance->c21_JITTransitionAnimation[727U] = 1U;
                 chartInstance->c21_EFIP_TIMING_STRATEGY =
                   c21_const_ID_EFIP_TIMING_CYL_BAL_IDLE_LP1;
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                                   chartInstance->c21_EFIP_TIMING_STRATEGY);
                 chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 1.0;
-                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+                covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                                   chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
                 c21_guard1 = true;
               } else {
@@ -33503,7 +33512,7 @@ static void c21_EFIP_TIMING_CYL_BAL_GRU1(SFc21_ECU_baseline_SInstanceStruct
                   chartInstance->c21_JITTransitionAnimation[729U] = 1U;
                   chartInstance->c21_JITTransitionAnimation[730U] = 1U;
                   chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL = 1.0;
-                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 680U,
+                  covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 681U,
                                     chartInstance->c21_STEP_EFIP_TIMING_CYL_BAL_CTRL);
                   c21_guard1 = true;
                 }
@@ -33849,7 +33858,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_DIESEL = c21_IN_ACT_1_1;
         chartInstance->c21_EFIP_TIMING_STRATEGY =
           c21_const_ID_EFIP_TIMING_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                           chartInstance->c21_EFIP_TIMING_STRATEGY);
       }
     }
@@ -33892,7 +33901,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_DIESEL = c21_IN_ACT_2_1;
         chartInstance->c21_EFIP_TIMING_STRATEGY =
           c21_const_ID_EFIP_TIMING_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                           chartInstance->c21_EFIP_TIMING_STRATEGY);
       }
     }
@@ -33920,7 +33929,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_is_DIESEL = c21_IN_ACT_3_1;
       chartInstance->c21_EFIP_TIMING_STRATEGY =
         c21_const_ID_EFIP_TIMING_CYL_BAL_LP3_100;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                         chartInstance->c21_EFIP_TIMING_STRATEGY);
     }
     break;
@@ -33949,7 +33958,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c21_is_DIESEL = c21_IN_ACT_1;
       chartInstance->c21_EFIP_TIMING_STRATEGY =
         c21_const_ID_EFIP_TIMING_CYL_BAL_IDLE_LP1;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                         chartInstance->c21_EFIP_TIMING_STRATEGY);
     }
     break;
@@ -33993,7 +34002,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_DIESEL = c21_IN_ACT_2;
         chartInstance->c21_EFIP_TIMING_STRATEGY =
           c21_const_ID_EFIP_TIMING_CYL_BAL_LP1_LP2;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                           chartInstance->c21_EFIP_TIMING_STRATEGY);
       }
     }
@@ -34038,7 +34047,7 @@ static void c21_b_DIESEL(SFc21_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c21_is_DIESEL = c21_IN_ACT_3;
         chartInstance->c21_EFIP_TIMING_STRATEGY =
           c21_const_ID_EFIP_TIMING_CYL_BAL_LP2_LP3;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 653U,
                           chartInstance->c21_EFIP_TIMING_STRATEGY);
       }
     }
@@ -34191,7 +34200,7 @@ static void c21_ID_CYL_BAL_BLK2(SFc21_ECU_baseline_SInstanceStruct
       (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
       15751U, 39, 5, 0U, (int32_T)DEF_DIESEL_TIMING_BAL_IDLE_LP1, 0, 4999)];
     for (c21_i = 0; c21_i < 13; c21_i++) {
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                         (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)[c21_i]);
     }
 
@@ -34212,7 +34221,7 @@ static void c21_ID_CYL_BAL_BLK2(SFc21_ECU_baseline_SInstanceStruct
         (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15783U, 39, 5, 0U, (int32_T)DEF_DIESEL_TIMING_BAL_LP3_100, 0, 4999)];
       for (c21_i1 = 0; c21_i1 < 13; c21_i1++) {
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                           (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)
                           [c21_i1]);
       }
@@ -34235,7 +34244,7 @@ static void c21_ID_CYL_BAL_BLK2(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15750U, 39, 5, 0U, (int32_T)DEF_DIESEL_TIMING_BAL_LP1_LP2, 0, 4999)];
         for (c21_i2 = 0; c21_i2 < 13; c21_i2++) {
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                             (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)
                             [c21_i2]);
         }
@@ -34259,7 +34268,7 @@ static void c21_ID_CYL_BAL_BLK2(SFc21_ECU_baseline_SInstanceStruct
             (chartInstance->S, 15790U, 39, 5, 0U, (int32_T)
              DEF_DIESEL_TIMING_BAL_LP2_LP3, 0, 4999)];
           for (c21_i3 = 0; c21_i3 < 13; c21_i3++) {
-            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 719U,
+            covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
                               (*chartInstance->c21_REF_DIESEL_TIMING_BAL_PARA)
                               [c21_i3]);
           }
@@ -34401,7 +34410,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
       sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D =
         FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u,
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15978U, 75, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+        15978U, 75, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
         sECU_baseline_SLocalData.m_m_LAI_LOAD,
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF - (*chartInstance->c21_CPARA)
          [sf_eml_array_bounds_check(chartInstance->S, 15978U, 131, 5, 0U,
@@ -34418,7 +34427,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
         [sf_eml_array_bounds_check(chartInstance->S, 15978U, 341, 5, 0U,
         (int32_T)DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE_D, 0, 4999)],
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15978U, 400, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
+        15978U, 400, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
          (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15978U, 449, 5, 0U, (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)]) -
@@ -34433,7 +34442,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
         (int32_T)DEF_DVT_ACT_RANGE, 0, 4999)], 0.0);
       *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D =
         sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U,
                         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D);
     }
     break;
@@ -34507,7 +34516,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
         c21_IN_INIT_COC_TARGET_OFFSET_DVT_D;
       sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D = 0.0;
       *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U,
                         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 15995U, 1.0, 0.0);
@@ -34547,7 +34556,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
         sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D =
           FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u1,
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15978U, 75, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+          (chartInstance->S, 15978U, 75, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
           sECU_baseline_SLocalData.m_m_LAI_LOAD,
           (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF -
            (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
@@ -34564,7 +34573,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15978U, 341, 5, 0U, (int32_T)DEF_COC_TARGET_OFFSET_DVT_HYST_ZONE_D, 0,
           4999)], sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15978U, 400, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0,
+          (chartInstance->S, 15978U, 400, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0,
            89)], (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
                   (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                   (chartInstance->S, 15978U, 449, 5, 0U, (int32_T)
@@ -34580,7 +34589,7 @@ static void c21_COC_TARGET_OFFSET_DVT_D_PRO(SFc21_ECU_baseline_SInstanceStruct
           15978U, 620, 5, 0U, (int32_T)DEF_DVT_ACT_RANGE, 0, 4999)], 0.0);
         *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D =
           sECU_baseline_SLocalData.m_m_LCOC_TARGET_OFFSET_DVT_D;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 722U,
                           *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D);
       }
     }
@@ -34694,7 +34703,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
       sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT =
         FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u,
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15996U, 76, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+        15996U, 76, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
         sECU_baseline_SLocalData.m_m_LAI_LOAD,
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF - (*chartInstance->c21_CPARA)
          [sf_eml_array_bounds_check(chartInstance->S, 15996U, 132, 5, 0U,
@@ -34711,7 +34720,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
         [sf_eml_array_bounds_check(chartInstance->S, 15996U, 342, 5, 0U,
         (int32_T)DEF_DIESEL_TIMING_OFFSET_DVT, 0, 4999)],
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        15996U, 393, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
+        15996U, 393, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0, 89)],
         (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
          (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         15996U, 442, 5, 0U, (int32_T)DEF_AI_DVT_HYSTERESIS, 0, 4999)]) -
@@ -34726,7 +34735,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
         (int32_T)DEF_DVT_ACT_RANGE, 0, 4999)], 0.0);
       *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT =
         sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
                         *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
     }
     break;
@@ -34781,7 +34790,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
         c21_IN_INIT_DIESEL_TIMING_OFFSET_DVT;
       sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT = 0.0;
       *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT = 0.0;
-      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
+      covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
                         *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
     } else {
       sf_temporal_value_range_check_min(chartInstance->S, 15998U, 1.0, 0.0);
@@ -34821,7 +34830,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
         sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT =
           FUNC_DVT_OFFSET_vR35E9EUY4DoxbW6NTV10F(c21_u1,
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15996U, 76, 3, 143U, (int32_T)DO_DVT_VALVE, 0, 89)],
+          (chartInstance->S, 15996U, 76, 3, 144U, (int32_T)DO_DVT_VALVE, 0, 89)],
           sECU_baseline_SLocalData.m_m_LAI_LOAD,
           (sECU_baseline_SLocalData.m_m_LLOAD_DVT_OFF -
            (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
@@ -34838,7 +34847,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
           (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           15996U, 342, 5, 0U, (int32_T)DEF_DIESEL_TIMING_OFFSET_DVT, 0, 4999)],
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 15996U, 393, 3, 143U, (int32_T)DO_DVT_VALVE_2, 0,
+          (chartInstance->S, 15996U, 393, 3, 144U, (int32_T)DO_DVT_VALVE_2, 0,
            89)], (sECU_baseline_SLocalData.m_m_LLOAD_DVT_HALF -
                   (*chartInstance->c21_CPARA)[sf_eml_array_bounds_check
                   (chartInstance->S, 15996U, 442, 5, 0U, (int32_T)
@@ -34854,7 +34863,7 @@ static void c21_DIESEL_TIMING_OFFSET_DVT_PRO(SFc21_ECU_baseline_SInstanceStruct 
           15996U, 613, 5, 0U, (int32_T)DEF_DVT_ACT_RANGE, 0, 4999)], 0.0);
         *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT =
           sECU_baseline_SLocalData.m_m_LDIESEL_TIMING_OFFSET_DVT;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 720U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 721U,
                           *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT);
       }
     }
@@ -34962,7 +34971,7 @@ static void c21_broadcast_Timer_c21_ECU_baseline_S
         chartInstance->c21_JITTransitionAnimation[9U] = 1U;
         chartInstance->c21_JITTransitionAnimation[10U] = 1U;
         *chartInstance->c21_KNOCK_COR = 2.5;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 709U,
                           *chartInstance->c21_KNOCK_COR);
         c21_guard1 = true;
       } else {
@@ -34978,7 +34987,7 @@ static void c21_broadcast_Timer_c21_ECU_baseline_S
           chartInstance->c21_JITTransitionAnimation[11U] = 1U;
           chartInstance->c21_JITTransitionAnimation[13U] = 1U;
           *chartInstance->c21_KNOCK_COR = 1.0;
-          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 708U,
+          covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 709U,
                             *chartInstance->c21_KNOCK_COR);
           c21_guard1 = true;
         }
@@ -35046,14 +35055,14 @@ static void c21_broadcast_Timer_c21_ECU_baseline_S
         chartInstance->c21_JITTransitionAnimation[219U] = 1U;
         chartInstance->c21_JITTransitionAnimation[212U] = 1U;
         *chartInstance->c21_OUT_LIMIT_PILOT_RAMP = 10000.0;
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
                           *chartInstance->c21_OUT_LIMIT_PILOT_RAMP);
       } else {
         chartInstance->c21_JITTransitionAnimation[211U] = 1U;
         *chartInstance->c21_OUT_LIMIT_PILOT_RAMP = (*chartInstance->c21_CPARA)
           [sf_eml_array_bounds_check(chartInstance->S, 13659U, 23, 5, 0U,
           (int32_T)DEF_PILOT_TIME_RAMP_ADVANCE_MAX, 0, 4999)];
-        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 702U,
+        covrtSigUpdateFcn(chartInstance->c21_covrtInstance, 703U,
                           *chartInstance->c21_OUT_LIMIT_PILOT_RAMP);
       }
 
@@ -36574,6 +36583,12 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
   *c21_mxData = NULL;
   *c21_isValueTooBig = 0U;
   switch (c21_ssIdNumber) {
+   case 16002U:
+    c21_d = *chartInstance->c21_AI_ENGINE_SPEED;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d, 0, 0U, 0U, 0U, 0),
+                  false);
+    break;
+
    case 2873U:
     sf_mex_assign(c21_mxData, sf_mex_create("mxData",
       *chartInstance->c21_CYL_BAL_AY, 0, 0U, 1U, 0U, 1, 7), false);
@@ -36692,8 +36707,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 11952U:
-    c21_d = *chartInstance->c21_OUT_LIMIT_PILOT_RAMP;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d, 0, 0U, 0U, 0U, 0),
+    c21_d1 = *chartInstance->c21_OUT_LIMIT_PILOT_RAMP;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d1, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36717,8 +36732,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 7981U:
-    c21_d1 = *chartInstance->c21_SOC_CYL_BAL_CORR;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d1, 0, 0U, 0U, 0U, 0),
+    c21_d2 = *chartInstance->c21_SOC_CYL_BAL_CORR;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d2, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36815,8 +36830,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 4473U:
-    c21_d2 = *chartInstance->c21_ICP_AO_LOAD_SOGAV_DU;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d2, 0, 0U, 0U, 0U, 0),
+    c21_d3 = *chartInstance->c21_ICP_AO_LOAD_SOGAV_DU;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d3, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36874,8 +36889,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 7979U:
-    c21_d3 = *chartInstance->c21_REF_LIMIT_DOI_BAL;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d3, 0, 0U, 0U, 0U, 0),
+    c21_d4 = *chartInstance->c21_REF_LIMIT_DOI_BAL;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d4, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36903,8 +36918,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 12950U:
-    c21_d4 = *chartInstance->c21_KNOCK_COR;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d4, 0, 0U, 0U, 0U, 0),
+    c21_d5 = *chartInstance->c21_KNOCK_COR;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d5, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36929,8 +36944,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 14643U:
-    c21_d5 = *chartInstance->c21_REF_LIMIT_TIME_BAL;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d5, 0, 0U, 0U, 0U, 0),
+    c21_d6 = *chartInstance->c21_REF_LIMIT_TIME_BAL;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d6, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -36965,8 +36980,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 14846U:
-    c21_d6 = *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d6, 0, 0U, 0U, 0U, 0),
+    c21_d7 = *chartInstance->c21_GAS_PILOT_GLO_BAL_OFFSET;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d7, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -37027,14 +37042,14 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 15196U:
-    c21_d7 = *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d7, 0, 0U, 0U, 0U, 0),
+    c21_d8 = *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d8, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
    case 15197U:
-    c21_d8 = *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d8, 0, 0U, 0U, 0U, 0),
+    c21_d9 = *chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d9, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -37112,8 +37127,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 15958U:
-    c21_d9 = *chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d9, 0, 0U, 0U, 0U, 0),
+    c21_d10 = *chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d10, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -37163,8 +37178,8 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 15966U:
-    c21_d10 = *chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d10, 0, 0U, 0U, 0U, 0),
+    c21_d11 = *chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL;
+    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d11, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
@@ -37215,19 +37230,13 @@ static void c21_chart_data_browse_helper(SFc21_ECU_baseline_SInstanceStruct
     break;
 
    case 15999U:
-    c21_d11 = *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT;
-    sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d11, 0, 0U, 0U, 0U, 0),
-                  false);
-    break;
-
-   case 16000U:
-    c21_d12 = *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D;
+    c21_d12 = *chartInstance->c21_OUT_DIESEL_TIMING_OFFSET_DVT;
     sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d12, 0, 0U, 0U, 0U, 0),
                   false);
     break;
 
-   case 16001U:
-    c21_d13 = *chartInstance->c21_AI_ENGINE_SPEED;
+   case 16000U:
+    c21_d13 = *chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D;
     sf_mex_assign(c21_mxData, sf_mex_create("mxData", &c21_d13, 0, 0U, 0U, 0U, 0),
                   false);
     break;
@@ -37758,10 +37767,12 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
   chartInstance->c21_covrtInstance = (CovrtStateflowInstance *)
     sfrtGetCovrtInstance(chartInstance->S);
   chartInstance->c21_fEmlrtCtx = (void *)sfrtGetEmlrtCtx(chartInstance->S);
-  chartInstance->c21_CYL_BAL_AY = (real_T (*)[7])ssGetInputPortSignal_wrapper
+  chartInstance->c21_AI_ENGINE_SPEED = (real_T *)ssGetInputPortSignal_wrapper
     (chartInstance->S, 0);
+  chartInstance->c21_CYL_BAL_AY = (real_T (*)[7])ssGetInputPortSignal_wrapper
+    (chartInstance->S, 1);
   chartInstance->c21_DI_CYL_BAL_SF = (boolean_T (*)[10])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 1);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 2);
   chartInstance->c21_ICP_AO_KNOCK_GAS_DU_OFFSET = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 1);
   chartInstance->c21_ICP_AO_KNOCK_PILOT_T_OFFSET = (real_T (*)[10])
@@ -37769,13 +37780,13 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
   chartInstance->c21_OUT_LIMIT_PILOT_RAMP = (real_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 3);
   chartInstance->c21_SM2_AI_CYL_BAL = (real_T (*)[10])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 2);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 3);
   chartInstance->c21_SOC_CYL_BAL_CORR = (real_T *)ssGetInputPortSignal_wrapper
-    (chartInstance->S, 3);
-  chartInstance->c21_SM2_AI_SOC = (real_T (*)[10])ssGetInputPortSignal_wrapper
     (chartInstance->S, 4);
-  chartInstance->c21_SM2_AI_COC = (real_T (*)[10])ssGetInputPortSignal_wrapper
+  chartInstance->c21_SM2_AI_SOC = (real_T (*)[10])ssGetInputPortSignal_wrapper
     (chartInstance->S, 5);
+  chartInstance->c21_SM2_AI_COC = (real_T (*)[10])ssGetInputPortSignal_wrapper
+    (chartInstance->S, 6);
   chartInstance->c21_REF_CYL_BAL_PARA = (real_T (*)[33])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 4);
   chartInstance->c21_ICP_AO_LOAD_SOGAV_DU = (real_T *)
@@ -37783,13 +37794,13 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
   chartInstance->c21_ICP_AO_CYL_BAL = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 6);
   chartInstance->c21_ICP_AI_KNOCK_INTENSITY = (real_T (*)[10])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 6);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 7);
   chartInstance->c21_REF_LIMIT_DOI_BAL = (real_T *)ssGetOutputPortSignal_wrapper
     (chartInstance->S, 7);
   chartInstance->c21_ICP_AO_SOC_CYL_BAL = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 8);
   chartInstance->c21_ICP_AI_KNOCK_INTENSITY1 = (real_T (*)[10])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 7);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 8);
   chartInstance->c21_KNOCK_COR = (real_T *)ssGetOutputPortSignal_wrapper
     (chartInstance->S, 9);
   chartInstance->c21_ICP_AO_COC_CYL_BAL = (real_T (*)[10])
@@ -37803,19 +37814,19 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
   chartInstance->c21_OUT_PMAX_TARGET_OFFSET_DVT = (real_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 14);
   chartInstance->c21_EFIP_DOI_CYL_BAL_AY = (real_T (*)[7])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 8);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 9);
   chartInstance->c21_ICP_AO_EFIP_DOI_CYL_BAL = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 15);
   chartInstance->c21_EFIP_DOI_SM2_AI_CYL_BAL = (real_T (*)[10])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 9);
+    ssGetInputPortSignal_wrapper(chartInstance->S, 10);
   chartInstance->c21_OUT_STEP_EFIP_DOI_CYL_BAL_CTRL = (real_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 16);
   chartInstance->c21_ICP_AO_EFIP_TIMING_CYL_BAL = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 17);
   chartInstance->c21_EFIP_TIMING_CYL_BAL_AY = (real_T (*)[7])
-    ssGetInputPortSignal_wrapper(chartInstance->S, 10);
-  chartInstance->c21_EFIP_TIMING_SM2_AI_CYL_BAL = (real_T (*)[10])
     ssGetInputPortSignal_wrapper(chartInstance->S, 11);
+  chartInstance->c21_EFIP_TIMING_SM2_AI_CYL_BAL = (real_T (*)[10])
+    ssGetInputPortSignal_wrapper(chartInstance->S, 12);
   chartInstance->c21_OUT_STEP_EFIP_TIMING_CYL_BAL_CTRL = (real_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 18);
   chartInstance->c21_REF_DIESEL_DOI_BAL_PARA = (real_T (*)[11])
@@ -37826,8 +37837,6 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
     ssGetOutputPortSignal_wrapper(chartInstance->S, 21);
   chartInstance->c21_OUT_COC_TARGET_OFFSET_DVT_D = (real_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 22);
-  chartInstance->c21_AI_ENGINE_SPEED = (real_T *)ssGetInputPortSignal_wrapper
-    (chartInstance->S, 12);
   chartInstance->c21_dsmdiag_EFIP_DOI_MAX = (boolean_T)
     ssGetDSMBlockDiagnosticsEnabled_wrapper(chartInstance->S, 0, "EFIP_DOI_MAX");
   chartInstance->c21_dsmdiag_EFIP_DOI_MIN = (boolean_T)
@@ -37870,10 +37879,10 @@ static void init_simulink_io_address(SFc21_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c21_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(3184815013U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(2697363927U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(4102425595U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2777232835U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(2387023178U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(580436348U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(2550777064U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2529389742U);
 }
 
 mxArray *sf_c21_ECU_baseline_S_third_party_uses_info(void)
@@ -37975,7 +37984,7 @@ static const mxArray *sf_get_sim_state_info_c21_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sxtwKVH9dhmom0yiM0hnHJD";
+  return "s4cx7UpioZ8K24KkPQ7PAhF";
 }
 
 static void sf_opaque_initialize_c21_ECU_baseline_S(void *chartInstanceVar)
@@ -38078,194 +38087,187 @@ static void mdlProcessParameters_c21_ECU_baseline_S(SimStruct *S)
 const char* sf_c21_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [182] = {
-    "eNrtfXtwW9d95iUl62nLsuNXHNmmHcuRN6WLF0mQfhHCg4IJAlgCZKnYnmuIuCJRgwCDe6GHtzt",
-    "lm0niZDeZbLtt7E4703QSNdtRUkVVUtlJbcm2LNEiKW+y9mZnMrtNNpPJ7LYb969tt2m7577wuM",
-    "Tj4lyAOrj8pCHBC9yDc77vd853fud3HpfrCU9w5N8e8nPhyFZuG3ndQX56OfXfDdp1T8WP+v5W7",
-    "jHt+jd2c9xsPi3MCblE8ejRzAmutX+54kI8VUgtiFzr/3KpBWFSEPPZopTJ58K5o3nzaTO5o0JB",
-    "yM2SL1jMF6SW8hUzC8VsJvd8qJiblXMWf20+MzufmM8Xs+mD5AtT6Vgue7JevotFKU5yDGQKwqw",
-    "UEoS0NF/IF+fmQ9nUXGMWCtJx/7ww+7xYXGiZK1GQEsVFGao4UcxKmcWsEDwhzIZzopQiLIhN8C",
-    "aklCT4pROtkSzjFRN66vzCYjaTypnnej4lJoRFUjskYWoxTX7HihJhz1Ta2flUQToozKeOCWIk8",
-    "7ySez4nmMo9I5K7j2RyKSlfyKSywYWsX/42k3jjWYJxgjSJbKs2IngPFoTU84v5TE5qsUEkQoTn",
-    "YC51JCsEhCPFuRbzTQifLMqtYTojHBcKrdn3qD9/TCik5oRYrrUyKzYKnlAqZaktmUwrZRaE6VT",
-    "BN0vqriikW9MN0ujERIpURyFJvqaltIJCcVhMFjLHSN1oVevCcvOn0rriglr7Raq0Sr7BY0LL9a",
-    "qUb2g2509ls2JraZP5xYhwTMgq+QdSUooirZp/C4lFMZNO5kntkNWmRcUq5jKkJWhp/flcOmO+V",
-    "h4zpFI6tijppEwkzyzIzUBIE5pLRS99UbN2VBSl/IKfSE4gEjGZ3/q04ZwkFI6mZgXTfUwhlREF",
-    "UmClXrWYbzojyg2JpCYsSQpK09+gtkGqpJx4tJgLHM8Xnicct9qZlbmSW0JrqYX0HBFmSVBELkh",
-    "q93QqWzRZ5gVxjrQfUj2mRKKyreVL0srthyrxbGp2XkjLPWcmK0wQnSVfYNbEotzl+wjaYxnpZE",
-    "AQZwuZRbMtqUgEnXS6MkvJk4vCVO75XP54LlTILyQ0z6tBvRIEohqpQi6TmztIuvDCyRApvLlSF",
-    "4RPJhV1b9XJkXlOSdnUEblujAk50hvKWGWvITVLWlUwR1xkUiAraROZF4gTkxMzokQ66pNqV6/2",
-    "e7L/foj86P771hr++60V/vte7XrW5eSD/in+SEoUCKsCn+BK3+eo+L4bTYwHzKTj1qUr56e/Hqh",
-    "I31MjX67iVb5/tOL+nb3V9+8x5Nerv1f1b/333GTId6vhe7ZpHN77a79I7/nza+O/tfxn/3zrse",
-    "m/NeI3lqdnXXl6yvZ7l2tp/KVj26f7USXVPrZO2MzUjzsN9UO+Fk9Ix8enDw2n5xfyC46TmQnHf",
-    "O7QUwHl+1661ri8PzCUV3+/T/bdSKNWNKIwG05r4zj5OlVUxxfy93sryrutCR87K+oXx33wpKX0",
-    "/7Iyaoavuwx8yddjvgQfD0diSX4sEuMP+iJ8LBRKBJOV9fu64XrJHK5aOhH2x3lfjPfH/Lz/cEQ",
-    "Gtr7dXjdcZ0+NGttvLVx7DLj2VODSMTGB5+Fro7TtVcMTDIXjfCAWLgFjAdfSx1Vc8Sa47jbgut",
-    "uAKxmeCEfHGKyH505ZxTcejfnHeVlEAlOacjCE7zvm8H3EgO8jRnyqQCYrATKB7+S3TLW72wz4b",
-    "ivji8R8AT4RG/NNEwMyg+vh163qfoJJ3R9fNqX7Ow245Gu1IvpjkxxDeL65aqp9fdiAR76OTSWV",
-    "zjnpmxwL6i2LD0wnWcI3eo1aP+ri4wPM4Ft60hy+fQZ8+zR8gXAwEYzo3Vu1CZmw38xlan2U8UU",
-    "IsKQm/pO+iTgzdjPZ7mr12zKu+IRvpl7DY8JuJv2uew347tXwJZLB+DqPkvcnJ1nxl39VxTfTBN",
-    "/9Bnz3r8NX7VlqENmx49vmxjl7DTjln8lgqAQr7pv0MdHuXPTjHBmPppdypdRhsWEnN/04pwKXV",
-    "hlL0BjSE3P+5C0GfLdo+NR+QDMbQ+1r6WX6+EgZFzFbsN1+8o5RS7hMxhNq2ask+4nkpC8ZHDvM",
-    "sYOLM6kftfyRSrmvhMaEvf5phVo/1scfJ4SUWCzo0+NM4PuluXZ2hwHfHTXxxcN8mJH62G5ccUZ",
-    "w/VM74+Gqo8wErp+9ZsqfutmAS76OyIGRQJg/FPRNH+bH2bDTNet4IuGxQ0lW8Hx5xRSeGw145O",
-    "tIYsLF+6YnedIxM9NfvX9qXfpaeLYZ8MjXE8EJfizJCI7v049DVBzlODcTeP7LKWq/rwqPInQM+",
-    "UdXTlGP+2VcjeYkmMD3jjl89xnw3VcLn2FOggl8K/TzSRX4VGThqGw+psYl3G+ba3cfMuD7UCU+",
-    "IvHBGT4ZVMOJbOD6H98ypY83GXDdpOGaCQUn+VDEN8YKnj9fNWWn2w145Gu18ukhGnka6dDhBCu",
-    "4/pF+vF/2aasHxkzg+sjr1PNichxD8WlZGud/85SleJM211c5fckGrrut2Unx1VnC8/lT1Doh49",
-    "FmhoLJqcmoEpRnBddXXqPWcxnXZDAw5U+GY1FW8PyJOTy7DHh2lfCQMXyAoXiSyXFirXGvMkwM8",
-    "xNBX2KK2IkNPCbX6dVqR8pcVsUqPX0Oi4l69yq9jqu4OjUvZ9FeD9HP9zSaW2UGn9McvnsM+O6p",
-    "wld7bpUJfP+4Qr0uRcG3PshZMiAT7e57p+j1UcanOVAyJibwJC9T64g8UAyUG1oixJKO3E0/zpJ",
-    "xlVGVhyRM2Ovf08fXlNnUGg48E/biVk3Fc7cbcMnXaXmDLj/WJhx91uyj5U+zbi0j8il5h5fA19",
-    "5JxAS+X5wZtY4vHJUXr/nGgnx8MsZ7eaeLGXzZ16njvGV8CYPTKMNkA9/SU8vU/lUZX2nFLx/y+",
-    "ZP6wl8m8D27TL3udx0+zXJOjh183Jllav+xAl8sSvCFo8lgNBFOHubHJqdYwffWMvW8f037DTFS",
-    "L7e/015cXkbsdazNuJyM2Ou8imu+CS6XAZerCpc2EaaO1uRl2rwvMO2L+oO8vMxZW9+s9A3M6Oe",
-    "bbbanixFcv2wzLjcjuLZdbS8uDyO4Qm3GNcCIXn6mzbgGGbHXxavU689r9wMONnCttdlew6z4kS",
-    "vU6wXKuOTDxBYESTvhiglcF1faUA+rApBs1MOfrJjal/OAAdcDVbhqB1d5J0P+x/RqG9qbPvYm4",
-    "xpG/Enud1ap1/1WxE0CJWgHI+NM4PrKKnW8f729qkfcTOA7u2qq3T1owPdgtZ7U3NWoe/5M4Dxn",
-    "DudHDTg/Wm3HmruK9QEOE/ry49U2xE+U+F5FjI+d+MnS7661If5VrTMuluJfL6+1oR+sNYmq9hX",
-    "M4PzKWht0p+ZkuNwemYm3L33NHM6HDDgfampPxuLub621o/+vnDdxMoHr6lob5kvW1VNFUJloh3",
-    "+31obxRJXd2KiPH73W9n6CqXkSr7lzDPYb8O034c8ENI+GCZwj19qgn/VOS2mnfj7QlnlnmvUcB",
-    "GfNCWcmcGVft6IvNSeaWcC1FFq2gss4wcwOrqeWrcTNak6cM4Hr2WXqdUVlXNUT5ky0rzOW5pNr",
-    "TpQzYa+zbcXFjM4vvW5p/Ya+P++poLJJQOvROHbq49JFc/j6DPj6GuHTdhEw0d7eWqZeH1utI0N",
-    "s6MelDtlrajLKBD7uHXu3N5P4utV++roi6+3Ny4a99rxjb30ctze+pXGbt7eIvfVSX89nXU+cbO",
-    "jJb9q8f/ste7c37rM210ttnelzTfB93IDv45X4TC4wZcKe37W5fv6VzdvjmzZvj2+2q/9zsdE//",
-    "LJdeNxstK9/tnn923rV3v7KDVftPT7Q1uNbb28eNtrbiM3rY6hd9hpgw15jV+0dP4nbXD8+ZW98",
-    "+v4X6+1tkA39+Ky99ZH7d/bWE33fUrP6WOv8XUO8y8HG+Mzm+rjWLv0YZkM/fmBz/Xjf5v7IthV",
-    "722/7ir3tt3PF3v7WGfpz/wm+qg2eTOilyX2rtZ5TU7JX6bEg7dx/ZRHXuRXq86+09a1s6MVfmq",
-    "tvuw04dqs4lGe+jvkS7Ojf+RXq50wQPAoUJnBcXLHi51a1Gybay09WrOw7bbgRmgl82j5oSj+3a",
-    "lMbE/Xv8Cr1c+Ur8LCzH2Fu1VY6tzS/aov+Z2lx1R56bfK8gFrnssr2qNqYxdJ44iurVvy3mgcF",
-    "MIHrrKV95Q0PCGAC37lVK+d+NjwYgAl831mlfv6RvA+LgKv78GomdPEvV63s01Xx1bQiI/3Xjy2",
-    "dG1PzQAcm6uVPzfVnOwy4dlTYjQkcP7PULxP7MFLP/s4SDj8zOL64Zg9/73fXrOxbrHnQCRPt5e",
-    "U1K+PbhgecMIHvD9asnENdC1+bz1G1iO+P1qzsE1bGhxUg2RknariajXtrPWeL4FIPGmBqPLJmx",
-    "W9veMAOE/b62poVv7bhwTpM4DN5rk69cXLVgTosrUu7auncmZoH6jDR3v57e3ExUw9/bC9dXPrf",
-    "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",
+  const char* encStrCodegen [175] = {
+    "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",
+    "8Kt/p92G0z4fRsCN8P4d8KvQD+VTE4xjnwRt4A2/gDbxhHoN8Kvop4jfoG3gDb+ANcQjiEORTkU",
+    "+FfiCfingcvKGfgjfwBt7AG+YxyKfC3xC/Qd/AG3gDb+ANcci45FOj0zNB/9R0KNQvKzrd78NAn",
+    "w8jIeRTkU9FPhXxOOJx9FPwBt7AG3jDPAbzGPgb4jfoG3gDb+ANvCEOQT51p/Opg57Ter8J9/2N",
+    "fOo8O8+dy2Tj57hFNr+0mDHa493fO6+6D3lV6C+D57k4zZuRjnb1OeqfNJX7ZB/9DUxH/DP+qYj",
+    "3SO9vhKf7fBjxOaavT7SVn+jCR3t5M393Dvj+HW3l+tUzYeKd5Ps/+83+33/M9P0X9g93/vsDxv",
+    "XvKH8rl/6RUJBzuVTHaCBK84Ik8ZeFWJmt1So1/d1V/b28cFVu+67x7tJimtn+rmlYMd5NVwq8L",
+    "FbKOZmvydveTQvly/JKDzvdNQDfAcOjzeUOT/YvN2n8T+N/on//+NZEZ/9Qr+MrChTP07xnpSYs",
+    "P3NilZdL/KUZablaE9d4WXjilLScrQrlrEb3mWsK36eePHWyeK3Mr4qFkwW1tCSJxZOnPnriWdP",
+    "7yn+Fk6ee/mX+Wc8qf81zSfDUy2JZlEW+JL4kFD0vrghljyh7RMmjjMWXLws15c1L1zxiuVqXPc",
+    "KaUHaiYTMzM/5I1Ke1Ly+uCjW9RZeEAl+XBI8iq55qrVIVavI1zyn2qlCoy4LnCaVuofZRj/YzH",
+    "l5pY6PdmqVPqW0uihJ/qSQUT3vyFQ+/VhGLGj5ZUKIPBYewwq+JldqT2yB42jAIZfUnOEGpluNl",
+    "Tq3l1JMenzcQCCjt1T/taKLa9tNHjuj2rg7Qw6hJD9VrxXVlYblUeXGmUKzN5Bu8a26QkjIV2aC",
+    "gGFPCqHbMQ4xfd5jqVa/VmUPNgn516/eMzXJfgM506MwdIXs6c3yyv/3/k0ln1Ot8jS9Lotp8D1",
+    "/QXsSyM73bFwiFA1r3/mQ6FV/gTp8+zaVjefb5z+g9vVoTCkJRkDy8p1ApF0fUhmlfWGvDr6lzn",
+    "pTSBjYfW0wYbTjtUTVCXFV68ZrenwslviYqilNZ1i/VH3vSUy3xBeVzM1VK05cVOdK+WeIleTsO",
+    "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",
     ""
   };
 
-  static char newstr [13545] = "";
+  static char newstr [13017] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 182; i++) {
+  for (i = 0; i < 175; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -38276,10 +38278,10 @@ static void mdlSetWorkWidths_c21_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c21_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(1693407006U));
-  ssSetChecksum1(S,(1271901966U));
-  ssSetChecksum2(S,(4272605569U));
-  ssSetChecksum3(S,(3981866514U));
+  ssSetChecksum0(S,(3703463690U));
+  ssSetChecksum1(S,(2617914938U));
+  ssSetChecksum2(S,(523598769U));
+  ssSetChecksum3(S,(1124658978U));
 }
 
 static void mdlRTW_c21_ECU_baseline_S(SimStruct *S)

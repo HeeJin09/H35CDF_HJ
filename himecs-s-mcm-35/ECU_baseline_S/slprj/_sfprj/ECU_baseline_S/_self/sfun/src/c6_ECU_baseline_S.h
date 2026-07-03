@@ -235,7 +235,6 @@ typedef struct {
   real_T (*c6_CREF)[600];
   real_T (*c6_CMIN)[100];
   real_T (*c6_CMAX)[100];
-  real_T (*c6_DDEBUG)[30];
   real_T *c6_FSM_MODE;
   uint8_T *c6_CPILOT_BUILDUP;
   real_T *c6_MEM_GASRATIO;

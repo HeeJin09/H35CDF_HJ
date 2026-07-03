@@ -5,6 +5,7 @@
     <Object Type="File">IoHwInfo.var</Object>
     <Object Type="File">IoFramework.var</Object>
     <Object Type="File" Private="true">IoFramework.typ</Object>
+    <Object Type="File">_IOFramework.st</Object>
     <Object Type="Program" Language="IEC">IoBinding</Object>
     <Object Type="Program" Language="IEC">AdapterPre</Object>
     <Object Type="Program" Language="IEC">AdapterPost</Object>

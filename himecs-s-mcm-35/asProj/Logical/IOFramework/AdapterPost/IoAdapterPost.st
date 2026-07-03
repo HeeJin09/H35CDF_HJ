@@ -48,6 +48,7 @@ PROGRAM _CYCLIC
     END_IF;
 
     IF AdapterPostRun THEN
+        _AdapterUpdateRange;
         _AdapterPost;
     END_IF;
 

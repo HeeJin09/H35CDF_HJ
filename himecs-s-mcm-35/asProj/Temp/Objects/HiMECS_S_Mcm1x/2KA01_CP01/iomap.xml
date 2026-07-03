@@ -15222,8 +15222,9 @@
 <Prod Device="SS1.IF1.ST1" DPName="iDiWb_0_Value" Kind="io"/>
 <Cons Device="TC#2-CPYDEV" DPName="::gstrAcmIoIcn.astrAcm_DiWb[0].abValue" Kind="pv"/>
 </LN>
-<LN ID="%IO.SS1.IF1.ST1.iDiWb_0_Value_1/2" Type="OCTET" NrElements="2">
-<Prod Device="SS1.IF1.ST1" DPName="iDiWb_0_Value_1" Kind="io"/>
+<LN ID="%IO.SS1.IF1.ST1.iDiWb_0_Wb/2" Type="OCTET" NrElements="2">
+<Prod Device="SS1.IF1.ST1" DPName="iDiWb_0_Wb" Kind="io"/>
+<Cons Device="TC#2-CPYDEV" DPName="::gstrAcmIoIcn.astrAcm_DiWb[0].abWireBreak" Kind="pv"/>
 </LN>
 <LN ID="%IO.SS1.IF1.ST1.iDiWb_0_Sc/2" Type="OCTET" NrElements="2">
 <Prod Device="SS1.IF1.ST1" DPName="iDiWb_0_Sc" Kind="io"/>
@@ -15417,7 +15418,7 @@
 <Prod Device="SS1.IF1.ST1" DPName="usiAcmPwrLinkNodeNo" Kind="io"/>
 <Cons Device="TC#3-CPYDEV" DPName="::usiAcmPowerLinkNodeNo" Kind="pv"/>
 </LN>
-<LN ID="%QO.SS1.IF1.ST1.AcmModbuscom/1000" Type="OCTET" NrElements="1000">
+<LN ID="%QO.SS1.IF1.ST1.AcmModbuscom/1490" Type="OCTET" NrElements="1490">
 <Prod Device="TC#4-CPYDEV" DPName="::AcmMod" Kind="pv"/>
 <Cons Device="SS1.IF1.ST1" DPName="AcmModbuscom" Kind="io"/>
 </LN>
@@ -15496,6 +15497,10 @@
 <LN ID="%IO.SS1.IF1.ST1.iAcmipif3/16" Type="OCTET" NrElements="16">
 <Prod Device="SS1.IF1.ST1" DPName="iAcmipif3" Kind="io"/>
 <Cons Device="TC#4-CPYDEV" DPName="::IP_ACM_IF3" Kind="pv"/>
+</LN>
+<LN ID="%QO.SS1.IF1.ST1.AcmAoIfParameter/80" Type="OCTET" NrElements="80">
+<Prod Device="TC#2-CPYDEV" DPName="::adAcmAoIfParameterIcn" Kind="pv"/>
+<Cons Device="SS1.IF1.ST1" DPName="AcmAoIfParameter" Kind="io"/>
 </LN>
 <LN ID="%IX.SS1.IF1.ST2.ModuleOk" Type="BOOL">
 <Prod Device="SS1.IF1.ST2" DPName="ModuleOk" Kind="io"/>
@@ -16635,5 +16640,13 @@
 <LN ID="::EsmMbusM:auiPlcDateTime/12" Type="OCTET" NrElements="12">
 <Prod Device="TC#2-CPYDEV" DPName="::SetPlcTime:auiPlcDateTime" Kind="pv"/>
 <Cons Device="TC#2-CPYDEV" DPName="::EsmMbusM:auiPlcDateTime" Kind="pv"/>
+</LN>
+<LN ID="::SetPlcTime:bEsmTimeSetDone/1" Type="BOOL">
+<Prod Device="TC#2-CPYDEV" DPName="::EsmMbusM:EsmMbusImage.EsmTimeUpdated" Kind="pv"/>
+<Cons Device="TC#2-CPYDEV" DPName="::SetPlcTime:bEsmTimeSetDone" Kind="pv"/>
+</LN>
+<LN ID="::bEsmSerialLink/1" Type="BOOL">
+<Prod Device="TC#2-CPYDEV" DPName="::EsmMbusM:EsmMbus.Status.Online" Kind="pv"/>
+<Cons Device="TC#2-CPYDEV" DPName="::bEsmSerialLink" Kind="pv"/>
 </LN>
 </Links></IO>

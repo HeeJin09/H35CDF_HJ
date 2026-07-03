@@ -119,7 +119,7 @@ static void initialize_c66_ECU_baseline_S(SFc66_ECU_baseline_SInstanceStruct
     *chartInstance->c66_OUT_PULSE = false;
   }
 
-  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 653U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 654U, (real_T)
                     *chartInstance->c66_OUT_PULSE);
 }
 
@@ -179,7 +179,7 @@ static void mdl_setup_runtime_resources_c66_ECU_baseline_S
     &chartInstance->c66_mlFcnLineNumber, &chartInstance->c66_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c66_covrtInstance, 3U, 1U, 3U,
-    1934U);
+    1944U);
   covrtChartInitFcn(chartInstance->c66_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c66_covrtInstance, 0U, 2U, true, false, false,
                     0U, &c66_decisionTxtStartIdx, &c66_decisionTxtEndIdx);
@@ -248,11 +248,11 @@ static void sf_gateway_c66_ECU_baseline_S(SFc66_ECU_baseline_SInstanceStruct
   chartInstance->c66_JITTransitionAnimation[1] = 0U;
   chartInstance->c66_JITTransitionAnimation[2] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
-  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 652U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 653U, (real_T)
                     *chartInstance->c66_IN_EXCEPTION);
-  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 652U,
                     *chartInstance->c66_IN_PULSE_DUR);
-  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 650U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 651U, (real_T)
                     *chartInstance->c66_IN_REDGE);
   if (chartInstance->c66_temporalCounter_i1 < MAX_uint32_T) {
     chartInstance->c66_temporalCounter_i1++;
@@ -265,7 +265,7 @@ static void sf_gateway_c66_ECU_baseline_S(SFc66_ECU_baseline_SInstanceStruct
     chartInstance->c66_JITTransitionAnimation[0U] = 1U;
     chartInstance->c66_is_gen_pulse = c66_IN_INIT;
     *chartInstance->c66_OUT_PULSE = false;
-    covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 654U, (real_T)
                       *chartInstance->c66_OUT_PULSE);
   } else {
     switch (chartInstance->c66_is_gen_pulse) {
@@ -291,7 +291,7 @@ static void sf_gateway_c66_ECU_baseline_S(SFc66_ECU_baseline_SInstanceStruct
         chartInstance->c66_is_gen_pulse = c66_IN_WAIT;
         chartInstance->c66_temporalCounter_i1 = 0U;
         *chartInstance->c66_OUT_PULSE = true;
-        covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 653U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 654U, (real_T)
                           *chartInstance->c66_OUT_PULSE);
       }
       break;
@@ -315,7 +315,7 @@ static void sf_gateway_c66_ECU_baseline_S(SFc66_ECU_baseline_SInstanceStruct
         chartInstance->c66_is_gen_pulse = c66_IN_NO_ACTIVE_CHILD;
         chartInstance->c66_is_gen_pulse = c66_IN_INIT;
         *chartInstance->c66_OUT_PULSE = false;
-        covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 653U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c66_covrtInstance, 654U, (real_T)
                           *chartInstance->c66_OUT_PULSE);
       }
       break;
@@ -624,10 +624,10 @@ static void init_simulink_io_address(SFc66_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c66_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(4280208581U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(4262854488U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3418565893U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2450394854U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(2068737973U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(316556197U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3237784421U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(1212867184U);
 }
 
 mxArray *sf_c66_ECU_baseline_S_third_party_uses_info(void)
@@ -683,7 +683,7 @@ static const mxArray *sf_get_sim_state_info_c66_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sQ2ZVE8r9h5WJIyGPjqAxu";
+  return "sD5iLQxxT76hRg0MkjxsqBD";
 }
 
 static void sf_opaque_initialize_c66_ECU_baseline_S(void *chartInstanceVar)
@@ -786,47 +786,44 @@ static void mdlProcessParameters_c66_ECU_baseline_S(SimStruct *S)
 const char* sf_c66_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [35] = {
-    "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",
-    "f4MLxNtQPLzx9YV/7tn8Ds/VDiw==",
+  const char* encStrCodegen [32] = {
+    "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",
+    "lP+RvFmSju",
     ""
   };
 
-  static char newstr [2505] = "";
+  static char newstr [2261] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 35; i++) {
+  for (i = 0; i < 32; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -837,10 +834,10 @@ static void mdlSetWorkWidths_c66_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c66_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(2012463713U));
-  ssSetChecksum1(S,(2694462471U));
-  ssSetChecksum2(S,(2189869453U));
-  ssSetChecksum3(S,(1717622697U));
+  ssSetChecksum0(S,(294710111U));
+  ssSetChecksum1(S,(3268581324U));
+  ssSetChecksum2(S,(1644477277U));
+  ssSetChecksum3(S,(2051481619U));
 }
 
 static void mdlRTW_c66_ECU_baseline_S(SimStruct *S)

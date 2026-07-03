@@ -14,13 +14,6 @@
       IsTestPoint  0\
     }\
     ChartData {\
-      Name         "is_EX_VVT_CTRL_RPO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "EX_VVT_CTRL_RPO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
       Name         "is_IN_VVT_CTRL_RPO"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -46,6 +39,13 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "EVC_DU_MIN_BLK"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_EX_VVT_CTRL_RPO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "EX_VVT_CTRL_RPO"\
       SrcLocation  ""\
     }\
     ChartData {\

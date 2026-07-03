@@ -3943,7 +3943,7 @@
     <Channel ID="iDi_6_Value" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iDi_ModuleFail" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iDiWb_0_Value" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
-    <Channel ID="iDiWb_0_Value_1" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
+    <Channel ID="iDiWb_0_Wb" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iDiWb_0_Sc" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iDiWb_ModuleFail" Description="" Direction="IN" Type="OCTET[2]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iAo_0_Value" Description="" Direction="OUT" Type="OCTET[16]" ArConfig="CalcAddress" CrossLink="true" />
@@ -3992,7 +3992,7 @@
     <Channel ID="bPs3300ModFail" Description="" Direction="IN" Type="BOOL" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="usiAcmPwrLinkNodeSw" Description="" Direction="IN" Type="USINT" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="usiAcmPwrLinkNodeNo" Description="" Direction="IN" Type="USINT" ArConfig="CalcAddress" CrossLink="true" />
-    <Channel ID="AcmModbuscom" Description="" Direction="OUT" Type="OCTET[1000]" ArConfig="CalcAddress" CrossLink="true" />
+    <Channel ID="AcmModbuscom" Description="" Direction="OUT" Type="OCTET[1490]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="SLAVE_ID_485" Description="" Direction="OUT" Type="USINT" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="BAUDRATE_485" Description="" Direction="OUT" Type="USINT" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="DB_485" Description="" Direction="OUT" Type="USINT" ArConfig="CalcAddress" CrossLink="true" />
@@ -4012,6 +4012,7 @@
     <Channel ID="ScrMod" Description="" Direction="IN" Type="OCTET[40]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iAcmipif2" Description="" Direction="IN" Type="OCTET[16]" ArConfig="CalcAddress" CrossLink="true" />
     <Channel ID="iAcmipif3" Description="" Direction="IN" Type="OCTET[16]" ArConfig="CalcAddress" CrossLink="true" />
+    <Channel ID="AcmAoIfParameter" Description="" Direction="OUT" Type="OCTET[80]" ArConfig="CalcAddress" CrossLink="true" />
   </Module>
   <Module ID="SS1.IF1.ST2" Hardware="X20BC0083" HardwareModuleName="2KA19_BC01" ModuleID="66">
     <Channel ID="ModuleOk" Description="Module status (1 = module present)" FromVersion="C2.87" Ext="/OK" Address="0" Direction="IN" Type="BOOL" Sig_St_Bool="1" />

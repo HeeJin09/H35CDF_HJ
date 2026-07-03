@@ -20517,7 +20517,7 @@
     <Parameter ID="InputFilter" Value="level 8" />
     <Parameter ID="InputLimitation" Value="off" />
     <Parameter ID="UpperLimit" Value="32767" Type="INT" />
-    <Parameter ID="LowerLimit" Value="-2048" Type="INT" />
+    <Parameter ID="LowerLimit" Value="-8192" Type="INT" />
     <Parameter ID="ChannelType01" Value="4 to 20mA" />
     <Parameter ID="ChannelType02" Value="4 to 20mA" />
     <Parameter ID="ChannelType03" Value="4 to 20mA" />
@@ -20537,7 +20537,7 @@
     <Parameter ID="InputFilter" Value="level 32" />
     <Parameter ID="InputLimitation" Value="off" />
     <Parameter ID="UpperLimit" Value="32767" Type="INT" />
-    <Parameter ID="LowerLimit" Value="-2048" Type="INT" />
+    <Parameter ID="LowerLimit" Value="-8192" Type="INT" />
     <Parameter ID="ChannelType01" Value="4 to 20mA" />
     <Parameter ID="ChannelType02" Value="4 to 20mA" />
     <Parameter ID="ChannelType03" Value="4 to 20mA" />
@@ -20686,6 +20686,7 @@
     <Parameter ID="EPL_Chained" Value="off" />
     <Parameter ID="EPL_PReqDataInPResMN" Value="off" />
     <Parameter ID="SyncMode" Value="SoC" />
+    <Parameter ID="AddNodeID1" Value="5" Type="UDINT" />
     <Channel ID="bAcmPowerLinkStatus1">
       <Parameter ID="Ext" Value="/DYNAMIC" />
       <Parameter ID="Address" Value="0x0001A080" Type="UDINT" />
@@ -20836,7 +20837,7 @@
       <Parameter ID="Type" Value="OCTET" />
       <Parameter ID="NrElements" Value="2" Type="UDINT" />
     </Channel>
-    <Channel ID="iDiWb_0_Value_1">
+    <Channel ID="iDiWb_0_Wb">
       <Parameter ID="Ext" Value="/DYNAMIC" />
       <Parameter ID="Address" Value="0x000F2000" Type="UDINT" />
       <Parameter ID="Direction" Value="IN" />
@@ -21179,7 +21180,7 @@
       <Parameter ID="Address" Value="0x00102040" Type="UDINT" />
       <Parameter ID="Direction" Value="OUT" />
       <Parameter ID="Type" Value="OCTET" />
-      <Parameter ID="NrElements" Value="1000" Type="UDINT" />
+      <Parameter ID="NrElements" Value="1490" Type="UDINT" />
     </Channel>
     <Channel ID="SLAVE_ID_485">
       <Parameter ID="Ext" Value="/DYNAMIC" />
@@ -21299,6 +21300,13 @@
       <Parameter ID="Direction" Value="IN" />
       <Parameter ID="Type" Value="OCTET" />
       <Parameter ID="NrElements" Value="16" Type="UDINT" />
+    </Channel>
+    <Channel ID="AcmAoIfParameter">
+      <Parameter ID="Ext" Value="/DYNAMIC" />
+      <Parameter ID="Address" Value="0x00122040" Type="UDINT" />
+      <Parameter ID="Direction" Value="OUT" />
+      <Parameter ID="Type" Value="OCTET" />
+      <Parameter ID="NrElements" Value="80" Type="UDINT" />
     </Channel>
   </Module>
   <Module ID="SS1.IF1.ST2" Hardware="X20BC0083">
@@ -21499,12 +21507,11 @@
   <Module ID="SS1.IF1.ST4.IF1.ST3.CC" Hardware="Stream1xRS4xx" />
   <Module ID="SS1.IF1.ST4.IF1.ST3.IF1" Hardware="X20CS1030">
     <Parameter ID="ActivateDevice" Value="on" />
-    <Parameter ID="Baudrate" Value="57600" Type="UDINT" />
+    <Parameter ID="Baudrate" Value="19200" Type="UDINT" />
     <Parameter ID="Parity" Value="E" />
     <Parameter ID="DataBits" Value="8" Type="UDINT" />
     <Parameter ID="StopBits" Value="1" Type="UDINT" />
-    <Parameter ID="DeviceType" Value="RS422" />
-    <Parameter ID="SwHandshakeActivate" Value="off" />
+    <Parameter ID="DeviceType" Value="RS485" />
     <Parameter ID="LowerThreshold" Value="512" Type="UINT" />
     <Parameter ID="UpperThreshold" Value="1024" Type="UINT" />
     <Parameter ID="ReceiveIdleTime" Value="4" Type="UDINT" />

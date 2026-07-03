@@ -7,5 +7,6 @@
     <File Description="Local variables" Private="true">IcnAcmTx.var</File>
     <File>_IcnTxAcmDO.st</File>
     <File>_IcnTxAcmAO.st</File>
+    <File>_IcnTxAcmAoParameter.st</File>
   </Files>
 </Program>

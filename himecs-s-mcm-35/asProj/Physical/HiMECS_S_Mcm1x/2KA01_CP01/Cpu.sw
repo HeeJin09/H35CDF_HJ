@@ -103,11 +103,11 @@
       <LibraryObject Name="Counter" Source="Libraries.Counter.lby" Memory="UserROM" Language="IEC" Debugging="true"/>
       <LibraryObject Name="ArCan" Source="Libraries.ArCan.lby" Memory="UserROM" Language="binary" Debugging="true"/>
       <LibraryObject Name="AsBrStr" Source="Libraries.AsBrStr.lby" Memory="UserROM" Language="binary" Debugging="true"/>
-      <LibraryObject Name="J1939" Source="Libraries.J1939.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
-      <LibraryObject Name="IoCore" Source="Libraries.IoCore.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
-      <LibraryObject Name="MbusRTU" Source="Libraries.MbusRTU.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
       <LibraryObject Name="DRV_mbus" Source="Libraries.DRV_mbus.lby" Memory="UserROM" Language="binary" Debugging="true"/>
       <LibraryObject Name="dvframe" Source="Libraries.dvframe.lby" Memory="UserROM" Language="binary" Debugging="true"/>
       <LibraryObject Name="DataObj" Source="Libraries.DataObj.lby" Memory="UserROM" Language="binary" Debugging="true"/>
+      <LibraryObject Name="J1939" Source="Libraries.J1939.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
+      <LibraryObject Name="IoCore" Source="Libraries.IoCore.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
+      <LibraryObject Name="MbusRTU" Source="Libraries.MbusRTU.lby" Memory="UserROM" Language="Binary" Debugging="true"/>
    </Libraries>
 </SwConfiguration>

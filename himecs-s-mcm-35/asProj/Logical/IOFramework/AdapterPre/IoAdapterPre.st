@@ -40,7 +40,7 @@ PROGRAM _INIT
     IoAdapter.Mode.PhysicalOutputPermit := TRUE;
     IoAdapter.Mode.HilsOutputPermit     := TRUE;
     IoAdapter.Mode.OtsOutputPermit      := TRUE;
-    IoAdapter.Mode.LegacyChkForceEnable := TRUE;
+	IoAdapter.Mode.LegacyChkForceEnable := TRUE;
 
     IoAdapter.Status.State        := IO_ADAPTER_INIT;
     IoAdapter.Status.Ready        := FALSE;

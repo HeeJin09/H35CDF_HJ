@@ -45,8 +45,8 @@
   <Operation Delete="MbusRTU.br"/>
   <Operation Delete="J1939.br"/>
   <Operation Delete="DRV_mbus.br"/>
-  <Operation Delete="dvframe.br"/>
   <Operation Delete="ArCan.br"/>
+  <Operation Delete="dvframe.br"/>
   <Operation Delete="AsIecCon.br"/>
   <Operation Delete="MpAlarmX.br"/>
   <Operation Delete="MpFile.br"/>
@@ -89,8 +89,8 @@
   <Operation Download="AsIORTI.br" Memory="UserROM"/>
   <Operation Download="AsBrMath.br" Memory="UserROM"/>
   <Operation Download="AsIecCon.br" Memory="UserROM"/>
-  <Operation Download="ArCan.br" Memory="UserROM"/>
   <Operation Download="dvframe.br" Memory="UserROM"/>
+  <Operation Download="ArCan.br" Memory="UserROM"/>
   <Operation Download="DRV_mbus.br" Memory="UserROM"/>
   <Operation Download="J1939.br" Memory="UserROM"/>
   <Operation Download="MbusRTU.br" Memory="UserROM"/>

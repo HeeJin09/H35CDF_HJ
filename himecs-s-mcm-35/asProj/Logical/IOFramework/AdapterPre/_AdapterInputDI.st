@@ -83,7 +83,24 @@ ACTION _AdapterInputDI:
 
 	ELSIF OtsEnable THEN
 		Source := IO_SRC_OTS;
-		(* OTS mapping hook. *)
+		CASE Domain OF
+			IO_DOMAIN_MCM:
+				BoolValue := gstrMcmIoOTS.astrMcm_Di[ModuleIndex].abValue[ChannelIndex];
+
+			IO_DOMAIN_ACM:
+				IF Family = IO_FAMILY_DI THEN
+					BoolValue := gstrAcmIoOTS.astrAcm_Di[ModuleIndex].abValue[ChannelIndex];
+				ELSIF Family = IO_FAMILY_DIWB THEN
+					BoolValue := gstrAcmIoOTS.astrAcm_DiWb[ModuleIndex].abValue[ChannelIndex];
+				END_IF;
+
+			IO_DOMAIN_ESM:
+				IF Family = IO_FAMILY_DI THEN
+					BoolValue := gstrEsmIoOTS.astrEsm_Di[ModuleIndex].abValue[ChannelIndex];
+				ELSIF Family = IO_FAMILY_DIWB THEN
+					BoolValue := gstrEsmIoOTS.astrEsm_DiWb[ModuleIndex].abValue[ChannelIndex];
+				END_IF;
+		END_CASE;
 
 	ELSE
 		Source := IO_SRC_PHYSICAL;
@@ -140,6 +157,7 @@ ACTION _AdapterInputDI:
 
 	IF (Source = IO_SRC_HILS) OR (Source = IO_SRC_OTS) THEN
 		ModuleFail := TRUE;
+		WireBreak := FALSE;
 	END_IF;
 
 	(********************************************************************

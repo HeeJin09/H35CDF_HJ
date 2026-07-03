@@ -29,8 +29,6 @@ extern void utFree(void*);
 /* Type Definitions */
 
 /* Named Constants */
-#define c94_IN_INIT_EX_VVT_CTRL        (1U)
-#define c94_IN_START_EX_VVT_CTRL       (2U)
 #define c94_IN_INIT_IN_VVT_CTRL        (1U)
 #define c94_IN_START_IN_VVT_CTRL       (2U)
 #define c94_IN_VVT_INIT                (1U)
@@ -40,6 +38,8 @@ extern void utFree(void*);
 #define c94_IN_START_IVC_DU_MIN        (2U)
 #define c94_IN_INIT_EVC_DU_MIN         (1U)
 #define c94_IN_START_EVC_DU_MIN        (2U)
+#define c94_IN_INIT_EX_VVT_CTRL        (1U)
+#define c94_IN_START_EX_VVT_CTRL       (2U)
 #define CALL_EVENT                     (-1)
 #define c94_IN_NO_ACTIVE_CHILD         ((uint8_T)0U)
 #define c94_event_Timer                (0)
@@ -99,20 +99,19 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
 static real_T c94_FUNC_VVT_SPD_LIMIT(SFc94_ECU_baseline_SInstanceStruct
   *chartInstance, real_T c94_VVT_AI_ENGINE_SPEED);
 static void c94_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_LVVT_LECMB_WRITE, const char_T
+  *chartInstance, const mxArray *c94_b_VVT_LECMB_WRITE, const char_T
   *c94_identifier, real_T c94_y[4]);
 static void c94_b_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
   *chartInstance, const mxArray *c94_u, const emlrtMsgIdentifier *c94_parentId,
   real_T c94_y[4]);
 static void c94_c_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_LVVT_LECMB_WRITE_DU_OFF, const char_T
+  *chartInstance, const mxArray *c94_b_VVT_LECMB_WRITE_DU_OFF, const char_T
   *c94_identifier, real_T c94_y[10]);
 static void c94_d_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
   *chartInstance, const mxArray *c94_u, const emlrtMsgIdentifier *c94_parentId,
   real_T c94_y[10]);
 static real_T c94_e_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_IVC_bal_target, const char_T
-  *c94_identifier);
+  *chartInstance, const mxArray *c94_c_EVC_DELAY, const char_T *c94_identifier);
 static real_T c94_f_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
   *chartInstance, const mxArray *c94_u, const emlrtMsgIdentifier *c94_parentId);
 static uint8_T c94_g_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
@@ -301,94 +300,100 @@ static void initialize_c94_ECU_baseline_S(SFc94_ECU_baseline_SInstanceStruct
   chartInstance->c94_is_EVC_DU_MIN_BLK = c94_IN_NO_ACTIVE_CHILD;
   chartInstance->c94_is_active_EX_VVT_CTRL_RPO = 0U;
   chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
-  chartInstance->c94_temporalCounter_i1 = 0U;
+  chartInstance->c94_temporalCounter_i2 = 0U;
   chartInstance->c94_is_active_IN_VVT_CTRL_RPO = 0U;
   chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
-  chartInstance->c94_temporalCounter_i2 = 0U;
+  chartInstance->c94_temporalCounter_i1 = 0U;
   chartInstance->c94_is_active_IVC_DU_MIN_BLK = 0U;
   chartInstance->c94_is_IVC_DU_MIN_BLK = c94_IN_NO_ACTIVE_CHILD;
   chartInstance->c94_is_active_VVT_VAL_TARGET_BLK = 0U;
   chartInstance->c94_is_VVT_VAL_TARGET_BLK = c94_IN_NO_ACTIVE_CHILD;
   chartInstance->c94_is_active_c94_ECU_baseline_S = 0U;
-  chartInstance->c94_LIVC_DELAY = 0.0;
-  chartInstance->c94_LEVC_DELAY = 0.0;
+  chartInstance->c94_IVC_DELAY = 0.0;
+  chartInstance->c94_EVC_DELAY = 0.0;
   chartInstance->c94_IVC_bal_target = 0.0;
-  chartInstance->c94_LVVT_ENGINE_SPEED = 0.0;
+  chartInstance->c94_VVT_ENGINE_SPEED = 0.0;
   chartInstance->c94_bal_change_index = 0.0;
+  chartInstance->c94_IVC_DUR = 0.0;
+  chartInstance->c94_EVC_DUR = 0.0;
   if (sf_get_output_port_reusable(chartInstance->S, 1) == 0) {
     for (c94_i = 0; c94_i < 4; c94_i++) {
-      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i] = 0.0;
+      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i] = 0.0;
     }
   }
 
   if (sf_get_output_port_reusable(chartInstance->S, 2) == 0) {
     for (c94_i1 = 0; c94_i1 < 10; c94_i1++) {
-      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i1] = 0.0;
+      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i1] = 0.0;
     }
   }
 
   if (sf_get_output_port_reusable(chartInstance->S, 3) == 0) {
     for (c94_i2 = 0; c94_i2 < 10; c94_i2++) {
-      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i2] = 0.0;
+      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i2] = 0.0;
     }
   }
 
   if (sf_get_output_port_reusable(chartInstance->S, 4) == 0) {
     for (c94_i3 = 0; c94_i3 < 4; c94_i3++) {
-      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i3] = 0.0;
+      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i3] = 0.0;
     }
   }
 
   if (sf_get_output_port_reusable(chartInstance->S, 5) == 0) {
     for (c94_i4 = 0; c94_i4 < 10; c94_i4++) {
-      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i4] = 0.0;
+      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i4] = 0.0;
     }
   }
 
   if (sf_get_output_port_reusable(chartInstance->S, 6) == 0) {
     for (c94_i5 = 0; c94_i5 < 10; c94_i5++) {
-      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i5] = 0.0;
+      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i5] = 0.0;
     }
   }
 
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 653U,
-                    chartInstance->c94_LIVC_DELAY);
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 652U,
-                    chartInstance->c94_LEVC_DELAY);
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 651U,
-                    chartInstance->c94_IVC_bal_target);
   covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 654U,
-                    chartInstance->c94_LVVT_ENGINE_SPEED);
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 655U,
+                    chartInstance->c94_IVC_DELAY);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 652U,
+                    chartInstance->c94_EVC_DELAY);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 656U,
+                    chartInstance->c94_IVC_bal_target);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 657U,
+                    chartInstance->c94_VVT_ENGINE_SPEED);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 658U,
                     chartInstance->c94_bal_change_index);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 655U,
+                    chartInstance->c94_IVC_DUR);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 653U,
+                    chartInstance->c94_EVC_DUR);
   for (c94_i6 = 0; c94_i6 < 4; c94_i6++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i6]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i6]);
   }
 
   for (c94_i7 = 0; c94_i7 < 10; c94_i7++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 661U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i7]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i7]);
   }
 
   for (c94_i8 = 0; c94_i8 < 10; c94_i8++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 662U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i8]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i8]);
   }
 
   for (c94_i9 = 0; c94_i9 < 4; c94_i9++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i9]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i9]);
   }
 
   for (c94_i10 = 0; c94_i10 < 10; c94_i10++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i10]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 667U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i10]);
   }
 
   for (c94_i11 = 0; c94_i11 < 10; c94_i11++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i11]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 668U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i11]);
   }
 
   c94_initialize_debuginfo_c94_ECU_baseline_S(chartInstance);
@@ -417,25 +422,25 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
 {
   static const int32_T c94_c_postfixPredicateTree[6] = { 0, 1, 2, -2, -3, -1 };
 
-  static const int32_T c94_f_postfixPredicateTree[6] = { 0, 1, 2, -2, -3, -1 };
+  static const int32_T c94_k_postfixPredicateTree[6] = { 0, 1, 2, -2, -3, -1 };
 
   static const int32_T c94_b_postfixPredicateTree[5] = { 0, 1, 2, -2, -3 };
 
-  static const int32_T c94_e_postfixPredicateTree[5] = { 0, 1, 2, -2, -3 };
+  static const int32_T c94_e_postfixPredicateTree[5] = { 0, 1, -2, 2, -2 };
 
-  static const int32_T c94_h_postfixPredicateTree[5] = { 0, 1, -2, 2, -2 };
+  static const int32_T c94_j_postfixPredicateTree[5] = { 0, 1, 2, -2, -3 };
 
   static const int32_T c94_d_postfixPredicateTree[3] = { 0, 1, -3 };
 
-  static const int32_T c94_f_relationalopEps[3] = { -1, -1, -1 };
+  static const int32_T c94_d_relationalopEps[3] = { -1, -1, -1 };
 
-  static const int32_T c94_f_relationalopType[3] = { 0, 1, 0 };
+  static const int32_T c94_d_relationalopType[3] = { 0, 1, 0 };
 
-  static const int32_T c94_f_relopTxtEndIdx[3] = { 28, 76, 115 };
+  static const int32_T c94_d_relopTxtEndIdx[3] = { 28, 76, 115 };
 
-  static const int32_T c94_f_relopTxtStartIdx[3] = { 1, 32, 80 };
+  static const int32_T c94_d_relopTxtStartIdx[3] = { 1, 32, 80 };
 
-  static const int32_T c94_g_postfixPredicateTree[3] = { 0, 1, -3 };
+  static const int32_T c94_l_postfixPredicateTree[3] = { 0, 1, -3 };
 
   static const int32_T c94_b_relationalopEps[1] = { -1 };
 
@@ -453,35 +458,41 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
 
   static const int32_T c94_c_relopTxtStartIdx[1] = { 5 };
 
-  static const int32_T c94_d_relationalopEps[1] = { -1 };
-
-  static const int32_T c94_d_relationalopType[1] = { 0 };
-
-  static const int32_T c94_d_relopTxtEndIdx[1] = { 41 };
-
-  static const int32_T c94_d_relopTxtStartIdx[1] = { 4 };
-
   static const int32_T c94_e_relationalopEps[1] = { -1 };
 
   static const int32_T c94_e_relationalopType[1] = { 0 };
 
-  static const int32_T c94_e_relopTxtEndIdx[1] = { 42 };
+  static const int32_T c94_e_relopTxtEndIdx[1] = { 20 };
 
-  static const int32_T c94_e_relopTxtStartIdx[1] = { 5 };
+  static const int32_T c94_e_relopTxtStartIdx[1] = { 1 };
+
+  static const int32_T c94_f_postfixPredicateTree[1] = { 0 };
+
+  static const int32_T c94_f_relationalopEps[1] = { -1 };
+
+  static const int32_T c94_f_relationalopType[1] = { 0 };
+
+  static const int32_T c94_f_relopTxtEndIdx[1] = { 20 };
+
+  static const int32_T c94_f_relopTxtStartIdx[1] = { 1 };
+
+  static const int32_T c94_g_postfixPredicateTree[1] = { 0 };
 
   static const int32_T c94_g_relationalopEps[1] = { -1 };
 
-  static const int32_T c94_g_relationalopType[1] = { 0 };
+  static const int32_T c94_g_relationalopType[1] = { 3 };
 
-  static const int32_T c94_g_relopTxtEndIdx[1] = { 20 };
+  static const int32_T c94_g_relopTxtEndIdx[1] = { 21 };
 
   static const int32_T c94_g_relopTxtStartIdx[1] = { 1 };
 
+  static const int32_T c94_h_postfixPredicateTree[1] = { 0 };
+
   static const int32_T c94_h_relationalopEps[1] = { -1 };
 
-  static const int32_T c94_h_relationalopType[1] = { 0 };
+  static const int32_T c94_h_relationalopType[1] = { 3 };
 
-  static const int32_T c94_h_relopTxtEndIdx[1] = { 20 };
+  static const int32_T c94_h_relopTxtEndIdx[1] = { 21 };
 
   static const int32_T c94_h_relopTxtStartIdx[1] = { 1 };
 
@@ -489,25 +500,19 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
 
   static const int32_T c94_i_relationalopEps[1] = { -1 };
 
-  static const int32_T c94_i_relationalopType[1] = { 3 };
+  static const int32_T c94_i_relationalopType[1] = { 0 };
 
-  static const int32_T c94_i_relopTxtEndIdx[1] = { 21 };
+  static const int32_T c94_i_relopTxtEndIdx[1] = { 41 };
 
-  static const int32_T c94_i_relopTxtStartIdx[1] = { 1 };
-
-  static const int32_T c94_j_postfixPredicateTree[1] = { 0 };
+  static const int32_T c94_i_relopTxtStartIdx[1] = { 4 };
 
   static const int32_T c94_j_relationalopEps[1] = { -1 };
 
-  static const int32_T c94_j_relationalopType[1] = { 3 };
+  static const int32_T c94_j_relationalopType[1] = { 0 };
 
-  static const int32_T c94_j_relopTxtEndIdx[1] = { 21 };
+  static const int32_T c94_j_relopTxtEndIdx[1] = { 42 };
 
-  static const int32_T c94_j_relopTxtStartIdx[1] = { 1 };
-
-  static const int32_T c94_k_postfixPredicateTree[1] = { 0 };
-
-  static const int32_T c94_l_postfixPredicateTree[1] = { 0 };
+  static const int32_T c94_j_relopTxtStartIdx[1] = { 5 };
 
   static const int32_T c94_postfixPredicateTree[1] = { 0 };
 
@@ -527,41 +532,41 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
 
   static const uint32_T c94_c_transitionTxtStartIdx[3] = { 5U, 48U, 67U };
 
-  static const uint32_T c94_e_transitionTxtEndIdx[3] = { 41U, 62U, 79U };
+  static const uint32_T c94_e_transitionTxtEndIdx[3] = { 28U, 76U, 115U };
 
-  static const uint32_T c94_e_transitionTxtStartIdx[3] = { 4U, 47U, 66U };
+  static const uint32_T c94_e_transitionTxtStartIdx[3] = { 1U, 32U, 80U };
 
-  static const uint32_T c94_f_transitionTxtEndIdx[3] = { 42U, 63U, 80U };
+  static const uint32_T c94_j_transitionTxtEndIdx[3] = { 41U, 62U, 79U };
 
-  static const uint32_T c94_f_transitionTxtStartIdx[3] = { 5U, 48U, 67U };
+  static const uint32_T c94_j_transitionTxtStartIdx[3] = { 4U, 47U, 66U };
 
-  static const uint32_T c94_h_transitionTxtEndIdx[3] = { 28U, 76U, 115U };
+  static const uint32_T c94_k_transitionTxtEndIdx[3] = { 42U, 63U, 80U };
 
-  static const uint32_T c94_h_transitionTxtStartIdx[3] = { 1U, 32U, 80U };
+  static const uint32_T c94_k_transitionTxtStartIdx[3] = { 5U, 48U, 67U };
 
   static const uint32_T c94_d_transitionTxtEndIdx[2] = { 14U, 15U };
 
   static const uint32_T c94_d_transitionTxtStartIdx[2] = { 9U, 0U };
 
-  static const uint32_T c94_g_transitionTxtEndIdx[2] = { 14U, 15U };
+  static const uint32_T c94_l_transitionTxtEndIdx[2] = { 14U, 15U };
 
-  static const uint32_T c94_g_transitionTxtStartIdx[2] = { 9U, 0U };
+  static const uint32_T c94_l_transitionTxtStartIdx[2] = { 9U, 0U };
 
-  static const uint32_T c94_i_transitionTxtEndIdx[1] = { 20U };
+  static const uint32_T c94_f_transitionTxtEndIdx[1] = { 20U };
+
+  static const uint32_T c94_f_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c94_g_transitionTxtEndIdx[1] = { 20U };
+
+  static const uint32_T c94_g_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c94_h_transitionTxtEndIdx[1] = { 21U };
+
+  static const uint32_T c94_h_transitionTxtStartIdx[1] = { 1U };
+
+  static const uint32_T c94_i_transitionTxtEndIdx[1] = { 21U };
 
   static const uint32_T c94_i_transitionTxtStartIdx[1] = { 1U };
-
-  static const uint32_T c94_j_transitionTxtEndIdx[1] = { 20U };
-
-  static const uint32_T c94_j_transitionTxtStartIdx[1] = { 1U };
-
-  static const uint32_T c94_k_transitionTxtEndIdx[1] = { 21U };
-
-  static const uint32_T c94_k_transitionTxtStartIdx[1] = { 1U };
-
-  static const uint32_T c94_l_transitionTxtEndIdx[1] = { 21U };
-
-  static const uint32_T c94_l_transitionTxtStartIdx[1] = { 1U };
 
   static const uint32_T c94_saturationTxtEndIdx[1] = { 54U };
 
@@ -618,7 +623,7 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
     &chartInstance->c94_mlFcnLineNumber, &chartInstance->c94_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c94_covrtInstance, 19U, 1U,
-    42U, 1980U);
+    42U, 1997U);
   covrtChartInitFcn(chartInstance->c94_covrtInstance, 5U, false, false, false);
   covrtStateInitFcn(chartInstance->c94_covrtInstance, 0U, 2U, true, false, false,
                     0U, &c94_decisionTxtStartIdx, &c94_decisionTxtEndIdx);
@@ -690,44 +695,25 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 1U, 0, NULL, NULL, 0U,
                     NULL);
-  covrtTransInitFcn(chartInstance->c94_covrtInstance, 8U, 0, NULL, NULL, 0U,
-                    NULL);
-  covrtTransInitFcn(chartInstance->c94_covrtInstance, 12U, 3,
-                    c94_b_transitionTxtStartIdx, c94_b_transitionTxtEndIdx, 5U,
-                    c94_b_postfixPredicateTree);
-  covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 12U, 1,
-    c94_b_relopTxtStartIdx, c94_b_relopTxtEndIdx, c94_b_relationalopEps,
-    c94_b_relationalopType);
-  covrtTransInitFcn(chartInstance->c94_covrtInstance, 24U, 3,
-                    c94_c_transitionTxtStartIdx, c94_c_transitionTxtEndIdx, 6U,
-                    c94_c_postfixPredicateTree);
-  covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 24U, 1,
-    c94_c_relopTxtStartIdx, c94_c_relopTxtEndIdx, c94_c_relationalopEps,
-    c94_c_relationalopType);
-  covrtTransInitFcn(chartInstance->c94_covrtInstance, 15U, 0, NULL, NULL, 0U,
-                    NULL);
-  covrtTransInitFcn(chartInstance->c94_covrtInstance, 10U, 2,
-                    c94_d_transitionTxtStartIdx, c94_d_transitionTxtEndIdx, 3U,
-                    c94_d_postfixPredicateTree);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 5U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 2U, 3,
-                    c94_e_transitionTxtStartIdx, c94_e_transitionTxtEndIdx, 5U,
-                    c94_e_postfixPredicateTree);
+                    c94_b_transitionTxtStartIdx, c94_b_transitionTxtEndIdx, 5U,
+                    c94_b_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 2U, 1,
-    c94_d_relopTxtStartIdx, c94_d_relopTxtEndIdx, c94_d_relationalopEps,
-    c94_d_relationalopType);
+    c94_b_relopTxtStartIdx, c94_b_relopTxtEndIdx, c94_b_relationalopEps,
+    c94_b_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 4U, 3,
-                    c94_f_transitionTxtStartIdx, c94_f_transitionTxtEndIdx, 6U,
-                    c94_f_postfixPredicateTree);
+                    c94_c_transitionTxtStartIdx, c94_c_transitionTxtEndIdx, 6U,
+                    c94_c_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 4U, 1,
-    c94_e_relopTxtStartIdx, c94_e_relopTxtEndIdx, c94_e_relationalopEps,
-    c94_e_relationalopType);
+    c94_c_relopTxtStartIdx, c94_c_relopTxtEndIdx, c94_c_relationalopEps,
+    c94_c_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 14U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 18U, 2,
-                    c94_g_transitionTxtStartIdx, c94_g_transitionTxtEndIdx, 3U,
-                    c94_g_postfixPredicateTree);
+                    c94_d_transitionTxtStartIdx, c94_d_transitionTxtEndIdx, 3U,
+                    c94_d_postfixPredicateTree);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 37U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 38U, 0, NULL, NULL, 0U,
@@ -739,11 +725,11 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 41U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 34U, 3,
-                    c94_h_transitionTxtStartIdx, c94_h_transitionTxtEndIdx, 5U,
-                    c94_h_postfixPredicateTree);
+                    c94_e_transitionTxtStartIdx, c94_e_transitionTxtEndIdx, 5U,
+                    c94_e_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 34U, 3,
-    c94_f_relopTxtStartIdx, c94_f_relopTxtEndIdx, c94_f_relationalopEps,
-    c94_f_relationalopType);
+    c94_d_relopTxtStartIdx, c94_d_relopTxtEndIdx, c94_d_relationalopEps,
+    c94_d_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 35U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 36U, 0, NULL, NULL, 0U,
@@ -751,11 +737,11 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 26U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 27U, 1,
-                    c94_i_transitionTxtStartIdx, c94_i_transitionTxtEndIdx, 1U,
-                    c94_i_postfixPredicateTree);
+                    c94_f_transitionTxtStartIdx, c94_f_transitionTxtEndIdx, 1U,
+                    c94_f_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 27U, 1,
-    c94_g_relopTxtStartIdx, c94_g_relopTxtEndIdx, c94_g_relationalopEps,
-    c94_g_relationalopType);
+    c94_e_relopTxtStartIdx, c94_e_relopTxtEndIdx, c94_e_relationalopEps,
+    c94_e_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 28U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 25U, 0, NULL, NULL, 0U,
@@ -763,11 +749,11 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 29U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 30U, 1,
-                    c94_j_transitionTxtStartIdx, c94_j_transitionTxtEndIdx, 1U,
-                    c94_j_postfixPredicateTree);
+                    c94_g_transitionTxtStartIdx, c94_g_transitionTxtEndIdx, 1U,
+                    c94_g_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 30U, 1,
-    c94_h_relopTxtStartIdx, c94_h_relopTxtEndIdx, c94_h_relationalopEps,
-    c94_h_relationalopType);
+    c94_f_relopTxtStartIdx, c94_f_relopTxtEndIdx, c94_f_relationalopEps,
+    c94_f_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 33U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 32U, 0, NULL, NULL, 0U,
@@ -779,11 +765,11 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 9U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 19U, 1,
-                    c94_k_transitionTxtStartIdx, c94_k_transitionTxtEndIdx, 1U,
-                    c94_k_postfixPredicateTree);
+                    c94_h_transitionTxtStartIdx, c94_h_transitionTxtEndIdx, 1U,
+                    c94_h_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 19U, 1,
-    c94_i_relopTxtStartIdx, c94_i_relopTxtEndIdx, c94_i_relationalopEps,
-    c94_i_relationalopType);
+    c94_g_relopTxtStartIdx, c94_g_relopTxtEndIdx, c94_g_relationalopEps,
+    c94_g_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 20U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 16U, 0, NULL, NULL, 0U,
@@ -793,15 +779,34 @@ static void mdl_setup_runtime_resources_c94_ECU_baseline_S
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 13U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 21U, 1,
-                    c94_l_transitionTxtStartIdx, c94_l_transitionTxtEndIdx, 1U,
-                    c94_l_postfixPredicateTree);
+                    c94_i_transitionTxtStartIdx, c94_i_transitionTxtEndIdx, 1U,
+                    c94_i_postfixPredicateTree);
   covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 21U, 1,
-    c94_j_relopTxtStartIdx, c94_j_relopTxtEndIdx, c94_j_relationalopEps,
-    c94_j_relationalopType);
+    c94_h_relopTxtStartIdx, c94_h_relopTxtEndIdx, c94_h_relationalopEps,
+    c94_h_relationalopType);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 22U, 0, NULL, NULL, 0U,
                     NULL);
   covrtTransInitFcn(chartInstance->c94_covrtInstance, 17U, 0, NULL, NULL, 0U,
                     NULL);
+  covrtTransInitFcn(chartInstance->c94_covrtInstance, 8U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c94_covrtInstance, 12U, 3,
+                    c94_j_transitionTxtStartIdx, c94_j_transitionTxtEndIdx, 5U,
+                    c94_j_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 12U, 1,
+    c94_i_relopTxtStartIdx, c94_i_relopTxtEndIdx, c94_i_relationalopEps,
+    c94_i_relationalopType);
+  covrtTransInitFcn(chartInstance->c94_covrtInstance, 24U, 3,
+                    c94_k_transitionTxtStartIdx, c94_k_transitionTxtEndIdx, 6U,
+                    c94_k_postfixPredicateTree);
+  covrtRelationalopInitFcn(chartInstance->c94_covrtInstance, 24U, 1,
+    c94_j_relopTxtStartIdx, c94_j_relopTxtEndIdx, c94_j_relationalopEps,
+    c94_j_relationalopType);
+  covrtTransInitFcn(chartInstance->c94_covrtInstance, 15U, 0, NULL, NULL, 0U,
+                    NULL);
+  covrtTransInitFcn(chartInstance->c94_covrtInstance, 10U, 2,
+                    c94_l_transitionTxtStartIdx, c94_l_transitionTxtEndIdx, 3U,
+                    c94_l_postfixPredicateTree);
 }
 
 static void mdl_cleanup_runtime_resources_c94_ECU_baseline_S
@@ -835,13 +840,13 @@ static void c94_set_sim_state_side_effects_c94_ECU_baseline_S
     if ((chartInstance->c94_is_IN_VVT_CTRL_RPO == c94_IN_START_IN_VVT_CTRL) &&
         (sf_mex_sub(chartInstance->c94_setSimStateSideEffectsInfo,
                     "setSimStateSideEffectsInfo", 1, 8) == 0.0)) {
-      chartInstance->c94_temporalCounter_i2 = 0U;
+      chartInstance->c94_temporalCounter_i1 = 0U;
     }
 
     if ((chartInstance->c94_is_EX_VVT_CTRL_RPO == c94_IN_START_EX_VVT_CTRL) &&
         (sf_mex_sub(chartInstance->c94_setSimStateSideEffectsInfo,
                     "setSimStateSideEffectsInfo", 1, 11) == 0.0)) {
-      chartInstance->c94_temporalCounter_i1 = 0U;
+      chartInstance->c94_temporalCounter_i2 = 0U;
     }
 
     chartInstance->c94_doSetSimStateSideEffects = 0U;
@@ -899,21 +904,21 @@ static void sf_gateway_c94_ECU_baseline_S(SFc94_ECU_baseline_SInstanceStruct
   chartInstance->c94_JITTransitionAnimation[41] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
   for (c94_i = 0; c94_i < 7; c94_i++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 659U,
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 662U,
                       (*chartInstance->c94_CYL_BAL_AY)[c94_i]);
   }
 
   for (c94_i1 = 0; c94_i1 < 10; c94_i1++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 658U,
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 661U,
                       (*chartInstance->c94_IVC_BAL_P_MEAS)[c94_i1]);
   }
 
   for (c94_i2 = 0; c94_i2 < 10; c94_i2++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 657U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U, (real_T)
                       (*chartInstance->c94_VVT_CYL_BAL_SF)[c94_i2]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 656U,
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 659U,
                     *chartInstance->c94_AI_ENGINE_SPEED);
   if (chartInstance->c94_temporalCounter_i1 < 3U) {
     chartInstance->c94_temporalCounter_i1 = (uint8_T)((uint32_T)
@@ -983,7 +988,9 @@ static void c94_do_animation_call_c94_ECU_baseline_S
 static const mxArray *get_sim_state_c94_ECU_baseline_S
   (SFc94_ECU_baseline_SInstanceStruct *chartInstance)
 {
+  const mxArray *c94_ab_y = NULL;
   const mxArray *c94_b_y = NULL;
+  const mxArray *c94_bb_y = NULL;
   const mxArray *c94_c_y = NULL;
   const mxArray *c94_d_y = NULL;
   const mxArray *c94_e_y = NULL;
@@ -1012,103 +1019,111 @@ static const mxArray *get_sim_state_c94_ECU_baseline_S
   c94_st = NULL;
   c94_st = NULL;
   c94_y = NULL;
-  sf_mex_assign(&c94_y, sf_mex_createcellmatrix(24, 1), false);
+  sf_mex_assign(&c94_y, sf_mex_createcellmatrix(26, 1), false);
   c94_b_y = NULL;
-  sf_mex_assign(&c94_b_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMB_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
+  sf_mex_assign(&c94_b_y, sf_mex_create("y", *chartInstance->c94_VVT_LECMB_WRITE,
+    0, 0U, 1U, 0U, 1, 4), false);
   sf_mex_setcell(c94_y, 0, c94_b_y);
   c94_c_y = NULL;
   sf_mex_assign(&c94_c_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
+    *chartInstance->c94_VVT_LECMB_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
   sf_mex_setcell(c94_y, 1, c94_c_y);
   c94_d_y = NULL;
   sf_mex_assign(&c94_d_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10), false);
+    *chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10), false);
   sf_mex_setcell(c94_y, 2, c94_d_y);
   c94_e_y = NULL;
-  sf_mex_assign(&c94_e_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMC_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
+  sf_mex_assign(&c94_e_y, sf_mex_create("y", *chartInstance->c94_VVT_LECMC_WRITE,
+    0, 0U, 1U, 0U, 1, 4), false);
   sf_mex_setcell(c94_y, 3, c94_e_y);
   c94_f_y = NULL;
   sf_mex_assign(&c94_f_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
+    *chartInstance->c94_VVT_LECMC_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
   sf_mex_setcell(c94_y, 4, c94_f_y);
   c94_g_y = NULL;
   sf_mex_assign(&c94_g_y, sf_mex_create("y",
-    *chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10), false);
+    *chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10), false);
   sf_mex_setcell(c94_y, 5, c94_g_y);
   c94_h_y = NULL;
-  sf_mex_assign(&c94_h_y, sf_mex_create("y", &chartInstance->c94_IVC_bal_target,
-    0, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c94_h_y, sf_mex_create("y", &chartInstance->c94_EVC_DELAY, 0,
+    0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 6, c94_h_y);
   c94_i_y = NULL;
-  sf_mex_assign(&c94_i_y, sf_mex_create("y", &chartInstance->c94_LEVC_DELAY, 0,
-    0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c94_i_y, sf_mex_create("y", &chartInstance->c94_EVC_DUR, 0, 0U,
+    0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 7, c94_i_y);
   c94_j_y = NULL;
-  sf_mex_assign(&c94_j_y, sf_mex_create("y", &chartInstance->c94_LIVC_DELAY, 0,
+  sf_mex_assign(&c94_j_y, sf_mex_create("y", &chartInstance->c94_IVC_DELAY, 0,
     0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 8, c94_j_y);
   c94_k_y = NULL;
-  sf_mex_assign(&c94_k_y, sf_mex_create("y",
-    &chartInstance->c94_LVVT_ENGINE_SPEED, 0, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c94_k_y, sf_mex_create("y", &chartInstance->c94_IVC_DUR, 0, 0U,
+    0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 9, c94_k_y);
   c94_l_y = NULL;
-  sf_mex_assign(&c94_l_y, sf_mex_create("y",
-    &chartInstance->c94_bal_change_index, 0, 0U, 0U, 0U, 0), false);
+  sf_mex_assign(&c94_l_y, sf_mex_create("y", &chartInstance->c94_IVC_bal_target,
+    0, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 10, c94_l_y);
   c94_m_y = NULL;
   sf_mex_assign(&c94_m_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_c94_ECU_baseline_S, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_VVT_ENGINE_SPEED, 0, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 11, c94_m_y);
   c94_n_y = NULL;
   sf_mex_assign(&c94_n_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_EX_VVT_CTRL_RPO, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_bal_change_index, 0, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 12, c94_n_y);
   c94_o_y = NULL;
   sf_mex_assign(&c94_o_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_IN_VVT_CTRL_RPO, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_c94_ECU_baseline_S, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 13, c94_o_y);
   c94_p_y = NULL;
   sf_mex_assign(&c94_p_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_EVC_DU_MIN_BLK, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_EX_VVT_CTRL_RPO, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 14, c94_p_y);
   c94_q_y = NULL;
   sf_mex_assign(&c94_q_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_IVC_DU_MIN_BLK, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_IN_VVT_CTRL_RPO, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 15, c94_q_y);
   c94_r_y = NULL;
   sf_mex_assign(&c94_r_y, sf_mex_create("y",
-    &chartInstance->c94_is_active_VVT_VAL_TARGET_BLK, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_EVC_DU_MIN_BLK, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 16, c94_r_y);
   c94_s_y = NULL;
   sf_mex_assign(&c94_s_y, sf_mex_create("y",
-    &chartInstance->c94_is_EX_VVT_CTRL_RPO, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_IVC_DU_MIN_BLK, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 17, c94_s_y);
   c94_t_y = NULL;
   sf_mex_assign(&c94_t_y, sf_mex_create("y",
-    &chartInstance->c94_is_IN_VVT_CTRL_RPO, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_active_VVT_VAL_TARGET_BLK, 3, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 18, c94_t_y);
   c94_u_y = NULL;
   sf_mex_assign(&c94_u_y, sf_mex_create("y",
-    &chartInstance->c94_is_EVC_DU_MIN_BLK, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_EX_VVT_CTRL_RPO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 19, c94_u_y);
   c94_v_y = NULL;
   sf_mex_assign(&c94_v_y, sf_mex_create("y",
-    &chartInstance->c94_is_IVC_DU_MIN_BLK, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_IN_VVT_CTRL_RPO, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 20, c94_v_y);
   c94_w_y = NULL;
   sf_mex_assign(&c94_w_y, sf_mex_create("y",
-    &chartInstance->c94_is_VVT_VAL_TARGET_BLK, 7, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_EVC_DU_MIN_BLK, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 21, c94_w_y);
   c94_x_y = NULL;
   sf_mex_assign(&c94_x_y, sf_mex_create("y",
-    &chartInstance->c94_temporalCounter_i2, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_IVC_DU_MIN_BLK, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 22, c94_x_y);
   c94_y_y = NULL;
   sf_mex_assign(&c94_y_y, sf_mex_create("y",
-    &chartInstance->c94_temporalCounter_i1, 3, 0U, 0U, 0U, 0), false);
+    &chartInstance->c94_is_VVT_VAL_TARGET_BLK, 7, 0U, 0U, 0U, 0), false);
   sf_mex_setcell(c94_y, 23, c94_y_y);
+  c94_ab_y = NULL;
+  sf_mex_assign(&c94_ab_y, sf_mex_create("y",
+    &chartInstance->c94_temporalCounter_i1, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c94_y, 24, c94_ab_y);
+  c94_bb_y = NULL;
+  sf_mex_assign(&c94_bb_y, sf_mex_create("y",
+    &chartInstance->c94_temporalCounter_i2, 3, 0U, 0U, 0U, 0), false);
+  sf_mex_setcell(c94_y, 25, c94_bb_y);
   sf_mex_assign(&c94_st, c94_y, false);
   return c94_st;
 }
@@ -1132,87 +1147,91 @@ static void set_sim_state_c94_ECU_baseline_S(SFc94_ECU_baseline_SInstanceStruct 
   chartInstance->c94_doneDoubleBufferReInit = true;
   c94_u = sf_mex_dup(c94_st);
   c94_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 0)),
-                       "LVVT_LECMB_WRITE", c94_dv);
+                       "VVT_LECMB_WRITE", c94_dv);
   for (c94_i = 0; c94_i < 4; c94_i++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i] = c94_dv[c94_i];
+    (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i] = c94_dv[c94_i];
   }
 
   c94_c_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 1)),
-    "LVVT_LECMB_WRITE_DU_OFF", c94_dv1);
+    "VVT_LECMB_WRITE_DU_OFF", c94_dv1);
   for (c94_i1 = 0; c94_i1 < 10; c94_i1++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i1] = c94_dv1[c94_i1];
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i1] = c94_dv1[c94_i1];
   }
 
   c94_c_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 2)),
-    "LVVT_LECMB_WRITE_DU_OFF_MS", c94_dv2);
+    "VVT_LECMB_WRITE_DU_OFF_MS", c94_dv2);
   for (c94_i2 = 0; c94_i2 < 10; c94_i2++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i2] = c94_dv2[c94_i2];
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i2] = c94_dv2[c94_i2];
   }
 
   c94_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 3)),
-                       "LVVT_LECMC_WRITE", c94_dv3);
+                       "VVT_LECMC_WRITE", c94_dv3);
   for (c94_i3 = 0; c94_i3 < 4; c94_i3++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i3] = c94_dv3[c94_i3];
+    (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i3] = c94_dv3[c94_i3];
   }
 
   c94_c_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 4)),
-    "LVVT_LECMC_WRITE_DU_OFF", c94_dv4);
+    "VVT_LECMC_WRITE_DU_OFF", c94_dv4);
   for (c94_i4 = 0; c94_i4 < 10; c94_i4++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i4] = c94_dv4[c94_i4];
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i4] = c94_dv4[c94_i4];
   }
 
   c94_c_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 5)),
-    "LVVT_LECMC_WRITE_DU_OFF_MS", c94_dv5);
+    "VVT_LECMC_WRITE_DU_OFF_MS", c94_dv5);
   for (c94_i5 = 0; c94_i5 < 10; c94_i5++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i5] = c94_dv5[c94_i5];
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i5] = c94_dv5[c94_i5];
   }
 
+  chartInstance->c94_EVC_DELAY = c94_e_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c94_u, 6)), "EVC_DELAY");
+  chartInstance->c94_EVC_DUR = c94_e_emlrt_marshallIn(chartInstance, sf_mex_dup
+    (sf_mex_getcell(c94_u, 7)), "EVC_DUR");
+  chartInstance->c94_IVC_DELAY = c94_e_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c94_u, 8)), "IVC_DELAY");
+  chartInstance->c94_IVC_DUR = c94_e_emlrt_marshallIn(chartInstance, sf_mex_dup
+    (sf_mex_getcell(c94_u, 9)), "IVC_DUR");
   chartInstance->c94_IVC_bal_target = c94_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 6)), "IVC_bal_target");
-  chartInstance->c94_LEVC_DELAY = c94_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 7)), "LEVC_DELAY");
-  chartInstance->c94_LIVC_DELAY = c94_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 8)), "LIVC_DELAY");
-  chartInstance->c94_LVVT_ENGINE_SPEED = c94_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 9)), "LVVT_ENGINE_SPEED");
+    sf_mex_dup(sf_mex_getcell(c94_u, 10)), "IVC_bal_target");
+  chartInstance->c94_VVT_ENGINE_SPEED = c94_e_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c94_u, 11)), "VVT_ENGINE_SPEED");
   chartInstance->c94_bal_change_index = c94_e_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 10)), "bal_change_index");
+    sf_mex_dup(sf_mex_getcell(c94_u, 12)), "bal_change_index");
   chartInstance->c94_is_active_c94_ECU_baseline_S = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 11)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 13)),
      "is_active_c94_ECU_baseline_S");
   chartInstance->c94_is_active_EX_VVT_CTRL_RPO = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 12)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 14)),
      "is_active_EX_VVT_CTRL_RPO");
   chartInstance->c94_is_active_IN_VVT_CTRL_RPO = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 13)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 15)),
      "is_active_IN_VVT_CTRL_RPO");
   chartInstance->c94_is_active_EVC_DU_MIN_BLK = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 14)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 16)),
      "is_active_EVC_DU_MIN_BLK");
   chartInstance->c94_is_active_IVC_DU_MIN_BLK = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 15)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 17)),
      "is_active_IVC_DU_MIN_BLK");
   chartInstance->c94_is_active_VVT_VAL_TARGET_BLK = c94_g_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 16)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 18)),
      "is_active_VVT_VAL_TARGET_BLK");
   chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_i_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 17)), "is_EX_VVT_CTRL_RPO");
+    sf_mex_dup(sf_mex_getcell(c94_u, 19)), "is_EX_VVT_CTRL_RPO");
   chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_i_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 18)), "is_IN_VVT_CTRL_RPO");
+    sf_mex_dup(sf_mex_getcell(c94_u, 20)), "is_IN_VVT_CTRL_RPO");
   chartInstance->c94_is_EVC_DU_MIN_BLK = c94_i_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 19)), "is_EVC_DU_MIN_BLK");
+    sf_mex_dup(sf_mex_getcell(c94_u, 21)), "is_EVC_DU_MIN_BLK");
   chartInstance->c94_is_IVC_DU_MIN_BLK = c94_i_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 20)), "is_IVC_DU_MIN_BLK");
+    sf_mex_dup(sf_mex_getcell(c94_u, 22)), "is_IVC_DU_MIN_BLK");
   chartInstance->c94_is_VVT_VAL_TARGET_BLK = c94_i_emlrt_marshallIn
-    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 21)),
+    (chartInstance, sf_mex_dup(sf_mex_getcell(c94_u, 23)),
      "is_VVT_VAL_TARGET_BLK");
-  chartInstance->c94_temporalCounter_i2 = c94_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 22)), "temporalCounter_i2");
   chartInstance->c94_temporalCounter_i1 = c94_g_emlrt_marshallIn(chartInstance,
-    sf_mex_dup(sf_mex_getcell(c94_u, 23)), "temporalCounter_i1");
+    sf_mex_dup(sf_mex_getcell(c94_u, 24)), "temporalCounter_i1");
+  chartInstance->c94_temporalCounter_i2 = c94_g_emlrt_marshallIn(chartInstance,
+    sf_mex_dup(sf_mex_getcell(c94_u, 25)), "temporalCounter_i2");
   sf_mex_assign(&chartInstance->c94_setSimStateSideEffectsInfo,
                 c94_k_emlrt_marshallIn(chartInstance, sf_mex_dup(sf_mex_getcell
-    (c94_u, 24)), "setSimStateSideEffectsInfo"), true);
+    (c94_u, 26)), "setSimStateSideEffectsInfo"), true);
   sf_mex_destroy(&c94_u);
   chartInstance->c94_doSetSimStateSideEffects = 1U;
   c94_update_jit_animation_c94_ECU_baseline_S(chartInstance);
@@ -1325,7 +1344,7 @@ static void c94_VVT_VAL_TARGET_BLK(SFc94_ECU_baseline_SInstanceStruct
       chartInstance->c94_bal_change_index = (*chartInstance->c94_CPARA)
         [sf_eml_array_bounds_check(chartInstance->S, 2416U, 69, 5, 0U, (int32_T)
         DEF_IN_VVT_BAL_OP, 0, 4999)];
-      covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 655U,
+      covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 658U,
                         chartInstance->c94_bal_change_index);
     } else {
       chartInstance->c94_JITTransitionAnimation[36U] = 1U;
@@ -1340,7 +1359,7 @@ static void c94_VVT_VAL_TARGET_BLK(SFc94_ECU_baseline_SInstanceStruct
         chartInstance->c94_JITTransitionAnimation[28U] = 1U;
         chartInstance->c94_IVC_bal_target =
           sECU_baseline_SLocalData.m_m_LSM2_AVR_PMAX;
-        covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 656U,
                           chartInstance->c94_IVC_bal_target);
         c94_guard1 = true;
       } else {
@@ -1357,7 +1376,7 @@ static void c94_VVT_VAL_TARGET_BLK(SFc94_ECU_baseline_SInstanceStruct
           c94_get_IVC_BAL_P_TARGET(chartInstance);
           chartInstance->c94_IVC_bal_target =
             *chartInstance->c94_IVC_BAL_P_TARGET_address;
-          covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 651U,
+          covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 656U,
                             chartInstance->c94_IVC_bal_target);
           c94_guard1 = true;
         } else {
@@ -1452,40 +1471,43 @@ static void c94_enter_atomic_INIT_IN_VVT_CTRL(SFc94_ECU_baseline_SInstanceStruct
   }
 
   for (c94_i4 = 0; c94_i4 < 4; c94_i4++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i4] = 0.0;
+    (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i4] = 0.0;
   }
 
   for (c94_i5 = 0; c94_i5 < 4; c94_i5++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i5]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i5]);
   }
 
   for (c94_i6 = 0; c94_i6 < 10; c94_i6++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i6] = 0.0;
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i6] = 0.0;
   }
 
   for (c94_i7 = 0; c94_i7 < 10; c94_i7++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 661U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i7]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i7]);
   }
 
   for (c94_i8 = 0; c94_i8 < 10; c94_i8++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i8] = 0.0;
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i8] = 0.0;
   }
 
   for (c94_i9 = 0; c94_i9 < 10; c94_i9++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 662U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i9]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i9]);
   }
 }
 
 static void c94_enter_atomic_START_IN_VVT_CTRL
   (SFc94_ECU_baseline_SInstanceStruct *chartInstance)
 {
-  real_T c94_b_IVC_GENERAL;
+  real_T c94_b_IVA_SET;
+  real_T c94_b_IVC_GLOBAL;
+  real_T c94_b_IVC_GLO_DUR;
   real_T c94_b_IVC_MAX;
   real_T c94_b_IVC_RATE_LIMIT;
   real_T c94_b_IVC_SET;
+  real_T c94_c_IVC_DELAY;
   int32_T c94_i;
   int32_T c94_i1;
   int32_T c94_i10;
@@ -1499,6 +1521,14 @@ static void c94_enter_atomic_START_IN_VVT_CTRL
   int32_T c94_i7;
   int32_T c94_i8;
   int32_T c94_i9;
+  c94_get_IVC_DELAY_BY_LO(chartInstance);
+  c94_get_IVC_DELAY_BY_CLOSE(chartInstance);
+  chartInstance->c94_IVC_DELAY = *chartInstance->c94_IVC_DELAY_BY_LO_address +
+    *chartInstance->c94_IVC_DELAY_BY_CLOSE_address;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 654U,
+                    chartInstance->c94_IVC_DELAY);
+  c94_get_IVA_SET(chartInstance);
+  c94_b_IVA_SET = *chartInstance->c94_IVA_SET_address;
   c94_get_IVC_SET(chartInstance);
   c94_b_IVC_SET = *chartInstance->c94_IVC_SET_address;
   for (c94_i = 0; c94_i < 10; c94_i++) {
@@ -1507,9 +1537,11 @@ static void c94_enter_atomic_START_IN_VVT_CTRL
   }
 
   c94_b_IVC_MAX = (*chartInstance->c94_CPARA)[sf_eml_array_bounds_check
-    (chartInstance->S, 2304U, 122, 5, 0U, (int32_T)DEF_IVC_MAX, 0, 4999)];
+    (chartInstance->S, 2304U, 191, 5, 0U, (int32_T)DEF_IVC_MAX, 0, 4999)];
   c94_get_VVT_RAMP_RATE(chartInstance);
   c94_b_IVC_RATE_LIMIT = *chartInstance->c94_VVT_RAMP_RATE_address;
+  c94_c_IVC_DELAY = chartInstance->c94_IVC_DELAY;
+  *chartInstance->c94_IVA_SET = c94_b_IVA_SET;
   *chartInstance->c94_IVC_SET = c94_b_IVC_SET;
   for (c94_i1 = 0; c94_i1 < 10; c94_i1++) {
     (*chartInstance->c94_IVC_MANU)[c94_i1] =
@@ -1518,9 +1550,11 @@ static void c94_enter_atomic_START_IN_VVT_CTRL
 
   *chartInstance->c94_IVC_MAX = c94_b_IVC_MAX;
   *chartInstance->c94_IVC_RATE_LIMIT = c94_b_IVC_RATE_LIMIT;
+  *chartInstance->c94_b_IVC_DELAY = c94_c_IVC_DELAY;
   sf_call_output_fcn_call(chartInstance->S, 0, "FUNC_IVC_CLOSE", 0);
-  c94_b_IVC_GENERAL = *chartInstance->c94_IVC_GENERAL;
-  sECU_baseline_SLocalData.m_m_LIVC_GENERAL = c94_b_IVC_GENERAL;
+  c94_b_IVC_GLOBAL = *chartInstance->c94_IVC_GLOBAL;
+  c94_b_IVC_GLO_DUR = *chartInstance->c94_IVC_GLO_DUR;
+  sECU_baseline_SLocalData.m_m_LIVC_GENERAL = c94_b_IVC_GLOBAL;
   for (c94_i2 = 0; c94_i2 < 10; c94_i2++) {
     sECU_baseline_SLocalData.m_m_LIVC_OFFSET[c94_i2] =
       (*chartInstance->c94_IVC_OFFSET)[c94_i2];
@@ -1531,75 +1565,66 @@ static void c94_enter_atomic_START_IN_VVT_CTRL
       (*chartInstance->c94_IVC_TOTAL)[c94_i3];
   }
 
-  c94_get_IVC_DELAY_BY_LO(chartInstance);
-  c94_get_IVC_DELAY_BY_CLOSE(chartInstance);
-  chartInstance->c94_LIVC_DELAY = *chartInstance->c94_IVC_DELAY_BY_LO_address + *
-    chartInstance->c94_IVC_DELAY_BY_CLOSE_address;
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 653U,
-                    chartInstance->c94_LIVC_DELAY);
-  chartInstance->c94_LVVT_ENGINE_SPEED = c94_FUNC_VVT_SPD_LIMIT(chartInstance,
+  chartInstance->c94_IVC_DUR = c94_b_IVC_GLO_DUR;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 655U,
+                    chartInstance->c94_IVC_DUR);
+  chartInstance->c94_VVT_ENGINE_SPEED = c94_FUNC_VVT_SPD_LIMIT(chartInstance,
     *chartInstance->c94_AI_ENGINE_SPEED);
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 654U,
-                    chartInstance->c94_LVVT_ENGINE_SPEED);
-  c94_get_IVA_SET(chartInstance);
-  sECU_baseline_SLocalData.m_m_LIVC_DU_GENERAL =
-    ((sECU_baseline_SLocalData.m_m_LIVC_GENERAL -
-      *chartInstance->c94_IVA_SET_address) - chartInstance->c94_LIVC_DELAY) /
-    chartInstance->c94_LVVT_ENGINE_SPEED / 6.0 * 1000.0;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 657U,
+                    chartInstance->c94_VVT_ENGINE_SPEED);
+  sECU_baseline_SLocalData.m_m_LIVC_DU_GENERAL = chartInstance->c94_IVC_DUR /
+    chartInstance->c94_VVT_ENGINE_SPEED / 6.0 * 1000.0;
   for (c94_i4 = 0; c94_i4 < 10; c94_i4++) {
     sECU_baseline_SLocalData.m_m_LIVC_DU_OFFSET[c94_i4] =
       sECU_baseline_SLocalData.m_m_LIVC_OFFSET[c94_i4] /
-      chartInstance->c94_LVVT_ENGINE_SPEED / 6.0 * 1000.0;
+      chartInstance->c94_VVT_ENGINE_SPEED / 6.0 * 1000.0;
   }
 
-  (*chartInstance->c94_LVVT_LECMB_WRITE)[0] = 1.0;
+  (*chartInstance->c94_VVT_LECMB_WRITE)[0] = 1.0;
   for (c94_i5 = 0; c94_i5 < 4; c94_i5++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i5]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i5]);
   }
 
   c94_get_IVA_SET(chartInstance);
-  (*chartInstance->c94_LVVT_LECMB_WRITE)[1] =
-    *chartInstance->c94_IVA_SET_address;
+  (*chartInstance->c94_VVT_LECMB_WRITE)[1] =
+    GAS_TIMING_ADTC_vR35E9EUY4DoxbW6NTV10F(*chartInstance->c94_IVA_SET_address);
   for (c94_i6 = 0; c94_i6 < 4; c94_i6++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i6]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i6]);
   }
 
-  c94_get_IVA_SET(chartInstance);
-  (*chartInstance->c94_LVVT_LECMB_WRITE)[2] =
-    sECU_baseline_SLocalData.m_m_LIVC_GENERAL -
-    *chartInstance->c94_IVA_SET_address;
+  (*chartInstance->c94_VVT_LECMB_WRITE)[2] = chartInstance->c94_IVC_DUR;
   for (c94_i7 = 0; c94_i7 < 4; c94_i7++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i7]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i7]);
   }
 
-  (*chartInstance->c94_LVVT_LECMB_WRITE)[3] =
+  (*chartInstance->c94_VVT_LECMB_WRITE)[3] =
     sECU_baseline_SLocalData.m_m_LIVC_DU_GENERAL;
   for (c94_i8 = 0; c94_i8 < 4; c94_i8++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 660U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE)[c94_i8]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE)[c94_i8]);
   }
 
   for (c94_i9 = 0; c94_i9 < 10; c94_i9++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i9] =
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i9] =
       sECU_baseline_SLocalData.m_m_LIVC_OFFSET[c94_i9];
   }
 
   for (c94_i10 = 0; c94_i10 < 10; c94_i10++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 661U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF)[c94_i10]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF)[c94_i10]);
   }
 
   for (c94_i11 = 0; c94_i11 < 10; c94_i11++) {
-    (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i11] =
+    (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i11] =
       sECU_baseline_SLocalData.m_m_LIVC_DU_OFFSET[c94_i11];
   }
 
   for (c94_i12 = 0; c94_i12 < 10; c94_i12++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 662U,
-                      (*chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS)[c94_i12]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
+                      (*chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS)[c94_i12]);
   }
 }
 
@@ -1630,40 +1655,43 @@ static void c94_enter_atomic_INIT_EX_VVT_CTRL(SFc94_ECU_baseline_SInstanceStruct
   }
 
   for (c94_i3 = 0; c94_i3 < 4; c94_i3++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i3] = 0.0;
+    (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i3] = 0.0;
   }
 
   for (c94_i4 = 0; c94_i4 < 4; c94_i4++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i4]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i4]);
   }
 
   for (c94_i5 = 0; c94_i5 < 10; c94_i5++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i5] = 0.0;
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i5] = 0.0;
   }
 
   for (c94_i6 = 0; c94_i6 < 10; c94_i6++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i6]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 667U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i6]);
   }
 
   for (c94_i7 = 0; c94_i7 < 10; c94_i7++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i7] = 0.0;
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i7] = 0.0;
   }
 
   for (c94_i8 = 0; c94_i8 < 10; c94_i8++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i8]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 668U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i8]);
   }
 }
 
 static void c94_enter_atomic_START_EX_VVT_CTRL
   (SFc94_ECU_baseline_SInstanceStruct *chartInstance)
 {
-  real_T c94_b_EVC_GENERAL;
+  real_T c94_b_EVA_SET;
+  real_T c94_b_EVC_GLOBAL;
+  real_T c94_b_EVC_GLO_DUR;
   real_T c94_b_EVC_MAX;
   real_T c94_b_EVC_RATE_LIMIT;
   real_T c94_b_EVC_SET;
+  real_T c94_c_EVC_DELAY;
   int32_T c94_i;
   int32_T c94_i1;
   int32_T c94_i10;
@@ -1678,16 +1706,26 @@ static void c94_enter_atomic_START_EX_VVT_CTRL
   int32_T c94_i7;
   int32_T c94_i8;
   int32_T c94_i9;
+  c94_get_EVC_DELAY_BY_LO(chartInstance);
+  c94_get_EVC_DELAY_BY_CLOSE(chartInstance);
+  chartInstance->c94_EVC_DELAY = *chartInstance->c94_EVC_DELAY_BY_LO_address +
+    *chartInstance->c94_EVC_DELAY_BY_CLOSE_address;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 652U,
+                    chartInstance->c94_EVC_DELAY);
   for (c94_i = 0; c94_i < 10; c94_i++) {
     sECU_baseline_SLocalData.m_m_LEVC_BAL_OFFSET[c94_i] = 0.0;
   }
 
+  c94_get_EVA_SET(chartInstance);
+  c94_b_EVA_SET = *chartInstance->c94_EVA_SET_address;
   c94_get_EVC_SET(chartInstance);
   c94_b_EVC_SET = *chartInstance->c94_EVC_SET_address;
   c94_b_EVC_MAX = (*chartInstance->c94_CPARA)[sf_eml_array_bounds_check
-    (chartInstance->S, 2360U, 143, 5, 0U, (int32_T)DEF_EVC_MAX, 0, 4999)];
+    (chartInstance->S, 2360U, 212, 5, 0U, (int32_T)DEF_EVC_MAX, 0, 4999)];
   c94_get_VVT_RAMP_RATE(chartInstance);
   c94_b_EVC_RATE_LIMIT = *chartInstance->c94_VVT_RAMP_RATE_address;
+  c94_c_EVC_DELAY = chartInstance->c94_EVC_DELAY;
+  *chartInstance->c94_EVA_SET = c94_b_EVA_SET;
   *chartInstance->c94_EVC_SET = c94_b_EVC_SET;
   for (c94_i1 = 0; c94_i1 < 10; c94_i1++) {
     (*chartInstance->c94_EVC_MANU)[c94_i1] =
@@ -1701,9 +1739,11 @@ static void c94_enter_atomic_START_EX_VVT_CTRL
 
   *chartInstance->c94_EVC_MAX = c94_b_EVC_MAX;
   *chartInstance->c94_EVC_RATE_LIMIT = c94_b_EVC_RATE_LIMIT;
+  *chartInstance->c94_b_EVC_DELAY = c94_c_EVC_DELAY;
   sf_call_output_fcn_call(chartInstance->S, 1, "FUNC_EVC_CLOSE", 0);
-  c94_b_EVC_GENERAL = *chartInstance->c94_EVC_GENERAL;
-  sECU_baseline_SLocalData.m_m_LEVC_GENERAL = c94_b_EVC_GENERAL;
+  c94_b_EVC_GLOBAL = *chartInstance->c94_EVC_GLOBAL;
+  c94_b_EVC_GLO_DUR = *chartInstance->c94_EVC_GLO_DUR;
+  sECU_baseline_SLocalData.m_m_LEVC_GENERAL = c94_b_EVC_GLOBAL;
   for (c94_i3 = 0; c94_i3 < 10; c94_i3++) {
     sECU_baseline_SLocalData.m_m_LEVC_OFFSET[c94_i3] =
       (*chartInstance->c94_EVC_OFFSET)[c94_i3];
@@ -1714,75 +1754,66 @@ static void c94_enter_atomic_START_EX_VVT_CTRL
       (*chartInstance->c94_EVC_TOTAL)[c94_i4];
   }
 
-  c94_get_EVC_DELAY_BY_LO(chartInstance);
-  c94_get_EVC_DELAY_BY_CLOSE(chartInstance);
-  chartInstance->c94_LEVC_DELAY = *chartInstance->c94_EVC_DELAY_BY_LO_address + *
-    chartInstance->c94_EVC_DELAY_BY_CLOSE_address;
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 652U,
-                    chartInstance->c94_LEVC_DELAY);
-  chartInstance->c94_LVVT_ENGINE_SPEED = c94_FUNC_VVT_SPD_LIMIT(chartInstance,
+  chartInstance->c94_EVC_DUR = c94_b_EVC_GLO_DUR;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 653U,
+                    chartInstance->c94_EVC_DUR);
+  chartInstance->c94_VVT_ENGINE_SPEED = c94_FUNC_VVT_SPD_LIMIT(chartInstance,
     *chartInstance->c94_AI_ENGINE_SPEED);
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 654U,
-                    chartInstance->c94_LVVT_ENGINE_SPEED);
-  c94_get_EVA_SET(chartInstance);
-  sECU_baseline_SLocalData.m_m_LEVC_DU_GENERAL =
-    ((sECU_baseline_SLocalData.m_m_LEVC_GENERAL -
-      *chartInstance->c94_EVA_SET_address) - chartInstance->c94_LEVC_DELAY) /
-    chartInstance->c94_LVVT_ENGINE_SPEED / 6.0 * 1000.0;
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 657U,
+                    chartInstance->c94_VVT_ENGINE_SPEED);
+  sECU_baseline_SLocalData.m_m_LEVC_DU_GENERAL = chartInstance->c94_EVC_DUR /
+    chartInstance->c94_VVT_ENGINE_SPEED / 6.0 * 1000.0;
   for (c94_i5 = 0; c94_i5 < 10; c94_i5++) {
     sECU_baseline_SLocalData.m_m_LEVC_DU_OFFSET[c94_i5] =
       sECU_baseline_SLocalData.m_m_LEVC_OFFSET[c94_i5] /
-      chartInstance->c94_LVVT_ENGINE_SPEED / 6.0 * 1000.0;
+      chartInstance->c94_VVT_ENGINE_SPEED / 6.0 * 1000.0;
   }
 
-  (*chartInstance->c94_LVVT_LECMC_WRITE)[0] = 1.0;
+  (*chartInstance->c94_VVT_LECMC_WRITE)[0] = 1.0;
   for (c94_i6 = 0; c94_i6 < 4; c94_i6++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i6]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i6]);
   }
 
   c94_get_EVA_SET(chartInstance);
-  (*chartInstance->c94_LVVT_LECMC_WRITE)[1] =
-    *chartInstance->c94_EVA_SET_address;
+  (*chartInstance->c94_VVT_LECMC_WRITE)[1] =
+    GAS_TIMING_ADTC_vR35E9EUY4DoxbW6NTV10F(*chartInstance->c94_EVA_SET_address);
   for (c94_i7 = 0; c94_i7 < 4; c94_i7++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i7]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i7]);
   }
 
-  c94_get_EVA_SET(chartInstance);
-  (*chartInstance->c94_LVVT_LECMC_WRITE)[2] =
-    sECU_baseline_SLocalData.m_m_LEVC_GENERAL -
-    *chartInstance->c94_EVA_SET_address;
+  (*chartInstance->c94_VVT_LECMC_WRITE)[2] = chartInstance->c94_EVC_DUR;
   for (c94_i8 = 0; c94_i8 < 4; c94_i8++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i8]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i8]);
   }
 
-  (*chartInstance->c94_LVVT_LECMC_WRITE)[3] =
+  (*chartInstance->c94_VVT_LECMC_WRITE)[3] =
     sECU_baseline_SLocalData.m_m_LEVC_DU_GENERAL;
   for (c94_i9 = 0; c94_i9 < 4; c94_i9++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 663U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE)[c94_i9]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 666U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE)[c94_i9]);
   }
 
   for (c94_i10 = 0; c94_i10 < 10; c94_i10++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i10] =
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i10] =
       sECU_baseline_SLocalData.m_m_LEVC_OFFSET[c94_i10];
   }
 
   for (c94_i11 = 0; c94_i11 < 10; c94_i11++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 664U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF)[c94_i11]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 667U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF)[c94_i11]);
   }
 
   for (c94_i12 = 0; c94_i12 < 10; c94_i12++) {
-    (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i12] =
+    (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i12] =
       sECU_baseline_SLocalData.m_m_LEVC_DU_OFFSET[c94_i12];
   }
 
   for (c94_i13 = 0; c94_i13 < 10; c94_i13++) {
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 665U,
-                      (*chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS)[c94_i13]);
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 668U,
+                      (*chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS)[c94_i13]);
   }
 }
 
@@ -1871,7 +1902,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
         chartInstance->c94_JITTransitionAnimation[2U] = 1U;
         chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
         chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_IN_START_IN_VVT_CTRL;
-        chartInstance->c94_temporalCounter_i2 = 0U;
+        chartInstance->c94_temporalCounter_i1 = 0U;
         c94_enter_atomic_START_IN_VVT_CTRL(chartInstance);
       }
       break;
@@ -1910,7 +1941,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
           18U, 0, (chartInstance->c94_sfEvent == c94_event_Timer) != 0U);
         if (c94_g_temp) {
           c94_g_temp = covrtCondUpdateFcn(chartInstance->c94_covrtInstance, 5U,
-            18U, 1, (chartInstance->c94_temporalCounter_i2 >= 2) != 0U);
+            18U, 1, (chartInstance->c94_temporalCounter_i1 >= 2) != 0U);
         }
 
         c94_f_out = covrtTransitionDecUpdateFcn(chartInstance->c94_covrtInstance,
@@ -1920,7 +1951,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
           chartInstance->c94_JITTransitionAnimation[14U] = 1U;
           chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
           chartInstance->c94_is_IN_VVT_CTRL_RPO = c94_IN_START_IN_VVT_CTRL;
-          chartInstance->c94_temporalCounter_i2 = 0U;
+          chartInstance->c94_temporalCounter_i1 = 0U;
           c94_enter_atomic_START_IN_VVT_CTRL(chartInstance);
         }
       }
@@ -1962,7 +1993,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
         chartInstance->c94_JITTransitionAnimation[12U] = 1U;
         chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
         chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_IN_START_EX_VVT_CTRL;
-        chartInstance->c94_temporalCounter_i1 = 0U;
+        chartInstance->c94_temporalCounter_i2 = 0U;
         c94_enter_atomic_START_EX_VVT_CTRL(chartInstance);
       }
       break;
@@ -2001,7 +2032,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
           10U, 0, (chartInstance->c94_sfEvent == c94_event_Timer) != 0U);
         if (c94_j_temp) {
           c94_j_temp = covrtCondUpdateFcn(chartInstance->c94_covrtInstance, 5U,
-            10U, 1, (chartInstance->c94_temporalCounter_i1 >= 2) != 0U);
+            10U, 1, (chartInstance->c94_temporalCounter_i2 >= 2) != 0U);
         }
 
         c94_h_out = covrtTransitionDecUpdateFcn(chartInstance->c94_covrtInstance,
@@ -2011,7 +2042,7 @@ static void c94_broadcast_Timer_c94_ECU_baseline_S
           chartInstance->c94_JITTransitionAnimation[15U] = 1U;
           chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_IN_NO_ACTIVE_CHILD;
           chartInstance->c94_is_EX_VVT_CTRL_RPO = c94_IN_START_EX_VVT_CTRL;
-          chartInstance->c94_temporalCounter_i1 = 0U;
+          chartInstance->c94_temporalCounter_i2 = 0U;
           c94_enter_atomic_START_EX_VVT_CTRL(chartInstance);
         }
       }
@@ -2110,10 +2141,10 @@ static real_T c94_FUNC_VVT_SPD_LIMIT(SFc94_ECU_baseline_SInstanceStruct
 {
   real_T c94_VVT_SPEED_LIMIT;
   boolean_T c94_out;
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 667U,
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 669U,
                     c94_VVT_AI_ENGINE_SPEED);
   c94_VVT_SPEED_LIMIT = 0.0;
-  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 677U, c94_VVT_SPEED_LIMIT);
+  covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 685U, c94_VVT_SPEED_LIMIT);
   chartInstance->c94_JITTransitionAnimation[0U] = 1U;
   c94_out = covrtTransitionDecUpdateFcn(chartInstance->c94_covrtInstance, 5U, 6U,
     0U, covrtCondUpdateFcn(chartInstance->c94_covrtInstance, 5U, 6U, 0,
@@ -2124,13 +2155,13 @@ static real_T c94_FUNC_VVT_SPD_LIMIT(SFc94_ECU_baseline_SInstanceStruct
     chartInstance->c94_JITTransitionAnimation[6U] = 1U;
     chartInstance->c94_JITTransitionAnimation[7U] = 1U;
     c94_VVT_SPEED_LIMIT = 250.0;
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 677U,
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 685U,
                       c94_VVT_SPEED_LIMIT);
     chartInstance->c94_JITTransitionAnimation[1U] = 1U;
   } else {
     chartInstance->c94_JITTransitionAnimation[3U] = 1U;
     c94_VVT_SPEED_LIMIT = c94_VVT_AI_ENGINE_SPEED;
-    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 677U,
+    covrtSigUpdateFcn(chartInstance->c94_covrtInstance, 685U,
                       c94_VVT_SPEED_LIMIT);
   }
 
@@ -2138,16 +2169,16 @@ static real_T c94_FUNC_VVT_SPD_LIMIT(SFc94_ECU_baseline_SInstanceStruct
 }
 
 static void c94_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_LVVT_LECMB_WRITE, const char_T
+  *chartInstance, const mxArray *c94_b_VVT_LECMB_WRITE, const char_T
   *c94_identifier, real_T c94_y[4])
 {
   emlrtMsgIdentifier c94_thisId;
   c94_thisId.fIdentifier = (const char_T *)c94_identifier;
   c94_thisId.fParent = NULL;
   c94_thisId.bParentIsCell = false;
-  c94_b_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_b_LVVT_LECMB_WRITE),
+  c94_b_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_b_VVT_LECMB_WRITE),
     &c94_thisId, c94_y);
-  sf_mex_destroy(&c94_b_LVVT_LECMB_WRITE);
+  sf_mex_destroy(&c94_b_VVT_LECMB_WRITE);
 }
 
 static void c94_b_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
@@ -2166,16 +2197,16 @@ static void c94_b_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
 }
 
 static void c94_c_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_LVVT_LECMB_WRITE_DU_OFF, const char_T
+  *chartInstance, const mxArray *c94_b_VVT_LECMB_WRITE_DU_OFF, const char_T
   *c94_identifier, real_T c94_y[10])
 {
   emlrtMsgIdentifier c94_thisId;
   c94_thisId.fIdentifier = (const char_T *)c94_identifier;
   c94_thisId.fParent = NULL;
   c94_thisId.bParentIsCell = false;
-  c94_d_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_b_LVVT_LECMB_WRITE_DU_OFF),
+  c94_d_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_b_VVT_LECMB_WRITE_DU_OFF),
     &c94_thisId, c94_y);
-  sf_mex_destroy(&c94_b_LVVT_LECMB_WRITE_DU_OFF);
+  sf_mex_destroy(&c94_b_VVT_LECMB_WRITE_DU_OFF);
 }
 
 static void c94_d_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
@@ -2194,17 +2225,16 @@ static void c94_d_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
 }
 
 static real_T c94_e_emlrt_marshallIn(SFc94_ECU_baseline_SInstanceStruct
-  *chartInstance, const mxArray *c94_b_IVC_bal_target, const char_T
-  *c94_identifier)
+  *chartInstance, const mxArray *c94_c_EVC_DELAY, const char_T *c94_identifier)
 {
   emlrtMsgIdentifier c94_thisId;
   real_T c94_y;
   c94_thisId.fIdentifier = (const char_T *)c94_identifier;
   c94_thisId.fParent = NULL;
   c94_thisId.bParentIsCell = false;
-  c94_y = c94_f_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_b_IVC_bal_target),
+  c94_y = c94_f_emlrt_marshallIn(chartInstance, sf_mex_dup(c94_c_EVC_DELAY),
     &c94_thisId);
-  sf_mex_destroy(&c94_b_IVC_bal_target);
+  sf_mex_destroy(&c94_c_EVC_DELAY);
   return c94_y;
 }
 
@@ -2452,12 +2482,12 @@ static void c94_chart_data_browse_helper(SFc94_ECU_baseline_SInstanceStruct
 
    case 2081U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      &chartInstance->c94_LIVC_DELAY, 0, 0U, 0U, 0U, 0), false);
+      &chartInstance->c94_IVC_DELAY, 0, 0U, 0U, 0U, 0), false);
     break;
 
    case 2082U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      &chartInstance->c94_LEVC_DELAY, 0, 0U, 0U, 0U, 0), false);
+      &chartInstance->c94_EVC_DELAY, 0, 0U, 0U, 0U, 0), false);
     break;
 
    case 2097U:
@@ -2500,7 +2530,7 @@ static void c94_chart_data_browse_helper(SFc94_ECU_baseline_SInstanceStruct
 
    case 2267U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      &chartInstance->c94_LVVT_ENGINE_SPEED, 0, 0U, 0U, 0U, 0), false);
+      &chartInstance->c94_VVT_ENGINE_SPEED, 0, 0U, 0U, 0U, 0), false);
     break;
 
    case 2388U:
@@ -2510,7 +2540,7 @@ static void c94_chart_data_browse_helper(SFc94_ECU_baseline_SInstanceStruct
 
    case 2389U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMB_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
+      *chartInstance->c94_VVT_LECMB_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
     break;
 
    case 2433U:
@@ -2520,29 +2550,39 @@ static void c94_chart_data_browse_helper(SFc94_ECU_baseline_SInstanceStruct
 
    case 2436U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
+      *chartInstance->c94_VVT_LECMB_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
     break;
 
    case 2437U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10),
+      *chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10),
                   false);
     break;
 
    case 2438U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMC_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
+      *chartInstance->c94_VVT_LECMC_WRITE, 0, 0U, 1U, 0U, 1, 4), false);
     break;
 
    case 2439U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
+      *chartInstance->c94_VVT_LECMC_WRITE_DU_OFF, 0, 0U, 1U, 0U, 1, 10), false);
     break;
 
    case 2440U:
     sf_mex_assign(c94_mxData, sf_mex_create("mxData",
-      *chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10),
+      *chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS, 0, 0U, 1U, 0U, 1, 10),
                   false);
+    break;
+
+   case 2443U:
+    sf_mex_assign(c94_mxData, sf_mex_create("mxData",
+      &chartInstance->c94_IVC_DUR, 0, 0U, 0U, 0U, 0), false);
+    break;
+
+   case 2444U:
+    sf_mex_assign(c94_mxData, sf_mex_create("mxData",
+      &chartInstance->c94_EVC_DUR, 0, 0U, 0U, 0U, 0), false);
     break;
   }
 }
@@ -3164,7 +3204,7 @@ static void init_simulink_io_address(SFc94_ECU_baseline_SInstanceStruct
   *chartInstance)
 {
   chartInstance->c94_Timer = (int8_T *)(ssGetInputPortSignalPtrs_wrapper
-    (chartInstance->S, 10))[0U];
+    (chartInstance->S, 12))[0U];
   chartInstance->c94_covrtInstance = (CovrtStateflowInstance *)
     sfrtGetCovrtInstance(chartInstance->S);
   chartInstance->c94_fEmlrtCtx = (void *)sfrtGetEmlrtCtx(chartInstance->S);
@@ -3176,50 +3216,62 @@ static void init_simulink_io_address(SFc94_ECU_baseline_SInstanceStruct
     ssGetInputPortSignal_wrapper(chartInstance->S, 2);
   chartInstance->c94_CYL_BAL_AY = (real_T (*)[7])ssGetInputPortSignal_wrapper
     (chartInstance->S, 3);
-  chartInstance->c94_LVVT_LECMB_WRITE = (real_T (*)[4])
+  chartInstance->c94_VVT_LECMB_WRITE = (real_T (*)[4])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 1);
-  chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF = (real_T (*)[10])
+  chartInstance->c94_VVT_LECMB_WRITE_DU_OFF = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 2);
-  chartInstance->c94_LVVT_LECMB_WRITE_DU_OFF_MS = (real_T (*)[10])
+  chartInstance->c94_VVT_LECMB_WRITE_DU_OFF_MS = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 3);
-  chartInstance->c94_LVVT_LECMC_WRITE = (real_T (*)[4])
+  chartInstance->c94_VVT_LECMC_WRITE = (real_T (*)[4])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 4);
-  chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF = (real_T (*)[10])
+  chartInstance->c94_VVT_LECMC_WRITE_DU_OFF = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 5);
-  chartInstance->c94_LVVT_LECMC_WRITE_DU_OFF_MS = (real_T (*)[10])
+  chartInstance->c94_VVT_LECMC_WRITE_DU_OFF_MS = (real_T (*)[10])
     ssGetOutputPortSignal_wrapper(chartInstance->S, 6);
-  chartInstance->c94_IVC_SET = (real_T *)ssGetOutputPortSignal_wrapper
+  chartInstance->c94_IVA_SET = (real_T *)ssGetOutputPortSignal_wrapper
     (chartInstance->S, 7);
-  chartInstance->c94_IVC_MANU = (real_T (*)[10])ssGetOutputPortSignal_wrapper
+  chartInstance->c94_IVC_SET = (real_T *)ssGetOutputPortSignal_wrapper
     (chartInstance->S, 8);
-  chartInstance->c94_IVC_BAL = (real_T (*)[10])ssGetOutputPortSignal_wrapper
+  chartInstance->c94_IVC_MANU = (real_T (*)[10])ssGetOutputPortSignal_wrapper
     (chartInstance->S, 9);
-  chartInstance->c94_IVC_MAX = (real_T *)ssGetOutputPortSignal_wrapper
+  chartInstance->c94_IVC_BAL = (real_T (*)[10])ssGetOutputPortSignal_wrapper
     (chartInstance->S, 10);
-  chartInstance->c94_IVC_RATE_LIMIT = (real_T *)ssGetOutputPortSignal_wrapper
+  chartInstance->c94_IVC_MAX = (real_T *)ssGetOutputPortSignal_wrapper
     (chartInstance->S, 11);
-  chartInstance->c94_IVC_GENERAL = (real_T *)ssGetInputPortSignal_wrapper
+  chartInstance->c94_IVC_RATE_LIMIT = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 12);
+  chartInstance->c94_b_IVC_DELAY = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 13);
+  chartInstance->c94_IVC_GLOBAL = (real_T *)ssGetInputPortSignal_wrapper
     (chartInstance->S, 4);
   chartInstance->c94_IVC_OFFSET = (real_T (*)[10])ssGetInputPortSignal_wrapper
     (chartInstance->S, 5);
   chartInstance->c94_IVC_TOTAL = (real_T (*)[10])ssGetInputPortSignal_wrapper
     (chartInstance->S, 6);
-  chartInstance->c94_EVC_SET = (real_T *)ssGetOutputPortSignal_wrapper
-    (chartInstance->S, 12);
-  chartInstance->c94_EVC_MANU = (real_T (*)[10])ssGetOutputPortSignal_wrapper
-    (chartInstance->S, 13);
-  chartInstance->c94_EVC_BAL = (real_T (*)[10])ssGetOutputPortSignal_wrapper
-    (chartInstance->S, 14);
-  chartInstance->c94_EVC_MAX = (real_T *)ssGetOutputPortSignal_wrapper
-    (chartInstance->S, 15);
-  chartInstance->c94_EVC_RATE_LIMIT = (real_T *)ssGetOutputPortSignal_wrapper
-    (chartInstance->S, 16);
-  chartInstance->c94_EVC_GENERAL = (real_T *)ssGetInputPortSignal_wrapper
+  chartInstance->c94_IVC_GLO_DUR = (real_T *)ssGetInputPortSignal_wrapper
     (chartInstance->S, 7);
-  chartInstance->c94_EVC_OFFSET = (real_T (*)[10])ssGetInputPortSignal_wrapper
+  chartInstance->c94_EVC_GLOBAL = (real_T *)ssGetInputPortSignal_wrapper
     (chartInstance->S, 8);
-  chartInstance->c94_EVC_TOTAL = (real_T (*)[10])ssGetInputPortSignal_wrapper
+  chartInstance->c94_EVA_SET = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 14);
+  chartInstance->c94_EVC_SET = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 15);
+  chartInstance->c94_EVC_MANU = (real_T (*)[10])ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 16);
+  chartInstance->c94_EVC_BAL = (real_T (*)[10])ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 17);
+  chartInstance->c94_EVC_MAX = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 18);
+  chartInstance->c94_EVC_RATE_LIMIT = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 19);
+  chartInstance->c94_b_EVC_DELAY = (real_T *)ssGetOutputPortSignal_wrapper
+    (chartInstance->S, 20);
+  chartInstance->c94_EVC_OFFSET = (real_T (*)[10])ssGetInputPortSignal_wrapper
     (chartInstance->S, 9);
+  chartInstance->c94_EVC_TOTAL = (real_T (*)[10])ssGetInputPortSignal_wrapper
+    (chartInstance->S, 10);
+  chartInstance->c94_EVC_GLO_DUR = (real_T *)ssGetInputPortSignal_wrapper
+    (chartInstance->S, 11);
   chartInstance->c94_dsmdiag_EVA_SET = (boolean_T)
     ssGetDSMBlockDiagnosticsEnabled_wrapper(chartInstance->S, 0, "EVA_SET");
   chartInstance->c94_dsmdiag_EVC_DELAY_BY_CLOSE = (boolean_T)
@@ -3264,10 +3316,10 @@ static void init_simulink_io_address(SFc94_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c94_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(2970467705U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(3809075176U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3072032045U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(1831323972U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(3585410777U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(1644340893U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(1917688503U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(330816244U);
 }
 
 mxArray *sf_c94_ECU_baseline_S_third_party_uses_info(void)
@@ -3307,17 +3359,17 @@ static const mxArray *sf_get_sim_state_info_c94_ECU_baseline_S(void)
 
   mxArray *mxInfo = mxCreateStructMatrix(1, 1, 2, infoFields);
   mxArray *mxVarInfo = sf_mex_decode(
-    "eNrd2MFO2zAYAGCnMNShqSpIjII4oB123qYdttPapoZZpKVq0247/cuCoZFKWrUBMYkH2bGU2x5"
-    "gT8ND8AjYTTZSKyMR9lRrkazIruzk6//7VxJkkDpiR4G1H88RWmHnPGs5FB5Por7BWik6h+PLf8"
-    "Z3WQu+DykfH49ccsTOvnM66ztnF8Q/HszWf4fu119JWN+Irf80Gg+P2w9S839Oy3x+OTZ/OWF+M"
-    "Ta/GDWr27XBwma9Cp9axMaF6PeFevLXM8/HFM+m4NlM8ECtA4d7e0gL12roaqa4tgXX9t9dUG/f"
-    "uxbue3Ytn4emRnlYUJCHpoZ5WFSQh+a/zMN8WWq+f5UpDwuCj/dJ14RvTh8CZ3RCA008tUkmz6r"
-    "g4X0LM1ANW5UvGsWnKuEhGnp+XWWqE2uCZ+33fsKNfdLA0G5iXEMauXKPr+d8D7k9xz+h4PlH9E"
-    "KNZ1fOE10/re7tCB7e98bguIF3TsF9/xaw2WFVYkz7nk+hrS5ekj57mqmubwm+rTkf/gw8J027Z"
-    "UGreag0HyV9PRU+0tDWdznNVEdKgq80Hz9eIDtQZ86qdaCFa6LCRfRz3WTLx4frCU/GbsUCu9La"
-    "xza3qcvHF0rqSVrc1gXfeuhLLCRauHpSrsQCooUrY/1Ieg7h8ZrbYEgj10TKRbR13WRzbQiujdC"
-    "VWDjUuF7Kub5OHr2/Ano6HIycvjk48wM6Au9NLF7Gw9/vDOH73VLU5/fG3uUGY+QG8efAVyn3l5"
-    "u7vxyi57L/67S80Pd+neL6+j+K61A+rnfujA7v"
+    "eNrd2N1u0zAUAGCnjK1DqHSTVnWIi4oLrgFxAVe0Tb1hkXZVmha4OoTMWyN1adVm05B4mNLe8QA"
+    "8zR6CR8D5GUu9sERxUC0iWZEt2cmXc3LygxTSRmwrsVarIrTJ9kXWCijY7od9hbXH4T4Y3/gzXm"
+    "PN/Tqh3vhsapFjtnfMM79vnl8S52Tsr/8a3ay/GbO+Ell/OxwPtl9vheb/WNS9+fXI/I2Y+Y8i8"
+    "8thfzAwQMNquwkfdGJg33F9vdbmKS59z7sET4XzVG57oNWHo4MDJIfrQeDqJrj2Odf+X13Q7kVc"
+    "a/c9XArnoSpTHpbE81CVMQ/L4nmo/tM8LNaF5rfmqfJwm/N5fTxQoYW1xieZPNXlrflxni3Os3X"
+    "t6etyOJrZ40JkjEsle1yITHFxvqeKS4lzlELHF3MErjk9pa4kcfmZzlPmPOWwvuHOIelg6HUxbk"
+    "nhKSwze7zYWEPTOaVgO8f0Mh9PTcwTHj/p+fOE83h9ewam5doXFKw3rwCrfZZ9MzqyHQq9/OqCo"
+    "M9YZH6+3vjwR/CSUTV0DfTuUa51T9A3zMNHOtL6vi1SvfdVOV91NX5+hYc2cza191K45nm4iHyu"
+    "q3T5eHc98ZJx0NDAaOiH2PBs+eXj01zqSVLcdjnfbuCLLSRSuIZCrtgCIoUrZf3Y4Vw7YbxWbjA"
+    "kkWsu5CLSuq7SufY4117gii0c+bieibk+zzPfXy49m4yn5kgdnzsunYL9IhIv5e7/qAr3H/Ve5L"
+    "uOfSOMZ8hyo++BzxPOr7ByfgVEL0Sv66K+1v8vMsX15X8U14l4XH8DeB8Vnw=="
     );
   mxArray *mxChecksum = mxCreateDoubleMatrix(1, 4, mxREAL);
   sf_c94_ECU_baseline_S_get_check_sum(&mxChecksum);
@@ -3328,7 +3380,7 @@ static const mxArray *sf_get_sim_state_info_c94_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sJLDuAEaf5iwhnO27cV1mKF";
+  return "spwFwHdVcDhC0rwSWQtCfRD";
 }
 
 static void sf_opaque_initialize_c94_ECU_baseline_S(void *chartInstanceVar)
@@ -3431,61 +3483,59 @@ static void mdlProcessParameters_c94_ECU_baseline_S(SimStruct *S)
 const char* sf_c94_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [49] = {
-    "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",
-    "IlL",
+  const char* encStrCodegen [47] = {
+    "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",
     ""
   };
 
-  static char newstr [3529] = "";
+  static char newstr [3437] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 49; i++) {
+  for (i = 0; i < 47; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -3496,10 +3546,10 @@ static void mdlSetWorkWidths_c94_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c94_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(1648575746U));
-  ssSetChecksum1(S,(1114795604U));
-  ssSetChecksum2(S,(3582543011U));
-  ssSetChecksum3(S,(1472412074U));
+  ssSetChecksum0(S,(340607359U));
+  ssSetChecksum1(S,(2866434047U));
+  ssSetChecksum2(S,(2200170720U));
+  ssSetChecksum3(S,(3892887008U));
 }
 
 static void mdlRTW_c94_ECU_baseline_S(SimStruct *S)

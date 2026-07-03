@@ -23,6 +23,8 @@ ACTION _AdapterPre:
 	IoAdapter.Status.AcmEnabled := IoAdapter.Cfg.EnableAcm;
 	IoAdapter.Status.EsmEnabled := IoAdapter.Cfg.EnableEsm;
 
+	_UpdateAdapterMode;
+	
 	IF IoBind.Status.TotalPointCount > MAX_IO_POINTS THEN
 		PointLimit := MAX_IO_POINTS;
 	ELSE

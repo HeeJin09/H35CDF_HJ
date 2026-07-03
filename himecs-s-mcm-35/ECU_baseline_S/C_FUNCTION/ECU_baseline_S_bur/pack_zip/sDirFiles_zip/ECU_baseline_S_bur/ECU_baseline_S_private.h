@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S_private.h
  * Author: HHI
- * Last modified by: user1
+ * Last modified by: eunb5
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Tue Jun 23 22:59:46 2026
- * Model Version: 9.850
+ * Last modified: Mon Jun 29 13:29:54 2026
+ * Model Version: 9.890
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)
@@ -142,9 +142,9 @@ void BINARYSEARCH_real_T(uint32_T *piLeft, uint32_T *piRght, real_T u, const
   real_T *pData, uint32_T iHi);
 void LookUp_real_T_real_T_SAT(real_T *pY, const real_T *pYData, real_T u, const
   real_T *pUData, uint32_T iHi);
-void BINARYSEARCH_real_T_Near_iL(uint32_T *piLeft, real_T u, const real_T *pData,
-  uint32_T iHi);
 void BINARYSEARCH_real_T_iL(uint32_T *piLeft, real_T u, const real_T *pData,
+  uint32_T iHi);
+void BINARYSEARCH_real_T_Near_iL(uint32_T *piLeft, real_T u, const real_T *pData,
   uint32_T iHi);
 void BINARYSEARCH_real_T_Above_iR(uint32_T *piRght, real_T u, const real_T
   *pData, uint32_T iHi);

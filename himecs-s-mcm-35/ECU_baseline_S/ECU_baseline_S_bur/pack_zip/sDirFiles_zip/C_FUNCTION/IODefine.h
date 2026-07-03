@@ -152,7 +152,7 @@
 #define	AI_GOV_FUEL_RACK_POS                    10 // FO actuator position feedback
 #define	AI_CRANKCASE_PR                         11
 #define	AI_LO_PILOT_PUMP_PR                     12 // LO pressure, pilot FO HP pump inlet
-#define AI_MCP_RSVD_02_06                       13
+#define AI_JET_AIR_PR                           13 //khs 26.06.29 AI_MCP_RSVD_02_06   
 #define AI_DVT_CON_AIR_PR_2                     14 // khs 26.05.21 AI_MCP_RSVD_02_07 --> AI_DVT_CON_AIR_PR_2
 #define AI_DVT_CON_AIR_PR_3						15 // khs 26.06.24 e-DVT
 
@@ -472,7 +472,8 @@
 #define	DI_ESM_ESD_LOP_BU						3
 #define DI_ESM_ESD_ACP_BU						4
 #define	DI_ESM_ESD_EXT_1_BU						5
-
+#define	DI_ESM_GT_REQ_1_BU                      6
+#define	DI_ESM_GT_REQ_LOP_BU                    7
 
 // DO
 // LOP(5KA05 X3)

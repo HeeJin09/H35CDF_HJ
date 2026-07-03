@@ -217,6 +217,7 @@
     gstrMcmIo : typMcmIo := (0); (**)
     CmmRxData : CmmRxData_typ := (0); (**)
     CmmRxData : CmmRxData_typ := (0); (**)
+    gstrEsmIo : typEsmIo := (0); (**)
     gstrMcmIo : typMcmIo := (0); (**)
     gstrMcmIo : typMcmIo := (0); (**)
     gstrMcmIo : typMcmIo := (0); (**)

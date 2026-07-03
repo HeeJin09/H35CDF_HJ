@@ -14,17 +14,17 @@
         %<(LibSFAssignMachineParentedData(block, 0, "(i)", "(0.0)"))>
     }
     memset(%<(LibSFMachineParentedDataAddr(block, 1, "(0)"))>, 0, 140U * sizeof(boolean_T));
-    memset(%<(LibSFMachineParentedDataAddr(block, 2, "(0)"))>, 0, 700U * sizeof(boolean_T));
+    memset(%<(LibSFMachineParentedDataAddr(block, 2, "(0)"))>, 0, 800U * sizeof(boolean_T));
     for (i = 0; i < 30; i++) {
         %<(LibSFAssignMachineParentedData(block, 3, "(i)", "(false)"))>
     }
     memset(%<(LibSFMachineParentedDataAddr(block, 4, "(0)"))>, 0, 500U * sizeof(boolean_T));
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < 20; i++) {
         %<(LibSFAssignMachineParentedData(block, 5, "(i)", "(false)"))>
     }
     memset(%<(LibSFMachineParentedDataAddr(block, 6, "(0)"))>, 0, 200U * sizeof(boolean_T));
     memset(%<(LibSFMachineParentedDataAddr(block, 7, "(0)"))>, 0, 130U * sizeof(boolean_T));
-    memset(%<(LibSFMachineParentedDataAddr(block, 8, "(0)"))>, 0, 140U * sizeof(boolean_T));
+    memset(%<(LibSFMachineParentedDataAddr(block, 8, "(0)"))>, 0, 150U * sizeof(boolean_T));
     memset(%<(LibSFMachineParentedDataAddr(block, 9, "(0)"))>, 0, 90U * sizeof(boolean_T));
     %<(LibSFAssignMachineParentedData(block, 10, "", "(false)"))>
     %<(LibSFAssignMachineParentedData(block, 11, "", "(false)"))>
@@ -326,7 +326,7 @@
     for (i = 0; i < 10; i++) {
         %<(LibSFAssignMachineParentedData(block, 277, "(i)", "(false)"))>
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < 8; i++) {
         %<(LibSFAssignMachineParentedData(block, 278, "(i)", "(false)"))>
     }
     for (i = 0; i < 2; i++) {
@@ -761,6 +761,9 @@
     %<(LibSFAssignMachineParentedData(block, 630, "", "(0.0)"))>
     %<(LibSFAssignMachineParentedData(block, 631, "", "(0)"))>
     %<(LibSFAssignMachineParentedData(block, 632, "", "(false)"))>
+    for (i = 0; i < 40; i++) {
+        %<(LibSFAssignMachineParentedData(block, 633, "(i)", "(0.0)"))>
+    }
 }
 
 %closefile tmpFcnBuf

@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _LIBRARIES_20260630162358_
-#define _LIBRARIES_20260630162358_
+#ifndef _LIBRARIES_20260703131537_
+#define _LIBRARIES_20260703131537_
 
 __asm__(".section \".plc\"");
 
@@ -76,22 +76,22 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/Counter/Counter.fun\\\" scope \\
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpBase/MpBase.var\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpBase/MpBase.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpBase/MpBase.fun\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.fun\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.typ\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.var\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.fun\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.typ\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.var\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmX.typ\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmXError.typ\\\" scope \\\"global\\\"\\n\"");
-__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmX.fun\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpFile/MpFile.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpFile/MpFileError.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpFile/MpFileAlarm.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/MpFile/MpFile.fun\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmX.typ\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmXError.typ\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/MpAlarmX/MpAlarmX.fun\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.fun\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.typ\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/ArCan/ArCan.var\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/J1939/J1939.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/J1939/J1939.var\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/J1939/J1939.fun\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.fun\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.typ\\\" scope \\\"global\\\"\\n\"");
+__asm__(".ascii \"iecfile \\\"Logical/Libraries/AsBrStr/AsBrStr.var\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/IoCore/IoCore.typ\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/IoCore/IoCore.var\\\" scope \\\"global\\\"\\n\"");
 __asm__(".ascii \"iecfile \\\"Logical/Libraries/IoCore/IoCore.fun\\\" scope \\\"global\\\"\\n\"");
@@ -981,29 +981,9 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/DataObj/DataObj.var\\\" scope \\
 	__asm__(".ascii \"plcexport \\\"MpComHandle\\\" FUN\\n\"");
 	__asm__(".ascii \"plcexport \\\"MpComVersion\\\" FUN\\n\"");
 #endif
-#ifdef _ARCAN_EXPORT
-	__asm__(".ascii \"plcexport \\\"ArCanSend\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanSendAcknowledged\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanReceive\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanGetRtrData\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanRtr\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanSetBaudrate\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"ArCanSetBitTimingRegisters\\\" FUB\\n\"");
-#endif
-#ifdef _ASBRSTR_EXPORT
-	__asm__(".ascii \"plcexport \\\"brsftoa\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsatof\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsatod\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsitoa\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsatoi\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsmemset\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsmemcpy\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsmemmove\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsmemcmp\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsstrcat\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsstrlen\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsstrcpy\\\" FUN\\n\"");
-	__asm__(".ascii \"plcexport \\\"brsstrcmp\\\" FUN\\n\"");
+#ifdef _MPFILE_EXPORT
+	__asm__(".ascii \"plcexport \\\"MpFileManagerUI\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"MpFileManagerConfig\\\" FUB\\n\"");
 #endif
 #ifdef _MPALARMX_EXPORT
 	__asm__(".ascii \"plcexport \\\"MpAlarmXCore\\\" FUB\\n\"");
@@ -1025,9 +1005,14 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/DataObj/DataObj.var\\\" scope \\
 	__asm__(".ascii \"plcexport \\\"MpAlarmXAcknowledgeAll\\\" FUB\\n\"");
 	__asm__(".ascii \"plcexport \\\"MpAlarmXAlarmControl\\\" FUB\\n\"");
 #endif
-#ifdef _MPFILE_EXPORT
-	__asm__(".ascii \"plcexport \\\"MpFileManagerUI\\\" FUB\\n\"");
-	__asm__(".ascii \"plcexport \\\"MpFileManagerConfig\\\" FUB\\n\"");
+#ifdef _ARCAN_EXPORT
+	__asm__(".ascii \"plcexport \\\"ArCanSend\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanSendAcknowledged\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanReceive\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanGetRtrData\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanRtr\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanSetBaudrate\\\" FUB\\n\"");
+	__asm__(".ascii \"plcexport \\\"ArCanSetBitTimingRegisters\\\" FUB\\n\"");
 #endif
 #ifdef _J1939_EXPORT
 	__asm__(".ascii \"plcexport \\\"J1939GetEcsSA\\\" FUN\\n\"");
@@ -1044,6 +1029,21 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/DataObj/DataObj.var\\\" scope \\
 	__asm__(".ascii \"plcexport \\\"J1939TxFrameBuilder_ClearDTCs\\\" FUB\\n\"");
 	__asm__(".ascii \"plcexport \\\"CanManager\\\" FUB\\n\"");
 	__asm__(".ascii \"plcexport \\\"DecodeJ1939\\\" FUB\\n\"");
+#endif
+#ifdef _ASBRSTR_EXPORT
+	__asm__(".ascii \"plcexport \\\"brsftoa\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsatof\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsatod\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsitoa\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsatoi\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsmemset\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsmemcpy\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsmemmove\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsmemcmp\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsstrcat\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsstrlen\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsstrcpy\\\" FUN\\n\"");
+	__asm__(".ascii \"plcexport \\\"brsstrcmp\\\" FUN\\n\"");
 #endif
 #ifdef _IOCORE_EXPORT
 	__asm__(".ascii \"plcexport \\\"IO_IsDigitalSignal\\\" FUN\\n\"");
@@ -1114,5 +1114,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/DataObj/DataObj.var\\\" scope \\
 __asm__(".previous");
 
 
-#endif /* _LIBRARIES_20260630162358_ */
+#endif /* _LIBRARIES_20260703131537_ */
 

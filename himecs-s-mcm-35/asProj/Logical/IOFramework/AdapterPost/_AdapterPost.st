@@ -17,6 +17,9 @@ ACTION _AdapterPost:
 	IoAdapter.Status.DoErrorCount := 0;
 	IoAdapter.Status.AoErrorCount := 0;
 
+	_UpdateAdapterMode;
+	_AdapterUpdateRange;
+	
 	IF IoBind.Status.TotalPointCount > MAX_IO_POINTS THEN
 		PointLimit := MAX_IO_POINTS;
 	ELSE

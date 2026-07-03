@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<?AutomationStudio Version=4.12.8.41 FileVersion="4.9"?>
+<?AutomationStudio Version=4.12.9.18 FileVersion="4.9"?>
 <Hardware xmlns="http://br-automation.co.at/AS/Hardware">
   <Module Name="1KA01_IF01" Type="X20IF1082-2" Version="1.16.0.0">
     <Connection Connector="SS" TargetModule="1KA02_BB01" TargetConnector="SS1" />
@@ -88,7 +88,7 @@
       <Parameter ID="ChannelType22" Value="OCTET[2]" />
       <Parameter ID="ChannelDirection22" Value="OUT" />
       <Group ID="Channel23" />
-      <Parameter ID="ChannelID23" Value="iDiWb_0_Value_1" />
+      <Parameter ID="ChannelID23" Value="iDiWb_0_Wb" />
       <Parameter ID="ChannelType23" Value="OCTET[2]" />
       <Parameter ID="ChannelDirection23" Value="OUT" />
       <Group ID="Channel24" />
@@ -271,7 +271,7 @@
       <Parameter ID="ChannelDirection71" Value="OUT" />
       <Group ID="Channel72" />
       <Parameter ID="ChannelID72" Value="AcmModbuscom" />
-      <Parameter ID="ChannelType72" Value="OCTET[1000]" />
+      <Parameter ID="ChannelType72" Value="OCTET[1490]" />
       <Group ID="Channel73" />
       <Parameter ID="ChannelID73" Value="SLAVE_ID_485" />
       <Parameter ID="ChannelType73" Value="USINT" />
@@ -335,10 +335,13 @@
       <Parameter ID="ChannelID91" Value="iAcmipif3" />
       <Parameter ID="ChannelType91" Value="OCTET[16]" />
       <Parameter ID="ChannelDirection91" Value="OUT" />
+      <Group ID="Channel92" />
+      <Parameter ID="ChannelID92" Value="AcmAoIfParameter" />
+      <Parameter ID="ChannelType92" Value="OCTET[80]" />
     </Connector>
   </Module>
-  <Module Name="1KA02_BB01" Type="X20BB62" Version="1.2.0.0" />
-  <Module Name="1KA02_CP01" Type="X20CP0482" Version="1.6.0.0">
+  <Module Name="1KA02_BB01" Type="X20BB62" Version="1.3.0.0" />
+  <Module Name="1KA02_CP01" Type="X20CP0482" Version="1.9.0.0">
     <Connection Connector="SL" TargetModule="1KA02_BB01" TargetConnector="SL1" />
     <Connector Name="IF2">
       <Parameter ID="ActivateDevice" Value="1" />
@@ -346,7 +349,6 @@
     <Connector Name="IF3">
       <Parameter ID="EplNatSubnet" Value="192.168.102.0" />
     </Connector>
-    <Parameter ID="ConfigurationID" Value="HiMECS_S_Mcm_HiMECS_S_Acm2" />
     <Parameter ID="TimerDeviceType" Value="SWIOTIMER" />
     <Parameter ID="Cyclic1Duration" Value="10000" />
     <Parameter ID="Cyclic1Tolerance" Value="10000" />
@@ -368,7 +370,7 @@
     <Parameter ID="FileDeviceName1" Value="USER" />
     <Parameter ID="FileDevicePath1" Value="USER_PATH" />
   </Module>
-  <Module Name="1KA02_PS01" Type="X20PS9600" Version="1.6.0.0">
+  <Module Name="1KA02_PS01" Type="X20PS9600" Version="1.6.1.0">
     <Connection Connector="PS" TargetModule="1KA02_BB01" TargetConnector="PS1" />
     <Connection Connector="SS1" TargetModule="X20TB12" TargetConnector="SS" />
   </Module>

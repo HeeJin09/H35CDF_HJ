@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S_data.c
  * Author: HHI
- * Last modified by: user1
+ * Last modified by: eunb5
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Tue Jun 23 22:59:46 2026
- * Model Version: 9.850
+ * Last modified: Mon Jun 29 13:29:54 2026
+ * Model Version: 9.890
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)
@@ -61,6 +61,8 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0.85,
   0.85,
   0.85,
+  0.0,
+  0.0,
   0.1,
   0.0,
   1.0,
@@ -79,25 +81,21 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0.1,
   2U,
   true,
-  1.0,
   0.0,
   1.0,
   0.0,
+  1.0,
+  0.0,
+  1.0,
+  1.0,
 
   { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 },
-  1.0,
   0.5,
   0.0,
-  0.0,
-  1.0,
   1.0,
   0.0,
   1.0,
   0.0,
-  1.0,
-  0.0,
-
-  { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 },
 
   { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 },
   0.0,
@@ -107,14 +105,22 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   -1.0,
   0.0,
   -1.0,
-  1.0,
-  0.0,
+
+  { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
   -1.0,
   1.0,
   0.0,
+  -1.0,
+  0.0,
+  1.0,
+  0.0,
+
+  { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
+  -1.0,
   1.0,
   0.0,
   -1.0,
+  0.0,
   1.0,
   0.0,
 
@@ -837,6 +843,8 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   -1.0,
   0.0,
   100.0,
+
+  { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 },
   0.0,
   100.0,
   0.05,
@@ -908,6 +916,8 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
 
   { 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 },
   0.0,
+  1.0,
+  0.0,
   0.0,
   0.0,
   0.0,
@@ -954,7 +964,7 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0.0,
 
   { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
-  0.05,
+  0.01,
   0.0,
   0.0,
   0.05,
@@ -967,13 +977,13 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 },
   0.05,
   0.0,
-  0.05,
+  0.01,
   0.0,
   0.0,
   10000.0,
   10000.0,
   0.0,
-  0.05,
+  0.01,
   0.0,
   0.01,
   0.0,
@@ -1313,7 +1323,7 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   0U,
   0U,
 
-  /* Start of '<S256>/Cylinder 9' */
+  /* Start of '<S258>/Cylinder 9' */
   {
     { 300.0, 476.9 },
 
@@ -1321,9 +1331,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 9' */
+  /* End of '<S258>/Cylinder 9' */
 
-  /* Start of '<S256>/Cylinder 8' */
+  /* Start of '<S258>/Cylinder 8' */
   {
     { 300.0, 476.9 },
 
@@ -1331,9 +1341,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 8' */
+  /* End of '<S258>/Cylinder 8' */
 
-  /* Start of '<S256>/Cylinder 7' */
+  /* Start of '<S258>/Cylinder 7' */
   {
     { 300.0, 476.9 },
 
@@ -1341,9 +1351,9 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 7' */
+  /* End of '<S258>/Cylinder 7' */
 
-  /* Start of '<S256>/Cylinder 6' */
+  /* Start of '<S258>/Cylinder 6' */
   {
     { 300.0, 476.9 },
 
@@ -1351,13 +1361,13 @@ Parameters_ECU_baseline_S ECU_baseline_S_P = {
   }
   ,
 
-  /* End of '<S256>/Cylinder 6' */
+  /* End of '<S258>/Cylinder 6' */
 
-  /* Start of '<S256>/Cylinder 10' */
+  /* Start of '<S258>/Cylinder 10' */
   {
     { 300.0, 476.9 },
 
     { 1.0, 25.52 }
   }
-  /* End of '<S256>/Cylinder 10' */
+  /* End of '<S258>/Cylinder 10' */
 };

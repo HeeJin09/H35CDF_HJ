@@ -79,6 +79,10 @@ typedef struct {
   uint32_T c32_hb_is_PRO;
   uint32_T c32_b_is_CPU_TEMP_ESM_H1;
   uint32_T c32_ib_is_PRO;
+  uint32_T c32_is_JET_AIR_PR_SF_AL;
+  uint32_T c32_jb_is_PRO;
+  uint32_T c32_is_JET_AIR_PR_L1_AL;
+  uint32_T c32_kb_is_PRO;
   SimStruct *S;
   ChartInfoStruct chartInfo;
   int32_T c32_sfEvent;
@@ -169,8 +173,13 @@ typedef struct {
   uint8_T c32_hb_is_active_PRO;
   uint8_T c32_is_active_AL_REQ_FSM_RATIO_OUT_LIMIT_GRU;
   uint8_T c32_ib_is_active_PRO;
-  uint8_T c32_JITStateAnimation[292];
-  uint8_T c32_JITTransitionAnimation[313];
+  uint8_T c32_is_active_JET_AIR_PR_GRU;
+  uint8_T c32_is_active_JET_AIR_PR_SF_AL;
+  uint8_T c32_jb_is_active_PRO;
+  uint8_T c32_is_active_JET_AIR_PR_L1_AL;
+  uint8_T c32_kb_is_active_PRO;
+  uint8_T c32_JITStateAnimation[309];
+  uint8_T c32_JITTransitionAnimation[331];
   int32_T c32_IsDebuggerActive;
   int32_T c32_IsSequenceViewerPresent;
   int32_T c32_SequenceViewerOptimization;
@@ -208,6 +217,8 @@ typedef struct {
   uint32_T c32_temporalCounter_i30;
   uint32_T c32_temporalCounter_i31;
   uint32_T c32_temporalCounter_i32;
+  uint32_T c32_temporalCounter_i33;
+  uint32_T c32_temporalCounter_i34;
   uint8_T c32_doSetSimStateSideEffects;
   const mxArray *c32_setSimStateSideEffectsInfo;
   uint32_T c32_mlFcnLineNumber;

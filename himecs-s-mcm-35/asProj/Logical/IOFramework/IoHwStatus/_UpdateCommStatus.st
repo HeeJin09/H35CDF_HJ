@@ -1,77 +1,58 @@
 
 ACTION _UpdateCommStatus:
 
-(* abPowerLinkSt[0..9]  : POWERLINK / remote IO network status *)
-(* abPowerLinkSt[10..11]: legacy ESM communication status slot *)
-	
-	// 2: ACM_X1, 3: ACM_X2
+(********************************************************************
+ * Communication status update
+ *
+ * POWERLINK status:
+ * - MCM, ACM and remote IO bus-coupler POWERLINK status remain in
+ *   abPowerLinkSt[].
+ * - ESM is no longer a POWERLINK/iCN communication partner in H35CDF.
+ *   The legacy ESM POWERLINK slots abPowerLinkSt[10..11] are forced
+ *   TRUE to avoid false POWERLINK alarms.
+ *
+ * Serial status:
+ * - MCM <-> ESM is Modbus RTU over RS485.
+ * - bEsmSerialLink and abSerialLinkSt[0] represent this link.
+ * - bSerialLinkSt is the overall serial line status for future
+ *   serial-link expansion.
+ ********************************************************************)
+
 	IF Active_OTS THEN
-		// 0: MCM_X1, 1: MCM_X2
-		abPowerLinkSt[0] := 1;
-		abPowerLinkSt[1] := 1;
-		abPowerLinkSt[2] := 1;
-		abPowerLinkSt[3] := 1;
-		// 4: MCM_RM_MCP_IF1, 5: MCM_RM_MCP_IF2 (bus coupler in the MCP)
-		abPowerLinkSt[4] := 1;
-		abPowerLinkSt[5] := 1;
-		// 6: MCM_RM_IOP_IF1, 7: MCM_RM_IOP_IF2
-		abPowerLinkSt[6] := 1;
-		abPowerLinkSt[7] := 1;
-		// 8: MCM_RM_LOP_IF1, 9: MCM_RM_LOP_IF2
-		abPowerLinkSt[8] := 1;
-		abPowerLinkSt[9] := 1;
-		// 10: ESM_X1, 11: ESM_X2
-		abPowerLinkSt[10] := 1;
-		abPowerLinkSt[11] := 1;
-		
-		//12 MCP Rotary switc
-		//	abPowerLinkSt[12] := 1;
-	ELSE	
-		// 0: MCM_X1, 1: MCM_X2
+        (* OTS mode bypasses physical communication monitoring. *)
+        abPowerLinkSt[0] := TRUE;
+        abPowerLinkSt[1] := TRUE;
+        abPowerLinkSt[2] := TRUE;
+        abPowerLinkSt[3] := TRUE;
+        abPowerLinkSt[4] := TRUE;
+        abPowerLinkSt[5] := TRUE;
+        abPowerLinkSt[6] := TRUE;
+        abPowerLinkSt[7] := TRUE;
+        abPowerLinkSt[8] := TRUE;
+        abPowerLinkSt[9] := TRUE;
+        abPowerLinkSt[10] := TRUE;
+        abPowerLinkSt[11] := TRUE;
+
+        abSerialLinkSt := TRUE;
+    ELSE
+        (* POWERLINK lines still used by MCM, ACM and remote IO. *)
 		abPowerLinkSt[0] := bMcmPwrLink1;
 		abPowerLinkSt[1] := bMcmPwrLink2;
 		abPowerLinkSt[2] := bAcmPwrLink1;
 		abPowerLinkSt[3] := bAcmPwrLink2;
-		// 4: MCM_RM_MCP_IF1, 5: MCM_RM_MCP_IF2 (bus coupler in the MCP)
 		abPowerLinkSt[4] := bMcmRm1PwrLink1;
 		abPowerLinkSt[5] := bMcmRm1PwrLink2;
-		// 6: MCM_RM_IOP_IF1, 7: MCM_RM_IOP_IF2
 		abPowerLinkSt[6] := bMcmRm2PwrLink1;
 		abPowerLinkSt[7] := bMcmRm2PwrLink2;
-		// 8: MCM_RM_LOP_IF1, 9: MCM_RM_LOP_IF2
 		abPowerLinkSt[8] := bMcmRm3PwrLink1;
 		abPowerLinkSt[9] := bMcmRm3PwrLink2;
-		// 10: ESM_X1, 11: ESM_X2
-		abPowerLinkSt[10] := bEsmPwrLink1;
-		abPowerLinkSt[11] := bEsmPwrLink2;
+
+        (* H35CDF ESM communication is RS485 Modbus, not POWERLINK. *)
+        abPowerLinkSt[10] := TRUE;
+		abPowerLinkSt[11] := TRUE;
 		
-		//		IF usiMcmNode = 240 THEN
-		//			abPowerLinkSt[12] := 1;
-		//		ELSE
-		//			abPowerLinkSt[12] := 0;
-		//		END_IF223
-			
-	END_IF
-	////////////////Configuarion /////////////////
-	(*  0: MCM_X1, 1: MCM_X2
-	abPowerLinkSt[0] := bMcmPwrLink1;
-	abPowerLinkSt[1] := bMcmPwrLink2;
-	// 2: ACM_X1, 3: ACM_X2
-	abPowerLinkSt[2] := bAcmPwrLink1;
-	abPowerLinkSt[3] := bAcmPwrLink2;
-	// 4: MCM_RM_MCP_IF1, 5: MCM_RM_MCP_IF2 (bus coupler in the MCP)
-	abPowerLinkSt[4] := bMcmRm1PwrLink1;
-	abPowerLinkSt[5] := bMcmRm1PwrLink2;
-	// 6: MCM_RM_IOP_IF1, 7: MCM_RM_IOP_IF2
-	abPowerLinkSt[6] := bMcmRm2PwrLink1;
-	abPowerLinkSt[7] := bMcmRm2PwrLink2;
-	// 8: MCM_RM_LOP_IF1, 9: MCM_RM_LOP_IF2
-	abPowerLinkSt[8] := bMcmRm3PwrLink1;
-	abPowerLinkSt[9] := bMcmRm3PwrLink2;
-	// 10: ESM_X1, 11: ESM_X2
-	abPowerLinkSt[10] := bEsmPwrLink1;
-	abPowerLinkSt[11] := bEsmPwrLink2;
-	*)
-	////////////////Configuarion /////////////////
-	
+		(* Serial line status publishing. *)
+		abSerialLinkSt := bEsmSerialLink;
+	END_IF;
+
 END_ACTION

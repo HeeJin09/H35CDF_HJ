@@ -1136,6 +1136,6 @@ extern void FUNC_COV(uint8_T num, real_T in[], real_T in1[]);
 extern real_T COV(uint8_T cnt, real_T data[], real_T input);
 extern real_T GAS_TIMING_BTDC2ADTC(real_T btdc);
 extern real_T CAD2MSLIMIT(real_T in, real_T sync, real_T speed, real_T ratedspeed, real_T limit, uint16_T type);
-
+extern real_T GAS_TIMING_ADTC(real_T atdc);
 #endif  // end of _DO_H definition
 

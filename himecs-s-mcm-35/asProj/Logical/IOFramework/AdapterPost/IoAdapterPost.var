@@ -30,7 +30,7 @@ VAR
 	RawCommand : INT;
 	EngCommand : REAL;
 	BoolCommand : BOOL;
-	PhysicalCommand  : BOOL;
+	PhysicalCommand : BOOL;
 END_VAR
 (* Source and diagnostic working variables *)
 VAR
@@ -54,6 +54,29 @@ VAR
 	AnalogValue : REAL;
 	AnalogRangeOk : BOOL;
 	AnalogRange : IoAnalogRange_typ;
+END_VAR
+(* Dynamic IF_PARAMETER range and special AI scaling working variables *)
+VAR
+	PointID : UINT;
+	ParamID : UINT;
+	ParamMinID : UINT;
+	ParamMaxID : UINT;
+	ParamIndex : UINT;
+	ParamMinIndex : UINT;
+	ParamMaxIndex : UINT;
+	RatedPowerKw : REAL;
+	ZeroLoadCurrentMa : REAL;
+	LoadKwAt20mA : REAL;
+	ActualKw : REAL;
+	ActualLoadScaling : BOOL;
+END_VAR
+VAR CONSTANT
+	IO_IF_PARAMETER_OFFSET : UINT := 0; (* Future offset support. Current IDInfo uses direct IF_PARAMETER[] index. *)
+	IO_IF_PARAMETER_MAX_INDEX : UINT := 5000;
+	IO_ID_ACTUAL_LOAD_SIGNAL : UINT := 321;
+	IO_ID_LOAD_DEMAND_SIGNAL : UINT := 324;
+	IO_ACTUAL_LOAD_MAX_MA : REAL := 20.0;
+	IO_ACTUAL_LOAD_MIN_SPAN : REAL := 0.001;
 END_VAR
 (* Local counters *)
 VAR

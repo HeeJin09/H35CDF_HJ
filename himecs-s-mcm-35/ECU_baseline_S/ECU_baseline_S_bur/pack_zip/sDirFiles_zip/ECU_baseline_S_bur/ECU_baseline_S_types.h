@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_baseline_S_types.h
  * Author: HHI
- * Last modified by: whj03
+ * Last modified by: eunb5
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Fri Jun 26 14:34:43 2026
- * Model Version: 9.859
+ * Last modified: Fri Jul 03 09:21:39 2026
+ * Model Version: 9.913
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)
@@ -36,7 +36,7 @@
 #define AST_ROUND(x)                   ((x)>=0?(long long)((x)+0.5):(long long)((x)-0.5))
 #endif
 
-/* Parameters for system: '<S256>/Cylinder 10' */
+/* Parameters for system: '<S258>/Cylinder 10' */
 typedef struct rtP_Cylinder10_ECU_baseline_S_m_ rtP_Cylinder10_ECU_baseline_S_m;
 
 /* Parameters (default storage) */

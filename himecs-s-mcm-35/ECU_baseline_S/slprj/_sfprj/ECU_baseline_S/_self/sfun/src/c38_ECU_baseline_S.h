@@ -58,9 +58,9 @@ typedef struct {
   uint32_T c38_x_is_PRO;
   uint32_T c38_is_ICP_A_2_CF;
   uint32_T c38_y_is_PRO;
-  uint32_T c38_is_ESM_w_LOP_RS485;
-  uint32_T c38_ab_is_PRO;
   uint32_T c38_is_MCP_TO_LOP_F;
+  uint32_T c38_ab_is_PRO;
+  uint32_T c38_is_ESM_w_LOP_RS485;
   uint32_T c38_bb_is_PRO;
   uint32_T c38_is_CMM_MODULE_FAIL_GT;
   uint32_T c38_cb_is_PRO;
@@ -80,15 +80,15 @@ typedef struct {
   uint32_T c38_jb_is_PRO;
   uint32_T c38_is_ICP_A_MINOR;
   uint32_T c38_kb_is_PRO;
-  uint32_T c38_is_ICP_B_MAJOR;
+  uint32_T c38_is_ICP_B_MINOR;
   uint32_T c38_lb_is_PRO;
-  uint32_T c38_is_ICP_C_MAJOR;
+  uint32_T c38_is_ICP_C_MINOR;
   uint32_T c38_mb_is_PRO;
   uint32_T c38_is_ICP_A_MAJOR;
   uint32_T c38_nb_is_PRO;
-  uint32_T c38_is_ICP_B_MINOR;
+  uint32_T c38_is_ICP_B_MAJOR;
   uint32_T c38_ob_is_PRO;
-  uint32_T c38_is_ICP_C_MINOR;
+  uint32_T c38_is_ICP_C_MAJOR;
   uint32_T c38_pb_is_PRO;
   uint32_T c38_is_ACM_1KA06_CS01_MOD_F_AL;
   uint32_T c38_qb_is_PRO;
@@ -367,16 +367,16 @@ typedef struct {
   uint8_T c38_is_active_LECM_MAJOR_GRU;
   uint8_T c38_is_active_ICP_A_MAJOR;
   uint8_T c38_cd_is_active_PRO;
-  uint8_T c38_is_active_ICP_B_MINOR;
+  uint8_T c38_is_active_ICP_B_MAJOR;
   uint8_T c38_dd_is_active_PRO;
-  uint8_T c38_is_active_ICP_C_MINOR;
+  uint8_T c38_is_active_ICP_C_MAJOR;
   uint8_T c38_ed_is_active_PRO;
   uint8_T c38_is_active_LECM_MINOR_GRU;
   uint8_T c38_is_active_ICP_A_MINOR;
   uint8_T c38_fd_is_active_PRO;
-  uint8_T c38_is_active_ICP_B_MAJOR;
+  uint8_T c38_is_active_ICP_B_MINOR;
   uint8_T c38_gd_is_active_PRO;
-  uint8_T c38_is_active_ICP_C_MAJOR;
+  uint8_T c38_is_active_ICP_C_MINOR;
   uint8_T c38_hd_is_active_PRO;
   uint8_T c38_is_active_KMM_MODULE_FAIL_GRU1;
   uint8_T c38_is_active_KMM_MODULE_FAIL_AL;
@@ -496,6 +496,7 @@ typedef struct {
   real_T *c38_AI_SPEED;
   boolean_T (*c38_CSF_EN)[600];
   real_T (*c38_CSF_T)[600];
+  real_T (*c38_CPARA)[5000];
 } SFc38_ECU_baseline_SInstanceStruct;
 
 #endif                                 /* typedef_SFc38_ECU_baseline_SInstanceStruct */

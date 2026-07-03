@@ -9,6 +9,7 @@
     <File>_MbmUnpackInputRegisters.st</File>
     <File>_MbmPublishEsmMapping.st</File>
     <File>_MbmSetEsmMappingFail.st</File>
+    <File>_MbmReconnectControl.st</File>
     <File Private="true">DevEsmMbus.fun</File>
     <File>DevEsmMbus.st</File>
   </Files>

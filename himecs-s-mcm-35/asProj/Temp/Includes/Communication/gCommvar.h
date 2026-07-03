@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_16_
-#define _BUR_1782804238_16_
+#ifndef _BUR_1783052137_16_
+#define _BUR_1783052137_16_
 
 #include <bur/plctypes.h>
 
@@ -29,5 +29,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Communication/gComm.var\\\" scope \\\"glob
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_16_ */
+#endif /* _BUR_1783052137_16_ */
 

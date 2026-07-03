@@ -270,6 +270,7 @@ typedef struct {
   int8_T *c21_Timer;
   CovrtStateflowInstance *c21_covrtInstance;
   void *c21_fEmlrtCtx;
+  real_T *c21_AI_ENGINE_SPEED;
   real_T (*c21_CYL_BAL_AY)[7];
   boolean_T (*c21_DI_CYL_BAL_SF)[10];
   real_T (*c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[10];
@@ -304,7 +305,6 @@ typedef struct {
   real_T (*c21_REF_DIESEL_TIMING_BAL_PARA)[13];
   real_T *c21_OUT_DIESEL_TIMING_OFFSET_DVT;
   real_T *c21_OUT_COC_TARGET_OFFSET_DVT_D;
-  real_T *c21_AI_ENGINE_SPEED;
   real_T (*c21_CPARA)[5000];
   boolean_T (*c21_CSF_EN)[600];
 } SFc21_ECU_baseline_SInstanceStruct;

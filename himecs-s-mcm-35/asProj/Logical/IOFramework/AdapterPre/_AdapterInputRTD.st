@@ -68,7 +68,14 @@ ACTION _AdapterInputRTD:
 
 	ELSIF OtsEnable THEN
 		Source := IO_SRC_OTS;
-		(* OTS mapping hook. *)
+		CASE Domain OF
+			IO_DOMAIN_MCM:
+				EngValue := LREAL_TO_REAL(gstrMcmIoOTS.astrMcm_Rtd[ModuleIndex].adValue[ChannelIndex]);
+			IO_DOMAIN_ACM:
+				EngValue := LREAL_TO_REAL(gstrAcmIoOTS.astrAcm_Rtd[ModuleIndex].adValue[ChannelIndex]);
+			IO_DOMAIN_ESM:
+				EngValue := LREAL_TO_REAL(gstrEsmIoOTS.astrEsm_Rtd[ModuleIndex].adValue[ChannelIndex]);
+		END_CASE;
 
 	ELSE
 		Source := IO_SRC_PHYSICAL;
@@ -124,6 +131,7 @@ ACTION _AdapterInputRTD:
 
 	IF (Source = IO_SRC_HILS) OR (Source = IO_SRC_OTS) THEN
 		ModuleFail := TRUE;
+		StatusInput01 := 0;
 	END_IF;
 
 	SensorFail := IO_DecodeRtdSensorFail(

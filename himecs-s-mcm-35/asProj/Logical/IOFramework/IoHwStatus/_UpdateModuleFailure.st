@@ -65,7 +65,7 @@ ACTION _UpdateModuleFailure:
 	abAcmModuleFailure[7] := gstrAcmIo.astrAcm_Di[5].bModuleFail;	 // ACP module failure - 1KA13 DI05 //260619 35CDF IO Module Array Change 6->5
 	abAcmModuleFailure[8]  := gstrAcmIo.astrAcm_Do[1].bModuleFail;   // ACP module failure - 1KA14 DO01
     abAcmModuleFailure[9]  := bAcmPs3300ModFail;                     // ACP module failure - 1KA15 PS01
-	abAcmModuleFailure[10] := gstrAcmIo.astrAcm_Do[2].bModuleFail;   // ACP module failure - 1KA16 DO02
+    abAcmModuleFailure[10] := gstrAcmIo.astrAcm_Do[2].bModuleFail;   // ACP module failure - 1KA16 DO02
     abAcmModuleFailure[11] := gstrAcmIo.astrAcm_Do[3].bModuleFail;   // ACP module failure - 1KA17 DO03
 	abAcmModuleFailure[12] := gstrAcmIo.astrAcm_Ai[0].bModuleFail;   // ACP module failure - 1KA18 AI01 //260622 35CDF IO Module Array Change 1->0
 	abAcmModuleFailure[13] := gstrAcmIo.astrAcm_Ai[1].bModuleFail;   // ACP module failure - 1KA19 AI02 //260622 35CDF IO Module Array Change 2->1

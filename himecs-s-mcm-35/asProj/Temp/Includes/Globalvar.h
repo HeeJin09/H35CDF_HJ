@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_2_
-#define _BUR_1782804238_2_
+#ifndef _BUR_1783052137_2_
+#define _BUR_1783052137_2_
 
 #include <bur/plctypes.h>
 
@@ -834,6 +834,7 @@ _GLOBAL signed short aiEsmSwVer[4];
 _GLOBAL signed short aiAcmSwVer[4];
 _GLOBAL_RETAIN float afSf_T[700];
 _GLOBAL_RETAIN float afRef[700];
+_GLOBAL float adAcmAoIfParameterIcn[20];
 _GLOBAL double adIfParam2047_2049[3];
 _GLOBAL double adCpara_2047_2049[3];
 _GLOBAL plcbit Active_OTS;
@@ -842,7 +843,7 @@ _GLOBAL_RETAIN plcstring ACM_SW_VERSION[4][3];
 _GLOBAL plcstring ACM_SW_MIDDLE_STRING_4[5];
 _GLOBAL plcstring ACM_SW_MIDDLE_STRING_3[4];
 _GLOBAL signed short ACM_SW_MIDDLE[2];
-_GLOBAL signed short AcmMod[500];
+_GLOBAL signed short AcmMod[745];
 _GLOBAL_RETAIN signed short abSf_En[700];
 _GLOBAL plcbit abEsmSf[2];
 _GLOBAL plcbit abEsmSd[2];
@@ -863,5 +864,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/standard/standard.fun\\\" scope 
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_2_ */
+#endif /* _BUR_1783052137_2_ */
 

@@ -7,7 +7,7 @@
 %endfunction
 %function ChartDataMap(block, system) void
   %createrecord ChartDataElements {\
-    NumChartData   87 \
+    NumChartData   90 \
     ChartDataDefaults {\
       RecordType   "ChartData"\
       Dimensions   []\
@@ -378,6 +378,20 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_GT_LOCAL_BU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "is_CHECK_SB_FLAG"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -617,6 +631,13 @@
     }\
     ChartData {\
       Name         "temporalCounter_i28"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i29"\
       Description  "TemporalCounter"\
       SFName       ""\
       Path         ""\

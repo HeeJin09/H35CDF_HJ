@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1782804238_4_
-#define _BUR_1782804238_4_
+#ifndef _BUR_1783052137_4_
+#define _BUR_1783052137_4_
 
 #include <bur/plctypes.h>
 
@@ -41,5 +41,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Global/gEngSpec.var\\\" scope \\\"global\\
 __asm__(".previous");
 
 
-#endif /* _BUR_1782804238_4_ */
+#endif /* _BUR_1783052137_4_ */
 

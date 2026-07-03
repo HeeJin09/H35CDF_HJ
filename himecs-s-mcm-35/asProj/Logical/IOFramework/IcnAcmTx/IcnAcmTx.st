@@ -50,6 +50,7 @@ PROGRAM _CYCLIC
         TxCycleCounter := TxCycleCounter + 1;
 
         _IcnTxAcmDO;
+        _IcnTxAcmAoParameter;
         _IcnTxAcmAO;
 
         IcnAcmTxReady := TRUE;
