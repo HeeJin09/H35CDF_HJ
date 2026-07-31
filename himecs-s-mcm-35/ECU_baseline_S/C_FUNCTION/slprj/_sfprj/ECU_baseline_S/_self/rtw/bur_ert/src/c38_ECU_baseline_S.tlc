@@ -364,20 +364,6 @@
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_ESM_w_LOP_RS485"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "COMM_GRU.ESM_w_LOP_RS485"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PRO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "COMM_GRU.ESM_w_LOP_RS485.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
       Name         "is_MCP_TO_LOP_F"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -389,6 +375,20 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "COMM_GRU.MCP_TO_LOP_F.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_ESM_w_LOP_RS485"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "COMM_GRU.ESM_w_LOP_RS485"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "COMM_GRU.ESM_w_LOP_RS485.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\
@@ -518,31 +518,31 @@
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_ICP_B_MAJOR"\
+      Name         "is_ICP_B_MINOR"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MINOR_GRU.ICP_B_MAJOR"\
+      Path         "LECM_MINOR_GRU.ICP_B_MINOR"\
       SrcLocation  ""\
     }\
     ChartData {\
       Name         "is_PRO"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MINOR_GRU.ICP_B_MAJOR.CKECK.PRO"\
+      Path         "LECM_MINOR_GRU.ICP_B_MINOR.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_ICP_C_MAJOR"\
+      Name         "is_ICP_C_MINOR"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MINOR_GRU.ICP_C_MAJOR"\
+      Path         "LECM_MINOR_GRU.ICP_C_MINOR"\
       SrcLocation  ""\
     }\
     ChartData {\
       Name         "is_PRO"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MINOR_GRU.ICP_C_MAJOR.CKECK.PRO"\
+      Path         "LECM_MINOR_GRU.ICP_C_MINOR.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\
@@ -560,31 +560,31 @@
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_ICP_B_MINOR"\
+      Name         "is_ICP_B_MAJOR"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MAJOR_GRU.ICP_B_MINOR"\
+      Path         "LECM_MAJOR_GRU.ICP_B_MAJOR"\
       SrcLocation  ""\
     }\
     ChartData {\
       Name         "is_PRO"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MAJOR_GRU.ICP_B_MINOR.CKECK.PRO"\
+      Path         "LECM_MAJOR_GRU.ICP_B_MAJOR.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_ICP_C_MINOR"\
+      Name         "is_ICP_C_MAJOR"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MAJOR_GRU.ICP_C_MINOR"\
+      Path         "LECM_MAJOR_GRU.ICP_C_MAJOR"\
       SrcLocation  ""\
     }\
     ChartData {\
       Name         "is_PRO"\
       Description  "StateActiveChild"\
       SFName       ""\
-      Path         "LECM_MAJOR_GRU.ICP_C_MINOR.CKECK.PRO"\
+      Path         "LECM_MAJOR_GRU.ICP_C_MAJOR.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\

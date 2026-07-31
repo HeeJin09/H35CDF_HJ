@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1783052137_28_
-#define _BUR_1783052137_28_
+#ifndef _BUR_1785399543_28_
+#define _BUR_1785399543_28_
 
 #include <bur/plctypes.h>
 
@@ -29,5 +29,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Source/InitSetting/DeivceLink/gxDevLink.va
 __asm__(".previous");
 
 
-#endif /* _BUR_1783052137_28_ */
+#endif /* _BUR_1785399543_28_ */
 

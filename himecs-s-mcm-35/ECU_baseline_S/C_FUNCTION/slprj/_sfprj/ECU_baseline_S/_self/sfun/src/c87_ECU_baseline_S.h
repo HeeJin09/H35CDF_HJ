@@ -43,8 +43,8 @@ typedef struct {
   real_T *c87_AI_ENGINE_SPEED;
   real_T *c87_IN_OUT_REF_SPEED_SET;
   real_T (*c87_CMIN)[100];
-  real_T (*c87_CMAX)[100];
   real_T (*c87_CPARA)[5000];
+  real_T (*c87_CMAX)[100];
   PIDREG3 *c87_pid_Pilot;
   PIDREG3 *c87_pid_Diesel;
   PIDREG3 *c87_pid_Gas;

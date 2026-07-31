@@ -7,7 +7,7 @@
 %endfunction
 %function ChartDataMap(block, system) void
   %createrecord ChartDataElements {\
-    NumChartData   267 \
+    NumChartData   270 \
     ChartDataDefaults {\
       RecordType   "ChartData"\
       Dimensions   []\
@@ -392,34 +392,6 @@
       SrcLocation  ""\
     }\
     ChartData {\
-      Name         "is_CMM_MODULE_FAIL_GT"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_GT"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PRO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_GT.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_CMM_MODULE_FAIL_AL"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_AL"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PRO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_AL.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
       Name         "is_KMM_MODULE_FAIL_AL"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -445,6 +417,48 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "KMM_MODULE_FAIL_GRU1.KMM_MODULE_COM_FAIL_AL.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_KMM_MODULE_COM_FAIL_AL_35"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KMM_MODULE_FAIL_GRU1.KMM_MODULE_COM_FAIL_AL_35"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KMM_MODULE_FAIL_GRU1.KMM_MODULE_COM_FAIL_AL_35.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CMM_MODULE_FAIL_GT"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_GT"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_GT.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_CMM_MODULE_FAIL_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "CMM_MODULE_FAIL_GRU.CMM_MODULE_FAIL_AL.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\
@@ -1877,6 +1891,13 @@
     }\
     ChartData {\
       Name         "temporalCounter_i89"\
+      Description  "TemporalCounter"\
+      SFName       ""\
+      Path         ""\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "temporalCounter_i90"\
       Description  "TemporalCounter"\
       SFName       ""\
       Path         ""\

@@ -209,7 +209,7 @@ typedef struct {
   uint8_T c21_is_active_COC_TARGET_OFFSET_DVT_D_PRO;
   uint8_T c21_is_active_DIESEL_TIMING_OFFSET_DVT_PRO;
   uint8_T c21_JITStateAnimation[289];
-  uint8_T c21_JITTransitionAnimation[897];
+  uint8_T c21_JITTransitionAnimation[889];
   int32_T c21_IsDebuggerActive;
   int32_T c21_IsSequenceViewerPresent;
   int32_T c21_SequenceViewerOptimization;
@@ -270,6 +270,7 @@ typedef struct {
   int8_T *c21_Timer;
   CovrtStateflowInstance *c21_covrtInstance;
   void *c21_fEmlrtCtx;
+  real_T *c21_AI_ENGINE_SPEED;
   real_T (*c21_CYL_BAL_AY)[7];
   boolean_T (*c21_DI_CYL_BAL_SF)[10];
   real_T (*c21_ICP_AO_KNOCK_GAS_DU_OFFSET)[10];

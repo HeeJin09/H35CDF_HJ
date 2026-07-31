@@ -200,43 +200,43 @@ static void initialize_c77_ECU_baseline_S(SFc77_ECU_baseline_SInstanceStruct
   chartInstance->c77_TYPE_LR = 6;
   chartInstance->c77_NO = false;
   chartInstance->c77_NC = true;
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
-                    chartInstance->c77_TYPE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 655U,
-                    chartInstance->c77_DI_DELAY);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
-                    chartInstance->c77_SAFETY_OUTPUT);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 653U, (real_T)
-                    chartInstance->c77_CONT_TYPE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 656U,
-                    chartInstance->c77_EN_SAFETY);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
-                    chartInstance->c77_AL_TYPE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 652U, (real_T)
-                    chartInstance->c77_CONT_CHK);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 654U,
-                    chartInstance->c77_DI_CONF);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 663U, (real_T)
-                    chartInstance->c77_ACTIVATE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
-                    chartInstance->c77_DEACTIVATE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 671U, (real_T)
-                    chartInstance->c77_TYPE_NONE);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 667U, (real_T)
-                    chartInstance->c77_TYPE_AL);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 668U, (real_T)
-                    chartInstance->c77_TYPE_GT);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 672U, (real_T)
-                    chartInstance->c77_TYPE_PT);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 673U, (real_T)
-                    chartInstance->c77_TYPE_SD);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 669U, (real_T)
-                    chartInstance->c77_TYPE_LL);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 670U, (real_T)
-                    chartInstance->c77_TYPE_LR);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 666U, (real_T)
-                    chartInstance->c77_NO);
   covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 665U, (real_T)
+                    chartInstance->c77_TYPE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 662U,
+                    chartInstance->c77_DI_DELAY);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
+                    chartInstance->c77_SAFETY_OUTPUT);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 660U, (real_T)
+                    chartInstance->c77_CONT_TYPE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 663U,
+                    chartInstance->c77_EN_SAFETY);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
+                    chartInstance->c77_AL_TYPE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 659U, (real_T)
+                    chartInstance->c77_CONT_CHK);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 661U,
+                    chartInstance->c77_DI_CONF);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 670U, (real_T)
+                    chartInstance->c77_ACTIVATE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 671U, (real_T)
+                    chartInstance->c77_DEACTIVATE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 678U, (real_T)
+                    chartInstance->c77_TYPE_NONE);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 674U, (real_T)
+                    chartInstance->c77_TYPE_AL);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 675U, (real_T)
+                    chartInstance->c77_TYPE_GT);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 679U, (real_T)
+                    chartInstance->c77_TYPE_PT);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 680U, (real_T)
+                    chartInstance->c77_TYPE_SD);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 676U, (real_T)
+                    chartInstance->c77_TYPE_LL);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 677U, (real_T)
+                    chartInstance->c77_TYPE_LR);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 673U, (real_T)
+                    chartInstance->c77_NO);
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 672U, (real_T)
                     chartInstance->c77_NC);
 }
 
@@ -756,7 +756,7 @@ static void mdl_setup_runtime_resources_c77_ECU_baseline_S
     &chartInstance->c77_mlFcnLineNumber, &chartInstance->c77_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c77_covrtInstance, 25U, 1U,
-    109U, 1963U);
+    109U, 1979U);
   covrtChartInitFcn(chartInstance->c77_covrtInstance, 3U, false, false, false);
   covrtStateInitFcn(chartInstance->c77_covrtInstance, 0U, 3U, false, false,
                     false, 0U, &c77_decisionTxtStartIdx, &c77_decisionTxtEndIdx);
@@ -1366,15 +1366,15 @@ static void sf_gateway_c77_ECU_baseline_S(SFc77_ECU_baseline_SInstanceStruct
   chartInstance->c77_JITTransitionAnimation[108] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
   for (c77_i = 0; c77_i < 6; c77_i++) {
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 662U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 669U, (real_T)
                       (*chartInstance->c77_IN_INDEX)[c77_i]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 661U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 668U, (real_T)
                     *chartInstance->c77_IN_DI);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 660U,
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 667U,
                     *chartInstance->c77_IN_DELAY);
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 659U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 666U, (real_T)
                     *chartInstance->c77_IN_TYPE);
   if (chartInstance->c77_temporalCounter_i1 < 1U) {
     chartInstance->c77_temporalCounter_i1 = (uint8_T)((uint32_T)
@@ -1786,7 +1786,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_NO_ACTIVE_CHILD;
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_INIT;
       chartInstance->c77_SAFETY_OUTPUT = false;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                         chartInstance->c77_SAFETY_OUTPUT);
       sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 0.0;
     }
@@ -1811,7 +1811,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_NO_ACTIVE_CHILD;
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_INIT;
       chartInstance->c77_SAFETY_OUTPUT = false;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                         chartInstance->c77_SAFETY_OUTPUT);
       sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 0.0;
     }
@@ -1837,7 +1837,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c77_JITTransitionAnimation[52U] = 1U;
       chartInstance->c77_is_SAFETY_FUNC_NO = c77_IN_WAIT;
       chartInstance->c77_SAFETY_OUTPUT = false;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                         chartInstance->c77_SAFETY_OUTPUT);
       sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 1.0;
     } else {
@@ -1860,7 +1860,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c77_JITTransitionAnimation[57U] = 1U;
         chartInstance->c77_is_SAFETY_FUNC_NC = c77_IN_WAIT;
         chartInstance->c77_SAFETY_OUTPUT = false;
-        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                           chartInstance->c77_SAFETY_OUTPUT);
         sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 3.0;
       }
@@ -1957,7 +1957,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c77_is_SAFETY_FUNC = c77_IN_NO_ACTIVE_CHILD;
         chartInstance->c77_is_SAFETY_FUNC = c77_IN_INIT;
         chartInstance->c77_SAFETY_OUTPUT = false;
-        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                           chartInstance->c77_SAFETY_OUTPUT);
         sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 0.0;
       } else {
@@ -1981,7 +1981,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c77_is_SAFETY_FUNC_NC = c77_IN_NO_ACTIVE_CHILD;
             chartInstance->c77_is_SAFETY_FUNC_NC = c77_IN_WAIT;
             chartInstance->c77_SAFETY_OUTPUT = false;
-            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                               chartInstance->c77_SAFETY_OUTPUT);
             sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 3.0;
           } else {
@@ -2002,7 +2002,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c77_is_SAFETY_FUNC_NC = c77_IN_NO_ACTIVE_CHILD;
               chartInstance->c77_is_SAFETY_FUNC_NC = c77_IN_ACTIVE;
               chartInstance->c77_SAFETY_OUTPUT = true;
-              covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                                 chartInstance->c77_SAFETY_OUTPUT);
               sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 4.0;
             }
@@ -2025,7 +2025,7 @@ static void c77_CONF_DI(SFc77_ECU_baseline_SInstanceStruct *chartInstance)
             chartInstance->c77_temporalCounter_i5 = 0U;
           } else {
             chartInstance->c77_SAFETY_OUTPUT = false;
-            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                               chartInstance->c77_SAFETY_OUTPUT);
             sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 3.0;
           }
@@ -2170,7 +2170,7 @@ static void c77_SAFETY_FUNC_NO(SFc77_ECU_baseline_SInstanceStruct *chartInstance
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_NO_ACTIVE_CHILD;
       chartInstance->c77_is_SAFETY_FUNC = c77_IN_INIT;
       chartInstance->c77_SAFETY_OUTPUT = false;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                         chartInstance->c77_SAFETY_OUTPUT);
       sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 0.0;
     } else {
@@ -2194,7 +2194,7 @@ static void c77_SAFETY_FUNC_NO(SFc77_ECU_baseline_SInstanceStruct *chartInstance
           chartInstance->c77_is_SAFETY_FUNC_NO = c77_IN_NO_ACTIVE_CHILD;
           chartInstance->c77_is_SAFETY_FUNC_NO = c77_IN_WAIT;
           chartInstance->c77_SAFETY_OUTPUT = false;
-          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                             chartInstance->c77_SAFETY_OUTPUT);
           sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 1.0;
         } else {
@@ -2215,7 +2215,7 @@ static void c77_SAFETY_FUNC_NO(SFc77_ECU_baseline_SInstanceStruct *chartInstance
             chartInstance->c77_is_SAFETY_FUNC_NO = c77_IN_NO_ACTIVE_CHILD;
             chartInstance->c77_is_SAFETY_FUNC_NO = c77_IN_ACTIVE;
             chartInstance->c77_SAFETY_OUTPUT = true;
-            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                               chartInstance->c77_SAFETY_OUTPUT);
             sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 2.0;
           }
@@ -2238,7 +2238,7 @@ static void c77_SAFETY_FUNC_NO(SFc77_ECU_baseline_SInstanceStruct *chartInstance
           chartInstance->c77_temporalCounter_i5 = 0U;
         } else {
           chartInstance->c77_SAFETY_OUTPUT = false;
-          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                             chartInstance->c77_SAFETY_OUTPUT);
           sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 1.0;
         }
@@ -2291,22 +2291,22 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
       chartInstance->c77_JITTransitionAnimation[67U] = 1U;
       chartInstance->c77_JITTransitionAnimation[81U] = 1U;
       sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 2, 12, 284U, (*chartInstance->c77_IN_INDEX)[0],
+        (chartInstance->S, 251U, 2, 12, 290U, (*chartInstance->c77_IN_INDEX)[0],
          0, 799)] = chartInstance->c77_SAFETY_OUTPUT;
       sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 45, 12, 308U, (*chartInstance->c77_IN_INDEX)[1],
+        (chartInstance->S, 251U, 45, 12, 314U, (*chartInstance->c77_IN_INDEX)[1],
          0, 499)] = false;
       sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 76, 12, 341U, (*chartInstance->c77_IN_INDEX)[2],
+        (chartInstance->S, 251U, 76, 12, 347U, (*chartInstance->c77_IN_INDEX)[2],
          0, 129)] = false;
       sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 107, 12, 345U, (*chartInstance->c77_IN_INDEX)[3],
+        (chartInstance->S, 251U, 107, 12, 351U, (*chartInstance->c77_IN_INDEX)[3],
          0, 149)] = false;
       sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 138, 12, 326U, (*chartInstance->c77_IN_INDEX)[4],
+        (chartInstance->S, 251U, 138, 12, 332U, (*chartInstance->c77_IN_INDEX)[4],
          0, 19)] = false;
       sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-        (chartInstance->S, 251U, 169, 12, 328U, (*chartInstance->c77_IN_INDEX)[5],
+        (chartInstance->S, 251U, 169, 12, 334U, (*chartInstance->c77_IN_INDEX)[5],
          0, 199)] = false;
       chartInstance->c77_JITTransitionAnimation[87U] = 1U;
       c77_guard4 = true;
@@ -2322,22 +2322,22 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
         chartInstance->c77_JITTransitionAnimation[69U] = 1U;
         chartInstance->c77_JITTransitionAnimation[82U] = 1U;
         sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 2, 12, 284U, (*chartInstance->c77_IN_INDEX)[0],
+          (chartInstance->S, 252U, 2, 12, 290U, (*chartInstance->c77_IN_INDEX)[0],
            0, 799)] = false;
         sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 33, 12, 308U, (*chartInstance->c77_IN_INDEX)
+          (chartInstance->S, 252U, 33, 12, 314U, (*chartInstance->c77_IN_INDEX)
            [1], 0, 499)] = chartInstance->c77_SAFETY_OUTPUT;
         sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 76, 12, 341U, (*chartInstance->c77_IN_INDEX)
+          (chartInstance->S, 252U, 76, 12, 347U, (*chartInstance->c77_IN_INDEX)
            [2], 0, 129)] = false;
         sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 107, 12, 345U, (*chartInstance->c77_IN_INDEX)
+          (chartInstance->S, 252U, 107, 12, 351U, (*chartInstance->c77_IN_INDEX)
            [3], 0, 149)] = false;
         sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 138, 12, 326U, (*chartInstance->c77_IN_INDEX)
+          (chartInstance->S, 252U, 138, 12, 332U, (*chartInstance->c77_IN_INDEX)
            [4], 0, 19)] = false;
         sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-          (chartInstance->S, 252U, 169, 12, 328U, (*chartInstance->c77_IN_INDEX)
+          (chartInstance->S, 252U, 169, 12, 334U, (*chartInstance->c77_IN_INDEX)
            [5], 0, 199)] = false;
         c77_guard4 = true;
       } else {
@@ -2352,22 +2352,22 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
           chartInstance->c77_JITTransitionAnimation[71U] = 1U;
           chartInstance->c77_JITTransitionAnimation[83U] = 1U;
           sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 2, 12, 284U, (*chartInstance->c77_IN_INDEX)
+            (chartInstance->S, 253U, 2, 12, 290U, (*chartInstance->c77_IN_INDEX)
              [0], 0, 799)] = false;
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 33, 12, 308U, (*chartInstance->c77_IN_INDEX)
+            (chartInstance->S, 253U, 33, 12, 314U, (*chartInstance->c77_IN_INDEX)
              [1], 0, 499)] = false;
           sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 64, 12, 341U, (*chartInstance->c77_IN_INDEX)
+            (chartInstance->S, 253U, 64, 12, 347U, (*chartInstance->c77_IN_INDEX)
              [2], 0, 129)] = chartInstance->c77_SAFETY_OUTPUT;
           sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 107, 12, 345U,
+            (chartInstance->S, 253U, 107, 12, 351U,
              (*chartInstance->c77_IN_INDEX)[3], 0, 149)] = false;
           sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 138, 12, 326U,
+            (chartInstance->S, 253U, 138, 12, 332U,
              (*chartInstance->c77_IN_INDEX)[4], 0, 19)] = false;
           sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-            (chartInstance->S, 253U, 169, 12, 328U,
+            (chartInstance->S, 253U, 169, 12, 334U,
              (*chartInstance->c77_IN_INDEX)[5], 0, 199)] = false;
           c77_guard3 = true;
         } else {
@@ -2383,23 +2383,23 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
             chartInstance->c77_JITTransitionAnimation[73U] = 1U;
             chartInstance->c77_JITTransitionAnimation[84U] = 1U;
             sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 2, 12, 284U,
+              (chartInstance->S, 254U, 2, 12, 290U,
                (*chartInstance->c77_IN_INDEX)[0], 0, 799)] = false;
             sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 33, 12, 308U,
+              (chartInstance->S, 254U, 33, 12, 314U,
                (*chartInstance->c77_IN_INDEX)[1], 0, 499)] = false;
             sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 64, 12, 341U,
+              (chartInstance->S, 254U, 64, 12, 347U,
                (*chartInstance->c77_IN_INDEX)[2], 0, 129)] = false;
             sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 95, 12, 345U,
+              (chartInstance->S, 254U, 95, 12, 351U,
                (*chartInstance->c77_IN_INDEX)[3], 0, 149)] =
               chartInstance->c77_SAFETY_OUTPUT;
             sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 138, 12, 326U,
+              (chartInstance->S, 254U, 138, 12, 332U,
                (*chartInstance->c77_IN_INDEX)[4], 0, 19)] = false;
             sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-              (chartInstance->S, 254U, 169, 12, 328U,
+              (chartInstance->S, 254U, 169, 12, 334U,
                (*chartInstance->c77_IN_INDEX)[5], 0, 199)] = false;
             c77_guard2 = true;
           } else {
@@ -2415,23 +2415,23 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
               chartInstance->c77_JITTransitionAnimation[75U] = 1U;
               chartInstance->c77_JITTransitionAnimation[85U] = 1U;
               sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 2, 12, 284U,
+                (chartInstance->S, 255U, 2, 12, 290U,
                  (*chartInstance->c77_IN_INDEX)[0], 0, 799)] = false;
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 33, 12, 308U,
+                (chartInstance->S, 255U, 33, 12, 314U,
                  (*chartInstance->c77_IN_INDEX)[1], 0, 499)] = false;
               sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 64, 12, 341U,
+                (chartInstance->S, 255U, 64, 12, 347U,
                  (*chartInstance->c77_IN_INDEX)[2], 0, 129)] = false;
               sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 95, 12, 345U,
+                (chartInstance->S, 255U, 95, 12, 351U,
                  (*chartInstance->c77_IN_INDEX)[3], 0, 149)] = false;
               sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 126, 12, 326U,
+                (chartInstance->S, 255U, 126, 12, 332U,
                  (*chartInstance->c77_IN_INDEX)[4], 0, 19)] =
                 chartInstance->c77_SAFETY_OUTPUT;
               sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-                (chartInstance->S, 255U, 169, 12, 328U,
+                (chartInstance->S, 255U, 169, 12, 334U,
                  (*chartInstance->c77_IN_INDEX)[5], 0, 199)] = false;
               c77_guard1 = true;
             } else {
@@ -2448,44 +2448,44 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
                 chartInstance->c77_JITTransitionAnimation[77U] = 1U;
                 chartInstance->c77_JITTransitionAnimation[86U] = 1U;
                 sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 2, 12, 284U,
+                  (chartInstance->S, 256U, 2, 12, 290U,
                    (*chartInstance->c77_IN_INDEX)[0], 0, 799)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 33, 12, 308U,
+                  (chartInstance->S, 256U, 33, 12, 314U,
                    (*chartInstance->c77_IN_INDEX)[1], 0, 499)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 64, 12, 341U,
+                  (chartInstance->S, 256U, 64, 12, 347U,
                    (*chartInstance->c77_IN_INDEX)[2], 0, 129)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 95, 12, 345U,
+                  (chartInstance->S, 256U, 95, 12, 351U,
                    (*chartInstance->c77_IN_INDEX)[3], 0, 149)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 126, 12, 326U,
+                  (chartInstance->S, 256U, 126, 12, 332U,
                    (*chartInstance->c77_IN_INDEX)[4], 0, 19)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-                  (chartInstance->S, 256U, 157, 12, 328U,
+                  (chartInstance->S, 256U, 157, 12, 334U,
                    (*chartInstance->c77_IN_INDEX)[5], 0, 199)] =
                   chartInstance->c77_SAFETY_OUTPUT;
                 chartInstance->c77_JITTransitionAnimation[92U] = 1U;
               } else {
                 chartInstance->c77_JITTransitionAnimation[78U] = 1U;
                 sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 2, 12, 284U,
+                  (chartInstance->S, 241U, 2, 12, 290U,
                    (*chartInstance->c77_IN_INDEX)[0], 0, 799)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 33, 12, 308U,
+                  (chartInstance->S, 241U, 33, 12, 314U,
                    (*chartInstance->c77_IN_INDEX)[1], 0, 499)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 64, 12, 341U,
+                  (chartInstance->S, 241U, 64, 12, 347U,
                    (*chartInstance->c77_IN_INDEX)[2], 0, 129)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 95, 12, 345U,
+                  (chartInstance->S, 241U, 95, 12, 351U,
                    (*chartInstance->c77_IN_INDEX)[3], 0, 149)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 126, 12, 326U,
+                  (chartInstance->S, 241U, 126, 12, 332U,
                    (*chartInstance->c77_IN_INDEX)[4], 0, 19)] = false;
                 sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-                  (chartInstance->S, 241U, 157, 12, 328U,
+                  (chartInstance->S, 241U, 157, 12, 334U,
                    (*chartInstance->c77_IN_INDEX)[5], 0, 199)] = false;
               }
             }
@@ -2518,22 +2518,22 @@ static void c77_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
   } else {
     chartInstance->c77_JITTransitionAnimation[65U] = 1U;
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 2, 12, 284U, (*chartInstance->c77_IN_INDEX)[0], 0,
+      (chartInstance->S, 213U, 2, 12, 290U, (*chartInstance->c77_IN_INDEX)[0], 0,
        799)] = false;
     sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 33, 12, 308U, (*chartInstance->c77_IN_INDEX)[1],
+      (chartInstance->S, 213U, 33, 12, 314U, (*chartInstance->c77_IN_INDEX)[1],
        0, 499)] = false;
     sECU_baseline_SLocalData.m_m_LMEM_PT_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 64, 12, 341U, (*chartInstance->c77_IN_INDEX)[2],
+      (chartInstance->S, 213U, 64, 12, 347U, (*chartInstance->c77_IN_INDEX)[2],
        0, 129)] = false;
     sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 95, 12, 345U, (*chartInstance->c77_IN_INDEX)[3],
+      (chartInstance->S, 213U, 95, 12, 351U, (*chartInstance->c77_IN_INDEX)[3],
        0, 149)] = false;
     sECU_baseline_SLocalData.m_m_LMEM_LL_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 126, 12, 326U, (*chartInstance->c77_IN_INDEX)[4],
+      (chartInstance->S, 213U, 126, 12, 332U, (*chartInstance->c77_IN_INDEX)[4],
        0, 19)] = false;
     sECU_baseline_SLocalData.m_m_LMEM_LR_CODE[sf_array_bounds_check
-      (chartInstance->S, 213U, 157, 12, 328U, (*chartInstance->c77_IN_INDEX)[5],
+      (chartInstance->S, 213U, 157, 12, 334U, (*chartInstance->c77_IN_INDEX)[5],
        0, 199)] = false;
   }
 
@@ -2563,13 +2563,13 @@ static void c77_b_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
     chartInstance->c77_JITTransitionAnimation[7U] = 1U;
     chartInstance->c77_JITTransitionAnimation[5U] = 1U;
     chartInstance->c77_EN_SAFETY = (real_T)c77_const_ACTIVATE;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 656U,
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 663U,
                       chartInstance->c77_EN_SAFETY);
     chartInstance->c77_JITTransitionAnimation[9U] = 1U;
   } else {
     chartInstance->c77_JITTransitionAnimation[4U] = 1U;
     chartInstance->c77_EN_SAFETY = (real_T)c77_const_DEACTIVATE;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 656U,
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 663U,
                       chartInstance->c77_EN_SAFETY);
   }
 
@@ -2638,7 +2638,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
       chartInstance->c77_JITTransitionAnimation[13U] = 1U;
       chartInstance->c77_JITTransitionAnimation[28U] = 1U;
       chartInstance->c77_AL_TYPE = c77_const_TYPE_AL;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                         chartInstance->c77_AL_TYPE);
       chartInstance->c77_JITTransitionAnimation[34U] = 1U;
       c77_guard5 = true;
@@ -2663,7 +2663,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
         chartInstance->c77_JITTransitionAnimation[15U] = 1U;
         chartInstance->c77_JITTransitionAnimation[29U] = 1U;
         chartInstance->c77_AL_TYPE = c77_const_TYPE_GT;
-        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+        covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                           chartInstance->c77_AL_TYPE);
         c77_guard5 = true;
       } else {
@@ -2687,7 +2687,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
           chartInstance->c77_JITTransitionAnimation[17U] = 1U;
           chartInstance->c77_JITTransitionAnimation[30U] = 1U;
           chartInstance->c77_AL_TYPE = c77_const_TYPE_PT;
-          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+          covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                             chartInstance->c77_AL_TYPE);
           c77_guard4 = true;
         } else {
@@ -2711,7 +2711,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
             chartInstance->c77_JITTransitionAnimation[19U] = 1U;
             chartInstance->c77_JITTransitionAnimation[31U] = 1U;
             chartInstance->c77_AL_TYPE = c77_const_TYPE_SD;
-            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+            covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                               chartInstance->c77_AL_TYPE);
             c77_guard3 = true;
           } else {
@@ -2735,7 +2735,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
               chartInstance->c77_JITTransitionAnimation[21U] = 1U;
               chartInstance->c77_JITTransitionAnimation[32U] = 1U;
               chartInstance->c77_AL_TYPE = c77_const_TYPE_LL;
-              covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+              covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                                 chartInstance->c77_AL_TYPE);
               c77_guard2 = true;
             } else {
@@ -2759,7 +2759,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
                 chartInstance->c77_JITTransitionAnimation[23U] = 1U;
                 chartInstance->c77_JITTransitionAnimation[33U] = 1U;
                 chartInstance->c77_AL_TYPE = c77_const_TYPE_LR;
-                covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U,
+                covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U,
                                   (real_T)chartInstance->c77_AL_TYPE);
                 chartInstance->c77_JITTransitionAnimation[39U] = 1U;
               } else {
@@ -2800,7 +2800,7 @@ static void c77_c_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
   if (c77_guard1) {
     chartInstance->c77_JITTransitionAnimation[26U] = 1U;
     chartInstance->c77_AL_TYPE = c77_const_TYPE_NONE;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
                       chartInstance->c77_AL_TYPE);
   }
 
@@ -2848,7 +2848,7 @@ static void c77_d_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
     covrtSaturationUpdateFcn(chartInstance->c77_covrtInstance, 5, 11, 0, 0,
       c77_covSaturation);
     chartInstance->c77_CONT_CHK = (int16_T)c77_i;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 659U, (real_T)
                       chartInstance->c77_CONT_CHK);
     c77_b_out = covrtTransitionDecUpdateFcn(chartInstance->c77_covrtInstance, 5U,
       40U, 0U, covrtCondUpdateFcn(chartInstance->c77_covrtInstance, 5U, 40U, 0,
@@ -2859,13 +2859,13 @@ static void c77_d_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
       chartInstance->c77_JITTransitionAnimation[40U] = 1U;
       chartInstance->c77_JITTransitionAnimation[42U] = 1U;
       chartInstance->c77_CONT_TYPE = c77_const_NO;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 653U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 660U, (real_T)
                         chartInstance->c77_CONT_TYPE);
       chartInstance->c77_JITTransitionAnimation[47U] = 1U;
     } else {
       chartInstance->c77_JITTransitionAnimation[41U] = 1U;
       chartInstance->c77_CONT_TYPE = c77_const_NC;
-      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 653U, (real_T)
+      covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 660U, (real_T)
                         chartInstance->c77_CONT_TYPE);
     }
 
@@ -2873,7 +2873,7 @@ static void c77_d_enter_internal_RUN(SFc77_ECU_baseline_SInstanceStruct
   } else {
     chartInstance->c77_JITTransitionAnimation[45U] = 1U;
     chartInstance->c77_CONT_TYPE = c77_const_NO;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 660U, (real_T)
                       chartInstance->c77_CONT_TYPE);
   }
 
@@ -2885,13 +2885,13 @@ static void c77_enter_atomic_RUN(SFc77_ECU_baseline_SInstanceStruct
   *chartInstance)
 {
   chartInstance->c77_TYPE = *chartInstance->c77_IN_TYPE;
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 658U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 665U, (real_T)
                     chartInstance->c77_TYPE);
   chartInstance->c77_DI_DELAY = *chartInstance->c77_IN_DELAY;
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 655U,
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 662U,
                     chartInstance->c77_DI_DELAY);
   chartInstance->c77_DI_CONF = (real_T)*chartInstance->c77_IN_DI;
-  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 654U,
+  covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 661U,
                     chartInstance->c77_DI_CONF);
   sECU_baseline_SLocalData.m_m_L_DEBUG[3] = chartInstance->c77_DI_CONF;
 }
@@ -2925,7 +2925,7 @@ static void c77_broadcast_Timer_c77_ECU_baseline_S
     chartInstance->c77_JITTransitionAnimation[3U] = 1U;
     chartInstance->c77_is_SAFETY_FUNC = c77_IN_INIT;
     chartInstance->c77_SAFETY_OUTPUT = false;
-    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 657U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c77_covrtInstance, 664U, (real_T)
                       chartInstance->c77_SAFETY_OUTPUT);
     sECU_baseline_SLocalData.m_m_L_DEBUG[2] = 0.0;
     chartInstance->c77_is_active_SAFETY_FUNC_OUTPUT = 1U;
@@ -3385,10 +3385,10 @@ static void init_simulink_io_address(SFc77_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c77_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(1537887769U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(1193927360U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(441601347U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(174277865U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(4056802376U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(3815204213U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(1084106650U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(1137516784U);
 }
 
 mxArray *sf_c77_ECU_baseline_S_third_party_uses_info(void)
@@ -3451,7 +3451,7 @@ static const mxArray *sf_get_sim_state_info_c77_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sUE5RUyVqXfKdlvH6JaGiJE";
+  return "sDAqFzEd0z9RO3qWmA0mZwD";
 }
 
 static void sf_opaque_initialize_c77_ECU_baseline_S(void *chartInstanceVar)
@@ -3554,54 +3554,57 @@ static void mdlProcessParameters_c77_ECU_baseline_S(SimStruct *S)
 const char* sf_c77_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [42] = {
-    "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",
-    "ACXkvOMdqd5Eew8T096jP3549+FM7xX+B1RTpnU=",
+  const char* encStrCodegen [45] = {
+    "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",
     ""
   };
 
-  static char newstr [3041] = "";
+  static char newstr [3269] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 42; i++) {
+  for (i = 0; i < 45; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -3612,10 +3615,10 @@ static void mdlSetWorkWidths_c77_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c77_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(2144170769U));
-  ssSetChecksum1(S,(851314800U));
-  ssSetChecksum2(S,(3882592876U));
-  ssSetChecksum3(S,(2476657934U));
+  ssSetChecksum0(S,(1827832818U));
+  ssSetChecksum1(S,(20003603U));
+  ssSetChecksum2(S,(4153977300U));
+  ssSetChecksum3(S,(2529519061U));
 }
 
 static void mdlRTW_c77_ECU_baseline_S(SimStruct *S)

@@ -103,8 +103,8 @@ typedef struct {
   CovrtStateflowInstance *c26_covrtInstance;
   void *c26_fEmlrtCtx;
   real_T (*c26_CMIN)[100];
-  real_T (*c26_CMAX)[100];
   boolean_T (*c26_CSF_EN)[600];
+  real_T (*c26_CMAX)[100];
   real_T (*c26_CSF_T)[600];
   real_T (*c26_CREF)[600];
 } SFc26_ECU_baseline_SInstanceStruct;

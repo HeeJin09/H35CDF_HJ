@@ -9,6 +9,8 @@ $(AS_PROJECT_PATH)/Logical/IOFramework/EsmMbusM/EsmMbusM.typ
 $(AS_PROJECT_PATH)/Logical/IOFramework/EsmMbusM/DevEsmMbus.fun
 $(AS_PROJECT_PATH)/Logical/Libraries/IoCore/IoCore.var
 $(AS_PROJECT_PATH)/Logical/BaseFrame/IcnIntf/gIcnIntf.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.var
+$(AS_PROJECT_PATH)/Logical/Communication/CAN/LECM.typ
 $(AS_PROJECT_PATH)/Logical/Global/gMiscellaneous.var
 $(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.var
 $(AS_PROJECT_PATH)/Logical/reACTIOIN/gPickup.typ

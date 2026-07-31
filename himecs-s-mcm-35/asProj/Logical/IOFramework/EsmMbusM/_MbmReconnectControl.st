@@ -58,10 +58,16 @@ ACTION _MbmReconnectControl:
                     END_IF;
                 ELSE
                     EsmMbusReconnectFaultCounter := 0;
-                END_IF;
+				END_IF;
+				
+				IF EsmMbusReconnectFaultCounter < ESM_MBM_RECONNECT_ERROR_LIMIT THEN
+					bEsmSerialLink		:=  TRUE;
+				ELSE
+					bEsmSerialLink		:=  FALSE;
+				END_IF;	
 
-                IF EsmMbusReconnectFaultCounter >= ESM_MBM_RECONNECT_ERROR_LIMIT THEN
-                    EsmMbusReconnectState := ESM_MBM_RECONNECT_STATE_DISABLE;
+				IF NOT(bEsmSerialLink) AND (strLecmA_Tx.strMainCtrl.bResetCommand) THEN
+					EsmMbusReconnectState := ESM_MBM_RECONNECT_STATE_DISABLE;
                     EsmMbusReconnectOffCounter := 0;
                     EsmMbusReconnectActive := TRUE;
                     EsmMbusReconnectCounter := EsmMbusReconnectCounter + 1;

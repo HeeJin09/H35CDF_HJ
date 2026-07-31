@@ -37949,10 +37949,10 @@
       <Item lang="fr" text="millilitre par seconde" />
       <Item lang="it" text="millilitri al secondo" />
       <Item lang="nl" text="milliliter per seconde" />
-      <Item lang="pl" text="mililitr na sekundę" />
-      <Item lang="pt" text="mililitros por segundo" />
+      <Item lang="pl" text="milimetr na sekundę" />
+      <Item lang="pt" text="milímetro por segundo" />
       <Item lang="ru" text="Миллилитров в секунду" />
-      <Item lang="se" text="mililiter per sekund" />
+      <Item lang="se" text="millimeter per sekund" />
       <Item lang="sk" text="mililiter za sekundu" />
       <Item lang="jp" text="ミリリットル毎秒" />
     </Group>

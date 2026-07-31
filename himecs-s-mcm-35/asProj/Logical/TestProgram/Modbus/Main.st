@@ -5,8 +5,8 @@ PROGRAM _INIT
 	
 	MCM_SW_VERSION[0] := ' 3';
 	MCM_SW_VERSION[1] := ' 6';
-	MCM_SW_VERSION[2] := '21';
-	MCM_SW_VERSION[3] := 'T1b';	// 3.6.21.Test1 beta 260703
+	MCM_SW_VERSION[2] := '22';
+	MCM_SW_VERSION[3] := 'T2';	// 26.07.20 CHS 
 	
 	IF_PARAMETER;
 	bModbusTask := FALSE;
@@ -1102,8 +1102,8 @@ IF bModbusTask = TRUE THEN
 	Modbus_input43[36]				:=	REAL_TO_INT(strLecmA_Rx.strRtd.fRtd07* 10); //34336
 	Modbus_input43[37]				:=	REAL_TO_INT(strLecmA_Rx.strRtd.fRtd08* 10); //34337
 	Modbus_input43[38]				:=	REAL_TO_INT(strLecmA_Rx.strSpeed.fSpeed01* 10); //34338
-	Modbus_input43[39]				:=	REAL_TO_INT(strLecmA_Rx.strSpeed.fSpeed02* 10); //34339
-	Modbus_input43[40]				:=	REAL_TO_INT(strLecmA_Rx.strSpeed.fSpeed03* 10); //34340
+	Modbus_input43[39]				:=	REAL_TO_INT(strLecmB_Rx.strSpeed.fSpeed01* 10); //34339	//260714 strLecmA_Rx.strSpeed.fSpeed02 -> strLecmB_Rx.strSpeed.fSpeed01
+	Modbus_input43[40]				:=	REAL_TO_INT(strLecmC_Rx.strSpeed.fSpeed01* 10); //34340	//260714 strLecmA_Rx.strSpeed.fSpeed03 -> strLecmC_Rx.strSpeed.fSpeed01
 	Modbus_input43[41]				:=	REAL_TO_INT(strLecmA_Rx.strSpeed.fSpeed04* 10); //34341
 	Modbus_input43[42].0				:=	strLecmA_Rx.strDi.bB0_0_Di1; //34342
 	Modbus_input43[42].1				:=	strLecmA_Rx.strDi.bB0_1_Di2; //34342
@@ -2945,18 +2945,18 @@ IF bModbusTask = TRUE THEN
 	Modbus_input34[73]				:=	REAL_TO_INT(IF_MONITOR[382]* 10);	//33473 Diesel fuel injection cut off duration for transfer
 	Modbus_input34[74]				:=	REAL_TO_INT(IF_MONITOR[383]* 10);	//33474 Diesel injection set positon at gas to diesel transfer
 	Modbus_input34[75]				:=	REAL_TO_INT(IF_MONITOR[384]* 10);	//33475 Self modified Diesel injection set position at gas to diesel transfer
-	Modbus_input34[76]				:=	REAL_TO_INT(IF_MONITOR[385]* 10);	//33476 Self modified Diesel injection set position 1
-	Modbus_input34[77]				:=	REAL_TO_INT(IF_MONITOR[386]* 10);	//33477 Self modified Diesel injection set position 2
-	Modbus_input34[78]				:=	REAL_TO_INT(IF_MONITOR[387]* 10);	//33478 Self modified Diesel injection set position 3
-	Modbus_input34[79]				:=	REAL_TO_INT(IF_MONITOR[388]* 10);	//33479 Self modified Diesel injection set position 4
-	Modbus_input34[80]				:=	REAL_TO_INT(IF_MONITOR[389]* 10);	//33480 Self modified Diesel injection set position 5
-	Modbus_input34[81]				:=	REAL_TO_INT(IF_MONITOR[390]* 10);	//33481 Self modified Diesel injection set position 6
-	Modbus_input34[82]				:=	REAL_TO_INT(IF_MONITOR[391]* 10);	//33482 Self modified Diesel injection set position 7
-	Modbus_input34[83]				:=	REAL_TO_INT(IF_MONITOR[392]* 10);	//33483 Self modified Diesel injection set position 8
-	Modbus_input34[84]				:=	REAL_TO_INT(IF_MONITOR[393]* 10);	//33484 Self modified Diesel injection set position 9
-	Modbus_input34[85]				:=	REAL_TO_INT(IF_MONITOR[394]* 10);	//33485 Self modified Diesel injection set position 10
+	Modbus_input34[76]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[0]*10);	//33476 Self modified Diesel injection set position 1
+	Modbus_input34[77]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[1]*10);	//33477 Self modified Diesel injection set position 2
+	Modbus_input34[78]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[2]*10);	//33478 Self modified Diesel injection set position 3
+	Modbus_input34[79]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[3]*10);	//33479 Self modified Diesel injection set position 4
+	Modbus_input34[80]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[4]*10);	//33480 Self modified Diesel injection set position 5
+	Modbus_input34[81]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[5]*10);	//33481 Self modified Diesel injection set position 6
+	Modbus_input34[82]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[6]*10);	//33482 Self modified Diesel injection set position 7
+	Modbus_input34[83]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[7]*10);	//33483 Self modified Diesel injection set position 8
+	Modbus_input34[84]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[8]*10);	//33484 Self modified Diesel injection set position 9
+	Modbus_input34[85]				:=	REAL_TO_INT(IF_OUT_DIESEL_MATRIX_GAIN[9]*10);	//33485 Self modified Diesel injection set position 10
 	Modbus_input34[86]				:=	REAL_TO_INT(IF_MONITOR[395]* 100);	//33486 Diesel injection global timing offset (HFO) BTDC	
-		
+	
 
 	// 260605 VVT monitor by BJE
 	Modbus_input34[91]				:=  REAL_TO_INT(IF_MONITOR[400]*10); //33491 in-VVT active timing(Diesel)
@@ -2967,7 +2967,7 @@ IF bModbusTask = TRUE THEN
 	Modbus_input34[96]				:=  REAL_TO_INT(IF_MONITOR[405]*10); //33496 VVT close delay factor2
 	Modbus_input34[97]				:=  REAL_TO_INT(IF_MONITOR[406]*10); //33497 in-VVT balancing Max
 	Modbus_input34[98]				:=  REAL_TO_INT(IF_MONITOR[407]*10); //33498 in-VVT balancing Min
-	Modbus_input34[99]				:=  REAL_TO_INT(IF_MONITOR[408]*10); //33499 in-VVT balancing Pcomp target
+	Modbus_input34[99]				:=  REAL_TO_INT(IF_MONITOR[408]*100); //33499 in-VVT balancing Pcomp target
 	Modbus_input35[00]				:=  REAL_TO_INT(IF_MONITOR[409]*10); //33500 ex-VVT active timing(Diesel)
 	Modbus_input35[01]				:=  REAL_TO_INT(IF_MONITOR[410]*10); //33501 ex-VVT active timing(Gas)
 	Modbus_input35[02]				:=  REAL_TO_INT(IF_MONITOR[411]*10); //33502 ex-VVT close timing(Diesel)
@@ -2977,26 +2977,26 @@ IF bModbusTask = TRUE THEN
 	Modbus_input35[06]				:=  REAL_TO_INT(IF_MONITOR[415]*10); //33506 in-VVT general duration
 	Modbus_input35[07]				:=  REAL_TO_INT(IF_MONITOR[416]*10); //33507 in-VVT delay factor by LO temp
 	Modbus_input35[08]				:=  REAL_TO_INT(IF_MONITOR[417]*10); //33508 in-VVT delay factor by close timing
-	Modbus_input35[09]				:=  REAL_TO_INT(IF_MONITOR[418]*10); //33509 in-VVT duration 1
-	Modbus_input35[10]				:=  REAL_TO_INT(IF_MONITOR[419]*10); //33510 in-VVT duration 2
-	Modbus_input35[11]				:=  REAL_TO_INT(IF_MONITOR[420]*10); //33511 in-VVT duration 3
-	Modbus_input35[12]				:=  REAL_TO_INT(IF_MONITOR[421]*10); //33512 in-VVT duration 4
-	Modbus_input35[13]				:=  REAL_TO_INT(IF_MONITOR[422]*10); //33513 in-VVT duration 5
-	Modbus_input35[14]				:=  REAL_TO_INT(IF_MONITOR[423]*10); //33514 in-VVT duration 6
-	Modbus_input35[15]				:=  REAL_TO_INT(IF_MONITOR[424]*10); //33515 in-VVT duration 7
-	Modbus_input35[16]				:=  REAL_TO_INT(IF_MONITOR[425]*10); //33516 in-VVT duration 8
-	Modbus_input35[17]				:=  REAL_TO_INT(IF_MONITOR[426]*10); //33517 in-VVT duration 9
-	Modbus_input35[18]				:=  REAL_TO_INT(IF_MONITOR[427]*10); //33518 in-VVT duration 10
-	Modbus_input35[19]				:=  REAL_TO_INT(IF_MONITOR[428]*10); //33519 in-VVT balancing offset 1
-	Modbus_input35[20]				:=  REAL_TO_INT(IF_MONITOR[429]*10); //33520 in-VVT balancing offset 2
-	Modbus_input35[21]				:=  REAL_TO_INT(IF_MONITOR[430]*10); //33521 in-VVT balancing offset 3
-	Modbus_input35[22]				:=  REAL_TO_INT(IF_MONITOR[431]*10); //33522 in-VVT balancing offset 4
-	Modbus_input35[23]				:=  REAL_TO_INT(IF_MONITOR[432]*10); //33523 in-VVT balancing offset 5
-	Modbus_input35[24]				:=  REAL_TO_INT(IF_MONITOR[433]*10); //33524 in-VVT balancing offset 6
-	Modbus_input35[25]				:=  REAL_TO_INT(IF_MONITOR[434]*10); //33525 in-VVT balancing offset 7
-	Modbus_input35[26]				:=  REAL_TO_INT(IF_MONITOR[435]*10); //33526 in-VVT balancing offset 8
-	Modbus_input35[27]				:=  REAL_TO_INT(IF_MONITOR[436]*10); //33527 in-VVT balancing offset 9
-	Modbus_input35[28]				:=  REAL_TO_INT(IF_MONITOR[437]*10); //33528 in-VVT balancing offset 10
+	Modbus_input35[09]				:=  REAL_TO_INT(IF_MONITOR[418]*10); //33509 spare
+	Modbus_input35[10]				:=  REAL_TO_INT(IF_MONITOR[419]*10); //33510 spare 
+	Modbus_input35[11]				:=  REAL_TO_INT(IF_MONITOR[420]*10); //33511 spare
+	Modbus_input35[12]				:=  REAL_TO_INT(IF_MONITOR[421]*10); //33512 spare 
+	Modbus_input35[13]				:=  REAL_TO_INT(IF_MONITOR[422]*10); //33513 spare 
+	Modbus_input35[14]				:=  REAL_TO_INT(IF_MONITOR[423]*10); //33514 spare 
+	Modbus_input35[15]				:=  REAL_TO_INT(IF_MONITOR[424]*10); //33515 spare 
+	Modbus_input35[16]				:=  REAL_TO_INT(IF_MONITOR[425]*10); //33516 spare 
+	Modbus_input35[17]				:=  REAL_TO_INT(IF_MONITOR[426]*10); //33517 spare 
+	Modbus_input35[18]				:=  REAL_TO_INT(IF_MONITOR[427]*10); //33518 spare 
+	Modbus_input35[19]				:=  REAL_TO_INT(IF_MONITOR[428]*10); //33519 in-VVT offset 1
+	Modbus_input35[20]				:=  REAL_TO_INT(IF_MONITOR[429]*10); //33520 in-VVT offset 2
+	Modbus_input35[21]				:=  REAL_TO_INT(IF_MONITOR[430]*10); //33521 in-VVT offset 3
+	Modbus_input35[22]				:=  REAL_TO_INT(IF_MONITOR[431]*10); //33522 in-VVT offset 4
+	Modbus_input35[23]				:=  REAL_TO_INT(IF_MONITOR[432]*10); //33523 in-VVT offset 5
+	Modbus_input35[24]				:=  REAL_TO_INT(IF_MONITOR[433]*10); //33524 in-VVT offset 6
+	Modbus_input35[25]				:=  REAL_TO_INT(IF_MONITOR[434]*10); //33525 in-VVT offset 7
+	Modbus_input35[26]				:=  REAL_TO_INT(IF_MONITOR[435]*10); //33526 in-VVT offset 8
+	Modbus_input35[27]				:=  REAL_TO_INT(IF_MONITOR[436]*10); //33527 in-VVT offset 9
+	Modbus_input35[28]				:=  REAL_TO_INT(IF_MONITOR[437]*10); //33528 in-VVT offset 10
 	Modbus_input35[29]				:=  REAL_TO_INT(IF_MONITOR[438]*10); //33529 in-VVT close timing 1
 	Modbus_input35[30]				:=  REAL_TO_INT(IF_MONITOR[439]*10); //33530 in-VVT close timing 2
 	Modbus_input35[31]				:=  REAL_TO_INT(IF_MONITOR[440]*10); //33531 in-VVT close timing 3
@@ -3007,27 +3007,27 @@ IF bModbusTask = TRUE THEN
 	Modbus_input35[36]				:=  REAL_TO_INT(IF_MONITOR[445]*10); //33536 in-VVT close timing 8
 	Modbus_input35[37]				:=  REAL_TO_INT(IF_MONITOR[446]*10); //33537 in-VVT close timing 9
 	Modbus_input35[38]				:=  REAL_TO_INT(IF_MONITOR[447]*10); //33538 in-VVT close timing 10
-	Modbus_input35[39]				:=  REAL_TO_INT(IF_MONITOR[448]*10); //33539 Pcomp 1
-	Modbus_input35[40]				:=  REAL_TO_INT(IF_MONITOR[449]*10); //33540 Pcomp 2
-	Modbus_input35[41]				:=  REAL_TO_INT(IF_MONITOR[450]*10); //33541 Pcomp 3
-	Modbus_input35[42]				:=  REAL_TO_INT(IF_MONITOR[451]*10); //33542 Pcomp 4
-	Modbus_input35[43]				:=  REAL_TO_INT(IF_MONITOR[452]*10); //33543 Pcomp 5
-	Modbus_input35[44]				:=  REAL_TO_INT(IF_MONITOR[453]*10); //33544 Pcomp 6
-	Modbus_input35[45]				:=  REAL_TO_INT(IF_MONITOR[454]*10); //33545 Pcomp 7
-	Modbus_input35[46]				:=  REAL_TO_INT(IF_MONITOR[455]*10); //33546 Pcomp 8
-	Modbus_input35[47]				:=  REAL_TO_INT(IF_MONITOR[456]*10); //33547 Pcomp 9
-	Modbus_input35[48]				:=  REAL_TO_INT(IF_MONITOR[457]*10); //33548 Pcomp 10
-	Modbus_input35[49]				:=  REAL_TO_INT(IF_MONITOR[458]*10); //33549 Pcomp mean 1
-	Modbus_input35[50]				:=  REAL_TO_INT(IF_MONITOR[459]*10); //33550 Pcomp mean 2
-	Modbus_input35[51]				:=  REAL_TO_INT(IF_MONITOR[460]*10); //33551 Pcomp mean 3
-	Modbus_input35[52]				:=  REAL_TO_INT(IF_MONITOR[461]*10); //33552 Pcomp mean 4
-	Modbus_input35[53]				:=  REAL_TO_INT(IF_MONITOR[462]*10); //33553 Pcomp mean 5
-	Modbus_input35[54]				:=  REAL_TO_INT(IF_MONITOR[463]*10); //33554 Pcomp mean 6
-	Modbus_input35[55]				:=  REAL_TO_INT(IF_MONITOR[464]*10); //33555 Pcomp mean 7
-	Modbus_input35[56]				:=  REAL_TO_INT(IF_MONITOR[465]*10); //33556 Pcomp mean 8
-	Modbus_input35[57]				:=  REAL_TO_INT(IF_MONITOR[466]*10); //33557 Pcomp mean 9
-	Modbus_input35[58]				:=  REAL_TO_INT(IF_MONITOR[467]*10); //33558 Pcomp mean 10
-	Modbus_input35[59]				:=  REAL_TO_INT(IF_MONITOR[468]*10); //33559 Pcomp mean value
+	Modbus_input35[39]				:=  REAL_TO_INT(IF_MONITOR[448]); //33539 Pcomp 1 Sensor Fail
+	Modbus_input35[40]				:=  REAL_TO_INT(IF_MONITOR[449]); //33540 Pcomp 2 Sensor Fail
+	Modbus_input35[41]				:=  REAL_TO_INT(IF_MONITOR[450]); //33541 Pcomp 3 Sensor Fail
+	Modbus_input35[42]				:=  REAL_TO_INT(IF_MONITOR[451]); //33542 Pcomp 4 Sensor Fail
+	Modbus_input35[43]				:=  REAL_TO_INT(IF_MONITOR[452]); //33543 Pcomp 5 Sensor Fail
+	Modbus_input35[44]				:=  REAL_TO_INT(IF_MONITOR[453]); //33544 Pcomp 6 Sensor Fail
+	Modbus_input35[45]				:=  REAL_TO_INT(IF_MONITOR[454]); //33545 Pcomp 7 Sensor Fail
+	Modbus_input35[46]				:=  REAL_TO_INT(IF_MONITOR[455]); //33546 Pcomp 8 Sensor Fail
+	Modbus_input35[47]				:=  REAL_TO_INT(IF_MONITOR[456]); //33547 Pcomp 9 Sensor Fail
+	Modbus_input35[48]				:=  REAL_TO_INT(IF_MONITOR[457]); //33548 Pcomp 10 Sensor Fail
+	Modbus_input35[49]				:=  REAL_TO_INT(IF_MONITOR[458]*100); //33549 Pcomp mean 1
+	Modbus_input35[50]				:=  REAL_TO_INT(IF_MONITOR[459]*100); //33550 Pcomp mean 2
+	Modbus_input35[51]				:=  REAL_TO_INT(IF_MONITOR[460]*100); //33551 Pcomp mean 3
+	Modbus_input35[52]				:=  REAL_TO_INT(IF_MONITOR[461]*100); //33552 Pcomp mean 4
+	Modbus_input35[53]				:=  REAL_TO_INT(IF_MONITOR[462]*100); //33553 Pcomp mean 5
+	Modbus_input35[54]				:=  REAL_TO_INT(IF_MONITOR[463]*100); //33554 Pcomp mean 6
+	Modbus_input35[55]				:=  REAL_TO_INT(IF_MONITOR[464]*100); //33555 Pcomp mean 7
+	Modbus_input35[56]				:=  REAL_TO_INT(IF_MONITOR[465]*100); //33556 Pcomp mean 8
+	Modbus_input35[57]				:=  REAL_TO_INT(IF_MONITOR[466]*100); //33557 Pcomp mean 9
+	Modbus_input35[58]				:=  REAL_TO_INT(IF_MONITOR[467]*100); //33558 Pcomp mean 10
+	Modbus_input35[59]				:=  REAL_TO_INT(IF_MONITOR[468]*100); //33559 Pcomp mean value
 	Modbus_input35[60]				:=  REAL_TO_INT(IF_MONITOR[469]*10); //33560 ex-VVT delay factor by LO temp
 	Modbus_input35[61]				:=  REAL_TO_INT(IF_MONITOR[470]*10); //33561 ex-VVT delay factor by close timing
 	Modbus_input35[62]				:=  REAL_TO_INT(IF_MONITOR[471]*10); //33562 ex-VVT active timing
@@ -3053,8 +3053,8 @@ IF bModbusTask = TRUE THEN
 	Modbus_input35[82]				:=  REAL_TO_INT(IF_MONITOR[491]*10); //33582 ex-VVT close timing 8
 	Modbus_input35[83]				:=  REAL_TO_INT(IF_MONITOR[492]*10); //33583 ex-VVT close timing 9
 	Modbus_input35[84]				:=  REAL_TO_INT(IF_MONITOR[493]*10); //33584 ex-VVT close timing 10	
-	Modbus_input35[85]				:=  REAL_TO_INT(IF_MONITOR[494]*10); //33585 in-VVT balancing Pcomp target(Diesel)
-	Modbus_input35[86]				:=  REAL_TO_INT(IF_MONITOR[495]*10); //33586 in-VVT balancing Pcomp target(Gas)
+	Modbus_input35[85]				:=  REAL_TO_INT(IF_MONITOR[494]*100); //33585 in-VVT balancing Pcomp target(Diesel)
+	Modbus_input35[86]				:=  REAL_TO_INT(IF_MONITOR[495]*100); //33586 in-VVT balancing Pcomp target(Gas)
 					   
 		//HiCMM & LECM RTDCD Pcomp
 	Modbus_input37[00] 				:= LREAL_TO_INT(CmmRxData.Coc[0] * -100);      // 33700 Center of combustion 1
@@ -3140,16 +3140,16 @@ IF bModbusTask = TRUE THEN
 	Modbus_input37[68]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[8] * 1000);
 	Modbus_input37[69]  			:= LREAL_TO_INT(CmmRxData.HeatRelease[9] * 1000);
 
-	Modbus_input37[70]  			:= LREAL_TO_INT(CmmRxData.Pcomp[0] * 100);//33770 Compression Pressure (Pcomp) 1 (HiCMM)
-	Modbus_input37[71]	   		 	:= LREAL_TO_INT(CmmRxData.Pcomp[1] * 100);
-	Modbus_input37[72]  			:= LREAL_TO_INT(CmmRxData.Pcomp[2] * 100);
-	Modbus_input37[73]  			:= LREAL_TO_INT(CmmRxData.Pcomp[3] * 100);
-	Modbus_input37[74]				:= LREAL_TO_INT(CmmRxData.Pcomp[4] * 100);
-	Modbus_input37[75]  			:= LREAL_TO_INT(CmmRxData.Pcomp[5] * 100);
-	Modbus_input37[76]	  		  	:= LREAL_TO_INT(CmmRxData.Pcomp[6] * 100);
-	Modbus_input37[77]  			:= LREAL_TO_INT(CmmRxData.Pcomp[7] * 100);
-	Modbus_input37[78]				:= LREAL_TO_INT(CmmRxData.Pcomp[8] * 100);
-	Modbus_input37[79]				:= LREAL_TO_INT(CmmRxData.Pcomp[9] * 100);
+	Modbus_input37[70]  			:= LREAL_TO_INT(CmmRxData.Pcomp[0] * 1000);//33770 Compression Pressure (Pcomp) 1 (HiCMM) //2026-07-15 whj Mpa --> bar
+	Modbus_input37[71]	   		 	:= LREAL_TO_INT(CmmRxData.Pcomp[1] * 1000);
+	Modbus_input37[72]  			:= LREAL_TO_INT(CmmRxData.Pcomp[2] * 1000);
+	Modbus_input37[73]  			:= LREAL_TO_INT(CmmRxData.Pcomp[3] * 1000);
+	Modbus_input37[74]				:= LREAL_TO_INT(CmmRxData.Pcomp[4] * 1000);
+	Modbus_input37[75]  			:= LREAL_TO_INT(CmmRxData.Pcomp[5] * 1000);
+	Modbus_input37[76]	  		  	:= LREAL_TO_INT(CmmRxData.Pcomp[6] * 1000);
+	Modbus_input37[77]  			:= LREAL_TO_INT(CmmRxData.Pcomp[7] * 1000);
+	Modbus_input37[78]				:= LREAL_TO_INT(CmmRxData.Pcomp[8] * 1000);
+	Modbus_input37[79]				:= LREAL_TO_INT(CmmRxData.Pcomp[9] * 1000);
 
 	Modbus_input37[80]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[0]);//33780 Combustion Cycle Counter 1 (HiCMM)
 	Modbus_input37[81]				:= LREAL_TO_INT(CmmRxData.CombCycleCounter[1]);
@@ -3175,16 +3175,16 @@ IF bModbusTask = TRUE THEN
 	Modbus_input37[99]				:= LREAL_TO_INT(CmmRxData.adRtcdcFmi[9]);
 	*)
 	
-	Modbus_input38[00]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[0]);//33800 Compression Pressure (Pcomp) 1 (RTCDC)
-	Modbus_input38[01]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[1]);
-	Modbus_input38[02]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[2]);
-	Modbus_input38[03]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[3]);
-	Modbus_input38[04]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[4]);
-	Modbus_input38[05]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[5]);
-	Modbus_input38[06]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[6]);
-	Modbus_input38[07]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[7]);
-	Modbus_input38[08]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[8]);
-	Modbus_input38[09]				:= LREAL_TO_INT(strLecmB_Rx.ausiRtcdcKnockLevel[9]);
+	Modbus_input38[00]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[0]*100);//33800 Compression Pressure (Pcomp) 1 (RTCDC)
+	Modbus_input38[01]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[1]*100);
+	Modbus_input38[02]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[2]*100);
+	Modbus_input38[03]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[3]*100);
+	Modbus_input38[04]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[4]*100);
+	Modbus_input38[05]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[5]*100);
+	Modbus_input38[06]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[6]*100);
+	Modbus_input38[07]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[7]*100);
+	Modbus_input38[08]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[8]*100);
+	Modbus_input38[09]				:= LREAL_TO_INT(strLecmA_Rx.adRtcdcPcomp[9]*100);
 		
 		
 		//Added. 22.11.16 Engine mode with mod/hfo 
@@ -9501,8 +9501,12 @@ IF bModbusTask = TRUE THEN
 	nxt_mod_hold_adr[42] := ADR(Modbus_hold91_1[0]);  //
 	//2023-11-28 Alter MP test	
 	nxt_mod_hold_adr[43] := ADR(Modbus_hold92_1[0]);  nxt_mod_hold_adr[44] := ADR(Modbus_hold93_1[0]);  
-		//
-		//
+	//
+	//2026-07-15 e-FIP, VVT	9400 ~, 9500 ~, 9600 ~, 9700 ~  9800 ~, 9900 ~ 
+	nxt_mod_hold_adr[45] := ADR(Modbus_hold94_1[0]);  nxt_mod_hold_adr[46] := ADR(Modbus_hold95_1[0]);nxt_mod_hold_adr[47] := ADR(Modbus_hold96_1[0]);  
+	nxt_mod_hold_adr[48] := ADR(Modbus_hold97_1[0]);  nxt_mod_hold_adr[49] := ADR(Modbus_hold98_1[0]);nxt_mod_hold_adr[50] := ADR(Modbus_hold99_1[0]);  
+
+	//
 		
 		
 	
@@ -9511,7 +9515,7 @@ IF bModbusTask = TRUE THEN
 	nxt_mod_hold_adr1[4] := ADR(Modbus_hold104_1[0]);	nxt_mod_hold_adr1[5] := ADR(Modbus_hold105_1[0]);nxt_mod_hold_adr1[6] := ADR(Modbus_hold106_1[0]);	nxt_mod_hold_adr1[7] := ADR(Modbus_hold107_1[0]);
 	nxt_mod_hold_adr1[8] := ADR(Modbus_hold108_1[0]);	nxt_mod_hold_adr1[9] := ADR(Modbus_hold109_1[0]);nxt_mod_hold_adr1[10] := ADR(Modbus_hold110_1[0]);	nxt_mod_hold_adr1[11] := ADR(Modbus_hold111_1[0]);
 	nxt_mod_hold_adr1[12] := ADR(Modbus_hold112_1[0]);	nxt_mod_hold_adr1[13] := ADR(Modbus_hold113[0]);nxt_mod_hold_adr1[14] := ADR(Modbus_hold114_1[0]);	nxt_mod_hold_adr1[15] := ADR(Modbus_hold115_1[0]);
-	nxt_mod_hold_adr1[16] := ADR(Modbus_hold116[0]);	nxt_mod_hold_adr1[17] := ADR(Modbus_hold117_1[0]);nxt_mod_hold_adr1[18] := ADR(Modbus_hold118_1[0]);	nxt_mod_hold_adr1[19] := ADR(Modbus_hold119[0]);
+	nxt_mod_hold_adr1[16] := ADR(Modbus_hold116[0]);	nxt_mod_hold_adr1[17] := ADR(Modbus_hold117_1[0]);nxt_mod_hold_adr1[18] := ADR(Modbus_hold118_1[0]);	nxt_mod_hold_adr1[19] := ADR(Modbus_hold119_1[0]);
 	nxt_mod_hold_adr1[20] := ADR(Modbus_hold120_1[0]);	nxt_mod_hold_adr1[21] := ADR(Modbus_hold121_1[0]);nxt_mod_hold_adr1[22] := ADR(Modbus_hold122_1[0]);
 	
 	//FOR loop:=0 TO 45 DO
@@ -9519,8 +9523,8 @@ IF bModbusTask = TRUE THEN
 		memcpy(ADR(tmpUserData[0+100*loop]), (nxt_mod_input_adr[loop]), SIZEOF(UINT)*(100));
 	END_FOR;
 	    
-	//2021-04-26 //FOR loop:=0 TO 38 DO
-	FOR loop:=0 TO 44 DO ////2023-7-6 // Added ABP 
+	//2026-07-15 e-FIP, VVT	
+	FOR loop:=0 TO 50 DO ////2023-7-6 // Added ABP 
 		memcpy(ADR(tmpUserData[4900+100*loop]), (nxt_mod_hold_adr[loop]), SIZEOF(UINT)*(100));
 	END_FOR;
 	      
@@ -10396,6 +10400,17 @@ IF bModbusTask = TRUE THEN
 		ELSE
 			dActualLoadKw := dActualLoadKwRawData;
 		END_IF;	
+		
+		(* HiCMM- Engine Intake Manifold #1 Pressure (MAP) 
+		Check PT21 'Charge air pressure, engine inlet'
+		Convert bar TO kPa AND send it TO HiCMM
+		1bar = 100kPa 2026-07-03 *)
+		CmmTxData.Ic1.EngIntManifold1Pressure := gstrMcmIo.astrMcm_Ai[0].adValue[3] * 100.0;
+		////////////////////////////////////////////////////////////////////////////////////
+		// PWM [3]
+		strLecmA_Tx.strOutput.adPwm[3] := strLecmA_Tx.strOutput.adPwm[0];
+		strLecmA_Tx.strPwmFreq[3] := strLecmA_Tx.strPwmFreq[0];
+
 END_IF;
 		
 END_PROGRAM

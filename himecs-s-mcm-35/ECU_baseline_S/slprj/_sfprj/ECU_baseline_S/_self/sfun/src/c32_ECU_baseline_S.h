@@ -227,13 +227,13 @@ typedef struct {
   void *c32_fEmlrtCtx;
   real_T (*c32_CMIN)[100];
   real_T (*c32_CMAX)[100];
-  real_T (*c32_CPARA)[5000];
   boolean_T (*c32_CSF_EN)[600];
   real_T (*c32_CSF_T)[600];
   real_T (*c32_CREF)[600];
   uint32_T *c32_CGT_CODE;
   uint32_T *c32_CPT_CODE;
   real_T *c32_FSM_MODE;
+  real_T (*c32_CPARA)[5000];
   real_T *c32_MEM_AI_FSR;
 } SFc32_ECU_baseline_SInstanceStruct;
 

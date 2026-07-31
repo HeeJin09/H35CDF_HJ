@@ -3,7 +3,6 @@
 <Transfer xmlns="http://br-automation.co.at/AS/Transfer">
   <OperatingSystem Version="S4.93"/>
   <Hardware Target="SG4"/>
-  <Operation Delete="AlarmHandl.br"/>
   <Operation Delete="IpSetting.br"/>
   <Operation Delete="SetPlcTime.br"/>
   <Operation Delete="chkSn.br"/>
@@ -133,5 +132,4 @@
   <Operation Download="chkSn.br" Memory="UserROM"/>
   <Operation Download="SetPlcTime.br" Memory="UserROM"/>
   <Operation Download="IpSetting.br" Memory="UserROM"/>
-  <Operation Download="AlarmHandl.br" Memory="UserROM"/>
 </Transfer>

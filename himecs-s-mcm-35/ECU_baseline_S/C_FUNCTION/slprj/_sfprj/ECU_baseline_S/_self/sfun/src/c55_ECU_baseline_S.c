@@ -168,25 +168,25 @@ static void initialize_c55_ECU_baseline_S(SFc55_ECU_baseline_SInstanceStruct
   }
 
   for (c55_i3 = 0; c55_i3 < 10; c55_i3++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i3]);
   }
 
   for (c55_i4 = 0; c55_i4 < 10; c55_i4++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i4]);
   }
 
   for (c55_i5 = 0; c55_i5 < 10; c55_i5++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i5]);
   }
 
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 654U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 661U, (real_T)
                     *chartInstance->c55_OUT_MOTOR_COMM_AL_DO_IND);
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 655U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 662U, (real_T)
                     *chartInstance->c55_OUT_UPS_COMM_AL_DO_IND);
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 656U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 663U, (real_T)
                     *chartInstance->c55_OUT_ENG_COMM_AL_DO_IND);
   c55_initialize_debuginfo_c55_ECU_baseline_S(chartInstance);
 }
@@ -239,7 +239,7 @@ static void mdl_setup_runtime_resources_c55_ECU_baseline_S
     &chartInstance->c55_mlFcnLineNumber, &chartInstance->c55_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c55_covrtInstance, 3U, 1U, 3U,
-    1946U);
+    1962U);
   covrtChartInitFcn(chartInstance->c55_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c55_covrtInstance, 0U, 1U, false, false,
                     false, 0U, &c55_decisionTxtStartIdx, &c55_decisionTxtEndIdx);
@@ -585,144 +585,144 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
   boolean_T c55_e_covSaturation;
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[0] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 36, 12, 284U, (int32_T)AL_PRE_LO_PUMP_ALARM_ACT, 0,
+    (chartInstance->S, 323U, 36, 12, 290U, (int32_T)AL_PRE_LO_PUMP_ALARM_ACT, 0,
      799)];
   for (c55_i = 0; c55_i < 10; c55_i++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[1] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 104, 12, 284U, (int32_T)
+    (chartInstance->S, 323U, 104, 12, 290U, (int32_T)
      AL_JACKET_COOL_PRE_ALARM_ACT, 0, 799)];
   for (c55_i1 = 0; c55_i1 < 10; c55_i1++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i1]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[2] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 176, 12, 284U, (int32_T)AL_TURNING_GEAR_ALARM_ACT,
+    (chartInstance->S, 323U, 176, 12, 290U, (int32_T)AL_TURNING_GEAR_ALARM_ACT,
      0, 799)];
   for (c55_i2 = 0; c55_i2 < 10; c55_i2++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i2]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[3] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 245, 12, 284U, (int32_T)AL_PILOT_FO_PUMP_ALARM_ACT,
+    (chartInstance->S, 323U, 245, 12, 290U, (int32_T)AL_PILOT_FO_PUMP_ALARM_ACT,
      0, 799)];
   for (c55_i3 = 0; c55_i3 < 10; c55_i3++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i3]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[4] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 315, 12, 284U, (int32_T)AL_VENT_FAN_SF, 0, 799)];
+    (chartInstance->S, 323U, 315, 12, 290U, (int32_T)AL_VENT_FAN_SF, 0, 799)];
   for (c55_i4 = 0; c55_i4 < 10; c55_i4++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i4]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[5] = false;
   for (c55_i5 = 0; c55_i5 < 10; c55_i5++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i5]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[6] = false;
   for (c55_i6 = 0; c55_i6 < 10; c55_i6++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i6]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[7] = false;
   for (c55_i7 = 0; c55_i7 < 10; c55_i7++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i7]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[8] = false;
   for (c55_i8 = 0; c55_i8 < 10; c55_i8++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i8]);
   }
 
   (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[9] = false;
   for (c55_i9 = 0; c55_i9 < 10; c55_i9++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 651U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 658U, (real_T)
                       (*chartInstance->c55_OUT_MOTOR_COMM_AL_DATA)[c55_i9]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[0] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 527, 12, 284U, (int32_T)AL_MAIN_POWER_F, 0, 799)];
+    (chartInstance->S, 323U, 527, 12, 290U, (int32_T)AL_MAIN_POWER_F, 0, 799)];
   for (c55_i10 = 0; c55_i10 < 10; c55_i10++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i10]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[1] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 584, 12, 284U, (int32_T)AL_EMERGENCY_POWER_F, 0,
+    (chartInstance->S, 323U, 584, 12, 290U, (int32_T)AL_EMERGENCY_POWER_F, 0,
      799)];
   for (c55_i11 = 0; c55_i11 < 10; c55_i11++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i11]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[2] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 646, 12, 284U, (int32_T)AL_INSULATION_F, 0, 799)];
+    (chartInstance->S, 323U, 646, 12, 290U, (int32_T)AL_INSULATION_F, 0, 799)];
   for (c55_i12 = 0; c55_i12 < 10; c55_i12++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i12]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[3] =
     sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-    (chartInstance->S, 323U, 703, 12, 284U, (int32_T)AL_UPS_ALARM, 0, 799)];
+    (chartInstance->S, 323U, 703, 12, 290U, (int32_T)AL_UPS_ALARM, 0, 799)];
   for (c55_i13 = 0; c55_i13 < 10; c55_i13++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i13]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[4] = false;
   for (c55_i14 = 0; c55_i14 < 10; c55_i14++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i14]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[5] = false;
   for (c55_i15 = 0; c55_i15 < 10; c55_i15++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i15]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[6] = false;
   for (c55_i16 = 0; c55_i16 < 10; c55_i16++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i16]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[7] = false;
   for (c55_i17 = 0; c55_i17 < 10; c55_i17++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i17]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[8] = false;
   for (c55_i18 = 0; c55_i18 < 10; c55_i18++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i18]);
   }
 
   (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[9] = false;
   for (c55_i19 = 0; c55_i19 < 10; c55_i19++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 652U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 659U, (real_T)
                       (*chartInstance->c55_OUT_UPS_COMM_AL_DATA)[c55_i19]);
   }
 
@@ -738,7 +738,7 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
     c55_covSaturation);
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[0] = (uint16_T)c55_u;
   for (c55_i20 = 0; c55_i20 < 10; c55_i20++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i20]);
   }
 
@@ -754,7 +754,7 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
     c55_b_covSaturation);
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[1] = (uint16_T)c55_u1;
   for (c55_i21 = 0; c55_i21 < 10; c55_i21++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i21]);
   }
 
@@ -770,7 +770,7 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
     c55_c_covSaturation);
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[2] = (uint16_T)c55_u2;
   for (c55_i22 = 0; c55_i22 < 10; c55_i22++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i22]);
   }
 
@@ -786,7 +786,7 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
     c55_d_covSaturation);
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[3] = (uint16_T)c55_u3;
   for (c55_i23 = 0; c55_i23 < 10; c55_i23++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i23]);
   }
 
@@ -802,48 +802,48 @@ static void c55_enter_atomic_RUN(SFc55_ECU_baseline_SInstanceStruct
     c55_e_covSaturation);
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[4] = (uint16_T)c55_u4;
   for (c55_i24 = 0; c55_i24 < 10; c55_i24++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i24]);
   }
 
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[5] = 0U;
   for (c55_i25 = 0; c55_i25 < 10; c55_i25++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i25]);
   }
 
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[6] = 0U;
   for (c55_i26 = 0; c55_i26 < 10; c55_i26++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i26]);
   }
 
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[7] = 0U;
   for (c55_i27 = 0; c55_i27 < 10; c55_i27++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i27]);
   }
 
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[8] = 0U;
   for (c55_i28 = 0; c55_i28 < 10; c55_i28++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i28]);
   }
 
   (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[9] = 0U;
   for (c55_i29 = 0; c55_i29 < 10; c55_i29++) {
-    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 653U, (real_T)
+    covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 660U, (real_T)
                       (*chartInstance->c55_OUT_ENG_COMM_AL_DATA)[c55_i29]);
   }
 
   *chartInstance->c55_OUT_MOTOR_COMM_AL_DO_IND = (uint32_T)DO_MCC_ALARM_AMS;
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 654U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 661U, (real_T)
                     *chartInstance->c55_OUT_MOTOR_COMM_AL_DO_IND);
   *chartInstance->c55_OUT_UPS_COMM_AL_DO_IND = (uint32_T)DO_UPS_ALARM_AMS;
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 655U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 662U, (real_T)
                     *chartInstance->c55_OUT_UPS_COMM_AL_DO_IND);
   *chartInstance->c55_OUT_ENG_COMM_AL_DO_IND = (uint32_T)DO_ENG_COMMON_ALARM_AMS;
-  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 656U, (real_T)
+  covrtSigUpdateFcn(chartInstance->c55_covrtInstance, 663U, (real_T)
                     *chartInstance->c55_OUT_ENG_COMM_AL_DO_IND);
 }
 
@@ -1116,11 +1116,11 @@ static void init_simulink_io_address(SFc55_ECU_baseline_SInstanceStruct
     ssGetOutputPortSignal_wrapper(chartInstance->S, 5);
   chartInstance->c55_OUT_ENG_COMM_AL_DO_IND = (uint32_T *)
     ssGetOutputPortSignal_wrapper(chartInstance->S, 6);
-  get_CAL_CODE_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c55_CAL_CODE);
-  get_CLL_CODE_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c55_CLL_CODE);
-  get_CLR_CODE_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c55_CLR_CODE);
-  get_CPT_CODE_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c55_CPT_CODE);
-  get_CGT_CODE_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c55_CGT_CODE);
+  get_CAL_CODE_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c55_CAL_CODE);
+  get_CLL_CODE_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c55_CLL_CODE);
+  get_CLR_CODE_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c55_CLR_CODE);
+  get_CPT_CODE_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c55_CPT_CODE);
+  get_CGT_CODE_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c55_CGT_CODE);
 }
 
 #include <stdio.h>
@@ -1130,10 +1130,10 @@ static void init_simulink_io_address(SFc55_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c55_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(3301925406U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(834039136U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(720201353U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2332814721U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(2999788245U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(2861658457U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3863246891U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(3279550139U);
 }
 
 mxArray *sf_c55_ECU_baseline_S_third_party_uses_info(void)
@@ -1190,7 +1190,7 @@ static const mxArray *sf_get_sim_state_info_c55_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "sNJpUKBAxRN3JXgsOAoG3bD";
+  return "shEYeeQxFpF2ZYq5ZbTLqyE";
 }
 
 static void sf_opaque_initialize_c55_ECU_baseline_S(void *chartInstanceVar)
@@ -1293,45 +1293,49 @@ static void mdlProcessParameters_c55_ECU_baseline_S(SimStruct *S)
 const char* sf_c55_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [33] = {
-    "eNrtWk9vG0UUX6dp1DakqipUqqqCVUVwK5XSUkppKCWO7bRu7djyn1Jxcce7z/aQ9cx2ZtZ/Cgc",
-    "+Qo8ILj1y4Ib4Ely58AWQkJBQj3CCmd21Y28ce9dOSRBY2mxmdt+893vz3ps381aLZXKa/J2U18",
-    "9xTVuS92PyWtC831G/HRu6vP5F7bbf/mJZ0wxqQgNIyanXcVeL9iNOq4AYanEt+o+gFhSBU8sRm",
-    "JIMqdPwtJjUgQEx5AA2ZSISX45bjoXJ9qZDDMWZf9LERrPUpI5lbsgBkZknVm8vvrYjCpJjCjMw",
-    "xCaAKZqMOo3mpoUak7XARCfZBGObO63IuuIgSo6toPKcYwlsW5DugpEhXCCpBT4Fb0kgAUnRjaZ",
-    "khZeX+tS0ZVsYkfC6biJeAltah4CKbcq/eUdI7YWiNZqIiQ1oojbwLN52uVMCobhjLt+uYYIEZR",
-    "hZ6ZaVVKOFxFuwJMacdAkr6hxJvBsM0LZNMRERHaK0KfWcJqhmQQpqTiMi3xI8cZQ3PMTQARZtf",
-    "utJ2gaGGpAn0WR25yjddY1y4EshaQVuwUPEEoa0XQ5mtLghnY6XkDRHKMthItGCq+IMLzPclrYR",
-    "NdZllPvPFOuclmf9fCZal2+6DZHtasB30yBJZFk8Gm2Z2llog+XyTyGBZqD1+Ecg5hybZSqtQ0W",
-    "biBHLIVh6gk+bpMTE4a2yHaByF7YtuUiFIMct5QZgSjUPRB8MNM2PHC5oKylDTiqbDclvN22GCG",
-    "B1ZEDoNYYhzEEK7NpVRL4m5sqRJLXUknBRhh7B88GZSDVed0iqQ9m21HHUxWxHV8oTolGD2ZCBW",
-    "YAb5NLSuh8iywkpc4s3pP9I86hwGWWj8ZW0yn9mIjaQ0QRTrZzYgpyMs3KAsFPM1ZKfkGjbWPRS",
-    "wA2G7bCe5MiALhddpaVyz4YK2Sa0QzYZbZX8zGuCXQHIqIEYwaSxIZdw1tuUwoeTmsGTshvdoyY",
-    "5Ss9IWKimbOMuELkaKqwqa0CG9Ko0kSmyFGge2hJ+KpMYwjEXcqHueUu9t+6p/P2etpO/L47J30",
-    "8P5e+n/LZx40Y1naxUa4iD1CpUS9pgvKtD470SYj8Qhk7bRbfDr3+/OEQfG8NXG7oH+R1fmCzng",
-    "vwv5tOtD9GtBPgsBuiWfJ1989d3r//Z/fGXD3/67Yfnny//Pgv/vtyPlqPtt0767fP9vGkQpdu7",
-    "AlkYe3gtYA+qzbfu25UHG4lucev6/UcNnk/Qu9drKXe8b09Mlnc5IG+/X1e5mnRiNyYwI2P6+zb",
-    "VRo63n1DjfzAk79IUfRwfsidNe/HxXPR2ez2Mvl4N6Eu185VyNb11t5rM53LVRLaaSpQTQXs+MF",
-    "zPw+E6E8B1ZhyufDWzlTokuArz4crly/liYMYOBa4vw+E6G8B1djwud8YOBa7H8/lXpVA6nP71b",
-    "D47HMG1r/6lr89H7/EvTMF1PoDrvHsWUEUq44Pq+MzikOBbD4PvXADfuRF8hWK6kCimXYus3i1W",
-    "ducxB4Zvnc3sbzv4kvfSyQf77G8X9gXX+hRcKwFcKx6uEUD7g+et9f2IP7Pk7QLUYQGyktRRe/Y",
-    "qvjZkf7FoeeURv61kA6FRrhlC2yO/Hiffwoh8Cxq059TrVbEvep11XzBrPv8/3cHSxf6D+PZrXz",
-    "6ObmlGun9aznnxRT1v+Le/Pymea4H3Tx1iHMH7rOdOL1vOZ4uT348F3n+8GG397u8vvpYXrX0Gh",
-    "iiVMuZohc4/uk2QNGPUL+61vL4ydIfrmn5vpZjVdveW/WOc0d4sNdwDy5JwS6SB3iyQhmjuMU8r",
-    "U/At7eHfUeLsr7HJ+cv3sVF7V2232qvfRnqTQf2jC97x7Bqv2wy3kYCLcV7P20Dyrro3elLf8cv",
-    "xVbNHUAsbq+7pnCpBrcYvXbgT6FdHX6vx2++gO3oL9fQa6A7BBAuMLPwUTL3TBKJjoWOuC4YbDW",
-    "Cys9bT3c8GdFCFln0QbG1t7ZornCp/Mk+cGhjI4aCLJug2ozYw0dPj6hsBR4B+EVSmeUl3x9CRF",
-    "LAvtDvNcSWwX9Ixr+hlqqM2xaYLTgAxFQhVi8eUXd4lvz4EwCvtVEGyrSJRVVzil/Wb775/86aU",
-    "13s6IqKS/cqJE4P5tqfkq7cC8U213c8T6hbtrBkmWyv39e6aQYZvUeFrwUyIzAjsPfYR4/geDfB",
-    "VbXXizw5ovTy2EC3OvOG37wzqq8kmtswxFR7/cRZQfdzT/vl3bHJcXJiwboWJG2/GPLoXWjScp4",
-    "f2XYZCmDG7ZarqizlkD8nzlfZy5Y+F3H8dGbGrI1qxsnUo1+s/Is5Dvz6RVvbmf7j06fUEQVaPY",
-    "6+c1+8uMPX9yeARA8TH1xkPIs/XxtSbFqfUT0757Q4mJu3wt2+9d2uufcPf98lwwA==",
+  const char* encStrCodegen [37] = {
+    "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",
+    "A==",
     ""
   };
 
-  static char newstr [2393] = "";
+  static char newstr [2629] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 33; i++) {
+  for (i = 0; i < 37; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -1342,10 +1346,10 @@ static void mdlSetWorkWidths_c55_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c55_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(514654107U));
-  ssSetChecksum1(S,(3855251705U));
-  ssSetChecksum2(S,(3052131131U));
-  ssSetChecksum3(S,(3993729952U));
+  ssSetChecksum0(S,(1644976934U));
+  ssSetChecksum1(S,(797162141U));
+  ssSetChecksum2(S,(3162917806U));
+  ssSetChecksum3(S,(2426984252U));
 }
 
 static void mdlRTW_c55_ECU_baseline_S(SimStruct *S)

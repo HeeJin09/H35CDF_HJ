@@ -57,6 +57,10 @@ typedef struct {
   uint32_T c21_is_LOAD_EFIP_TIMING;
   uint32_T c21_c_is_INIT;
   uint32_T c21_is_DIESEL;
+  uint32_T c21_is_KNOCK_CTRL_4;
+  uint32_T c21_d_is_PILOT_INJECTION_TIMING;
+  uint32_T c21_d_is_PILOT_INJECTION_TIMING_RETARD;
+  uint32_T c21_d_is_PILOT_INJECTION_TIMING_RETURN;
   uint32_T c21_is_ID_CYL_BAL_BLK2;
   uint32_T c21_is_INIT_PAGE_PRO1;
   uint32_T c21_is_EFIP_DOI_CYL_BAL_GRU;
@@ -64,10 +68,6 @@ typedef struct {
   uint32_T c21_is_LOAD_EFIP_DOI;
   uint32_T c21_d_is_INIT;
   uint32_T c21_b_is_DIESEL;
-  uint32_T c21_is_KNOCK_CTRL_4;
-  uint32_T c21_d_is_PILOT_INJECTION_TIMING;
-  uint32_T c21_d_is_PILOT_INJECTION_TIMING_RETARD;
-  uint32_T c21_d_is_PILOT_INJECTION_TIMING_RETURN;
   uint32_T c21_is_INIT_PAGE_PRO;
   uint32_T c21_is_ID_CYL_BAL_BLK1;
   uint32_T c21_is_KNOCK_CTRL_5;
@@ -168,6 +168,7 @@ typedef struct {
   real_T c21_ID_EFIP_TIMING_CYL_BAL_LP3_100;
   real_T c21_STEP_EFIP_TIMING_CYL_BAL_CTRL;
   real_T c21_EFIP_TIMING_STRATEGY;
+  real_T c21_Test_step;
   SimStruct *S;
   ChartInfoStruct chartInfo;
   int32_T c21_sfEvent;
@@ -198,6 +199,8 @@ typedef struct {
   uint8_T c21_is_active_PMAX_TARGET_OFFSET_DVT_PRO;
   uint8_T c21_is_active_COC_TARGET_OFFSET_DVT_PRO;
   uint8_T c21_is_active_SOC_COC_CYL_BAL_GRU;
+  uint8_T c21_is_active_COC_TARGET_OFFSET_DVT_D_PRO;
+  uint8_T c21_is_active_DIESEL_TIMING_OFFSET_DVT_PRO;
   uint8_T c21_is_active_EFIP_DOI_CYL_BAL_CTRL_PRO2;
   uint8_T c21_is_active_INIT_PAGE_PRO;
   uint8_T c21_is_active_EFIP_DOI_CYL_BAL_GRU;
@@ -206,8 +209,6 @@ typedef struct {
   uint8_T c21_is_active_INIT_PAGE_PRO1;
   uint8_T c21_is_active_EFIP_TIMING_CYL_BAL_GRU1;
   uint8_T c21_is_active_ID_CYL_BAL_BLK2;
-  uint8_T c21_is_active_COC_TARGET_OFFSET_DVT_D_PRO;
-  uint8_T c21_is_active_DIESEL_TIMING_OFFSET_DVT_PRO;
   uint8_T c21_JITStateAnimation[289];
   uint8_T c21_JITTransitionAnimation[889];
   int32_T c21_IsDebuggerActive;
@@ -231,8 +232,8 @@ typedef struct {
   uint8_T c21_temporalCounter_i14;
   uint8_T c21_temporalCounter_i15;
   uint8_T c21_temporalCounter_i16;
-  uint8_T c21_temporalCounter_i17;
-  uint32_T c21_temporalCounter_i18;
+  uint32_T c21_temporalCounter_i17;
+  uint8_T c21_temporalCounter_i18;
   uint8_T c21_temporalCounter_i19;
   uint32_T c21_temporalCounter_i20;
   uint8_T c21_temporalCounter_i21;

@@ -53,7 +53,7 @@ typedef struct {
   uint16_T (*c42_SYS_B_LECM)[10];
   boolean_T (*c42_LECM_COMM)[4];
   boolean_T *c42_IN_SIMMODE;
-  boolean_T (*c42_IN_LDI_ESM)[6];
+  boolean_T (*c42_IN_LDI_ESM)[8];
   real_T (*c42_IN_LAI_ESM)[4];
   boolean_T (*c42_IN_LDO_ESM)[2];
   boolean_T (*c42_IN_ESM_ESD)[2];

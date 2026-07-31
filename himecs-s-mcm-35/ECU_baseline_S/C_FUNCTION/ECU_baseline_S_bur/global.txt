@@ -40,9 +40,9 @@ VAR
 	    abMainBearingEnable : ARRAY0..11 OF BOOL:= [12(0)]; (**)
 	    bDiInitDone : BOOL := 0; (**)
 	    abIcmCCommFailFlag : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
-	    CmmLinkSpeedFailed : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    CmmLinkCommFailed : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
 	    abIcmCSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
-	    abIcmDSpeedFail : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
+	    CmmLinkSpeedFailed : ARRAY[0..1] OF BOOL:= [2(0)]; (**)
 	    abSerialLinkSt : BOOL := 0; (**)
 	END_VAR
 VAR RETAIN
@@ -218,6 +218,8 @@ VAR
     gstrAcmIo : typAcmIo := (0); (**)
     gstrEsmIo : typEsmIo := (0); (**)
     strLecmB_Rx : typLecmRxData := (0); (**)
+    strLecmC_Rx : typLecmRxData := (0); (**)
+    CmmRxData : CmmRxData_typ := (0); (**)
     strLecmC_Tx : typLecmTxData := (0); (**)
     strLecmB_Tx : typLecmTxData := (0); (**)
     strLecmAForce_Rx : typLecmRxForce := (0); (**)
@@ -228,6 +230,5 @@ VAR
     gstrAcmIoOTS : typAcmIo := (0); (**)
     gstrMcmIoMon : typMcmIo := (0); (**)
     gstrAcmIoMon : typAcmIo := (0); (**)
-    CmmRxData : CmmRxData_typ := (0); (**)
     strEngineSpeed3 : typEngineSpeed := (0); (**)
 END_VAR

@@ -16646,7 +16646,7 @@
 <Cons Device="TC#2-CPYDEV" DPName="::SetPlcTime:bEsmTimeSetDone" Kind="pv"/>
 </LN>
 <LN ID="::bEsmSerialLink/1" Type="BOOL">
-<Prod Device="TC#2-CPYDEV" DPName="::EsmMbusM:EsmMbus.Status.Online" Kind="pv"/>
+<Prod Device="TC#2-CPYDEV" DPName="::EsmMbusM:bEsmSerialLink" Kind="pv"/>
 <Cons Device="TC#2-CPYDEV" DPName="::bEsmSerialLink" Kind="pv"/>
 </LN>
 </Links></IO>

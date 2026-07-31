@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1783052137_2_
-#define _BUR_1783052137_2_
+#ifndef _BUR_1785399543_2_
+#define _BUR_1785399543_2_
 
 #include <bur/plctypes.h>
 
@@ -317,11 +317,11 @@ _GLOBAL signed short Modbus_input2[100];
 _GLOBAL signed short Modbus_input1[100];
 _GLOBAL signed short Modbus_input0[100];
 _GLOBAL plcbit Modbus_hold_write;
+_GLOBAL_RETAIN signed short Modbus_hold1381_2[100];
 _GLOBAL_RETAIN signed short Modbus_hold571_1[100];
 _GLOBAL signed short Modbus_hold571[100];
 _GLOBAL signed short Modbus_hold139[100];
 _GLOBAL_RETAIN signed short Modbus_hold138_2[100];
-_GLOBAL_RETAIN signed short Modbus_hold1381_2[100];
 _GLOBAL signed short Modbus_hold138[100];
 _GLOBAL_RETAIN signed short Modbus_hold137_2[100];
 _GLOBAL signed short Modbus_hold137[100];
@@ -350,6 +350,7 @@ _GLOBAL_RETAIN signed short Modbus_hold120_1[100];
 _GLOBAL signed short Modbus_hold120[100];
 _GLOBAL signed short Modbus_hold119[100];
 _GLOBAL_RETAIN signed short Modbus_hold118_1[100];
+_GLOBAL_RETAIN signed short Modbus_hold119_1[100];
 _GLOBAL signed short Modbus_hold118[100];
 _GLOBAL_RETAIN signed short Modbus_hold117_1[100];
 _GLOBAL signed short Modbus_hold117[100];
@@ -384,7 +385,18 @@ _GLOBAL_RETAIN signed short Modbus_hold101_1[100];
 _GLOBAL signed short Modbus_hold101[100];
 _GLOBAL_RETAIN signed short Modbus_hold100_1[100];
 _GLOBAL signed short Modbus_hold100[100];
+_GLOBAL_RETAIN signed short Modbus_hold95_1[100];
 _GLOBAL signed short Modbus_hold95[100];
+_GLOBAL_RETAIN signed short Modbus_hold96_1[100];
+_GLOBAL signed short Modbus_hold96[100];
+_GLOBAL_RETAIN signed short Modbus_hold97_1[100];
+_GLOBAL signed short Modbus_hold97[100];
+_GLOBAL_RETAIN signed short Modbus_hold98_1[100];
+_GLOBAL signed short Modbus_hold98[100];
+_GLOBAL_RETAIN signed short Modbus_hold99_1[100];
+_GLOBAL signed short Modbus_hold99[100];
+_GLOBAL_RETAIN signed short Modbus_hold94_1[100];
+_GLOBAL signed short Modbus_hold94[100];
 _GLOBAL_RETAIN signed short Modbus_hold93_1[100];
 _GLOBAL signed short Modbus_hold93[100];
 _GLOBAL_RETAIN signed short Modbus_hold92_1[100];
@@ -687,15 +699,15 @@ _GLOBAL plcbit IF_OVERSPEED_MAIN_TEST;
 _GLOBAL_RETAIN float IF_OUT_WG_MATRIX_RANGE[10];
 _GLOBAL_RETAIN float IF_OUT_WG_MATRIX_GAIN_SAVED[10];
 _GLOBAL_RETAIN float IF_OUT_WG_MATRIX_GAIN[10];
+_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_RANGE[10];
+_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_GAIN_SAVED[10];
+_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_GAIN[10];
 _GLOBAL_RETAIN float IF_OUT_DIESEL_MATRIX_RANGE[10];
 _GLOBAL_RETAIN float IF_OUT_DIESEL_MATRIX_GAIN_SAVED[10];
 _GLOBAL_RETAIN float IF_OUT_DIESEL_MATRIX_GAIN[10];
 _GLOBAL float IF_OP_MONITOR[121];
 _GLOBAL_RETAIN float IF_OP_HOURS_GAS_10000;
 _GLOBAL_RETAIN float IF_OP_HOURS_GAS_1;
-_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_RANGE[10];
-_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_GAIN_SAVED[10];
-_GLOBAL_RETAIN float IF_OUT_IMEP_MATRIX_GAIN[10];
 _GLOBAL_RETAIN float IF_OP_HOURS_DIESEL_10000;
 _GLOBAL_RETAIN float IF_OP_HOURS_DIESEL_1;
 _GLOBAL_RETAIN float IF_OP_HOURS_BACKUP_10000;
@@ -834,9 +846,9 @@ _GLOBAL signed short aiEsmSwVer[4];
 _GLOBAL signed short aiAcmSwVer[4];
 _GLOBAL_RETAIN float afSf_T[700];
 _GLOBAL_RETAIN float afRef[700];
-_GLOBAL float adAcmAoIfParameterIcn[20];
 _GLOBAL double adIfParam2047_2049[3];
 _GLOBAL double adCpara_2047_2049[3];
+_GLOBAL float adAcmAoIfParameterIcn[20];
 _GLOBAL plcbit Active_OTS;
 _GLOBAL plcbit Active_HiLS;
 _GLOBAL_RETAIN plcstring ACM_SW_VERSION[4][3];
@@ -864,5 +876,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Libraries/standard/standard.fun\\\" scope 
 __asm__(".previous");
 
 
-#endif /* _BUR_1783052137_2_ */
+#endif /* _BUR_1785399543_2_ */
 

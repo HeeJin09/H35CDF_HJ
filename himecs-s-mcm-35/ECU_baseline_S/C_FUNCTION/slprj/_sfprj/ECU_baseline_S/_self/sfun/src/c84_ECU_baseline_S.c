@@ -474,7 +474,7 @@ static void mdl_setup_runtime_resources_c84_ECU_baseline_S
     &chartInstance->c84_mlFcnLineNumber, &chartInstance->c84_IsHeatMapPresent, 0);
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c84_covrtInstance, 24U, 1U,
-    25U, 1942U);
+    25U, 1958U);
   covrtChartInitFcn(chartInstance->c84_covrtInstance, 3U, false, false, false);
   covrtStateInitFcn(chartInstance->c84_covrtInstance, 0U, 3U, true, false, false,
                     0U, &c84_decisionTxtStartIdx, &c84_decisionTxtEndIdx);
@@ -737,7 +737,7 @@ static void sf_gateway_c84_ECU_baseline_S(SFc84_ECU_baseline_SInstanceStruct
   chartInstance->c84_JITTransitionAnimation[23] = 0U;
   chartInstance->c84_JITTransitionAnimation[24] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
-  covrtSigUpdateFcn(chartInstance->c84_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c84_covrtInstance, 658U,
                     *chartInstance->c84_AI_SPEED);
   if (chartInstance->c84_temporalCounter_i1 < MAX_uint32_T) {
     chartInstance->c84_temporalCounter_i1++;
@@ -1045,13 +1045,13 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
     covrtDecUpdateFcn(chartInstance->c84_covrtInstance, 4U, 7, 0, c84_IN_CKECK);
     c84_i = (int16_T)
       sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-      (chartInstance->S, 18050U, 1, 12, 345U, (int32_T)SD_RUP_DISC_1, 0, 149)];
+      (chartInstance->S, 18050U, 1, 12, 351U, (int32_T)SD_RUP_DISC_1, 0, 149)];
     c84_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U, 13U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c84_covrtInstance, 5U,
       13U, 0U, (real_T)c84_i, 1.0, 0, 0U, c84_i == 1) != 0U);
     if (c84_temp) {
       c84_i2 = (int16_T)sECU_baseline_SLocalData.m_m_LDI[sf_array_bounds_check
-        (chartInstance->S, 18050U, 39, 3, 137U, (int32_T)DI_ACM_RUP_DISC_1, 0,
+        (chartInstance->S, 18050U, 39, 3, 140U, (int32_T)DI_ACM_RUP_DISC_1, 0,
          139)];
       c84_temp = !covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U, 13U,
         1, (boolean_T)covrtRelationalopUpdateFcn
@@ -1114,7 +1114,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
       if (!c84_f_temp) {
         c84_i5 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-          (chartInstance->S, 18048U, 34, 12, 284U, (int32_T)AL_ACP_1KA09_DI01, 0,
+          (chartInstance->S, 18048U, 34, 12, 290U, (int32_T)AL_ACP_1KA09_DI01, 0,
            799)];
         c84_f_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U,
           11U, 1, (boolean_T)covrtRelationalopUpdateFcn
@@ -1155,7 +1155,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
         chartInstance->c84_is_SD_RUP_DISC_1 = c84_IN_NO_ACTIVE_CHILD;
         chartInstance->c84_is_SD_RUP_DISC_1 = c84_IN_INIT;
         sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-          (chartInstance->S, 18051U, 10, 12, 345U, (int32_T)SD_RUP_DISC_1, 0,
+          (chartInstance->S, 18051U, 10, 12, 351U, (int32_T)SD_RUP_DISC_1, 0,
            149)] = false;
       } else {
         switch (chartInstance->c84_c_is_PRO) {
@@ -1169,7 +1169,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
                             c84_IN_DELAY);
           c84_i6 = (int16_T)
             sECU_baseline_SLocalData.m_m_LDI[sf_array_bounds_check
-            (chartInstance->S, 18057U, 3, 3, 137U, (int32_T)DI_ACM_RUP_DISC_1, 0,
+            (chartInstance->S, 18057U, 3, 3, 140U, (int32_T)DI_ACM_RUP_DISC_1, 0,
              139)];
           c84_e_out = covrtTransitionDecUpdateFcn
             (chartInstance->c84_covrtInstance, 5U, 16U, 0U, (!covrtCondUpdateFcn
@@ -1203,7 +1203,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
               chartInstance->c84_c_is_PRO = c84_IN_NO_ACTIVE_CHILD;
               chartInstance->c84_c_is_PRO = c84_IN_ACTION_1;
               sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-                (chartInstance->S, 18059U, 14, 12, 345U, (int32_T)SD_RUP_DISC_1,
+                (chartInstance->S, 18059U, 14, 12, 351U, (int32_T)SD_RUP_DISC_1,
                  0, 149)] = true;
             }
           }
@@ -1214,7 +1214,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
                             c84_b_IN_READY);
           c84_i7 = (int16_T)
             sECU_baseline_SLocalData.m_m_LDI[sf_array_bounds_check
-            (chartInstance->S, 18056U, 2, 3, 137U, (int32_T)DI_ACM_RUP_DISC_1, 0,
+            (chartInstance->S, 18056U, 2, 3, 140U, (int32_T)DI_ACM_RUP_DISC_1, 0,
              139)];
           c84_f_out = covrtTransitionDecUpdateFcn
             (chartInstance->c84_covrtInstance, 5U, 15U, 0U, covrtCondUpdateFcn
@@ -1260,7 +1260,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
       chartInstance->c84_is_SD_RUP_DISC_1 = c84_IN_NO_ACTIVE_CHILD;
       chartInstance->c84_is_SD_RUP_DISC_1 = c84_IN_INIT;
       sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-        (chartInstance->S, 18051U, 10, 12, 345U, (int32_T)SD_RUP_DISC_1, 0, 149)]
+        (chartInstance->S, 18051U, 10, 12, 351U, (int32_T)SD_RUP_DISC_1, 0, 149)]
         = false;
     }
     break;
@@ -1275,7 +1275,7 @@ static void c84_SD_RUP_DISC_1(SFc84_ECU_baseline_SInstanceStruct *chartInstance)
     if (c84_c_temp) {
       c84_i3 = (int16_T)
         sECU_baseline_SLocalData.m_m_LMEM_AL_CODE[sf_array_bounds_check
-        (chartInstance->S, 18047U, 34, 12, 284U, (int32_T)AL_ACP_1KA09_DI01, 0,
+        (chartInstance->S, 18047U, 34, 12, 290U, (int32_T)AL_ACP_1KA09_DI01, 0,
          799)];
       c84_c_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U, 10U,
         1, (boolean_T)covrtRelationalopUpdateFcn
@@ -1356,19 +1356,19 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
     chartInstance->c84_JITTransitionAnimation[0U] = 1U;
     chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_INIT;
     sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-      (chartInstance->S, 18034U, 10, 12, 345U, (int32_T)SD_STOP_SOL_ACT, 0, 149)]
+      (chartInstance->S, 18034U, 10, 12, 351U, (int32_T)SD_STOP_SOL_ACT, 0, 149)]
       = false;
     chartInstance->c84_is_active_SD_RUP_DISC_1 = 1U;
     chartInstance->c84_JITTransitionAnimation[9U] = 1U;
     chartInstance->c84_is_SD_RUP_DISC_1 = c84_IN_INIT;
     sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-      (chartInstance->S, 18051U, 10, 12, 345U, (int32_T)SD_RUP_DISC_1, 0, 149)] =
+      (chartInstance->S, 18051U, 10, 12, 351U, (int32_T)SD_RUP_DISC_1, 0, 149)] =
       false;
     chartInstance->c84_is_active_MSS_CHARGE_AIR_PR_D1 = 1U;
     chartInstance->c84_JITTransitionAnimation[18U] = 1U;
     chartInstance->c84_is_MSS_CHARGE_AIR_PR_D1 = c84_IN_INIT;
     sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-      (chartInstance->S, 18068U, 10, 12, 308U, (int32_T)GT_CHARGE_AIR_PR_D1, 0,
+      (chartInstance->S, 18068U, 10, 12, 314U, (int32_T)GT_CHARGE_AIR_PR_D1, 0,
        499)] = false;
   } else {
     switch (chartInstance->c84_is_STOP_VV_ACTIVATED) {
@@ -1395,7 +1395,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
       if (c84_d_temp) {
         c84_i2 = (int16_T)
           sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-          (chartInstance->S, 18033U, 66, 12, 345U, (int32_T)SD_STOP_SOL_ACT, 0,
+          (chartInstance->S, 18033U, 66, 12, 351U, (int32_T)SD_STOP_SOL_ACT, 0,
            149)];
         c84_d_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U, 4U,
           3, (boolean_T)covrtRelationalopUpdateFcn
@@ -1437,7 +1437,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
         chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_DELAY1;
         chartInstance->c84_temporalCounter_i2 = 0U;
         sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-          (chartInstance->S, 18035U, 15, 12, 345U, (int32_T)SD_STOP_SOL_ACT, 0,
+          (chartInstance->S, 18035U, 15, 12, 351U, (int32_T)SD_STOP_SOL_ACT, 0,
            149)] = false;
       } else {
         c84_i3 = (int16_T)(*chartInstance->c84_CSF_EN)[sf_eml_array_bounds_check
@@ -1479,7 +1479,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
           chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_NO_ACTIVE_CHILD;
           chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_INIT;
           sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-            (chartInstance->S, 18034U, 10, 12, 345U, (int32_T)SD_STOP_SOL_ACT, 0,
+            (chartInstance->S, 18034U, 10, 12, 351U, (int32_T)SD_STOP_SOL_ACT, 0,
              149)] = false;
         } else {
           switch (chartInstance->c84_b_is_PRO) {
@@ -1493,7 +1493,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
                               c84_IN_DELAY);
             c84_i5 = (int16_T)
               sECU_baseline_SLocalData.m_m_LDI[sf_array_bounds_check
-              (chartInstance->S, 18039U, 3, 3, 137U, (int32_T)
+              (chartInstance->S, 18039U, 3, 3, 140U, (int32_T)
                DI_STOP_VALVE_ACTIVATED, 0, 139)];
             c84_i_out = covrtTransitionDecUpdateFcn
               (chartInstance->c84_covrtInstance, 5U, 6U, 0U,
@@ -1510,7 +1510,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
               chartInstance->c84_b_is_PRO = c84_IN_NO_ACTIVE_CHILD;
               chartInstance->c84_b_is_PRO = c84_IN_ACTION_1;
               sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-                (chartInstance->S, 18042U, 14, 12, 345U, (int32_T)
+                (chartInstance->S, 18042U, 14, 12, 351U, (int32_T)
                  SD_STOP_SOL_ACT, 0, 149)] = true;
             }
             break;
@@ -1520,7 +1520,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
                               c84_b_IN_READY);
             c84_i6 = (int16_T)
               sECU_baseline_SLocalData.m_m_LDI[sf_array_bounds_check
-              (chartInstance->S, 18040U, 2, 3, 137U, (int32_T)
+              (chartInstance->S, 18040U, 2, 3, 140U, (int32_T)
                DI_STOP_VALVE_ACTIVATED, 0, 139)];
             c84_j_out = covrtTransitionDecUpdateFcn
               (chartInstance->c84_covrtInstance, 5U, 7U, 0U, covrtCondUpdateFcn
@@ -1565,7 +1565,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
         chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_NO_ACTIVE_CHILD;
         chartInstance->c84_is_STOP_VV_ACTIVATED = c84_IN_INIT;
         sECU_baseline_SLocalData.m_m_LMEM_SD_CODE[sf_array_bounds_check
-          (chartInstance->S, 18034U, 10, 12, 345U, (int32_T)SD_STOP_SOL_ACT, 0,
+          (chartInstance->S, 18034U, 10, 12, 351U, (int32_T)SD_STOP_SOL_ACT, 0,
            149)] = false;
       }
       break;
@@ -1602,7 +1602,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
       covrtDecUpdateFcn(chartInstance->c84_covrtInstance, 4U, 0, 0, c84_IN_CKECK);
       c84_i1 = (int16_T)
         sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-        (chartInstance->S, 18067U, 1, 12, 308U, (int32_T)GT_CHARGE_AIR_PR_D1, 0,
+        (chartInstance->S, 18067U, 1, 12, 314U, (int32_T)GT_CHARGE_AIR_PR_D1, 0,
          499)];
       c84_c_out = covrtTransitionDecUpdateFcn(chartInstance->c84_covrtInstance,
         5U, 22U, 0U, covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U,
@@ -1668,7 +1668,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
           chartInstance->c84_is_MSS_CHARGE_AIR_PR_D1 = c84_IN_NO_ACTIVE_CHILD;
           chartInstance->c84_is_MSS_CHARGE_AIR_PR_D1 = c84_IN_INIT;
           sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-            (chartInstance->S, 18068U, 10, 12, 308U, (int32_T)
+            (chartInstance->S, 18068U, 10, 12, 314U, (int32_T)
              GT_CHARGE_AIR_PR_D1, 0, 499)] = false;
         } else {
           switch (chartInstance->c84_is_PRO) {
@@ -1682,7 +1682,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
                               c84_IN_READY);
             c84_i4 = (int16_T)
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-              (chartInstance->S, 18072U, 3, 12, 308U, (int32_T)
+              (chartInstance->S, 18072U, 3, 12, 314U, (int32_T)
                GT_CHARGE_AIR_PR_1_SF, 0, 499)];
             c84_f_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance, 5U,
               23U, 0, (boolean_T)covrtRelationalopUpdateFcn
@@ -1691,7 +1691,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
             if (c84_f_temp) {
               c84_i7 = (int16_T)
                 sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-                (chartInstance->S, 18072U, 50, 3, 143U, (int32_T)DO_MSS_ACTIVE,
+                (chartInstance->S, 18072U, 50, 3, 146U, (int32_T)DO_MSS_ACTIVE,
                  0, 89)];
               c84_f_temp = covrtCondUpdateFcn(chartInstance->c84_covrtInstance,
                 5U, 23U, 1, (boolean_T)covrtRelationalopUpdateFcn
@@ -1735,7 +1735,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
               chartInstance->c84_is_PRO = c84_IN_NO_ACTIVE_CHILD;
               chartInstance->c84_is_PRO = c84_IN_ACTION_1;
               sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-                (chartInstance->S, 18074U, 14, 12, 308U, (int32_T)
+                (chartInstance->S, 18074U, 14, 12, 314U, (int32_T)
                  GT_CHARGE_AIR_PR_D1, 0, 499)] = true;
             }
             break;
@@ -1771,7 +1771,7 @@ static void c84_broadcast_Timer_c84_ECU_baseline_S
         chartInstance->c84_is_MSS_CHARGE_AIR_PR_D1 = c84_IN_NO_ACTIVE_CHILD;
         chartInstance->c84_is_MSS_CHARGE_AIR_PR_D1 = c84_IN_INIT;
         sECU_baseline_SLocalData.m_m_LMEM_GT_CODE[sf_array_bounds_check
-          (chartInstance->S, 18068U, 10, 12, 308U, (int32_T)GT_CHARGE_AIR_PR_D1,
+          (chartInstance->S, 18068U, 10, 12, 314U, (int32_T)GT_CHARGE_AIR_PR_D1,
            0, 499)] = false;
       }
       break;
@@ -2168,9 +2168,9 @@ static void init_simulink_io_address(SFc84_ECU_baseline_SInstanceStruct
     (chartInstance->S, 0);
   chartInstance->c84_dsmdiag_ENGINE_CTRL = (boolean_T)
     ssGetDSMBlockDiagnosticsEnabled_wrapper(chartInstance->S, 0, "ENGINE_CTRL");
-  get_CPARA_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c84_CPARA);
-  get_CSF_EN_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c84_CSF_EN);
-  get_CSF_T_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c84_CSF_T);
+  get_CPARA_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c84_CPARA);
+  get_CSF_EN_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c84_CSF_EN);
+  get_CSF_T_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c84_CSF_T);
 }
 
 #include <stdio.h>
@@ -2180,10 +2180,10 @@ static void init_simulink_io_address(SFc84_ECU_baseline_SInstanceStruct
 /* SFunction Glue Code */
 void sf_c84_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(1771184474U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(1418483768U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(1292521251U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(2594563943U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(500808552U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(4119074128U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(1427629292U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(1082567360U);
 }
 
 mxArray *sf_c84_ECU_baseline_S_third_party_uses_info(void)
@@ -2242,7 +2242,7 @@ static const mxArray *sf_get_sim_state_info_c84_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "szknRfGmpNF2sLD1nPllxqF";
+  return "sPMBWQDCJ3GHiXXapeU48IF";
 }
 
 static void sf_opaque_initialize_c84_ECU_baseline_S(void *chartInstanceVar)
@@ -2345,54 +2345,59 @@ static void mdlProcessParameters_c84_ECU_baseline_S(SimStruct *S)
 const char* sf_c84_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [42] = {
-    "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",
-    "rPsrsXjK9j4mlrPPvvvowaOJ9uX/D6xymto=",
+  const char* encStrCodegen [47] = {
+    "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",
+    "=",
     ""
   };
 
-  static char newstr [3037] = "";
+  static char newstr [3377] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 42; i++) {
+  for (i = 0; i < 47; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -2403,10 +2408,10 @@ static void mdlSetWorkWidths_c84_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c84_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(2713624084U));
-  ssSetChecksum1(S,(3875465559U));
-  ssSetChecksum2(S,(2322587604U));
-  ssSetChecksum3(S,(3718643467U));
+  ssSetChecksum0(S,(4044462140U));
+  ssSetChecksum1(S,(3822441579U));
+  ssSetChecksum2(S,(3764156039U));
+  ssSetChecksum3(S,(3616461048U));
 }
 
 static void mdlRTW_c84_ECU_baseline_S(SimStruct *S)

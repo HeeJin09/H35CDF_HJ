@@ -378,6 +378,20 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_GT_LOCAL_BU"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PRO"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU.CKECK.PRO"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "is_CHECK_SB_FLAG"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -410,20 +424,6 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "SB_REMOTE_GRU.SB_REMOTE.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_GT_LOCAL_BU"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PRO"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "LINE_SUPERVISION_GRU1_ad.GT_BUTTON_GRU.GT_LOCAL_BU.CKECK.PRO"\
       SrcLocation  ""\
     }\
     ChartData {\

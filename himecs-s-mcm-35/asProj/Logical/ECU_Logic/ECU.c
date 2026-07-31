@@ -3667,7 +3667,7 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 	// Micro Pilot Pump control start 
 	//DDEBUG[27] = CMEM_PF_MP_RAMP;
 	DebugFlag=Flag;
-	if (Flag==1)
+	if (Flag==1) //초기 기동시 MP injection, 가스모드
 	{
 		C_MP_START_FLAG_1 = 1;
 		C_MP_START_FLAG_2 = 1;
@@ -3682,12 +3682,14 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 				fPilotInTDiesel_y = MeasuredLoad;  
 				if (fPilotInTDiesel_y <0.0) fPilotInTDiesel_y =0.0;
 					
-		        	XferDieselCommand = MP_Injection_Timing	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
+		    XferDieselCommand = MP_Injection_Timing	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
 		
 				fPilotInDuDiesel_x = MeasuredSpeed; 
 				fPilotInDuDiesel_y = MeasuredLoad;  
 				if (fPilotInDuDiesel_y <0.0) fPilotInDuDiesel_y =0.0;
-		        	XferDieselDuCommand = MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+		    
+		    XferDieselDuCommand = MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+				MPXferDieslDuCommand = XferDieselDuCommand;
 				
 				//MP_Injection_Duration =	flinear_Interporation(MeasuredSpeed,PILOTINDU_START);
 				pid_Pilot.OutPreSet	 =	CPARA[DEF_MP_TEST_INIT];
@@ -3704,7 +3706,8 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 				fPilotInDuGas_x = MeasuredSpeed; 
 				fPilotInDuGas_y = MeasuredLoad;  
 				if (fPilotInDuGas_y <0.0) fPilotInDuGas_y =0.0;
-	        		MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_GAS, fPilotInDuGas_x, fPilotInDuGas_y,0);
+	      
+	      MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_GAS, fPilotInDuGas_x, fPilotInDuGas_y,0);
 
 			}
 		}
@@ -3823,12 +3826,15 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 				fPilotInTDiesel_x = MeasuredSpeed; 
 				fPilotInTDiesel_y = MeasuredLoad;  
 				if (fPilotInTDiesel_y <0.0) fPilotInTDiesel_y =0.0;
-	       			XferDieselCommand = MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
+	       
+	       XferDieselCommand = MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
 	
 				fPilotInDuDiesel_x = MeasuredSpeed; 
 				fPilotInDuDiesel_y = MeasuredLoad;  
 				if (fPilotInDuDiesel_y <0.0) fPilotInDuDiesel_y =0.0;
-        			XferDieselDuCommand = MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+        
+        XferDieselDuCommand = MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+				MPXferDieslDuCommand = XferDieselDuCommand;
 			}
 		}
 	}
@@ -3841,7 +3847,8 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 			fPilotInTDiesel_x = MeasuredSpeed; 
 			fPilotInTDiesel_y = MeasuredLoad;  
 			if (fPilotInTDiesel_y <0.0) fPilotInTDiesel_y =0.0;
-     			MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
+     	
+     	MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
 	
 			fPilotInDuDiesel_x = MeasuredSpeed; 
 			fPilotInDuDiesel_y = MeasuredLoad;  
@@ -3855,7 +3862,7 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 			ramp				  =   CPARA[DEF_MP_TEST_PILOTIN_DOWN]; //MP_TEST_MP_RAMPDWON;
 			if(ramp!=0)
 			{
-				MPXferDieslDuCommand  = MP_Injection_Duration;
+				//MPXferDieslDuCommand  = MP_Injection_Duration;
 
 				temp=(-1)*ramp*0.01;
 				MPXferDieslDuCommand+=temp;
@@ -3886,7 +3893,7 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 					ramp = CPARA[DEF_MP_TEST_PILOTIN_DOWN];
 					if(ramp!=0)
 					{
-						MPXferDieslDuCommand  = MP_Injection_Duration;
+						//MPXferDieslDuCommand  = MP_Injection_Duration;
 		
 						temp=(-1)*ramp*0.01;
 						MPXferDieslDuCommand+=temp;
@@ -3911,12 +3918,14 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 					 fPilotInTGas_x = MeasuredSpeed; 
 					 fPilotInTGas_y = MeasuredLoad;  
 					 if (fPilotInTGas_y <0.0) fPilotInTGas_y =0.0;
+					 
 					 MP_Injection_Timing	  = fCal_PID_Gain(PILOTINT_GAS,fPilotInTGas_x,fPilotInTGas_y,0);
 					
 					fPilotInDuGas_x = MeasuredSpeed; 
 					fPilotInDuGas_y = MeasuredLoad;  
 					if (fPilotInDuGas_y <0.0) fPilotInDuGas_y =0.0;
-		        		MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_GAS, fPilotInDuGas_x, fPilotInDuGas_y,0);
+		      
+		      MP_Injection_Duration	  = fCal_PID_Gain(PILOTINDU_GAS, fPilotInDuGas_x, fPilotInDuGas_y,0);
 				}
 				else 
 				{
@@ -3924,13 +3933,15 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 						fPilotInTDiesel_x = MeasuredSpeed; 
 						fPilotInTDiesel_y = MeasuredLoad;  
 						if (fPilotInTDiesel_y <0.0) fPilotInTDiesel_y =0.0;
-		        			XferDieselCommand = MP_Injection_Timing	  =  fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
+		        
+		        XferDieselCommand = MP_Injection_Timing	  =  fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
 		
 						fPilotInDuDiesel_x = MeasuredSpeed; 
 						fPilotInDuDiesel_y = MeasuredLoad;  
 						if (fPilotInDuDiesel_y <0.0) fPilotInDuDiesel_y =0.0;
-		        			XferDieselDuCommand = MP_Injection_Duration	  =  fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
-	
+		        
+		        XferDieselDuCommand = MP_Injection_Duration	  =  fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+						MPXferDieslDuCommand = XferDieselDuCommand;
 				}
 			}
 		}
@@ -3971,7 +3982,7 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 			pid_Pilot.OutPreSet=pid_Pilot.Out;
 		}
 		
-		MP_Injection_Duration = pid_Pilot.Out;
+		MPXferDieslDuCommand = MP_Injection_Duration = pid_Pilot.Out;
 		//////////////////////////////////2020-07-10///////////////////////////////////////////////////////
 		//MP_Injection_Timing   =	m_MPTestTiming;  //Mr. Ko changed timg of mp test 
 		
@@ -3982,7 +3993,7 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 	
 			
 	}
-	else if(Flag==3)
+	else if(Flag==3) //Gas ramp up 시 
 	{
 	 flag_startdu = 0;				
    fPilotInTDiesel_x = MeasuredSpeed; 
@@ -4101,12 +4112,15 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 			fPilotInTDiesel_x = MeasuredSpeed; 
 			fPilotInTDiesel_y = MeasuredLoad;  
 			if (fPilotInTDiesel_y <0.0) fPilotInTDiesel_y =0.0;
-     			MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
+     	
+     	MP_Injection_Timing 	  = fCal_PID_Gain(PILOTINT_DIESEL, fPilotInTDiesel_x, fPilotInTDiesel_y,0);
 	
 			fPilotInDuDiesel_x = MeasuredSpeed; 
 			fPilotInDuDiesel_y = MeasuredLoad;  
 			if (fPilotInDuDiesel_y <0.0) fPilotInDuDiesel_y =0.0;
+			
 			MPDuration	  = fCal_PID_Gain(PILOTINDU_DIESEL, fPilotInDuDiesel_x, fPilotInDuDiesel_y,0);
+      
       if(flag_startdu==0)
       {
          MP_Injection_Duration = MPDuration;
@@ -4116,11 +4130,11 @@ void PILOT_INJECTION_CTRL (uint8_T Flag, uint16_T mode, uint16_T op_mode,  real_
 			nPilotPreSetCnt		  = 0;
 
 			ramp				  = CPARA[DEF_MP_START_PILOTIN_UP];
-            startDu               = CPARA[DEF_MP_START_PILOTIN_DU];   
+      startDu               = CPARA[DEF_MP_START_PILOTIN_DU];   
 
 			if(ramp!=0)
 			{
-				MPXferDieslDuCommand  = MP_Injection_Duration;
+				//MPXferDieslDuCommand  = MP_Injection_Duration;
 
 				temp=(1)*ramp*0.01;
 				MPXferDieslDuCommand+=temp;

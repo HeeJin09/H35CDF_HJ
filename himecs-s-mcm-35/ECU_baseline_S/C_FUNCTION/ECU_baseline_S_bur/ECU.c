@@ -10152,3 +10152,30 @@ real_T CAD2MSLIMIT(real_T in, real_T sync, real_T speed, real_T ratedspeed, real
 	
 	return outDurationMs;
 }
+
+real_T GAS_TIMING_ADTC(real_T atdc) {
+    // 1. 이미지의 기본 매핑 규칙 적용
+    
+
+    // 2. 720도 주기성을 고려한 순환 처리 (0 ~ 720 범위로 먼저 변환)
+    atdc = fmod(atdc, 720.0);
+    if (atdc < 0) {
+        atdc += 720.0;
+    }
+
+    // 3. [0, 720) 범위를 [-360.00, +360.00) 범위로 이동
+    if (atdc >= 360.0) {
+        atdc -= 720.0;
+    }
+
+    // 4. 요구사항 반영: -360.00 미만 및 +359.75 초과 값에 대한 엄격한 제한
+    // 부동소수점 연산 오차나 경계값 입력 시 범위를 벗어나는 것을 원천 차단합니다.
+    if (atdc > 359.75) {
+        atdc = -360.00; // +359.75를 초과하는 즉시 하한선인 -360.00으로 순환 매핑
+    }
+    if (atdc < -360.00) {
+        atdc = 359.75;  // -360.00 미만으로 내려가는 즉시 상한선인 +359.75로 순환 매핑
+    }
+
+    return atdc;
+}

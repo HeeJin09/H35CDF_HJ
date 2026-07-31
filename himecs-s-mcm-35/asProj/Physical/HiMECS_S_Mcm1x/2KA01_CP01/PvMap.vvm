@@ -3,5 +3,5 @@ VAR_CONFIG
 	Cyclic#2.::SetPlcTime:uiMcmTimeZone AT %Q.Cyclic#2.::EsmMbusM:uiMcmTimeZone; (*Insert your comment here...*)
 	Cyclic#2.::SetPlcTime:auiPlcDateTime AT %Q.Cyclic#2.::EsmMbusM:auiPlcDateTime; (*Insert your comment here...*)
 	Cyclic#2.::EsmMbusM:EsmMbusImage.EsmTimeUpdated AT %Q.Cyclic#2.::SetPlcTime:bEsmTimeSetDone; (*Insert your comment here...*)
-	Cyclic#2.::EsmMbusM:EsmMbus.Status.Online AT %Q.Cyclic#2.::bEsmSerialLink; (*Insert your comment here...*)
+	Cyclic#2.::EsmMbusM:bEsmSerialLink AT %Q.Cyclic#2.::bEsmSerialLink; (*Insert your comment here...*)
 END_VAR

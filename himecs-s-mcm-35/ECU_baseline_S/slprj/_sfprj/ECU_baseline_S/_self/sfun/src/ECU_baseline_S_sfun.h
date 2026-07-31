@@ -689,6 +689,12 @@ typedef struct {
   int8_T m_m_LLSELECT_CV50_TO_EFIP;
   boolean_T m_m_LMEM_RS485_FAIL;
   real_T m_m_IF_LAMDA_TEST[40];
+  int8_T m_m_CURRENT_SOURCE;
+  int8_T m_m_STEP_PRE_BLK2;
+  int8_T m_m_CURRENT_ENGINE_TYPE;
+  real_T m_m_LHiCMM_PR_FMI[10];
+  real_T m_m_LHiCMM_CYL_PCOMP[10];
+  real_T m_m_LHiCMM_AVR_PCOMP;
 } SFECU_baseline_SLocalData;
 
 #endif                                 /* typedef_SFECU_baseline_SLocalData */

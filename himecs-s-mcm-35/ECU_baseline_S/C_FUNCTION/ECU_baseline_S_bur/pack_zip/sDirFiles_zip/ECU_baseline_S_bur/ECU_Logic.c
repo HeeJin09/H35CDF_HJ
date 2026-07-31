@@ -4,10 +4,10 @@
  * Program: ECU_baseline_S
  * File: ECU_Logic.c
  * Author: HHI
- * Last modified by: eunb5
+ * Last modified by: user1
  * Created: Fri Mar 18 20:15:25 2016
- * Last modified: Mon Jun 29 13:29:54 2026
- * Model Version: 9.890
+ * Last modified: Tue Jul 14 10:29:54 2026
+ * Model Version: 9.991
  * Description:
  * modified Comment: 2020-07-18
    1, LDO[DO_SD_LAMP_ACP]는 SD_LAMP_CTRL의 기능만 남기고 다 지움(중복)

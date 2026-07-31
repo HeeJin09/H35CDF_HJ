@@ -1,0 +1,140 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+B%R Automation Studio Target For Simulink
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+********** B&R Build Information **********
+
+ ASTarget Version:                 *6.9.1 (21-May-2024)*
+ ASTarget Install Path:            *C:\Program Files (x86)\BrAutomation\B&R Automation Studio Target for Simulink 6.9.1*
+ MATLAB Version:                   *2022b*
+
+********** Model Settings **********
+
+ Modelname:                        *ECU_baseline_S*
+ Number of Models:                 *1*
+ Path:                             *D:\HIMECS_S\himecs-s-mcm-35\ECU_baseline_S*
+ Coder:                            *ERT*Fixed-step*
+ System Target File:               *bur_ert*bur_ert.tlc*
+ Language:                         *C*C*
+ Simulation:                       *0*
+ Start Time:                       **0.0*
+ Stop Time:                        **inf*
+ Solver:                           *FixedStepDiscrete*FixedStepDiscrete*
+ Step size:                        *0.01*0.01*
+ maxIDLength:                      *ú*250*
+
+ Floating Point support:           *1*off*
+ Continuous Time support:          *1*on*
+ Non Finite Numbers support:       *0*off*
+ Non Inlined S-Functions support:  *0*off*
+ Complex Numbers support:          *1*on*
+ Variable Size Signals support:    *0*off*
+ Absolute Time support:            *1*on*
+
+********** B&R Basic Settings **********
+
+ Taskgeneration:                   *1*
+ Fub-generation:                   *0*
+ Guidline Fub-generation:          *0*
+ Zip:                              *0*
+
+ AS Project Path:                  *D:\HiMECS_S\himecs-s-mcm-35\asProj*
+ AS project Name:                  **
+ Task Name:                        *ECU_Logic*
+ Fub Name:                         **
+ Zip Folder Name:                  **
+
+ Add to HW:                        *1*
+ Configuration Name:               *HiMECS_S_Mcm1x*
+ PLC Name:                         *2KA01_CP01*
+ Task Class:                       *50*
+ Change Task Class:                *0*
+ Task Cycle Time:                  *0.01*
+ Task Class Tolerance:             *0.01*
+ System Tick:                      *0.001*
+
+********** B&R Advanced Settings **********
+
+ Heapsize:                         *6553500*
+ Expert Mode:                      *1*
+ Logging:                          *1*
+ Create Global Var-Typ Files:      *0*
+ Simscape support:                 *0*
+ Automatic Transfer:               *0*
+ Additional Compiler Switches:     **
+ Version:                          **
+
+ External Mode:                    *0*off*
+ Buffer Size:                      *1000000*1.000000e+06*
+ IP-Adress:                        *127.0.0.1*'127.0.0.1'*
+ Port:                             *17725*
+ Verbose Mode:                     *0*
+
+ Description Enable:               *0*
+ Description:                      **
+
+ Pre Processing:                   *0*
+ PreP File Name:                   **
+
+ Post Processing:                  *0*
+ PP File Name:                     **
+
+ Add to AS Package:                *0*
+ Package Name:                     **
+ Package Lib Name:                 **
+
+ Encryption:                       *0*
+ Password:                         ******************
+ Encryption Path:                  *D:\HiMECS_S\himecs-s-mcm-35\asProj\Logical\ECU_Logic\*
+
+********** B&R Additional Files **********
+
+ Not implemented
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Build Logfile
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+14-Jul-2026 10:30:08	ShowProgressBar 	 	step 	-
+14-Jul-2026 10:30:08	MinorProgress 	Prearrangement 	Starting Model Settings Checkup Procedure 	-
+14-Jul-2026 10:30:24	MinorProgress 	Post Processing 	Running custom post processing 	-
+14-Jul-2026 10:30:24	MinorProgress 	Prearrangement 	Check Model for multiple function blocks 	-
+14-Jul-2026 10:30:24	MinorProgress 	Prearrangement 	Clean Files 	-
+14-Jul-2026 10:30:24	MinorProgress 	Prearrangement 	Clean Folders 	-
+14-Jul-2026 10:30:24	MinorProgress 	Prearrangement 	Check Registry 	-
+14-Jul-2026 10:42:12	MinorProgress 	Prearrangement 	Starting Model Settings Checkup Procedure 	-
+14-Jul-2026 10:42:12	MinorProgress 	Target Language Compiler 	Create files for Variables 	-
+14-Jul-2026 10:42:12	MinorProgress 	Target Language Compiler 	Create files for Types 	-
+14-Jul-2026 10:43:09	MinorProgress 	Target Language Compiler 	Clean files for Variables 	-
+14-Jul-2026 10:43:09	MinorProgress 	Target Language Compiler 	Close files for Variables 	-
+14-Jul-2026 10:43:09	MinorProgress 	Target Language Compiler 	Close files for Types 	-
+14-Jul-2026 10:43:09	MinorProgress 	Target Language Compiler 	Close files for Types 	-
+14-Jul-2026 10:43:12	MinorProgress 	Copy Files 	Collecting source files 	-
+14-Jul-2026 10:43:16	MinorProgress 	Copy Files 	Copy additional source Files 	-
+14-Jul-2026 10:43:16	MinorProgress 	Create Files 	Create ReadMe File 	-
+14-Jul-2026 10:43:16	MinorProgress 	Processing Files 	Processing task source files 	-
+14-Jul-2026 10:43:16	MinorProgress 	Processing Files 	Processing task source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Processing task source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Processing task source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Processing source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Processing source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Model Referencing 	Registering referenced models 	-
+14-Jul-2026 10:43:17	MinorProgress 	Model Referencing 	Registering referenced models 	-
+14-Jul-2026 10:43:17	MinorProgress 	Model Referencing 	Registering referenced models 	-
+14-Jul-2026 10:43:17	MinorProgress 	Copying Files 	Copying source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Cleaning files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Create Files 	Create task package 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Cleaning files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Processing Files 	Cleaning files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Copying Files 	Copying source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Copying Files 	Copying custom source files 	-
+14-Jul-2026 10:43:17	MinorProgress 	Registering new Files 	Registering Task in Automation Studio 	-
+14-Jul-2026 10:43:17	MinorProgress 	Automation Studio Checkup 	Checking for Dependencies 	-
+14-Jul-2026 10:43:21	MinorProgress 	Simulink sources 	Copying Simulink source files 	-
+14-Jul-2026 10:43:21	MinorProgress 	Simulink sources 	Adding Simulink source files 	-
+14-Jul-2026 10:43:21	MinorProgress 	Simulink sources 	Adding Simulink source files 	-
+14-Jul-2026 10:43:22	MinorProgress 	Model Referencing 	Registering referenced models in task 	-
+14-Jul-2026 10:43:22	MinorProgress 	Task registration 	Adding Task to current hardware configuration 	-
+14-Jul-2026 10:43:22	MinorProgress 	Post Processing 	Running custom post processing 	-
+14-Jul-2026 10:43:22	FinishProgressBar 	 	step 	-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+EOF
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

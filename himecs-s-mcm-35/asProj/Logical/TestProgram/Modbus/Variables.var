@@ -1,56 +1,66 @@
-VAR
-	Date_Time : DTStructure;
-	FB_DtStructureGetTime : DTStructureGetTime;
-	FB_DtStructureSetTime : DTStructureSetTime;
-	Date_Time_W : DTStructure;
-	FB_TON_Forcing : TON;
-	FB_TON_LOP_COMM : TON;
-	nxt_mod_hold_adr : ARRAY[0..45] OF UDINT;
-	nxt_mod_hold_adr1 : ARRAY[0..23] OF UDINT;
-	nxt_mod_input_adr : ARRAY[0..48] OF UDINT;
-	loop : UDINT; (*FOR loop statement variable*)
-	GENSET_STATE : INT;
-END_VAR
-(*
-*)
-VAR
-	fFilterTimeTemp : REAL;
-	lecmIndex : USINT;
-END_VAR
-(*
-// to update parameters using COSMO crew version*)
-VAR
-	bFlagSettingByCrew : BOOL;
-	bFlagSettingByCrewAll : BOOL;
-	usiSettingState : USINT;
-	usiSettingStateAll : USINT;
-	INIT_VER : BOOL := TRUE;
+VAR CONSTANT
+	SETTING_PAGE27 : USINT := 27;
 END_VAR
 (*
 // CONSTANT*)
 VAR CONSTANT
 	SETTING_WAIT : USINT := 0;
+END_VAR
+VAR
+	INIT_VER : BOOL := TRUE;
+	usiSettingStateAll : USINT;
+	usiSettingState : USINT;
+	bFlagSettingByCrewAll : BOOL;
+END_VAR
+(*
+// to update parameters using COSMO crew version*)
+VAR
+	bFlagSettingByCrew : BOOL;
+	lecmIndex : USINT;
+	fFilterTimeTemp : REAL;
+END_VAR
+(*
+*)
+VAR
+	GENSET_STATE : INT;
+	loop : UDINT; (*FOR loop statement variable*)
+	nxt_mod_input_adr : ARRAY[0..48] OF UDINT;
+	nxt_mod_hold_adr1 : ARRAY[0..23] OF UDINT;
+	nxt_mod_hold_adr : ARRAY[0..55] OF UDINT;
+	FB_TON_LOP_COMM : TON;
+	FB_TON_Forcing : TON;
+	Date_Time_W : DTStructure;
+	FB_DtStructureSetTime : DTStructureSetTime;
+END_VAR
+VAR CONSTANT
 	SETTING_PAGE1 : USINT := 1;
 	SETTING_PAGE2 : USINT := 2;
 	SETTING_PAGE3 : USINT := 3;
 	SETTING_PAGE4 : USINT := 4;
-	SETTING_PAGE5 : USINT := 5;
-	SETTING_PAGE6 : USINT := 6;
-	SETTING_PAGE7 : USINT := 7;
-	SETTING_PAGE8 : USINT := 8;
-	SETTING_PAGE9 : USINT := 9;
-	SETTING_PAGE10 : USINT := 10;
-	SETTING_PAGE11 : USINT := 11;
-	SETTING_PAGE12 : USINT := 12;
-	SETTING_PAGE13 : USINT := 13;
-	SETTING_PAGE14 : USINT := 14;
-	SETTING_PAGE15 : USINT := 15;
-	SETTING_PAGE20 : USINT := 20;
-	SETTING_PAGE21 : USINT := 21;
-	SETTING_PAGE22 : USINT := 22;
-	SETTING_PAGE23 : USINT := 23;
-	SETTING_PAGE24 : USINT := 24;
-	SETTING_PAGE25 : USINT := 25;
 	SETTING_PAGE26 : USINT := 26;
-	SETTING_PAGE27 : USINT := 27;
+	SETTING_PAGE25 : USINT := 25;
+	SETTING_PAGE24 : USINT := 24;
+	SETTING_PAGE23 : USINT := 23;
+	SETTING_PAGE22 : USINT := 22;
+	SETTING_PAGE21 : USINT := 21;
+	SETTING_PAGE20 : USINT := 20;
+	SETTING_PAGE15 : USINT := 15;
+END_VAR
+VAR
+	FB_DtStructureGetTime : DTStructureGetTime;
+END_VAR
+VAR CONSTANT
+	SETTING_PAGE14 : USINT := 14;
+	SETTING_PAGE12 : USINT := 12;
+	SETTING_PAGE11 : USINT := 11;
+	SETTING_PAGE10 : USINT := 10;
+	SETTING_PAGE9 : USINT := 9;
+	SETTING_PAGE8 : USINT := 8;
+	SETTING_PAGE7 : USINT := 7;
+	SETTING_PAGE6 : USINT := 6;
+	SETTING_PAGE5 : USINT := 5;
+	SETTING_PAGE13 : USINT := 13;
+END_VAR
+VAR
+	Date_Time : DTStructure;
 END_VAR

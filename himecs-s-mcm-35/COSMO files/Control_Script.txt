@@ -1,4 +1,4 @@
-///    R 1.0.80 반영  3.1.0 T 2.3.0  2025.2.20
+///    R 1.0.80 반영  3.1.0 T 2.3.0  2026.7.22
 
 #define #Red 0
 #define #Green 1
@@ -9,7 +9,7 @@
 #define #Yellow 6
 
 
-Version: v2.0.32B
+Version: v2.0.32C
 //////////////////////////////////////////////////////////////////////////////////
 //////////////////////////	Toolbar			////////////////////////
 //////////////////////////////////////////////////////////////////////////////////
@@ -1058,12 +1058,13 @@ Control: Dummy_Group_End
 
 
 //////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////
 //////////////////////////	Monitoring - 13 Page	////////////////////////
 //////////////////////////////////////////////////////////////////////////////////
 //Crew Hidden_Page:	
 	Page:13. Gas Regulating Unit 
 		Control:	Diagram
-				BackImage:		Gas Regulating Unit_22DF-r4.jpg
+				BackImage:		Gas Regulating Unit_35CDF.png
 				ID:					261  //Gas P. eng. filter in
 						Pos:					233,		 488
 						ID_Fin
@@ -1223,9 +1224,9 @@ Control: Dummy_Group_End
 						Pos:					760,		 687
 						ID_Fin
 
-
-
-
+				ID:					506  // PT99 GRU enclosure P
+						Pos:					1111,		 252
+						ID_Fin
 
 
 
@@ -1596,7 +1597,7 @@ Control: Dummy_Group_End
 				ID_Seq: 22715,22726	 
 
 			//e-FIP
-				ID_Seq: 3517,3547 // e-FIP 26-06-08
+				ID_Seq: 3518,3547 // e-FIP 26-06-08
 				ID_Seq: 3574, 3594 //e-FIP injection 26-06-08
 				
 			//HiCMM
@@ -2459,7 +2460,10 @@ Control: Dummy_Group_Start
 
 	Control:	Text
 		Title:  in-VVT control
-		
+	Control:	EditBox
+		Ment_Offset:	17,0
+		ID:	22013
+	Control: Null_Control	
 	Control:	CrossHair_Matrix1D 2x5
 			ID_Current_Value:	22611
 			ID_X_Value:	321
@@ -2495,7 +2499,6 @@ Control: Dummy_Group_Start
 	Control:	EditBox
 		Ment_Offset:	17,0
 		ID_Seq: 22001, 22010
-		ID:	22013
 	Control: Null_Control
 	
 Control: Dummy_Group_End
@@ -2505,7 +2508,10 @@ Control: Dummy_Group_Start
 
 	Control:	Text
 		Title:  ex-VVT control
-		
+	Control:	EditBox
+		Ment_Offset:	17,0
+		ID:	22030
+	Control: Null_Control	
 	Control:	CrossHair_Matrix1D 2x5
 			ID_Current_Value:	22620
 			ID_X_Value:	321
@@ -2540,7 +2546,7 @@ Control: Dummy_Group_Start
 	
 	Control:	EditBox
 		Ment_Offset:	17,0
-		ID_Seq: 22020, 22030
+		ID_Seq: 22020, 22029
 
 Control: Dummy_Group_End			
 
@@ -2794,7 +2800,7 @@ Control: Dummy_Group_Start
 Control: Dummy_Group_End
 
 Control: Dummy_Group_Start
-	Title: GAV duratin manual offset
+	Title: GAV duration manual offset
 		Control:	EditBox
 			Ment_Offset:	17,0
 			ID_Seq:  7036,7044
@@ -2821,7 +2827,7 @@ Control: Dummy_Group_Start
 		Control : Text
 	Control: 	Null_Control
 	Control : Text
-	Title: Diesel fuel Timing and Duration rate limitation
+	Title: Diesel fuel Timing rate limitation
 		Control:	EditBox
 			Ment_Offset:	17,0
 			ID:  19007 
@@ -4221,7 +4227,7 @@ Control: Dummy_Group_Start
 //Crew Hidden_Control:			
 		Control : Text  
 			Ment_Offset:      18,0 
-                                    Desc: (1~10 : e-FIP,  11~20 : in-VVT) 
+                                    Desc: (1~10 : in-VVT,  11~20 : e-FIP) 
 									
 		Control: 	Null_Control									
 //Crew Hidden_Control:	
@@ -5157,12 +5163,14 @@ Control: Dummy_Group_Start
 			ID:		12262
 			ID:		12264
 
-		Control:		Hybrid_Check_Edit
+		Control:		CheckBox
 			ID:		12265
-			ID:		12266
-		Control:		EditBox
-			ID:		12267
-			Ment_Offset:	17,0
+
+		//khs 
+		//Control:		Hybrid_Check_Edit
+		//	ID:		12265
+		//	ID:		12266
+		//	Ment_Offset:	17,0
 	Control: Null_Control
 
 	Control : Text
@@ -7004,7 +7012,7 @@ Control: Dummy_Group_Start
 			Ment_Offset:	17,0
 
 	Control: 	Null_Control
-		Control:		Hybrid_Check_Edit
+		Hidden_Control:		Hybrid_Check_Edit
 			ID:		13757
 			ID:		13759
 

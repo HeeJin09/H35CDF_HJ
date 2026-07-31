@@ -96,7 +96,7 @@ typedef struct {
   boolean_T (*c25_IN_BEARING_EN)[12];
   boolean_T *c25_IN_DI_INIT_STATUS;
   boolean_T (*c25_IN_ICM_C_COMM_FAIL)[2];
-  boolean_T (*c25_IN_ICM_D_COMM_FAIL)[2];
+  boolean_T (*c25_HiCMM_CommFail)[2];
   boolean_T (*c25_IN_ICM_C_SPD_FAIL)[2];
   boolean_T (*c25_IN_ICM_D_SPD_FAIL)[2];
   boolean_T *c25_IN_ICM_B_EID_AL_EID_MINOR;

@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1783052137_15_
-#define _BUR_1783052137_15_
+#ifndef _BUR_1785399543_15_
+#define _BUR_1785399543_15_
 
 #include <bur/plctypes.h>
 
@@ -129,5 +129,5 @@ __asm__(".ascii \"iecfile \\\"Logical/BaseFrame/Parameters/gParam.var\\\" scope 
 __asm__(".previous");
 
 
-#endif /* _BUR_1783052137_15_ */
+#endif /* _BUR_1785399543_15_ */
 

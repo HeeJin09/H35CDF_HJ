@@ -60,12 +60,12 @@ typedef struct {
   uint32_T c37_y_is_PRO;
   uint32_T c37_is_STOP_SOL_WB_BY_ESM_GRU1;
   uint32_T c37_ab_is_PRO;
+  uint32_T c37_is_GT_LOCAL_BU;
+  uint32_T c37_bb_is_PRO;
   uint32_T c37_is_CHECK_SB_FLAG;
   uint32_T c37_is_VENT_ACTIVATED_SB;
-  uint32_T c37_bb_is_PRO;
-  uint32_T c37_is_SB_REMOTE;
   uint32_T c37_cb_is_PRO;
-  uint32_T c37_is_GT_LOCAL_BU;
+  uint32_T c37_is_SB_REMOTE;
   uint32_T c37_db_is_PRO;
   boolean_T c37_LESD_DI_ESD_LOP_SF;
   boolean_T c37_LESD_DI_ESD_CB_STOP_SF_SOL_VV;

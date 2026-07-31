@@ -511,6 +511,13 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_JET_AIR_PR_SF_AL"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "JET_AIR_PR_GRU.JET_AIR_PR_SF_AL"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "is_PRO"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -529,13 +536,6 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "JET_AIR_PR_GRU.JET_AIR_PR_L1_AL.CKECK.PRO"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_JET_AIR_PR_SF_AL"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "JET_AIR_PR_GRU.JET_AIR_PR_SF_AL"\
       SrcLocation  ""\
     }\
     ChartData {\

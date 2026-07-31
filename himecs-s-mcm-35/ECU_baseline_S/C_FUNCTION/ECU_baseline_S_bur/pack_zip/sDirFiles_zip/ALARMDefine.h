@@ -2198,7 +2198,7 @@
 /*-----------------------------------------------------------------------*/																	
 																	
 																	
-#define	LR_RSVD_0							0									
+#define	LR_CA_TEMP_ENG_H4					0	//26.07.03 KHS LR_RSVD_0 --> LR_CA_TEMP_ENG_H4								
 #define	LR_HT_TEMP_JACKET_OUT_1_H2							1	// LR_RSVD_1 -> LR_HT_TEMP_JACKET_OUT_1_H2								
 #define	LR_RSVD_2							2	// LR_RSVD_2 -> LR_DI_CONFI_1 -> LR_RSVD_2								
 #define	LR_RSVD_3							3	// LR_RSVD_3 -> LR_DI_CONFI_2 -> LR_RSVD_3								
@@ -2338,7 +2338,7 @@
 #define	LR_RSVD_135							135	// LR_EX_TEMP_20_H3 -> RSVD								
 #define	LR_EXH_GAS_TC_IN_TEMP_A_H3							136									
 #define	LR_EXH_GAS_TC_IN_TEMP_B_H3							137									
-#define	LR_CA_TEMP_ENG_H4							138									
+#define	LR_RSVD_138							138		// 26.07.03 LR_CA_TEMP_ENG_H4 --> LR_RSVD_138							
 #define	LR_BEARING_TEMP_1_H2							139									
 #define	LR_BEARING_TEMP_2_H2							140									
 #define	LR_BEARING_TEMP_3_H2							141									

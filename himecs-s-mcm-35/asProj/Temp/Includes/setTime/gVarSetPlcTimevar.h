@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1783052137_34_
-#define _BUR_1783052137_34_
+#ifndef _BUR_1785399543_34_
+#define _BUR_1785399543_34_
 
 #include <bur/plctypes.h>
 
@@ -43,5 +43,5 @@ __asm__(".ascii \"iecfile \\\"Logical/setTime/gVarSetPlcTime.var\\\" scope \\\"g
 __asm__(".previous");
 
 
-#endif /* _BUR_1783052137_34_ */
+#endif /* _BUR_1785399543_34_ */
 

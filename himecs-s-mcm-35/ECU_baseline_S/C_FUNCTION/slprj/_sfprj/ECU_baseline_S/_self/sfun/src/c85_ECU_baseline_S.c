@@ -389,11 +389,11 @@ static void initialize_c85_ECU_baseline_S(SFc85_ECU_baseline_SInstanceStruct
   chartInstance->c85_LOAD_LIMIT_STEP = 0.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
     &chartInstance->c85_LOAD_LIMIT_STEP);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                     chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                     chartInstance->c85_DO_LR_REQ_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                     chartInstance->c85_LOAD_LIMIT_STEP);
   c85_initialize_debuginfo_c85_ECU_baseline_S(chartInstance);
 }
@@ -962,7 +962,7 @@ static void mdl_setup_runtime_resources_c85_ECU_baseline_S
 
   sim_mode_is_external(chartInstance->S);
   covrtCreateStateflowInstanceData(chartInstance->c85_covrtInstance, 46U, 1U,
-    78U, 1950U);
+    78U, 1966U);
   covrtChartInitFcn(chartInstance->c85_covrtInstance, 1U, false, false, false);
   covrtStateInitFcn(chartInstance->c85_covrtInstance, 0U, 2U, true, false, false,
                     0U, &c85_decisionTxtStartIdx, &c85_decisionTxtEndIdx);
@@ -1496,7 +1496,7 @@ static void sf_gateway_c85_ECU_baseline_S(SFc85_ECU_baseline_SInstanceStruct
   chartInstance->c85_JITTransitionAnimation[76] = 0U;
   chartInstance->c85_JITTransitionAnimation[77] = 0U;
   _sfTime_ = sf_get_time(chartInstance->S);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 654U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 661U,
                     *chartInstance->c85_AI_ENGINE_SPEED);
   if (chartInstance->c85_temporalCounter_i1 < MAX_uint32_T) {
     chartInstance->c85_temporalCounter_i1++;
@@ -3234,7 +3234,7 @@ static void c85_LOAD_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance)
    case c85_IN_READY:
     covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 4, 0, c85_IN_READY);
     c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-      (chartInstance->S, 2153U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
+      (chartInstance->S, 2153U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
     c85_temp = covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U, 74U, 0,
       (boolean_T)covrtRelationalopUpdateFcn(chartInstance->c85_covrtInstance, 5U,
       74U, 0U, sECU_baseline_SLocalData.m_m_LAI_LOAD, c85_d, -1, 4U,
@@ -3273,28 +3273,28 @@ static void c85_LOAD_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance)
       c85_c_sdiStreamingWrapperFcn(chartInstance, 2, 5, 2136U, 2);
       chartInstance->c85_is_finally_LOAD_MAX = c85_finally_IN_READY1;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2154U, 7, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+        2154U, 7, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2154U, 31, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+        2154U, 31, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
     } else {
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2125U, 6, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = false;
+        2125U, 6, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = false;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2125U, 30, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = false;
+        2125U, 30, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = false;
       chartInstance->c85_DO_LR_REQ_PMS_ACT = 0.0;
       c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
         &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                         chartInstance->c85_DO_LR_REQ_PMS_ACT);
       chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 0.0;
       c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
         &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                         chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
       chartInstance->c85_LOAD_LIMIT_STEP = 0.0;
       c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
         &chartInstance->c85_LOAD_LIMIT_STEP);
-      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+      covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                         chartInstance->c85_LOAD_LIMIT_STEP);
     }
     break;
@@ -3302,7 +3302,7 @@ static void c85_LOAD_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance)
    case c85_IN_READY1:
     covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 4, 0, c85_IN_READY1);
     c85_d1 = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-      (chartInstance->S, 2156U, 14, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)]
+      (chartInstance->S, 2156U, 14, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)]
       - (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
       2156U, 37, 5, 0U, (int32_T)DEF_LOAD_REDUC_HYSTERESIS, 0, 4999)];
     c85_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -3330,9 +3330,9 @@ static void c85_LOAD_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance)
       c85_enter_atomic_READY(chartInstance);
     } else {
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2154U, 7, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+        2154U, 7, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
       sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-        2154U, 31, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+        2154U, 31, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
     }
     break;
 
@@ -3353,23 +3353,23 @@ static void c85_enter_atomic_READY(SFc85_ECU_baseline_SInstanceStruct
   *chartInstance)
 {
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 2125U,
-    6, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = false;
+    6, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = false;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 2125U,
-    30, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = false;
+    30, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = false;
   chartInstance->c85_DO_LR_REQ_PMS_ACT = 0.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
     &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                     chartInstance->c85_DO_LR_REQ_PMS_ACT);
   chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 0.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
     &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                     chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
   chartInstance->c85_LOAD_LIMIT_STEP = 0.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
     &chartInstance->c85_LOAD_LIMIT_STEP);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                     chartInstance->c85_LOAD_LIMIT_STEP);
 }
 
@@ -3707,14 +3707,14 @@ static void c85_LOAD_REDUCTION_2(SFc85_ECU_baseline_SInstanceStruct
       chartInstance->c85_JITTransitionAnimation[14U] = 1U;
       chartInstance->c85_JITTransitionAnimation[22U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        1879U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MAX
+        1879U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MAX
         (chartInstance, sECU_baseline_SLocalData.m_m_LAI_LOAD -
          (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           1879U, 45, 5, 0U, (int32_T)DEF_LOAD_REDUC, 0, 4999)],
          (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           1879U, 68, 5, 0U, (int32_T)DEF_ABS_LOAD_LIMIT, 0, 4999)]);
       c85_d1 = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-        (chartInstance->S, 1879U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
+        (chartInstance->S, 1879U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
       sf_mex_printf("%s =\\n", "LAO[AO_MAX_AVAIL_LOAD]");
       sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_d1);
       chartInstance->c85_JITTransitionAnimation[21U] = 1U;
@@ -3791,7 +3791,7 @@ static void c85_LOAD_REDUCTION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 28, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 1864U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 1864U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 18U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -3828,10 +3828,10 @@ static void c85_LOAD_REDUCTION_2(SFc85_ECU_baseline_SInstanceStruct
           c85_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1856U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1856U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1856U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1856U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -3843,15 +3843,15 @@ static void c85_LOAD_REDUCTION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 28, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          1866U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+          1866U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 1866U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+          (chartInstance->S, 1866U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
           &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                           chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
         c85_d2 = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -3922,10 +3922,10 @@ static void c85_LOAD_REDUCTION_2(SFc85_ECU_baseline_SInstanceStruct
           chartInstance->c85_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1856U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1856U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1856U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1856U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -4026,15 +4026,15 @@ static void c85_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 1866U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 1866U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+    (chartInstance->S, 1866U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
     &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                     chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -4075,7 +4075,7 @@ static void c85_LOAD_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
       chartInstance->c85_JITTransitionAnimation[20U] = 1U;
       chartInstance->c85_JITTransitionAnimation[15U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        1859U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] =
+        1859U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] =
         (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         1859U, 26, 5, 0U, (int32_T)DEF_LOAD_LIMIT, 0, 4999)];
       chartInstance->c85_JITTransitionAnimation[17U] = 1U;
@@ -4152,7 +4152,7 @@ static void c85_LOAD_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 16, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 1868U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 1868U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 19U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -4190,10 +4190,10 @@ static void c85_LOAD_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
           c85_b_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1877U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1877U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1877U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1877U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -4205,15 +4205,15 @@ static void c85_LOAD_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 16, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          1869U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+          1869U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 1869U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+          (chartInstance->S, 1869U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
           &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                           chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
         c85_d1 = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -4286,10 +4286,10 @@ static void c85_LOAD_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
           chartInstance->c85_c_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1877U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1877U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1877U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1877U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -4390,15 +4390,15 @@ static void c85_b_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 1869U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 1869U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+    (chartInstance->S, 1869U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
     &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                     chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -4440,7 +4440,7 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
       chartInstance->c85_JITTransitionAnimation[26U] = 1U;
       chartInstance->c85_JITTransitionAnimation[27U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        1891U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MIN
+        1891U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MIN
         (chartInstance, (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check
          (chartInstance->S, 1891U, 34, 5, 0U, (int32_T)DEF_LOAD_LIMIT, 0, 4999)],
          c85_MAX(chartInstance, sECU_baseline_SLocalData.m_m_LAI_LOAD -
@@ -4450,7 +4450,7 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
                  (chartInstance->S, 1891U, 95, 5, 0U, (int32_T)
                   DEF_ABS_LOAD_LIMIT, 0, 4999)]));
       c85_d1 = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-        (chartInstance->S, 1891U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
+        (chartInstance->S, 1891U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
       sf_mex_printf("%s =\\n", "LAO[AO_MAX_AVAIL_LOAD]");
       sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_d1);
       chartInstance->c85_JITTransitionAnimation[24U] = 1U;
@@ -4530,7 +4530,7 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 40, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 1884U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 1884U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 23U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -4568,10 +4568,10 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
           c85_c_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1892U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1892U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1892U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1892U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -4583,15 +4583,15 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 40, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          1883U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+          1883U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 1883U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+          (chartInstance->S, 1883U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
           &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                           chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
         c85_d2 = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -4664,10 +4664,10 @@ static void c85_LOAD_REDUCTION_LIMITATION_2(SFc85_ECU_baseline_SInstanceStruct
           chartInstance->c85_e_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1892U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1892U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)] = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 1892U, 12, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0,
+            (chartInstance->S, 1892U, 12, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0,
              89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
@@ -4771,15 +4771,15 @@ static void c85_c_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 1883U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 1883U, 11, 3, 143U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
+    (chartInstance->S, 1883U, 11, 3, 146U, (int32_T)DO_LR_REQ_2_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_2_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_2_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 0, 1930U,
     &chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 651U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U,
                     chartInstance->c85_DO_LR_REQ_2_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_2_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_2_PMS_ACT");
@@ -4820,14 +4820,14 @@ static void c85_LOAD_REDUCTION(SFc85_ECU_baseline_SInstanceStruct *chartInstance
       chartInstance->c85_JITTransitionAnimation[46U] = 1U;
       chartInstance->c85_JITTransitionAnimation[47U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        2072U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MAX
+        2072U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MAX
         (chartInstance, sECU_baseline_SLocalData.m_m_LAI_LOAD -
          (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           2072U, 45, 5, 0U, (int32_T)DEF_LOAD_REDUC, 0, 4999)],
          (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
           2072U, 68, 5, 0U, (int32_T)DEF_ABS_LOAD_LIMIT, 0, 4999)]);
       c85_d1 = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-        (chartInstance->S, 2072U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
+        (chartInstance->S, 2072U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
       sf_mex_printf("%s =\\n", "LAO[AO_MAX_AVAIL_LOAD]");
       sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_d1);
       chartInstance->c85_JITTransitionAnimation[48U] = 1U;
@@ -4904,7 +4904,7 @@ static void c85_LOAD_REDUCTION(SFc85_ECU_baseline_SInstanceStruct *chartInstance
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 22, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 2078U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 2078U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 52U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -4941,10 +4941,10 @@ static void c85_LOAD_REDUCTION(SFc85_ECU_baseline_SInstanceStruct *chartInstance
           c85_d_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2068U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2068U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2068U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2068U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b1);
@@ -4955,15 +4955,15 @@ static void c85_LOAD_REDUCTION(SFc85_ECU_baseline_SInstanceStruct *chartInstance
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 22, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          2066U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+          2066U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 2066U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+          (chartInstance->S, 2066U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
           &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                           chartInstance->c85_DO_LR_REQ_PMS_ACT);
         c85_d2 = chartInstance->c85_DO_LR_REQ_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5034,10 +5034,10 @@ static void c85_LOAD_REDUCTION(SFc85_ECU_baseline_SInstanceStruct *chartInstance
           chartInstance->c85_b_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2068U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2068U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2068U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2068U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b2);
@@ -5137,15 +5137,15 @@ static void c85_d_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 2066U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 2066U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+    (chartInstance->S, 2066U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
     &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                     chartInstance->c85_DO_LR_REQ_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5187,7 +5187,7 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
       chartInstance->c85_JITTransitionAnimation[42U] = 1U;
       chartInstance->c85_JITTransitionAnimation[43U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        2063U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MIN
+        2063U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] = c85_MIN
         (chartInstance, (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check
          (chartInstance->S, 2063U, 34, 5, 0U, (int32_T)DEF_LOAD_LIMIT, 0, 4999)],
          c85_MAX(chartInstance, sECU_baseline_SLocalData.m_m_LAI_LOAD -
@@ -5197,7 +5197,7 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
                  (chartInstance->S, 2063U, 95, 5, 0U, (int32_T)
                   DEF_ABS_LOAD_LIMIT, 0, 4999)]));
       c85_d1 = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-        (chartInstance->S, 2063U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
+        (chartInstance->S, 2063U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)];
       sf_mex_printf("%s =\\n", "LAO[AO_MAX_AVAIL_LOAD]");
       sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_d1);
       chartInstance->c85_JITTransitionAnimation[40U] = 1U;
@@ -5277,7 +5277,7 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 34, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 2094U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 2094U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 59U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -5315,10 +5315,10 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
           c85_e_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2091U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2091U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2091U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2091U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b1);
@@ -5329,15 +5329,15 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 34, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          2110U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+          2110U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 2110U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+          (chartInstance->S, 2110U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
           &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                           chartInstance->c85_DO_LR_REQ_PMS_ACT);
         c85_d2 = chartInstance->c85_DO_LR_REQ_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5410,10 +5410,10 @@ static void c85_LOAD_REDUCTION_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
           chartInstance->c85_f_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2091U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2091U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2091U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2091U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b2);
@@ -5516,15 +5516,15 @@ static void c85_e_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 2110U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 2110U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+    (chartInstance->S, 2110U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
     &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                     chartInstance->c85_DO_LR_REQ_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5565,7 +5565,7 @@ static void c85_LOAD_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
       chartInstance->c85_JITTransitionAnimation[65U] = 1U;
       chartInstance->c85_JITTransitionAnimation[60U] = 1U;
       sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check(chartInstance->S,
-        2095U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] =
+        2095U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0, 14)] =
         (*chartInstance->c85_CPARA)[sf_eml_array_bounds_check(chartInstance->S,
         2095U, 26, 5, 0U, (int32_T)DEF_LOAD_LIMIT, 0, 4999)];
       chartInstance->c85_JITTransitionAnimation[66U] = 1U;
@@ -5642,7 +5642,7 @@ static void c85_LOAD_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 10, 0,
                           c85_IN_REQUEST_OFF);
         c85_d = sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-          (chartInstance->S, 2101U, 13, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+          (chartInstance->S, 2101U, 13, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
            14)];
         c85_d_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance,
           5U, 64U, 0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U,
@@ -5679,10 +5679,10 @@ static void c85_LOAD_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
           c85_f_enter_atomic_REQUEST_ON(chartInstance);
         } else {
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2087U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2087U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b1 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2087U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2087U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b1);
@@ -5693,15 +5693,15 @@ static void c85_LOAD_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
         covrtDecUpdateFcn(chartInstance->c85_covrtInstance, 4U, 10, 0,
                           c85_IN_REQUEST_ON);
         sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S,
-          2085U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+          2085U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
         c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-          (chartInstance->S, 2085U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+          (chartInstance->S, 2085U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
         sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
         sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
         chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
           &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                           chartInstance->c85_DO_LR_REQ_PMS_ACT);
         c85_d1 = chartInstance->c85_DO_LR_REQ_PMS_ACT;
         sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5772,10 +5772,10 @@ static void c85_LOAD_LIMITATION(SFc85_ECU_baseline_SInstanceStruct
           chartInstance->c85_d_is_finally_REQUEST_DO_2 =
             c85_b_finally_IN_REQUEST_OFF;
           sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2087U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
+            (chartInstance->S, 2087U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)]
             = false;
           c85_b2 = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-            (chartInstance->S, 2087U, 12, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+            (chartInstance->S, 2087U, 12, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
           sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
           sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3,
                       c85_b2);
@@ -5875,15 +5875,15 @@ static void c85_f_enter_atomic_REQUEST_ON(SFc85_ECU_baseline_SInstanceStruct
   real_T c85_d;
   boolean_T c85_b;
   sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check(chartInstance->S, 2085U,
-    11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
+    11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)] = true;
   c85_b = sECU_baseline_SLocalData.m_m_LDO[sf_array_bounds_check
-    (chartInstance->S, 2085U, 11, 3, 143U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
+    (chartInstance->S, 2085U, 11, 3, 146U, (int32_T)DO_LR_REQ_PMS, 0, 89)];
   sf_mex_printf("%s =\\n", "LDO[DO_LR_REQ_PMS]");
   sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 3, c85_b);
   chartInstance->c85_DO_LR_REQ_PMS_ACT = 1.0;
   c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 1, 2111U,
     &chartInstance->c85_DO_LR_REQ_PMS_ACT);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 652U,
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U,
                     chartInstance->c85_DO_LR_REQ_PMS_ACT);
   c85_d = chartInstance->c85_DO_LR_REQ_PMS_ACT;
   sf_mex_printf("%s =\\n", "DO_LR_REQ_PMS_ACT");
@@ -5949,7 +5949,7 @@ static void c85_broadcast_Timer_c85_ECU_baseline_S
         chartInstance->c85_LOAD_LIMIT_STEP = 0.0;
         c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
           &chartInstance->c85_LOAD_LIMIT_STEP);
-        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+        covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                           chartInstance->c85_LOAD_LIMIT_STEP);
         switch (chartInstance->c85_is_LOAD_MAX) {
          case c85_IN_READY:
@@ -6122,14 +6122,14 @@ static void c85_broadcast_Timer_c85_ECU_baseline_S
             chartInstance->c85_JITTransitionAnimation[72U] = 1U;
             chartInstance->c85_JITTransitionAnimation[73U] = 1U;
             sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-              (chartInstance->S, 2149U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
-               14)] = FUNC_LOAD_LIMIT_DIESEL_vR35E9EUY4DoxbW6NTV10F
+              (chartInstance->S, 2149U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD, 0,
+               14)] = FUNC_LOAD_LIMIT_DIESEL_QAl7lwekdsjF7siSPUjnnC
               (*chartInstance->c85_AI_ENGINE_SPEED);
             chartInstance->c85_JITTransitionAnimation[76U] = 1U;
             chartInstance->c85_LOAD_LIMIT_STEP = 1.0;
             c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
               &chartInstance->c85_LOAD_LIMIT_STEP);
-            covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+            covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                               chartInstance->c85_LOAD_LIMIT_STEP);
             c85_guard1 = true;
           } else {
@@ -6141,14 +6141,14 @@ static void c85_broadcast_Timer_c85_ECU_baseline_S
               chartInstance->c85_JITTransitionAnimation[68U] = 1U;
               chartInstance->c85_JITTransitionAnimation[70U] = 1U;
               sECU_baseline_SLocalData.m_m_LAO[sf_array_bounds_check
-                (chartInstance->S, 2143U, 1, 3, 94U, (int32_T)AO_MAX_AVAIL_LOAD,
-                 0, 14)] = FUNC_LOAD_LIMIT_GAS_vR35E9EUY4DoxbW6NTV10F
+                (chartInstance->S, 2143U, 1, 3, 97U, (int32_T)AO_MAX_AVAIL_LOAD,
+                 0, 14)] = FUNC_LOAD_LIMIT_GAS_QAl7lwekdsjF7siSPUjnnC
                 (*chartInstance->c85_AI_ENGINE_SPEED);
               chartInstance->c85_JITTransitionAnimation[77U] = 1U;
               chartInstance->c85_LOAD_LIMIT_STEP = 1.0;
               c85_d_sdiStreamingWrapperFcn(chartInstance, 0, 2, 2159U,
                 &chartInstance->c85_LOAD_LIMIT_STEP);
-              covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 653U,
+              covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U,
                                 chartInstance->c85_LOAD_LIMIT_STEP);
               c85_guard1 = true;
             }
@@ -6203,10 +6203,10 @@ static real_T c85_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
   real_T c85_b_Y;
   real_T c85_c_Y;
   boolean_T c85_out;
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 655U, c85_X1);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 657U, c85_X2);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 662U, c85_X1);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 664U, c85_X2);
   c85_Y = 0.0;
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U, c85_Y);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 666U, c85_Y);
   chartInstance->c85_JITTransitionAnimation[12U] = 1U;
   c85_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance, 5U, 7U,
     0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U, 7U, 0,
@@ -6216,7 +6216,7 @@ static real_T c85_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
     chartInstance->c85_JITTransitionAnimation[7U] = 1U;
     chartInstance->c85_JITTransitionAnimation[5U] = 1U;
     c85_Y = c85_X1;
-    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U, c85_Y);
+    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 666U, c85_Y);
     c85_c_Y = c85_Y;
     sf_mex_printf("%s =\\n", "Y");
     sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_c_Y);
@@ -6224,7 +6224,7 @@ static real_T c85_MAX(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
     chartInstance->c85_JITTransitionAnimation[3U] = 1U;
     chartInstance->c85_JITTransitionAnimation[4U] = 1U;
     c85_Y = c85_X2;
-    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 659U, c85_Y);
+    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 666U, c85_Y);
     c85_b_Y = c85_Y;
     sf_mex_printf("%s =\\n", "Y");
     sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_b_Y);
@@ -6240,10 +6240,10 @@ static real_T c85_MIN(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
   real_T c85_b_Y;
   real_T c85_c_Y;
   boolean_T c85_out;
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 656U, c85_X1);
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 658U, c85_X2);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 663U, c85_X1);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 665U, c85_X2);
   c85_Y = 0.0;
-  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U, c85_Y);
+  covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 667U, c85_Y);
   chartInstance->c85_JITTransitionAnimation[6U] = 1U;
   c85_out = covrtTransitionDecUpdateFcn(chartInstance->c85_covrtInstance, 5U, 8U,
     0U, covrtCondUpdateFcn(chartInstance->c85_covrtInstance, 5U, 8U, 0,
@@ -6253,7 +6253,7 @@ static real_T c85_MIN(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
     chartInstance->c85_JITTransitionAnimation[8U] = 1U;
     chartInstance->c85_JITTransitionAnimation[10U] = 1U;
     c85_Y = c85_X2;
-    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U, c85_Y);
+    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 667U, c85_Y);
     c85_c_Y = c85_Y;
     sf_mex_printf("%s =\\n", "Y");
     sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_c_Y);
@@ -6261,7 +6261,7 @@ static real_T c85_MIN(SFc85_ECU_baseline_SInstanceStruct *chartInstance, real_T
     chartInstance->c85_JITTransitionAnimation[11U] = 1U;
     chartInstance->c85_JITTransitionAnimation[9U] = 1U;
     c85_Y = c85_X1;
-    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 660U, c85_Y);
+    covrtSigUpdateFcn(chartInstance->c85_covrtInstance, 667U, c85_Y);
     c85_b_Y = c85_Y;
     sf_mex_printf("%s =\\n", "Y");
     sf_mex_call(chartInstance->c85_fEmlrtCtx, NULL, "disp", 0U, 1U, 6, c85_b_Y);
@@ -6569,7 +6569,7 @@ static void init_simulink_io_address(SFc85_ECU_baseline_SInstanceStruct
   chartInstance->c85_fEmlrtCtx = (void *)sfrtGetEmlrtCtx(chartInstance->S);
   chartInstance->c85_AI_ENGINE_SPEED = (real_T *)ssGetInputPortSignal_wrapper
     (chartInstance->S, 0);
-  get_CPARA_addr_vR35E9EUY4DoxbW6NTV10F(&chartInstance->c85_CPARA);
+  get_CPARA_addr_QAl7lwekdsjF7siSPUjnnC(&chartInstance->c85_CPARA);
 }
 
 #include <stdio.h>
@@ -6580,10 +6580,10 @@ static void init_simulink_io_address(SFc85_ECU_baseline_SInstanceStruct
 static void init_test_point_mapping_info(SimStruct *S);
 void sf_c85_ECU_baseline_S_get_check_sum(mxArray *plhs[])
 {
-  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(456497439U);
-  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(1564073075U);
-  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(1051305322U);
-  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(3511850805U);
+  ((real_T *)mxGetPr((plhs[0])))[0] = (real_T)(3312792743U);
+  ((real_T *)mxGetPr((plhs[0])))[1] = (real_T)(2549091981U);
+  ((real_T *)mxGetPr((plhs[0])))[2] = (real_T)(3124900631U);
+  ((real_T *)mxGetPr((plhs[0])))[3] = (real_T)(1578883858U);
 }
 
 mxArray *sf_c85_ECU_baseline_S_third_party_uses_info(void)
@@ -6648,7 +6648,7 @@ static const mxArray *sf_get_sim_state_info_c85_ECU_baseline_S(void)
 
 static const char* sf_get_instance_specialization(void)
 {
-  return "s0xS1GQMe16zSRgvagVbDhE";
+  return "sz9rRm5xsf1N4Lnu0MVyvkF";
 }
 
 static void sf_opaque_initialize_c85_ECU_baseline_S(void *chartInstanceVar)
@@ -6755,64 +6755,67 @@ static void mdlProcessParameters_c85_ECU_baseline_S(SimStruct *S)
 const char* sf_c85_ECU_baseline_S_get_post_codegen_info(void)
 {
   int i;
-  const char* encStrCodegen [52] = {
-    "eNrtXc1z28YVB2lZlWU7tdOkdRLFhZXIcjpOasmKLWpc1xQ/HI4pUSEo2e0FXQFLcisQYLALSvR",
-    "0Or300lM700PSGWd06KFHXzrTW3PoZHpo+yf03KOPOXYXAGUS4gcAkjLELD00vSDfvv3t++17b7",
-    "G7sBDLbQj09Rp9f/I7QZimnzP0HRec11m3HGt7O9enhHtu+VfnBUExVFiBumSVy+hACPbSrdoWM",
-    "EENC8FfOqjBIsSGZhFk6Dm9bPiXRXoZmlBXaAV1wySB9GJUszSk72UtXWGa8eMqUqpS1bA0dZ1W",
-    "CNSCrjV76a1bZItqTCMTKiQLoUqqpmFVqlkNVPr3gkn2U1Wo7GGrFrivMCSSVWdQ8YalEVTXYOY",
-    "AKjkdE0B7AQ/AKxFAYIocBOtkhhdLLWmjVtcQ0P33dRVgCdYpOwjcrqv074JFaO/5klWqwCTrsA",
-    "oaEOfRnq3d0KEv7QjTX+8iHRDDREDL1LQUq80n3i2NYtygQ0ILaiOKd92EYK9uIJ0EHBBSlvZzR",
-    "ge7GkzDXasSUK8EP7PYaNhBcB+awexbThkNaIIKLOjB2mzbKHNgk/JoLPmUJagGd4CZVCh3MVSD",
-    "+Q066LAEKB1hiVYTSBbaXZzDJRM1KDeC+rocG/6hfJ1Vc9iPQ8naejMNGJhXR3qzip4CmoaDyZa",
-    "Meh42oGbrTwMCQsg6+gMIY4zUkkHZwbxNQI9l6YiOBFc2Zegq8s/KhkfKDmybNEj5EEc1NgygSr",
-    "v5qOlHFQ0aRxYmRi1FXU46n/ep77hsTifQLAMF+o4xJkAY0gbbvAqoV0WYDSQqTXuJ2Ch91+CMw",
-    "VCiAi5benrfMPdoHwcNZi/7io2EYNJQrVDHTKDt5DKU3TtAs3y2uYYrdPxQemxj6mWD6aWybPyE",
-    "ElaAUoUqi5xIgxvUz9IK/JoYs5CfpGgbiDTTECsmqvsdSRZ16DTosl4qNetwW9/TjX09axo1yc2",
-    "8+vAKQuo1gKkjvbJOQ7jZzNLG+2u1CT8r2d49aJLD+hkQDewybjyEOo2GDCvLGoBCR1VGpykybd",
-    "AwshJ6SpMYHSNMaKBuOqHeiXt2/i68zN+nuuTvr7fl75fcsrL6sZxJbcu7AEPaq1CWhKP6brXVd",
-    "8HHfMCPnHBM7qW+1ueNNvlYF71C26dX37l45+/jHn1x+icWc+QetMld9OiZ8shNu3327//8+Yt/",
-    "4Kz6Av+riL8ozA3SHzumP3bU7ueLweZbr7nluVbedOSlG8ccmR8+/MDDB1bGtw6kpYefbsClO0+",
-    "lYqUBKju76WrGsc+A9t70tLd1XWS5Gh3Etk8wlZzqzttYGVjOfILVv9rW3ukB/XGujU/0Xw+Gkr",
-    "/x5QM//fU9T3+xcrog54tyMfOpvCxvbUhyMlU6xudXhuvXh75wXfbgutyBqx1VRHD918H1YACu7",
-    "3pwsXK+kEzL+dxGriRLpczWiPCIw+Fx9W8NwDPnwTNnz71kwCIslLt78kjg+/yPD4bHZ1uumElv",
-    "p0q5wqb8sLgdGXw3n/nC944H3zvH8dnMTNoAl4XI4LvnD9/bHnxv97PfshAdfE8cfE8G4Fvw4Fv",
-    "oh89jyUjgXPUXD654cF7pgzMSuNYPffHzLQ+ut/qNPyFC/NQPffHzPQ++9/zxMzo4n/vjZ7d5jA",
-    "fnRvJJhOz39eEI/EtuM1MsyQ+TkrxVlJdk6XGulPpEXs8XUo9GhnN+JHF+kP3e9OB808HZNcBHA",
-    "tfUs9D5JsVFk+jtjFSSaUq9HA08cxOGx82/BvHuDQ+eN9p45028IoHr3rPQ89Lj42mU+eT8SPKt",
-    "QfH6qgfX1a64Oi0XCXzCl5M1vuYPJwvPavj7Isf4N9I8cX4keXDI/KlrAhwJXPkJ419pwvDoh8P",
-    "c3+k7MYkEvuf+7HXeg+98G77WhCQSeL4+HCb+9p2IjAbf9eHw/eW3of0ggWwRHmgpw2Jr4TJaav",
-    "ODsWDrNWfcMmsbJIKBBYUIPdaturUv3tG+uAAbQ/brV4dD5jUvfjqcfOJE7iO/67Hruw5vy0gHm",
-    "tYc5zwzMZJ5Zph1uzZ8Y4gPiZHMNycOl8/7/j3iXgcfxzP/TJzIff8e6xo9xtso56GJE7nvf92D",
-    "73pffOOYjyZGMh+duPE3fziZuFaHWs/ozsuRzlMTJ7Je02M9sYffjBC+/ITysjShuHyur73vwfW",
-    "+zzgQGV76XF/rcT+5A+do57OJE1lfGxDHfc9rg+73i4WUE7hcJORi30J8fvb7hpUTviX6gu5jPu",
-    "2/73c/S/D8/lKEcbQ+/3Yu2P2+2bZ15pdn2eyDPLut8wd2P/WpN96l3otueaWtXnbaRbAPF0ECT",
-    "Va3lEu/7OZN71ExP3H/+x77sHJ2ezPVlmnL6VxGyuSd+r6JB8NxyS2zvP8R0jsO7JXc/eGtFzse",
-    "m9NV2DpLnEadx4OPoEvEZKcqvPlDN3wzHnysXCBVaFIT+ZGf9sizsgmBJpeGzX9e/H0U92XDjj/",
-    "eb+H67Z8DcP/BI8fKnTu011Zu3165u7a8try0klhbvvvhnY9ne/9ipc93d3t9t3R7ebn3d0urI8",
-    "nfnX4MM6/w+heafh+1h/sX7l+4f+H+pdWP/fI4wSM/zDnEceeXv5/q/3svjl9MBctDW3ncn+jb2",
-    "P0lVIgk5Tq8IcLuUd6knjFNw33YQ825VoIH7c+5cK9uF/PC8aset+pezRuKfYBVIvYjMzxX81Cv",
-    "kGoPO10cgG+6x3wuyPz4f7H+4+qvsc5xxcr20z/Ee0CsmrD8k3nnuO4aLtdN1AAE3ljE5UId6gW",
-    "7u9ebtL8Xby4uqE0d1JCyYJ/WZI8kWFj8YP6+5zo7CrmweO/H4L5YA01xF4qWjnREENDQU6iK+1",
-    "Woi4iICIs0FlUq0KQXd5ui/RgZEbKD9yNo2Nra2p3Ebbt57IEYptOgXagAC0ORemOxbhp1aJKmu",
-    "MieGmMRKN6AbI/EB6JdiwhoE1vNtg29yJrsHvJXPxJLhggaBlJteATS4EthsKezIMO8eQyB2AbB",
-    "OewvQ6pWBkRmWhZvikurd1dv0fY633Y0kbX9o9lZ1971AX404fGjrGw/rqasGftrimqulVr9btM",
-    "ghzcN4vaBmqRpRDvoAHHvrEcvK7MT4OYJ3+doyVXvB/MzP3TLVMx93kaqijS1y4l/9+s8BOVu37",
-    "r6xbn+fvFqH//ux29cP+v604D7eF5v2y+kMIQ59aBksBn4Bqi3tWcm1r/9U0O2P+Zz39CZDl6dE",
-    "QrZbCh98ZD7lNiKRxh9ye84ci/GZJ/PB9hnekT2CbNPsLUoxmwVVn/cp/5Zj/7Zdv2b4fGf8cmX",
-    "qQ79U8JjgEgYfQ85XzhfAuh75PLlYEx8EU/I/4fJK4qZZPpnY+bJBY/eC208sRf7Q+ovcLudSrv",
-    "tcLudSrv9hsdVHlcD6Ls8w/nC+eJf39wMjwunMS5c43Y7lXa7zv0z988B9P2I84XzJYC+uzwunM",
-    "q48MS1W31Mdrsy4XYLsy/F1rsUTq/i2usbYTz2OhywjyF+Qvbq1m+pwuZOpujIf3WNrxPydUKen",
-    "/D8hK8Tcr6Mb52wGh8PXy7F+/NlZsLz2XHx9Mwr5unUCfO0wHnKeXoKeLrDecp5egp4yte9eZ7I",
-    "1705X8a97s3jII+DUY6D1zhPOU9PAU/5vgYef/m+Bs6Xce9r4HGQx8Eox0G+j4Pv4ziN+zjG/Zy",
-    "NoP3bem5thr6xVa8bJsE/v53UgdbEyHk6UOvylmk0oHn0lQkB7v7/2r+K5z8KQ/jffaSrxj7+ML",
-    "GSCN0O9u//A0B0zlI=",
+  const char* encStrCodegen [55] = {
+    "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",
+    "vMi+mpWXllfBQ2HU/yO//A/jS6Eg=",
     ""
   };
 
-  static char newstr [3769] = "";
+  static char newstr [4005] = "";
   newstr[0] = '\0';
-  for (i = 0; i < 52; i++) {
+  for (i = 0; i < 55; i++) {
     strcat(newstr, encStrCodegen[i]);
   }
 
@@ -6823,10 +6826,10 @@ static void mdlSetWorkWidths_c85_ECU_baseline_S(SimStruct *S)
 {
   const char* newstr = sf_c85_ECU_baseline_S_get_post_codegen_info();
   sf_set_work_widths(S, newstr);
-  ssSetChecksum0(S,(2577714893U));
-  ssSetChecksum1(S,(1682338756U));
-  ssSetChecksum2(S,(1389130736U));
-  ssSetChecksum3(S,(474978675U));
+  ssSetChecksum0(S,(1928896237U));
+  ssSetChecksum1(S,(3122268803U));
+  ssSetChecksum2(S,(315457284U));
+  ssSetChecksum3(S,(4273725958U));
 }
 
 static void mdlRTW_c85_ECU_baseline_S(SimStruct *S)
@@ -6983,10 +6986,10 @@ static rtwCAPI_ModelMappingStaticInfo testPointMappingStaticInfo = {
   "float",
 
   {
-    2577714893U,
-    1682338756U,
-    1389130736U,
-    474978675U
+    1928896237U,
+    3122268803U,
+    315457284U,
+    4273725958U
   }
 };
 

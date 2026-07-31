@@ -43,6 +43,7 @@ typedef struct {
   real_T *c40_SM2_AVR_SOC;
   real_T *c40_SM2_AVR_HR;
   real_T *c40_SM2_AVR_COC;
+  real_T *c40_HiCMM_AVR_PCOMP;
   real_T *c40_ICP_AVR_EX_TEMP;
   real_T *c40_ICP_A_AVR_EX_TEMP;
   boolean_T (*c40_ICP_DI_EX_TEMP_SF)[10];

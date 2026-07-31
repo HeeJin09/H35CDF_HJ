@@ -160,3 +160,7 @@ VAR
 	uiMcmTimeZone : UINT;
 	auiPlcDateTime : ARRAY[0..5] OF UINT;
 END_VAR
+(*RS485 Communication Status*)
+VAR
+	bEsmSerialLink : BOOL;
+END_VAR

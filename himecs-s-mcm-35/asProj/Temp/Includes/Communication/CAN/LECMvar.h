@@ -1,8 +1,8 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
 
-#ifndef _BUR_1783052137_18_
-#define _BUR_1783052137_18_
+#ifndef _BUR_1785399543_18_
+#define _BUR_1785399543_18_
 
 #include <bur/plctypes.h>
 
@@ -140,5 +140,5 @@ __asm__(".ascii \"iecfile \\\"Logical/Communication/CAN/LECM.var\\\" scope \\\"g
 __asm__(".previous");
 
 
-#endif /* _BUR_1783052137_18_ */
+#endif /* _BUR_1785399543_18_ */
 

@@ -19,6 +19,9 @@ typedef struct {
   uint32_T c97_is_PREHEATER_PRO;
   uint32_T c97_is_LOAD_DVT_OFF_PRO;
   uint32_T c97_is_START_LOAD_DVT_OFF;
+  uint32_T c97_is_DVT_3_GRU;
+  uint32_T c97_is_DVT_3_DIESEL_PRO;
+  uint32_T c97_is_DVT_3_GAS_PRO;
   real_T c97_MEM_DVT_LOAD;
   real_T c97_MEM_DVT_HYS;
   real_T c97_DVT_MODE;
@@ -38,8 +41,11 @@ typedef struct {
   uint8_T c97_is_active_DVT_GAS;
   uint8_T c97_is_active_DVT_MSS;
   uint8_T c97_is_active_LOAD_DVT_OFF_PRO;
-  uint8_T c97_JITStateAnimation[215];
-  uint8_T c97_JITTransitionAnimation[1027];
+  uint8_T c97_is_active_DVT_3_GRU;
+  uint8_T c97_is_active_DVT_3_GAS_PRO;
+  uint8_T c97_is_active_DVT_3_DIESEL_PRO;
+  uint8_T c97_JITStateAnimation[226];
+  uint8_T c97_JITTransitionAnimation[1050];
   int32_T c97_IsDebuggerActive;
   int32_T c97_IsSequenceViewerPresent;
   int32_T c97_SequenceViewerOptimization;
@@ -52,6 +58,8 @@ typedef struct {
   uint8_T c97_temporalCounter_i5;
   uint8_T c97_temporalCounter_i6;
   uint8_T c97_temporalCounter_i7;
+  uint32_T c97_temporalCounter_i8;
+  uint32_T c97_temporalCounter_i9;
   uint8_T c97_doSetSimStateSideEffects;
   const mxArray *c97_setSimStateSideEffectsInfo;
   uint32_T c97_mlFcnLineNumber;

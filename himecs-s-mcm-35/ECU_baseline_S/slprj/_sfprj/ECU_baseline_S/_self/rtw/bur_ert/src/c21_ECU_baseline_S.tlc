@@ -280,6 +280,34 @@
       SrcLocation  ""\
     }\
     ChartData {\
+      Name         "is_KNOCK_CTRL_4"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KNOCK_CTRL_4"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_INJECTION_TIMING"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_INJECTION_TIMING_RETARD"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING.PILOT_INJECTION_TIMING_RETARD"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
+      Name         "is_PILOT_INJECTION_TIMING_RETURN"\
+      Description  "StateActiveChild"\
+      SFName       ""\
+      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING.PILOT_INJECTION_TIMING_RETURN"\
+      SrcLocation  ""\
+    }\
+    ChartData {\
       Name         "is_EFIP_DOI_CYL_BAL_GRU"\
       Description  "StateActiveChild"\
       SFName       ""\
@@ -312,34 +340,6 @@
       Description  "StateActiveChild"\
       SFName       ""\
       Path         "EFIP_DOI_CYL_BAL_GRU.EFIP_DOI_CYL_BAL_PRO.LOAD_EFIP_DOI.DIESEL"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_KNOCK_CTRL_4"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "KNOCK_CTRL_4"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PILOT_INJECTION_TIMING"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PILOT_INJECTION_TIMING_RETARD"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING.PILOT_INJECTION_TIMING_RETARD"\
-      SrcLocation  ""\
-    }\
-    ChartData {\
-      Name         "is_PILOT_INJECTION_TIMING_RETURN"\
-      Description  "StateActiveChild"\
-      SFName       ""\
-      Path         "KNOCK_CTRL_4.PILOT_INJECTION_TIMING.PILOT_INJECTION_TIMING_RETURN"\
       SrcLocation  ""\
     }\
     ChartData {\
